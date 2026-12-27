@@ -1,0 +1,16 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Panel-Wide Durvalumab HR Shift Drives Apparent Proliferation Effect",
+    "caption": "76.2% of all GeparNuevo genes (1,931/2,535) have DDFS HR < 1 in the durvalumab arm (panel median 0.71 vs 1.13 placebo); proliferation genes (median 0.80) actually sit above the panel median.",
+    "func": "plot_layer1_plain_english"
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_fdr_and_cohorts.png",
+    "title": "Figure 2 \u00b7 DDFS Multiplicity Collapse & Patient-Level External Cohort Verification",
+    "caption": "Left: 0/2,543 genes pass BH-FDR q<0.25 for durvalumab DDFS (min q=0.475) or interaction (min q=0.297). Right: Non-IO SCAN-B confirms immune OS (HR=0.698, p=3.8e-4) while proliferation/stromal are null and pooled univariate stromal pCR is NS (p=0.342).",
+    "func": "plot_layer2_fdr_and_cohorts"
+  }
+]

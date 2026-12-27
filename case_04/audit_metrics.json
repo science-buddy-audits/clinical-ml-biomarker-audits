@@ -1,0 +1,35 @@
+{
+  "c1_batch_chi2": 106.4913,
+  "c1_batch_p": 7.51131445014957e-24,
+  "c1_diff_metabolites": 45,
+  "c4_mcnemar_p": 4.405936238072172e-08,
+  "c4_oos_10dm_sens": 0.86,
+  "c4_oos_3bio_sens": 0.5,
+  "c4_train_pooled": 97,
+  "ci90_as_95_diag": true,
+  "ci90_as_95_rsf": true,
+  "diag_ext2_auc": 0.9201,
+  "diag_ext2_sens_ge05": 0.9048,
+  "diag_ext2_sens_gt05": 0.8889,
+  "diag_ext2_spec": 0.75,
+  "diag_nob1_ext2_auc": 0.9457,
+  "diag_test1_auc": 0.9672,
+  "prog_90ci": [
+    0.6971153846153846,
+    0.9506172839506173
+  ],
+  "prog_95ci": [
+    0.6576819407008087,
+    0.9628942486085343
+  ],
+  "prog_leaky_real_c": 0.6733,
+  "prog_lf_lasso_c": 0.6199,
+  "prog_lf_ridge_c": 0.5205,
+  "prog_lf_rsf147_c": 0.5407,
+  "prog_lf_rsf_oob28_c": 0.5711,
+  "prog_noise_leaky28_c": 0.6923,
+  "prog_noise_rsf147_c": 0.4994,
+  "prog_repro_auc": 0.832,
+  "prog_repro_c": 0.8261,
+  "rsf_test_perm_leak": true
+}

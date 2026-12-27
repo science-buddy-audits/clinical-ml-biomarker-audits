@@ -1,0 +1,16 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: TCGA Survival Depends on Binary Dichotomization",
+    "caption": "In the staged TCGA-GBM deceased-only proxy (N=84), binary age/sex-adjusted HR=1.80 (p=0.012) attenuates under full methylation adjustment (p=0.090) and vanishes entirely as a continuous score (HR=1.000, p=0.998).",
+    "func": "plot_layer1_plain_english"
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_confounding_and_deconv.png",
+    "title": "Figure 2 \u00b7 4.9\u00d7 NNLS Reference Sensitivity & Mutation/Proteomics Multiplicity",
+    "caption": "Left: Single-sample GBM neuron deconvolution drops 4.9\u00d7 (28.7% \u2192 5.8%) under a GBM-aware reference. Right: 0/11 TCGA mutations pass FDR and WGCNA MEblue fails FDR (q=0.279) amid RTKI/II confounding (OR=42.0).",
+    "func": "plot_layer2_confounding_and_deconv"
+  }
+]

@@ -1,0 +1,85 @@
+# Network-based machine learning approach to predict immunotherapy response in cancer patients
+
+**Independent Audit Brief · `CASE_01`** — **Verdict: Fragile / Substantially Overstated**
+
+- **Paper:** Kong et al., Nature Communications (2022)
+- **Published:** Nature Communications (2022)
+- **DOI:** [10.1038/s41467-022-31535-6](https://doi.org/10.1038/s41467-022-31535-6)
+- **Full Text:** [PMC9240063](https://pmc.ncbi.nlm.nih.gov/articles/PMC9240063/)
+- **Audit Date:** 2026-12-27
+- **PDF Brief:** [case_01_audit_brief.pdf](./case_01_audit_brief.pdf)
+- **Reproducibility Artifacts:** [`reproduce_audit.py`](./reproduce_audit.py) · [`audit_metrics.json`](./audit_metrics.json) · [`make_figures.py`](./make_figures.py) · [`explore.ipynb`](./explore.ipynb)
+
+## Quickstart
+
+```bash
+uv sync --frozen
+uv run python download_data.py --case case_01
+uv run python case_01/reproduce_audit.py
+uv run python case_01/make_figures.py
+```
+
+## Key Audit Metrics
+
+| Metric | Result | Details |
+| --- | --- | --- |
+| **Kim PD1-NetBio AUC** | `0.806 (N = 45)` | In-fold scaling holds (Acc 84.4%, p=4.9e-4); beats random pathways (p=0.012) |
+| **Nadeau–Bengio MC CV** | `55 → 21 / 10 Wins` | Of 72 comparisons: 76.4% naive → 29.2% corrected (13.9% BH-FDR) |
+| **vs. T_exhaust_Pos** | `ΔAUC +0.025 (NS)` | Bootstrap p = 0.778; McNemar p = 1.000; 1D LOOCV sign-flip artifact |
+
+> [!WARNING]
+> **At a Glance — Three-Layer Reading Guide**
+>
+> This brief audits *Kong et al.* (*Nature Communications*, 2022, `PMC9240063`, `SBIlab/NetBio`), which proposes PPI network-propagated pathway features (`NetBio`) to predict immune checkpoint inhibitor (ICI) response. *Scope disclosure:* primary expression/ssGSEA matrices are staged only for the Kim et al. gastric cohort (N = 45), while 4-cohort within-study checks audit the authors' saved CV result tables and cross-study melanoma/TCGA cohorts are unstaged.
+>
+> - **Layer 1 (Plain English):** Credits genuine Kim PD1-NetBio reproducibility and PPI-guided gain over random Reactome subsets while explaining three key fragilities (uncorrected Monte Carlo CV t-tests, non-significant gain over `T_exhaust_Pos`, and a 1D balanced-LOOCV sign-flip artifact).
+> - **Layer 2 (Methodological Walkthrough):** Exact Nadeau–Bengio CV corrections, bootstrap comparisons, and 1D LOOCV null simulation.
+> - **Layer 3 (Technical & Reproducibility Proof):** Exact output of `case_01/reproduce_audit.py` (`audit_metrics.json`) on `SBIlab/NetBio`.
+
+## Layer 1 · Plain-English Summary (For Laypeople & Decision-Makers)
+
+Kong et al. (2022) reported that selecting biological pathways near immunotherapy drug targets in a protein interaction network (`NetBio`) consistently outperforms standard biomarkers across cancer cohorts. Auditing the authors' public `SBIlab/NetBio` repository on the staged Kim gastric cancer cohort (45 patients) and saved 4-cohort cross-validation tables confirms part of the signal while exposing three methodological fragilities (see Figure 1). *(Scope note: primary expression matrices are staged only for Kim N = 45; 4-cohort within-study checks audit saved CV tables, and cross-study melanoma/TCGA matrices are unstaged.)*
+
+Four findings define the scope of fragility:
+
+1. **What genuinely holds on Kim (N = 45):** Re-running the end-to-end Kim PD1-NetBio pipeline with strictly in-fold feature scaling reproduces strong classification (AUROC **0.806**, accuracy **84.4%**, Fisher p = 4.9 × 10⁻⁴) and beats both all-Reactome pathways (+0.098 AUROC, bootstrap p = 0.040) and size-matched random pathway sets (empirical p = 0.012).
+2. **Monte Carlo cross-validation wins collapse after overlap correction:** The paper claims NetBio beats conventional biomarkers in 55 of 72 (76.4%) repeated 80/20 splits using naive independent t-tests. Applying the standard Nadeau–Bengio variance correction for overlapping training folds cuts significant wins from **55/72 (76.4%) down to 21/72 (29.2%)** nominally and just **10/72 (13.9%)** after Benjamini–Hochberg FDR control.
+3. **No statistically significant gain over an existing exhaustion signature:** On Kim (N = 45), NetBio (AUROC 0.818) exceeds the conventional `T_exhaust_Pos` marker (AUROC 0.793) by only +0.025 (bootstrap p = 0.778; McNemar p = 1.000).
+4. **Claimed 'inverse prediction' by PD-L1 is a 1D LOOCV mathematical artifact:** Leaving one sample out in a class-balanced 1-feature logistic regression shifts the training class mean in the opposite direction of the held-out sample—causing even pure random noise to produce near-zero LOOCV AUROC (0.003) and accuracy (3.4%), matching PD-L1's raw AUROC of 0.470 collapsing to 0.061 under LOOCV.
+
+### Figure 1 · Plain-English Summary: Overlap-Corrected CV Cuts NetBio Wins From 76% to 14%
+
+![Figure 1 · Plain-English Summary: Overlap-Corrected CV Cuts NetBio Wins From 76% to 14%](./figures/fig1_layer1_plain_english.png)
+
+*Correcting the overlapping 80/20 Monte Carlo CV t-tests via Nadeau–Bengio cuts NetBio wins from 55/72 (76.4%) to 21/72 (29.2%) nominally and 10/72 (13.9%) after BH-FDR.*
+
+> [!NOTE]
+> **Why the Verdict Is 'Fragile' — Not 'Invalidated'**
+>
+> The automated pipeline verdict is **Fragile** because the Kim PD1-NetBio pipeline reproduces cleanly with in-fold scaling (AUROC 0.806) and beats random pathways (p = 0.012), while the broader claims of consistent superiority over conventional biomarkers collapse under Nadeau–Bengio CV correction (29.2% nominal / 13.9% FDR), show no significant edge over `T_exhaust_Pos` (p = 0.778), and misattribute a 1D balanced-LOOCV sign-flip artifact to biological inverse prediction.
+
+## Layer 2 · Methodological Walkthrough (For Scientists in Any Field)
+
+All values below are reproduced offline by `case_01/reproduce_audit.py` (`audit_metrics.json`) on `SBIlab/NetBio` (Kim N = 45 primary matrices + saved 72-comparison CV tables; see Figure 2).
+
+| Check / Benchmark | Cohort / Scope | Audit Result | Control / Stress Test | Status |
+| --- | --- | --- | --- | --- |
+| **Kim PD1-NetBio In-Fold** | Kim gastric (N=45, K=292) | AUC **0.8056**, Acc **84.4%** (p=4.9×10⁻⁴) | Beats All-Reactome (+0.098, p=0.040) & RandK (p=0.012) | Holds |
+| **Monte Carlo CV (72 Pairs)** | 4-cohort saved 80/20 splits | Naive **55/72 (76.4%)** → NB **21/72 (29.2%)** | BH-FDR corrected: **10/72 (13.9%)** | Fragile |
+| **NetBio vs. T_exhaust_Pos** | Kim gastric (N=45, C=0.1) | 0.8182 vs. 0.7929 (**Δ = +0.0253**) | Bootstrap p = **0.778**; McNemar p = **1.000** | NS |
+| **1D Balanced-LOOCV Artifact** | Kim PD-L1 & pure noise | Raw PD-L1 **0.470** → LOOCV **0.061** | Pure Gaussian noise min LOOCV AUC = **0.003** | Artifact |
+
+### Figure 2 · Kim Cohort Signal vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Proof
+
+![Figure 2 · Kim Cohort Signal vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Proof](./figures/fig2_layer2_kim_and_loocv_artifact.png)
+
+*Left: Kim PD1-NetBio (0.806) beats random pathways (p=0.012) but does not significantly beat T_exhaust_Pos (0.793, p=0.778). Right: Balanced 1D LOOCV collapses both uninformative PD-L1 (0.470 → 0.061) and pure noise (0.003).*
+
+## Layer 3 · Technical & Reproducibility Proof (For Domain Specialists)
+
+Every metric above is deterministically reproduced offline by `uv run python case_01/reproduce_audit.py` (`audit_metrics.json`) using `SBIlab/NetBio` in `data/case_01/` (SHA-256 checksums in `data_manifest.json`).
+
+### 1. Executed Metrics (`case_01/reproduce_audit.py` → `audit_metrics.json`)
+- **Kim End-to-End (N = 45, K = 292 pathways):** In-fold scaling AUROC = 0.8056 (Acc = 0.8444, F1 = 0.6667, Fisher p = 4.91 × 10⁻⁴); whole-cohort scaling = 0.8207; `C = 0.1` NetBio = 0.8182 vs. All-Reactome = 0.7197 (Δ = +0.0985, boot p = 0.040), `T_exhaust_Pos` = 0.7929 (Δ = +0.0253, boot p = 0.7775, McNemar p = 1.000), size-matched random K = 0.7213 (empirical p = 0.0123).
+- **Saved 4-Cohort CV Tables (72 comparisons):** LOOCV wins = 71/72 (98.6%); Monte Carlo 80/20 naive wins = 55/72 (76.4%, 2 worse); Nadeau–Bengio variance-corrected wins = 21/72 (29.2%, 0 worse); BH-FDR significant wins = 10/72 (13.9%).
+- **1D Balanced-LOOCV Sign-Flip Proof:** Kim PD-L1 raw AUROC = 0.4697 (Pearson p = 0.3961) → LOOCV AUROC = 0.0606 (Acc = 31.1%); Liu PD-1 LOOCV Acc = 6.7% (probs 0.474–0.511, SD = 0.0054); pure noise simulation min LOOCV AUROC = 0.0031 (Acc = 3.4%).

@@ -1,0 +1,26 @@
+[project]
+name = "clinical-ml-biomarker-audits"
+version = "0.1.0"
+description = "Prospective Clinical Oncology ML Biomarker Audits (Unretracted Literature)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "lifelines==0.30.3",
+    "matplotlib==3.11.2",
+    "numpy==1.26.4",
+    "openpyxl==3.1.5",
+    "pandas==2.2.0",
+    "pyreadr==0.5.9",
+    "rdata==1.1.0",
+    "scikit-learn==1.7.0",
+    "scipy==1.16.0",
+    "statsmodels==0.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "jupyterlab>=4.0.0",
+]
+
+[tool.uv]
+package = false
