@@ -110,7 +110,10 @@ def run_audit(data_dir: Path | None = None) -> dict:
         # Global HR<1 shift, CD274 rank & competitive GSG Mann-Whitney tests
         med_hr_d = float(df['HR_durva_est'].median())
         med_hr_p = float(df['HR_plac_est'].median())
-        frac_hr_d_lt1 = float((df['HR_durva_est'] < 1).mean())
+        hr_d_valid = df['HR_durva_est'].dropna()
+        n_hr_d_lt1 = int((hr_d_valid < 1).sum())
+        n_hr_d_valid = int(len(hr_d_valid))
+        frac_hr_d_lt1 = float(n_hr_d_lt1 / n_hr_d_valid)
         d_log_diff = df['HR_plac_log'] - df['HR_durva_log']
         med_pro_hr_d = float(df.loc[g_pro, 'HR_durva_est'].median())
         p_pro_hr_comp = float(stats.mannwhitneyu(df.loc[g_pro, 'HR_durva_log'].dropna(), df.loc[~g_pro, 'HR_durva_log'].dropna()).pvalue)
@@ -266,8 +269,10 @@ def run_audit(data_dir: Path | None = None) -> dict:
             json.dump(envelope, f, indent=2)
 
         proof_metrics = {
-            'g9_pcr_durva_n': n_pcr_d, 'g9_ddfs_durva_n': n_ddfs_d, 'g9_ddfs_durva_q25_n': n_q25_ddfs_d, 'g9_ddfs_durva_min_q': round(min_q_ddfs_d, 4),
-            'g9_ddfs_int_p05_n': n_int_p05, 'g9_ddfs_int_q25_n': n_int_q25, 'g9_ddfs_int_min_q': round(min_q_int, 4),
+            'g9_pcr_durva_n': n_pcr_d, 'g9_ddfs_durva_n': n_ddfs_d, 'g9_pcr_plac_n': n_pcr_p, 'g9_ddfs_plac_n': n_ddfs_p,
+            'g9_ddfs_durva_q25_n': n_q25_ddfs_d, 'g9_ddfs_durva_min_q': round(min_q_ddfs_d, 4),
+            'g9_ddfs_int_valid_n': int(len(m_int)), 'g9_ddfs_int_p05_n': n_int_p05, 'g9_ddfs_int_q25_n': n_int_q25, 'g9_ddfs_int_min_q': round(min_q_int, 4),
+            'g9_durva_hr_lt1_n': n_hr_d_lt1, 'g9_durva_hr_valid_n': n_hr_d_valid, 'g9_durva_hr_lt1_frac': round(frac_hr_d_lt1, 4),
             'g9_med_hr_durva': round(med_hr_d, 3), 'g9_med_hr_plac': round(med_hr_p, 3), 'g9_prolif_med_hr_durva': round(med_pro_hr_d, 3),
             'g9_prolif_comp_p': round(p_pro_hr_comp, 5), 'g9_prolif_centered_diff': round(pro_diff_centered, 4), 'g9_prolif_diff_comp_p': round(p_pro_diff_comp, 5),
             'cd274_rank': cd_rank, 'cd274_hr_durva': round(cd_hr_d, 3), 'cd274_p_durva': round(cd_p_d, 6), 'cd274_int_p': round(cd_p_int, 4),

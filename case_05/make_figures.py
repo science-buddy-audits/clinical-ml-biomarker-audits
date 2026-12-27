@@ -85,8 +85,9 @@ def plot_layer2_msi_and_chemo(metrics: dict[str, Any]) -> plt.Figure:
     ax1.barh(y1, p_vals, color=["#0f766e", "#0d9488", "#d97706", "#b91c1c", "#b91c1c"], height=0.56)
     ax1.axvline(0.05, color="#334155", linestyle="--", linewidth=1.0, label="p = 0.05")
     for y, v in zip(y1, p_vals):
-        ax1.text(v + 0.005, y, f"p = {v:.4f}", va="center", fontsize=8.0, fontweight="bold",
-                 bbox=dict(facecolor="white", edgecolor="none", pad=1.0))
+        x_pos = 0.055 if (0.035 <= v < 0.05) else (v + 0.005)
+        ax1.text(x_pos, y, f"p = {v:.4f}", va="center", fontsize=8.0, fontweight="bold",
+                 bbox=dict(facecolor="white", edgecolor="none", pad=1.2), zorder=4)
     ax1.set_yticks(y1)
     ax1.set_yticklabels(p_labels, fontsize=8.1)
     ax1.set_xlim(0, 0.21)

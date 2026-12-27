@@ -257,7 +257,7 @@ def run_audit(data_dir: Path | None = None) -> dict:
             print(f"Model RNA-3 (Secondary MAP4K1+TBX3 LOCKED Primary Weights): C={ci_lock:.3f} (1df_p={p_lock_os:.6g}), AUC={auc_lock:.3f} (MW_p={p_lock_r:.5f} [FAILS <0.05 & <0.0167]), N=180", flush=True)
             print(f"Model RNA-4 (Secondary Cohort-strat + Combo-adj Cox): MAP4K1 HR={np.exp(c_st_tx.params_['G_MAP4K1']):.3f} (p={c_st_tx.summary.loc['G_MAP4K1', 'p']:.5g}), TBX3 HR={np.exp(c_st_tx.params_['G_TBX3']):.3f} (p={c_st_tx.summary.loc['G_TBX3', 'p']:.5f}), combo_p={c_st_tx.summary.loc['is_combo', 'p']:.5f}", flush=True)
             print(f"Model RNA-5 (Secondary Univariate TBX3 Resp & DeLong Benchmarks): TBX3_only AUC={auc_tbx3:.3f} (p={p_tbx3_r:.4f}); MAP4K1_only AUC={auc_m_only:.3f} (DeLong p={dl_p_m:.4f}); CYT AUC={auc_cyt:.3f} (DeLong p={dl_p_cyt:.4f})", flush=True)
-            print(f"Model RNA-6 (Secondary MAP4K1+AGER REFIT Cox): C={cs_ma.concordance_index_:.3f}, AGER beta={ager_b:.3f} (p={ager_p:.4f}, REVERSED SIGN & NULL), N=180", flush=True)
+            print(f"Model RNA-6 (Secondary MAP4K1+AGER REFIT Cox): C={cs_ma.concordance_index_:.3f}, AGER beta={ager_b:.3f} (p={ager_p:.4f}, ATTENUATED & NULL), N=180", flush=True)
 
             metrics = {
                 'dna_tmb_n189_hr': round(r_tmb189['hr'], 4), 'dna_tmb_n189_lr_p': round(r_tmb189['lr_p'], 6),
@@ -296,7 +296,7 @@ def run_audit(data_dir: Path | None = None) -> dict:
                 {'evidence_id': 'E9', 'claim_id': 'C2', 'domain': 'ml', 'model_or_test_name': 'Secondary_MAP4K1_TBX3_LockedPrimary_Logit_Response', 'metric_name': 'auc', 'metric_value': round(auc_lock, 6), 'p_value': round(p_lock_r, 8), 'n': 180, 'estimand': 'Secondary cohort out-of-sample ROC AUC using frozen primary logistic weights', 'evidence_origin': 'computed'},
                 {'evidence_id': 'E10', 'claim_id': 'C2', 'domain': 'ml', 'model_or_test_name': 'Secondary_TBX3_Univariate_Response', 'metric_name': 'auc', 'metric_value': round(auc_tbx3, 6), 'p_value': round(p_tbx3_r, 8), 'n': 180, 'estimand': 'Univariate TBX3 response ROC AUC in secondary cohort', 'evidence_origin': 'computed'},
                 {'evidence_id': 'E11', 'claim_id': 'C2', 'domain': 'ml', 'model_or_test_name': 'Secondary_DeLong_Locked_MAP4K1_TBX3_vs_MAP4K1_Only', 'metric_name': 'auc', 'metric_value': round(auc_m_only, 6), 'p_value': round(dl_p_m, 8), 'n': 180, 'estimand': 'Single-gene MAP4K1 response ROC AUC and DeLong p vs locked MAP4K1+TBX3', 'evidence_origin': 'computed'},
-                {'evidence_id': 'E12', 'claim_id': 'C3', 'domain': 'biology', 'model_or_test_name': 'Secondary_MAP4K1_AGER_Refit_Cox_AGER_Coef', 'metric_name': 'beta', 'metric_value': round(ager_b, 6), 'p_value': round(ager_p, 8), 'n': 180, 'estimand': 'Secondary refit Cox log-HR for AGER (sign reversed from primary +0.34)', 'evidence_origin': 'computed'},
+                {'evidence_id': 'E12', 'claim_id': 'C3', 'domain': 'biology', 'model_or_test_name': 'Secondary_MAP4K1_AGER_Refit_Cox_AGER_Coef', 'metric_name': 'beta', 'metric_value': round(ager_b, 6), 'p_value': round(ager_p, 8), 'n': 180, 'estimand': 'Secondary refit Cox log-HR for AGER (attenuated from primary +0.34, p=0.4200)', 'evidence_origin': 'computed'},
                 {'evidence_id': 'E13', 'claim_id': 'C4', 'domain': 'biology', 'model_or_test_name': 'Secondary_Immune_Subtype_CohortStratified_Cox', 'metric_name': 'hr', 'metric_value': round(float(np.exp(c_imm_s.params_['imm'])), 6), 'p_value': round(float(c_imm_s.summary.loc['imm', 'p']), 8), 'n': int(len(s_sub)), 'estimand': 'Cohort-stratified OS HR for Immune subtype vs other subtypes', 'evidence_origin': 'computed'}
             ]
             ev_map = {e['evidence_id']: e for e in ev_items}
@@ -312,7 +312,7 @@ def run_audit(data_dir: Path | None = None) -> dict:
                 ('F9', 'C2', 'E9', 'p_value', 'weakens_claim', 'material', 'sensitivity'),
                 ('F10', 'C2', 'E10', 'metric_value', 'weakens_claim', 'material', 'sensitivity'),
                 ('F11', 'C2', 'E11', 'p_value', 'weakens_claim', 'material', 'sensitivity'),
-                ('F12', 'C3', 'E12', 'metric_value', 'refutes_claim', 'material', 'sensitivity'),
+                ('F12', 'C3', 'E12', 'metric_value', 'weakens_claim', 'material', 'sensitivity'),
                 ('F13', 'C4', 'E13', 'metric_value', 'supports_claim', 'minor', 'headline')
             ]
             findings, assertions = [], []
@@ -331,8 +331,7 @@ def run_audit(data_dir: Path | None = None) -> dict:
             OUT_JSON.write_text(json.dumps(envelope, indent=2))
             print(f'Wrote {OUT_JSON} ({len(ev_items)} evidence_items, {len(findings)} findings, {len(assertions)} numeric_assertions)', flush=True)
 
-        if __name__ == '__main__':
-            main()
+        main()
         # --- End verified audit computation ---
     _ev_tmp = Path(__file__).resolve().parent / "evidence.json"
     if _ev_tmp.exists():

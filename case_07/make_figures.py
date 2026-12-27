@@ -88,7 +88,7 @@ def plot_layer2_cptac_and_prc2(metrics: dict[str, Any]) -> plt.Figure:
     ax1.set_xticks(x1)
     ax1.set_xticklabels(m_lbls, fontsize=7.9)
     ax1.set_ylim(-1.55, 0.15)
-    ax1.set_ylabel("CPTAC Bulk Proteomics β (M Subtype)")
+    ax1.set_ylabel("CPTAC Bulk RNA-seq β (M Subtype)")
     ax1.set_title("A. Leukocyte Adjustment Collapses MHC-I", fontweight="bold", pad=8)
 
     # Panel B: Cell-line PRC2-inhibitor DE upregulation holds cleanly
@@ -120,7 +120,7 @@ FIGURES = [
         "layer": 2,
         "filename": "fig2_layer2_cptac_and_prc2.png",
         "title": "Figure 2 · CPTAC Leukocyte Confounding vs. Robust Cell-Line PRC2 Induction",
-        "caption": "Left: Adjusting bulk CPTAC proteomics for leukocyte infiltration collapses HLA-A (p=0.510) and TAP1 (p=0.077). Right: Cell-intrinsic PRC2-inhibitor transcriptional derepression holds cleanly across all 3 TNBC lines (90%–97% upregulated; HLA-B +3.57 log2FC).",
+        "caption": "Left: Adjusting bulk CPTAC RNA-seq for leukocyte infiltration collapses HLA-A (p=0.510) and TAP1 (p=0.077). Right: Cell-intrinsic PRC2-inhibitor transcriptional derepression holds cleanly across all 3 TNBC lines (90%–97% upregulated; HLA-B +3.57 log2FC).",
         "func": "plot_layer2_cptac_and_prc2",
     },
 ]

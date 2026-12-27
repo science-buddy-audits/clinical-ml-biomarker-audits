@@ -193,12 +193,20 @@ def run_audit(data_dir: Path | None = None) -> dict:
             leuk_g = [g for g in ['PTPRC', 'CD3E', 'CD3D', 'CD2', 'CD8A', 'CD19', 'CD14', 'MS4A1', 'CD68'] if g in expr.index]
             leuk = expr.loc[leuk_g, samp_cln].mean(axis=0).values
             is_M = (cptac_rev.loc[samp_cln, 'TNBC sutype'].astype(str).str.strip() == 'M').astype(float).values
+            cont_M = pd.to_numeric(cptac_rev.loc[samp_cln, 'M'], errors='coerce').values
             cptac_res = {}
-            for g in ['HLA-A', 'B2M', 'TAP1', 'PSMB8', 'NLRC5', 'CD274', 'STAT1']:
+            cptac_cont_res = {}
+            for g in ['HLA-A', 'B2M', 'TAP1', 'TAP2', 'PSMB8', 'NLRC5', 'CD274', 'STAT1']:
                 y = expr.loc[g, samp_cln].values
                 m1 = sm.OLS(y, sm.add_constant(is_M)).fit()
                 m2 = sm.OLS(y, sm.add_constant(np.column_stack([is_M, leuk]))).fit()
                 cptac_res[g] = {'b_unadj': float(m1.params[1]), 'p_unadj': float(m1.pvalues[1]), 'b_adj': float(m2.params[1]), 'p_adj': float(m2.pvalues[1]), 'p_leuk': float(m2.pvalues[2])}
+                mc1 = sm.OLS(y, sm.add_constant(cont_M)).fit()
+                mc2 = sm.OLS(y, sm.add_constant(np.column_stack([cont_M, leuk]))).fit()
+                cptac_cont_res[g] = {'b_unadj': float(mc1.params[1]), 'p_unadj': float(mc1.pvalues[1]), 'b_adj': float(mc2.params[1]), 'p_adj': float(mc2.pvalues[1])}
+            cont_panel = ['HLA-A', 'B2M', 'TAP2', 'NLRC5']
+            cptac_cont_m_unadj_max_p = max(cptac_cont_res[g]['p_unadj'] for g in cont_panel)
+            cptac_cont_m_adj_min_p = min(cptac_cont_res[g]['p_adj'] for g in cont_panel)
             print(f'Model CPTAC_HLA-A_OLS: unadj_beta={cptac_res["HLA-A"]["b_unadj"]:.4f} (p={cptac_res["HLA-A"]["p_unadj"]:.4g}) -> leuk_adj_beta={cptac_res["HLA-A"]["b_adj"]:.4f} (p={cptac_res["HLA-A"]["p_adj"]:.4g}, leuk_p={cptac_res["HLA-A"]["p_leuk"]:.3e}), N={len(samp_cln)}', flush=True)
             print(f'Model CPTAC_TAP1_OLS: unadj_beta={cptac_res["TAP1"]["b_unadj"]:.4f} (p={cptac_res["TAP1"]["p_unadj"]:.4g}) -> leuk_adj_beta={cptac_res["TAP1"]["b_adj"]:.4f} (p={cptac_res["TAP1"]["p_adj"]:.4g}, leuk_p={cptac_res["TAP1"]["p_leuk"]:.3e}), N={len(samp_cln)}', flush=True)
 
@@ -329,6 +337,7 @@ def run_audit(data_dir: Path | None = None) -> dict:
                 'tmb_over10y_events': over10_events, 'tmb_all_p': round(p_tmb_all, 6), 'tmb_bl1_p': round(p_tmb_bl1, 6),
                 'cptac_hlaa_unadj_beta': round(cptac_res['HLA-A']['b_unadj'], 4), 'cptac_hlaa_adj_beta': round(cptac_res['HLA-A']['b_adj'], 4), 'cptac_hlaa_adj_p': round(cptac_res['HLA-A']['p_adj'], 4),
                 'cptac_tap1_unadj_beta': round(cptac_res['TAP1']['b_unadj'], 4), 'cptac_tap1_adj_beta': round(cptac_res['TAP1']['b_adj'], 4), 'cptac_tap1_adj_p': round(cptac_res['TAP1']['p_adj'], 4),
+                'cptac_cont_m_unadj_max_p': round(cptac_cont_m_unadj_max_p, 4), 'cptac_cont_m_adj_min_p': round(cptac_cont_m_adj_min_p, 4),
                 'depmap_crispr_raw': dm_out['CRISPR']['raw_p05'], 'depmap_crispr_fdr10': dm_out['CRISPR']['fdr10'], 'depmap_crispr_perm50_mean': round(dm_out['CRISPR']['perm_mean'], 1),
                 'depmap_rnai_raw': dm_out['RNAi']['raw_p05'], 'depmap_rnai_fdr10': dm_out['RNAi']['fdr10'], 'depmap_rnai_fdr05': dm_out['RNAi']['fdr05'], 'pdtx_fdr05': pdtx_f05,
                 'prc2_hlab_mean_log2fc': round(mean_hlab_lfc, 4), 'prc2_hlab_sig_9': hlab_sig, 'prc2_de_up_pct': {k: round(v, 4) for k, v in de_up_pcts.items()},
@@ -337,8 +346,7 @@ def run_audit(data_dir: Path | None = None) -> dict:
             print('PROOF_METRICS_JSON: ' + json.dumps(proof), flush=True)
 
 
-        if __name__ == '__main__':
-            main()
+        main()
         # --- End verified audit computation ---
     _ev_tmp = Path(__file__).resolve().parent / "evidence.json"
     if _ev_tmp.exists():

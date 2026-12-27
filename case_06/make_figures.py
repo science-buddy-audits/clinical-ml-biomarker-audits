@@ -101,8 +101,11 @@ def plot_layer2_fdr_and_cohorts(metrics: dict[str, Any]) -> plt.Figure:
     ax2.barh(y2, s_vals, color=["#0f766e", "#94a3b8", "#94a3b8", "#d97706"], height=0.56)
     ax2.axvline(1.0, color="#334155", linestyle="--", linewidth=1.0)
     for y, v in zip(y2, s_vals):
-        ax2.text(v + 0.025, y, f"{v:.3f}", va="center", fontsize=8.2, fontweight="bold",
-                 bbox=dict(facecolor="white", edgecolor="none", pad=1.0))
+        if 0.88 <= v < 1.0:
+            ax2.text(v - 0.02, y, f"{v:.3f}", va="center", ha="right", fontsize=8.2, fontweight="bold", color="white")
+        else:
+            ax2.text(v + 0.025, y, f"{v:.3f}", va="center", fontsize=8.2, fontweight="bold",
+                     bbox=dict(facecolor="white", edgecolor="none", pad=1.0))
     ax2.set_yticks(y2)
     ax2.set_yticklabels(s_labels, fontsize=8.1)
     ax2.set_xlim(0.4, 1.22)
@@ -116,14 +119,14 @@ FIGURES = [
         "layer": 1,
         "filename": "fig1_layer1_plain_english.png",
         "title": "Figure 1 · Plain-English Summary: Panel-Wide Durvalumab HR Shift Drives Apparent Proliferation Effect",
-        "caption": "76.2% of all GeparNuevo genes (1,931/2,535) have DDFS HR < 1 in the durvalumab arm (panel median 0.71 vs 1.13 placebo); proliferation genes (median 0.80) actually sit above the panel median.",
+        "caption": "76.2% of all GeparNuevo genes (1,932/2,535) have DDFS HR < 1 in the durvalumab arm (panel median 0.71 vs 1.13 placebo); proliferation genes (median 0.80) actually sit above the panel median.",
         "func": "plot_layer1_plain_english",
     },
     {
         "layer": 2,
         "filename": "fig2_layer2_fdr_and_cohorts.png",
         "title": "Figure 2 · DDFS Multiplicity Collapse & Patient-Level External Cohort Verification",
-        "caption": "Left: 0/2,543 genes pass BH-FDR q<0.25 for durvalumab DDFS (min q=0.475) or interaction (min q=0.297). Right: Non-IO SCAN-B confirms immune OS (HR=0.698, p=3.8e-4) while proliferation/stromal are null and pooled univariate stromal pCR is NS (p=0.342).",
+        "caption": "Left: 0/2,543 genes pass BH-FDR q<0.25 for durvalumab DDFS (min q=0.475) and 0/2,523 pass arm-by-gene interaction (min q=0.297). Right: Non-IO SCAN-B confirms immune OS (HR=0.698, p=3.8e-4) while proliferation/stromal are null and pooled univariate stromal pCR is NS (p=0.342).",
         "func": "plot_layer2_fdr_and_cohorts",
     },
 ]

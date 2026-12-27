@@ -290,8 +290,7 @@ def run_audit(data_dir: Path | None = None) -> dict:
             print(f'Wrote {out_dir / "evidence.json"} ({len(evidence_items)} evidence items, {len(findings)} findings, {len(numeric_assertions)} assertions)', flush=True)
 
 
-        if __name__ == '__main__':
-            main()
+        main()
         # --- End verified audit computation ---
     _ev_tmp = Path(__file__).resolve().parent / "evidence.json"
     if _ev_tmp.exists():

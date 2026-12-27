@@ -6,6 +6,8 @@
   "cox_dup_sr_hr": 0.587,
   "cox_prop_bl2_hr": 2.296,
   "cox_prop_bl2_p": 0.0522,
+  "cptac_cont_m_adj_min_p": 0.1533,
+  "cptac_cont_m_unadj_max_p": 0.0075,
   "cptac_hlaa_adj_beta": -0.2181,
   "cptac_hlaa_adj_p": 0.5096,
   "cptac_hlaa_unadj_beta": -0.6597,

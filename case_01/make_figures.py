@@ -103,8 +103,12 @@ def plot_layer2_kim_and_loocv_artifact(metrics: dict[str, Any]) -> plt.Figure:
     bars = ax2.bar(x2, a_vals, color=["#64748b", "#d97706", "#b91c1c"], width=0.52)
     ax2.axhline(0.5, color="#334155", linestyle="--", linewidth=0.9, label="Chance (0.50)")
     for r, v in zip(bars, a_vals):
-        ax2.text(r.get_x() + r.get_width() / 2, v + 0.02, f"{v:.3f}", ha="center", va="bottom",
-                 fontsize=8.3, fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
+        if 0.43 <= v <= 0.50:
+            ax2.text(r.get_x() + r.get_width() / 2, v - 0.025, f"{v:.3f}", ha="center", va="top",
+                     fontsize=8.3, fontweight="bold", color="white")
+        else:
+            ax2.text(r.get_x() + r.get_width() / 2, v + 0.02, f"{v:.3f}", ha="center", va="bottom",
+                     fontsize=8.3, fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
     ax2.set_xticks(x2)
     ax2.set_xticklabels(a_labels, fontsize=8.3)
     ax2.set_ylim(0, 0.62)

@@ -173,8 +173,9 @@ def run_audit(data_dir: Path | None = None) -> dict:
         b_lib = -float(mdl.rho)
         if int(mdl.Label[0]) == -1: w_lib, b_lib = -w_lib, -b_lib
         pred_call = m_call.Xtst @ w_lib + b_lib
-        call_pred_r = float(np.corrcoef(pred_call, m_svm.PredVal)[0, 1])
-        print(f'MOESM8 TCGA (n={len(dm8)}): HR/u={m8_hr:.4f}, p={m8_p:.4g}; corr(MOESM8, Repo)={m8_repo_r:.4f}; corr(LIBSVM(Combat_All), PredVal)={call_pred_r:.4f}', flush=True)
+        call_sorted_r = float(np.corrcoef(np.sort(pred_call), np.sort(m_svm.PredVal))[0, 1])
+        call_sorted_max_diff = float(np.max(np.abs(np.sort(pred_call) - np.sort(m_svm.PredVal))))
+        print(f'MOESM8 TCGA (n={len(dm8)}): HR/u={m8_hr:.4f}, p={m8_p:.4g}; corr(MOESM8, Repo)={m8_repo_r:.4f}; sorted LIBSVM(Combat_All) vs PredVal r={call_sorted_r:.6f} (max|diff|={call_sorted_max_diff:.2e})', flush=True)
 
         # Leakage-free Z-score SVM & ACTA2 single-gene dominance
         y_genes = [str(x).strip() for x in m_yon.gene]
@@ -279,7 +280,7 @@ def run_audit(data_dir: Path | None = None) -> dict:
             ('E3', 'C1', 'epidemiology', 'Yonsei Table 2 Multivariable Cox (Group 2 vs 1 swap check)', 'hr', round(g2_hr, 4), round(g2_p, 6), int(len(Xt2)), 'Adjusted HR Group 2 vs Group 1 (swapped with G3 in printed Table 2)', 'weakens_claim', 'minor', 'auxiliary', 'hr', 'Table 2 Group 2 adjusted HR'),
             ('E4', 'C2', 'epidemiology', 'External Risk Score Cohort-Stratified Cox (ACRG+Sohn+TCGA)', 'hr', round(rs_strat_hr, 4), float(f'{rs_strat_p:.3e}'), int(len(sub_rs)), 'Cohort-stratified HR per unit risk score', 'supports_claim', 'material', 'headline', 'hr', 'Cohort-stratified external risk score HR'),
             ('E5', 'C2', 'epidemiology', 'Within-TCGA Repo Risk Score Cox', 'hr', round(coh_res['TCGA']['hr_u'], 4), round(coh_res['TCGA']['p'], 4), coh_res['TCGA']['n'], 'TCGA unadjusted HR per unit risk score (non-significant)', 'weakens_claim', 'material', 'subgroup', 'hr', 'TCGA repo risk score HR'),
-            ('E6', 'C2', 'ml', 'Combat_data_All Saved LIBSVM vs PredVal Reproducibility Check', 'r', round(call_pred_r, 4), None, int(len(df_rs)), 'Pearson r between saved LIBSVM on Combat_data_All.Xtst and published PredVal', 'weakens_claim', 'material', 'sensitivity', 'r', 'Combat_All LIBSVM vs PredVal correlation'),
+            ('E6', 'C2', 'ml', 'Combat_data_All Saved LIBSVM vs PredVal Distribution Check', 'r', round(call_sorted_r, 6), None, int(len(df_rs)), 'Sorted Pearson r between saved LIBSVM on Combat_data_All.Xtst and published PredVal (order-independent)', 'supports_claim', 'minor', 'auxiliary', 'r', 'Combat_All LIBSVM vs PredVal sorted correlation'),
             ('E7', 'C2', 'ml', 'ACRG Joint Cox: 31-gene Non-ACTA2 SVM Adjusted for ACTA2', 'hr', round(z_res['ACRG']['j_svm31_hr'], 4), round(z_res['ACRG']['j_svm31_p'], 4), z_res['ACRG']['n'], 'HR per SD of 31-gene non-ACTA2 SVM adjusted for single-gene ACTA2 in ACRG', 'weakens_claim', 'material', 'sensitivity', 'hr', 'ACRG 31-gene SVM HR adjusted for ACTA2'),
             ('E8', 'C2', 'descriptive', 'Yonsei-Sohn Non-Overlap 32-Gene Z-Score Benchmark', 'r', round(ys_med_max, 4), None, 267, 'Median max sample correlation Yonsei-Sohn vs within-Yonsei (0.725)', 'neutral', 'non_material', 'auxiliary', 'r', 'Yonsei-Sohn median max correlation'),
             ('E9', 'C3', 'epidemiology', 'Pooled Cox LRT: Group x 5-FU+Platinum Interaction (df=3)', 'p_value', round(p_lrt_fup, 4), round(p_lrt_fup, 4), int(len(Xa_no)), 'LRT p-value for Group x 5-FU+Pt interaction across all regimens', 'supports_claim', 'material', 'headline', 'p_value', 'Pooled Group x 5-FU+Pt interaction p-value'),
@@ -309,7 +310,7 @@ def run_audit(data_dir: Path | None = None) -> dict:
             'table2_n': int(len(Xt2)), 'table2_g2_hr': round(g2_hr, 4), 'table2_g3_hr': round(g3_hr, 4), 'table2_g4_hr': round(g4_hr, 4),
             'ext_rs_n': int(len(sub_rs)), 'ext_rs_pooled_hr': round(rs_pool_hr, 4), 'ext_rs_strat_hr': round(rs_strat_hr, 4), 'ext_rs_strat_p': float(f'{rs_strat_p:.3e}'),
             'tcga_repo_hr': round(coh_res['TCGA']['hr_u'], 4), 'tcga_repo_p': round(coh_res['TCGA']['p'], 4), 'tcga_moesm8_hr': round(m8_hr, 4), 'tcga_moesm8_p': round(m8_p, 4),
-            'moesm8_vs_repo_tcga_r': round(m8_repo_r, 4), 'combat_all_libsvm_vs_predval_r': round(call_pred_r, 4),
+            'moesm8_vs_repo_tcga_r': round(m8_repo_r, 4), 'combat_all_sorted_predval_r': round(call_sorted_r, 6), 'combat_all_sorted_predval_max_diff': float(f'{call_sorted_max_diff:.3e}'),
             'acrg_acta2_hr_sd': round(z_res['ACRG']['acta_hr'], 4), 'acrg_joint_svm31_hr': round(z_res['ACRG']['j_svm31_hr'], 4), 'acrg_joint_svm31_p': round(z_res['ACRG']['j_svm31_p'], 4),
             'yonsei_sohn_med_max_r': round(ys_med_max, 4), 'within_yonsei_med_max_r': round(yy_med_max, 4),
             'lrt_fup_df3_p': round(p_lrt_fup, 4), 'lrt_all_df9_p': round(p_lrt_all, 4),

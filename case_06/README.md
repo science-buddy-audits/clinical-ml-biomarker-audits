@@ -24,7 +24,7 @@ uv run python case_06/make_figures.py
 | Metric | Result | Details |
 | --- | --- | --- |
 | **Durvalumab DDFS FDR** | `0 / 2,543 (q<0.25)` | Min BH q = 0.475 (DDFS) & 0.297 (interaction); CD274 rank #19/2,543 |
-| **Panel-Wide HR Shift** | `76.2% HR < 1` | 1,931/2,535 durva genes HR<1; Prolif median HR 0.80 > panel median 0.71 |
+| **Panel-Wide HR Shift** | `76.2% HR < 1` | 1,932/2,535 durva genes HR<1; Prolif median HR 0.80 > panel median 0.71 |
 | **GeoMx Stromal Shift** | `Adj p = 0.407 (NS)` | Cellularity residualization collapses window-phase Stromal Δ (−0.017) |
 
 > [!WARNING]
@@ -43,15 +43,15 @@ Denkert et al. (2024) analyzed the Phase II GeparNuevo trial to identify immune,
 Four verified findings define the scope of fragility:
 
 1. **What genuinely holds:** Exact GeparNuevo gene-level counts (317 durvalumab pCR, 181 DDFS; 148 placebo pCR, 84 DDFS), `MEDI4736` quadrant pCR separation (**73.3%** ImmHi/StrLo vs. **13.3%** ImmLo/StrHi; ImmHi/ProHi **77.8%**), and immune-pathway associations with pCR and survival (`SCAN-B` immune HR = **0.70**, p = 3.8 × 10⁻⁴) reproduce cleanly.
-2. **Zero individual genes pass multiple-testing correction for durvalumab DDFS or treatment interaction:** Across 2,543 tested genes, **0 genes** survive BH-FDR q < 0.25 for durvalumab DDFS (minimum q = **0.475**) or arm-by-gene interaction (180 nominal p < 0.05, minimum q = **0.297**); highlighted `CD274` ranks `#19 / 2,543` (p = 0.0091, interaction p = 0.047).
-3. **Panel-wide durvalumab HR shift explains apparent proliferation benefit:** Using `.dropna()`, **76.2%** of all genes (1,931 / 2,535) have HR < 1 in the durvalumab arm (panel median HR = **0.71** vs. **1.13** placebo). Proliferation genes have median HR = **0.80**—actually *weaker* than the panel-wide median of 0.71 (competitive p = 0.023).
+2. **Zero individual genes pass multiple-testing correction for durvalumab DDFS or treatment interaction:** Across 2,543 tested genes, **0 genes** survive BH-FDR q < 0.25 for durvalumab DDFS (minimum q = **0.475**) or arm-by-gene interaction (2,523 valid genes; 180 nominal p < 0.05, minimum q = **0.297**); highlighted `CD274` ranks #19 / 2,543 (p = 0.0091, interaction p = 0.047).
+3. **Panel-wide durvalumab HR shift explains apparent proliferation benefit:** Using `.dropna()`, **76.2%** of all genes (1,932 / 2,535) have HR < 1 in the durvalumab arm (panel median HR = **0.71** vs. **1.13** placebo). Proliferation genes have median HR = **0.80**—actually *weaker* than the panel-wide median of 0.71 (competitive p = 0.023).
 4. **Stromal window-phase shifts collapse after cellularity adjustment:** In GeoMx spatial profiling, tumor-cellularity / abundance accounts for R² = **0.315** (p = 2.2 × 10⁻⁷⁹); residualizing cellularity collapses the window-phase Stromal change to **p = 0.407** (and univariate Stromal pCR is non-significant in `MEDI4736` p = 0.103 and pooled IO p = 0.342).
 
 ### Figure 1 · Plain-English Summary: Panel-Wide Durvalumab HR Shift Drives Apparent Proliferation Effect
 
 ![Figure 1 · Plain-English Summary: Panel-Wide Durvalumab HR Shift Drives Apparent Proliferation Effect](./figures/fig1_layer1_plain_english.png)
 
-*76.2% of all GeparNuevo genes (1,931/2,535) have DDFS HR < 1 in the durvalumab arm (panel median 0.71 vs 1.13 placebo); proliferation genes (median 0.80) actually sit above the panel median.*
+*76.2% of all GeparNuevo genes (1,932/2,535) have DDFS HR < 1 in the durvalumab arm (panel median 0.71 vs 1.13 placebo); proliferation genes (median 0.80) actually sit above the panel median.*
 
 > [!NOTE]
 > **Why the Verdict Is 'Fragile' — Not 'Invalidated'**
@@ -65,8 +65,8 @@ All values below are reproduced offline by `case_06/reproduce_audit.py` (`audit_
 | Audit Check | Cohort / Scope | Audit Result | Control / Stress Test | Status |
 | --- | --- | --- | --- | --- |
 | **MEDI4736 & SCAN-B Immune** | MEDI4736 N=55; SCAN-B N=326 | ImmHi/StrLo **73.3%** vs **13.3%**; Imm AUC **0.736** | Non-IO `SCAN-B` Immune HR **0.698** (p=3.8×10⁻⁴) | Holds |
-| **GeparNuevo DDFS Multiplicity** | 2,543 genes (summary table) | **0 / 2,543** pass BH q < 0.25 (min **0.4745**) | Arm×gene interaction: **0** q<0.25 (min **0.2972**) | Fragile |
-| **Panel-Wide Durva HR Shift** | 2,535 non-NA genes | **76.2%** (1,931/2,535) have HR < 1 | Prolif med HR **0.80** > panel med **0.71** (p=0.023) | Fragile |
+| **GeparNuevo DDFS Multiplicity** | 2,543 genes (summary table) | **0 / 2,543** pass BH q < 0.25 (min **0.4745**) | Arm×gene interaction (2,523 valid): **0** q<0.25 (min **0.2972**) | Fragile |
+| **Panel-Wide Durva HR Shift** | 2,535 non-NA genes | **76.2%** (1,932/2,535) have HR < 1 | Prolif med HR **0.80** > panel med **0.71** (p=0.023) | Fragile |
 | **GeoMx Cellularity Residual** | Window-phase GeoMx ROIs | Abundance R² = **0.315** (p=2.2×10⁻⁷⁹) | Cellularity-adj Stromal Δ = **−0.017** (p=**0.407**) | Confounded |
 | **Stromal pCR Univariate** | MEDI4736 & pooled IO | MEDI4736 univ OR **0.618** (p=**0.103**) | Pooled univ OR **0.745** (p=**0.342**); MV p=0.007 | Sensitive |
 
@@ -74,12 +74,12 @@ All values below are reproduced offline by `case_06/reproduce_audit.py` (`audit_
 
 ![Figure 2 · DDFS Multiplicity Collapse & Patient-Level External Cohort Verification](./figures/fig2_layer2_fdr_and_cohorts.png)
 
-*Left: 0/2,543 genes pass BH-FDR q<0.25 for durvalumab DDFS (min q=0.475) or interaction (min q=0.297). Right: Non-IO SCAN-B confirms immune OS (HR=0.698, p=3.8e-4) while proliferation/stromal are null and pooled univariate stromal pCR is NS (p=0.342).*
+*Left: 0/2,543 genes pass BH-FDR q<0.25 for durvalumab DDFS (min q=0.475) and 0/2,523 pass arm-by-gene interaction (min q=0.297). Right: Non-IO SCAN-B confirms immune OS (HR=0.698, p=3.8e-4) while proliferation/stromal are null and pooled univariate stromal pCR is NS (p=0.342).*
 
 ## Layer 3 · Technical & Reproducibility Proof (For Domain Specialists)
 
 Every metric above is deterministically reproduced offline by `uv run python case_06/reproduce_audit.py` (`audit_metrics.json`) using `tkarn/G9-HTG` in `data/case_06/` (SHA-256 checksums in `data_manifest.json`).
 
 ### 1. Executed Metrics (`case_06/reproduce_audit.py` → `audit_metrics.json`)
-- **GeparNuevo Summary Workbook (2,549 genes):** Durvalumab pCR nominal hits = 317, DDFS nominal hits = 181 (`g9_ddfs_durva_q25_n = 0`, `min q = 0.4745`); arm×gene DDFS interaction nominal p < 0.05 = 180 (`g9_ddfs_int_q25_n = 0`, `min q = 0.2972`); `CD274` HR = 0.42 (p = 0.0091, interaction p = 0.0472, rank `#19/2,543`). Panel-wide HR medians: durvalumab = 0.71 (1,931/2,535 = 76.2% < 1 via `.dropna()`) vs. placebo = 1.13; Proliferation median HR = 0.80 (competitive p = 0.0228, diff p = 0.0025).
+- **GeparNuevo Summary Workbook (2,549 genes):** Durvalumab pCR nominal hits = 317, DDFS nominal hits = 181 (`g9_ddfs_durva_q25_n = 0`, `min q = 0.4745`); arm×gene DDFS interaction (2,523 valid genes) nominal p < 0.05 = 180 (`g9_ddfs_int_q25_n = 0`, `min q = 0.2972`); `CD274` HR = 0.42 (p = 0.0091, interaction p = 0.0472, rank #19/2,543). Panel-wide HR medians: durvalumab = 0.71 (1,932/2,535 = 76.2% < 1 via `.dropna()`) vs. placebo = 1.13; Proliferation median HR = 0.80 (competitive p = 0.0228, diff p = 0.0025).
 - **Patient-Level Cohorts & GeoMx:** `MEDI4736` (N = 55) ImmHi/StrLo pCR = 73.3% vs. ImmLo/StrHi = 13.3%, ImmHi/ProHi = 77.8%, Immune AUC = 0.736, Stromal inv-AUC = 0.615 (95% CI `[0.457, 0.783]`), Stromal univ OR = 0.618 (p = 0.103) vs. MV OR = 0.472 (p = 0.030). Pooled IO Stromal univ OR = 0.745 (p = 0.342) vs. MV OR = 0.377 (p = 0.0074). `SCAN-B` (N = 326) Immune HR = 0.698 (p = 0.00038), Prolif HR = 0.942 (p = 0.552), Stromal HR = 1.004 (p = 0.969). GeoMx abundance R² = 0.315 (p = 2.22 × 10⁻⁷⁹), adjusted Stromal Δ = −0.0168 (p = 0.4068).
