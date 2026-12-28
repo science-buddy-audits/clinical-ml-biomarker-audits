@@ -23,7 +23,7 @@ uv run python case_01/make_figures.py
 
 | Metric | Result | Details |
 | --- | --- | --- |
-| **Kim PD1-NetBio AUC** | `0.806 (N = 45)` | In-fold scaling holds (Acc 84.4%, p=4.9e-4); beats random pathways (p=0.012) |
+| **Kim PD1-NetBio AUC** | `0.806 / 0.818` | Outer-fold tuned 0.806 (p=4.9e-4); fixed C=0.1 0.818 beats RandK (80 draws, p=0.012) |
 | **Nadeau–Bengio MC CV** | `55 → 21 / 10 Wins` | Of 72 comparative pairs: 76.4% naive → 29.2% NB-corrected (13.9% BH-FDR) |
 | **vs. T_exhaust_Pos** | `ΔAUC +0.025 (NS)` | Bootstrap p = 0.778; McNemar p = 1.000; 1D LOOCV sign-flip artifact |
 
@@ -42,7 +42,7 @@ Kong et al. (2022) reported that selecting biological pathways near immunotherap
 
 Four findings define the scope of fragility (retaining **Fragile** specifically for comparative superiority claims):
 
-1. **What genuinely holds on Kim (N = 45):** Re-running the end-to-end Kim PD1-NetBio pipeline with strictly in-fold feature scaling (nested CV) reproduces strong classification (AUROC **0.806**, accuracy **84.4%**, Fisher p = 4.9 × 10⁻⁴), and under fixed-C (`C = 0.1`, AUROC **0.818**) NetBio beats both all-Reactome pathways (+0.098 AUROC, bootstrap p = 0.040) and size-matched random pathway sets (empirical p = 0.012).
+1. **What genuinely holds on Kim (N = 45):** Re-running the end-to-end Kim PD1-NetBio pipeline with outer-fold feature scaling (`StandardScaler` fitted on each outer LOOCV training fold prior to inner `GridSearchCV`, protecting the held-out outer test sample without refitting scaling inside inner folds) reproduces strong classification (AUROC **0.806**, accuracy **84.4%**, Fisher p = 4.9 × 10⁻⁴). Separately, under fixed-C (`C = 0.1`, AUROC **0.818**) NetBio beats both all-Reactome pathways (+0.098 AUROC, bootstrap p = 0.040) and size-matched random pathway sets (empirical p = 0.012 across 80 draws with add-one correction).
 2. **Monte Carlo cross-validation wins shrink after overlap correction (72 comparative pairs):** Across 72 cohort-by-baseline comparisons (each summarizing repeated 80/20 splits, not 72 individual splits), naive independent t-tests favor NetBio in 55/72 (76.4%). Assuming matched pairing by study, iteration, and patient membership, applying the Nadeau–Bengio variance correction reduces significant wins from **55/72 (76.4%) to 21/72 (29.2%)** nominally and **10/72 (13.9%)** after Benjamini–Hochberg FDR control.
 3. **No statistically significant gain over an existing exhaustion signature:** Under fixed-C (`C = 0.1`) on Kim (N = 45), NetBio (AUROC 0.818) exceeds `T_exhaust_Pos` (AUROC 0.793) by +0.025 (bootstrap p = 0.778; McNemar p = 1.000).
 4. **1D balanced-LOOCV sign-flip behavior (Kim PD-L1 vs. Liu PD-1):** Leaving one sample out in a class-balanced 1-feature logistic regression shifts training class means opposite the held-out label—producing a minimum LOOCV AUROC of **0.003** (accuracy 3.4%) across 30 pure-noise simulation trials. Separately, Kim PD-L1 raw AUROC (0.470) drops to 0.061 under 1D LOOCV, while Liu PD-1 LOOCV yields 6.7% accuracy with tightly clustered probabilities (0.474–0.511, SD = 0.0054).
@@ -56,7 +56,7 @@ Four findings define the scope of fragility (retaining **Fragile** specifically 
 > [!NOTE]
 > **Why the Verdict Is 'Fragile' — Not 'Invalidated'**
 >
-> The automated pipeline verdict is **Fragile** because the Kim PD1-NetBio pipeline reproduces cleanly with in-fold scaling (AUROC 0.806) and beats random pathways (p = 0.012), while the broader claims of consistent superiority over conventional biomarkers collapse under Nadeau–Bengio CV correction (29.2% nominal / 13.9% FDR), show no significant edge over `T_exhaust_Pos` (p = 0.778), and misattribute a 1D balanced-LOOCV sign-flip artifact to biological inverse prediction.
+> The study verdict is **Fragile** because the Kim PD1-NetBio pipeline reproduces cleanly with outer-fold scaling (tuned AUROC 0.806) and fixed-C (C=0.1, AUROC 0.818) beats random pathways (empirical p = 0.012 across 80 draws with add-one correction), while the broader claims of consistent superiority over conventional biomarkers collapse under Nadeau–Bengio CV correction (29.2% nominal / 13.9% FDR), show no significant edge over `T_exhaust_Pos` at fixed C=0.1 (p = 0.778), and misattribute a 1D balanced-LOOCV sign-flip artifact (pure-noise min 0.003 across 30 trials) to biological inverse prediction.
 
 ## Layer 2 · Methodological Walkthrough (For Scientists in Any Field)
 
@@ -64,16 +64,16 @@ All values below are reproduced offline by `case_01/reproduce_audit.py` (`audit_
 
 | Check / Benchmark | Cohort / Scope | Audit Result | Control / Stress Test | Status |
 | --- | --- | --- | --- | --- |
-| **Kim PD1-NetBio In-Fold** | Kim gastric (N=45, K=292) | AUC **0.8056**, Acc **84.4%** (p=4.9×10⁻⁴) | Beats All-Reactome (+0.098, p=0.040) & RandK (p=0.012) | Holds |
+| **Kim PD1-NetBio Outer-Fold** | Kim gastric (N=45, K=292) | Tuned **0.8056** (Acc **84.4%**, p=4.9×10⁻⁴) | Fixed C=0.1 (**0.8182**) beats All-Reactome (p=0.040) & RandK (80 draws, p=0.012) | Holds |
 | **Monte Carlo CV (72 Pairs)** | 4-cohort saved 80/20 splits | Naive **55/72 (76.4%)** → NB **21/72 (29.2%)** | BH-FDR corrected: **10/72 (13.9%)** | Fragile |
 | **NetBio vs. T_exhaust_Pos** | Kim gastric (N=45, C=0.1) | 0.8182 vs. 0.7929 (**Δ = +0.0253**) | Bootstrap p = **0.778**; McNemar p = **1.000** | NS |
 | **1D Balanced-LOOCV Artifact** | Kim PD-L1 & pure noise | Raw PD-L1 **0.470** → LOOCV **0.061** | Pure Gaussian noise min over 30 trials = **0.003** | Artifact |
 
-### Figure 2 · Kim Cohort Signal vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Proof
+### Figure 2 · Kim Fixed-C (0.1) Comparisons vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Proof
 
-![Figure 2 · Kim Cohort Signal vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Proof](./figures/fig2_layer2_kim_and_loocv_artifact.png)
+![Figure 2 · Kim Fixed-C (0.1) Comparisons vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Proof](./figures/fig2_layer2_kim_and_loocv_artifact.png)
 
-*Left: Kim PD1-NetBio (0.806) beats random pathways (p=0.012) but does not significantly beat T_exhaust_Pos (0.793, p=0.778). Right: Balanced 1D LOOCV collapses both uninformative PD-L1 (0.470 → 0.061) and pure noise (0.003).*
+*Left (fixed C=0.1): Kim PD1-NetBio (0.818) beats All-Reactome (0.720, boot p=0.040) and size-matched random pathways (0.721, empirical p=0.012 across 80 draws with add-one correction) but does not significantly beat T_exhaust_Pos (0.793, boot p=0.778); dashed line shows separately evaluated outer-fold-scaled tuned NetBio (0.806). Right: Balanced 1D LOOCV collapses uninformative PD-L1 (0.470 → 0.061) and pure noise (minimum 0.003 observed across 30 trials).*
 
 ## Layer 3 · Technical & Reproducibility Proof (For Domain Specialists)
 

@@ -1,0 +1,35 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "path": "figures/fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Pre-Treatment SpatialScore Strongly Stratifies Response in Both Vectra and CODEX CD4+ Cells",
+    "caption": "Patient-level pre-treatment AUROC for Vectra PD-1+ CD4+ (mean 0.939, median 0.959), CODEX all-CD4+ (0.917), sparse CODEX PD-1+ CD4+ (0.833, n=10), and negative-control CODEX CD8+ (0.286, p=0.234).",
+    "dpi": 300,
+    "sha256": "9152c2ee4a9e81deb0beb9bf9063cd3225ac3d3132ab9dde1e7502f6ce3541af",
+    "width": 2621,
+    "height": 1306
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_sensitivity_and_cutoff.png",
+    "path": "figures/fig2_layer2_sensitivity_and_cutoff.png",
+    "title": "Figure 2 \u00b7 Estimator & Spot-Linkage Robustness vs. In-Sample Cutoff Optimism",
+    "caption": "A: Vectra patient-level AUROC holds across mean (0.9388), median (0.9592), log-mean (0.9592), spot-averaged (0.9388), and RNA-seq-matched spots (0.8980). B: Refitting the Youden cutoff in strict LOO-CV lowers accuracy from 13/14 (92.9%) to 11/14 (78.6%).",
+    "dpi": 300,
+    "sha256": "ea99b38eefd9c3c5c287685e718fb82aa7389d900834d062aa948442cbd41cee",
+    "width": 2873,
+    "height": 1216
+  },
+  {
+    "layer": 3,
+    "filename": "fig3_layer3_robustness_rates.png",
+    "path": "figures/fig3_layer3_robustness_rates.png",
+    "title": "Figure 3 \u00b7 Patient-Level Leave-One-Out and Cell-Subsampling Stability",
+    "caption": "All 14/14 leave-one-patient-out splits remain p < 0.05 under both patient-level Mann-Whitney U (max p=0.0082) and patient-random-effect LMM, and 98% (50% cells) to 100% (75% cells) of 100 cell subsamples remain significant at the strict patient level.",
+    "dpi": 300,
+    "sha256": "b4077d9296994ce103aa832bdabdd69108e86ae13d0f44c764f8c79950f4de8d",
+    "width": 2626,
+    "height": 1186
+  }
+]

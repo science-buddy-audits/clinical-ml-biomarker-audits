@@ -5,9 +5,9 @@ Original pre-execution registration rules and the 10-study slate are preserved v
 ## 1. Publication History vs. Private Source Build History
 
 ### Public Repository Releases (`science-buddy-audits/clinical-ml-biomarker-audits`)
-- **Rev. 1 (`6fa781b`, 2026-12-27):** Initial public release of 9 certified dossiers (`1 HOLDS`, `7 FRAGILE`, `1 INVALIDATED`) and 1 abstained candidate (`case_08`).
+- **Rev. 1 (`6fa781b`, 2026-12-27):** Initial public release of 9 substantive dossiers (`1 HOLDS`, `7 FRAGILE`, `1 INVALIDATED`) and 1 abstained candidate (`case_08`).
 - **Rev. 1.1 (`84d237c`, 2026-12-27):** Post-publish public hotfixes (`case_07` CPTAC bulk RNA-seq labeling + continuous-M OLS, `case_02`/`07`/`09` Python import API, `case_05` sorted `Combat_data_All` check, `case_06` `.dropna()` 1,932/2,535 count, `case_09` DeLong/AGER wording, chart label clearance, sorted `data_manifest.json`).
-- **Rev. 2 + Issue #32 Milestone 1 (Staged Locally — Not Yet Pushed):** Independent adversarial review remediation and traceable publication format pilot on `case_04` prior to full batch backfill.
+- **Rev. 2 + Traceable Publication Rollout (`issue-32-traceable-publication`, 2026-12-28):** Full 10-study traceable publication rollout (`evidence.json`, `claims_metadata.json` v2.0, `intermediate_results.json`, executed `analysis.ipynb`, standalone `verify_publication.py`), post-registration reopening and substantive adjudication of `case_08` (`HOLDS` qualified via official PMC Open Data `MOESM5`–`MOESM7`), `case_01` Figure 2 fixed-C alignment, and `case_10` relative-ranking reframing.
 
 ### Private Source Build Milestones (`science-buddy` — Not Publicly Linked)
 - **`02b7c3c` (`2026-12-27T09:58:44Z`):** Locked original 10-study registration config (`cutoff_utc = 2026-12-27T09:00:00Z`).
@@ -35,9 +35,9 @@ These clarifications were added **after** initial execution and are **not** clai
 | `case_05` | `FRAGILE` | `FRAGILE` | Labeled Pearson χ² explicitly with `N=177/567` MSI-tested; elevated full adjusted Group 3 (`HR=0.2748, p=0.0433`) and treatment-specific interaction (`p=0.0140`) alongside omnibus `p=0.0684` and Stage II–III `p=0.0866`. |
 | `case_06` | `FRAGILE` | `FRAGILE` *(exploratory findings hold; individual-gene claims qualified)* | Credited exploratory design and GSEA multiplicity correction; separated pathway vs. individual-gene claims; labeled reconstructed interactions as summary-data approximations. |
 | `case_07` | `FRAGILE` | `FRAGILE` | Reported DepMap CRISPR `N=14` and permutation distribution; included RNAi `FDR<0.10 = 3`; distinguished aggregate-reference vs. one-vs-rest Cox (`p=0.1102` vs `p=0.0522`). |
-| `case_08` | `UNDERSPECIFIED_CANNOT_DECIDE` | `UNDERSPECIFIED_CANNOT_DECIDE` *(standalone abstention dossier added)* | Added standalone [`case_08/README.md`](./case_08/README.md) with staging access log and explicit reopening criteria. |
+| `case_08` | `UNDERSPECIFIED_CANNOT_DECIDE` | `HOLDS` *(qualified — reopened post-registration via PMC Open Data)* | Originally abstained in Rev. 1 when publisher supplements appeared automated-access restricted. Reopened after independent external review identified direct public HTTPS access to unmodified `MOESM3`–`MOESM8` via PMC Open Data (`PMC8602403.1`); full patient-level & LMM audit of `MOESM5`–`MOESM7` yields qualified `HOLDS` (Vectra AUROC `0.9388`, `p=0.0041`; median/log-mean `0.9592`; CODEX all-CD4+ `0.9167`; CD8+ control null `p=0.2343`; qualified by `N=14` serial-section TMA and LOO-CV cutoff `11/14`). |
 | `case_09` | `FRAGILE` | `FRAGILE` | Cited `Figure4.Rmd` function definitions (L1208/1319) AND calls (L1418/1424); separated gene-pair association replication from locked prediction; removed "statistically inferior" wording for DeLong `p=0.489`. |
-| `case_10` | `FRAGILE` | `FRAGILE` | Corrected `5/46` description (`X+Y` pairwise Cox); added executable Table S5 parser (`141` edges: `MDSC #3 +12.06`, `Treg #5 +6.38`, `CD56dim NK #28 -11.35`). |
+| `case_10` | `FRAGILE` | `FRAGILE` *(numerical repro HOLDS; biological-role & normalization-free interpretation FRAGILE)* | Exact numerical reproduction (`2,773/2,773` pairs, `54/54` edges) credited; replaced categorical "misclassified"/"inert" phrasing with precise relative-ranking and same-cohort low-`|z|` (30 of 500) framing, distinguished joint (`-3.57%`) vs solo (`-5.36%`/`-3.64%`) fits, presented `GMNorm=FALSE` as alternative-specification sensitivity, and retained `5/46` pairwise `X+Y` Cox and executable Table S5 (`141` edges) parser. |
 
 ---
 

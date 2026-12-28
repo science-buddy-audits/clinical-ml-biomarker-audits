@@ -1,13 +1,6 @@
 {
   "cluster_id": "clinical_ml_biomarkers_v1",
-  "expected_abstention_cases": {
-    "case_08": {
-      "required_files": [
-        "README.md",
-        "abstention.json"
-      ]
-    }
-  },
+  "expected_abstention_cases": {},
   "expected_substantive_cases": {
     "case_01": {
       "expected_claim_bindings": {
@@ -33,7 +26,7 @@
       },
       "expected_figure_hashes": {
         "fig1_layer1_plain_english.png": "835e6abe28d0e1174f470036d8c36ddafe5eb0f8a617d600ea38861a1ef2c037",
-        "fig2_layer2_kim_and_loocv_artifact.png": "cd8f13b63d12c74bc026d60ed6b4cd5bff148d63edc52c56011a9ec2e9cddb64"
+        "fig2_layer2_kim_and_loocv_artifact.png": "6fe676bd3e6edc87fff3404d617cc2fd12d49dfc62af3590d3a77af9c215c243"
       },
       "expected_figures": [
         "fig1_layer1_plain_english.png",
@@ -704,6 +697,139 @@
       ],
       "traceable": true
     },
+    "case_08": {
+      "expected_claim_bindings": {
+        "C1_VECTRA_SPATIALSCORE_PREDICTION": {
+          "analysis_function": "evaluate_vectra_spatialscore",
+          "analysis_type": "original_model_reexecution",
+          "ci_lower_metric_key": "vectra_patient_auroc_ci95_lo",
+          "ci_upper_metric_key": "vectra_patient_auroc_ci95_hi",
+          "interval_type": "95% patient-level percentile bootstrap CI",
+          "metric_key": "vectra_patient_auroc",
+          "p_value_metric_key": "vectra_patient_mwu_p"
+        },
+        "C2_CODEX_DISCOVERY_AND_CD8_SPECIFICITY": {
+          "analysis_function": "evaluate_codex_spatialscore",
+          "analysis_type": "original_model_reexecution",
+          "interval_type": "none_applicable",
+          "metric_key": "codex_all_cd4_patient_auroc",
+          "p_value_metric_key": "codex_all_cd4_patient_mwu_p"
+        }
+      },
+      "expected_figure_hashes": {
+        "fig1_layer1_plain_english.png": "9152c2ee4a9e81deb0beb9bf9063cd3225ac3d3132ab9dde1e7502f6ce3541af",
+        "fig2_layer2_sensitivity_and_cutoff.png": "ea99b38eefd9c3c5c287685e718fb82aa7389d900834d062aa948442cbd41cee",
+        "fig3_layer3_robustness_rates.png": "b4077d9296994ce103aa832bdabdd69108e86ae13d0f44c764f8c79950f4de8d"
+      },
+      "expected_figures": [
+        "fig1_layer1_plain_english.png",
+        "fig2_layer2_sensitivity_and_cutoff.png",
+        "fig3_layer3_robustness_rates.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_08_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {
+        "S1_VECTRA_PATIENT_MEDIAN": {
+          "baseline_metric_key": "vectra_patient_auroc",
+          "expected_baseline_value": 0.938776,
+          "expected_delta": 0.020408,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 14,
+          "expected_p_value": 0.002331,
+          "expected_perturbed_value": 0.959184,
+          "p_value_metric_key": "vectra_patient_median_mwu_p",
+          "perturbed_metric_key": "vectra_patient_median_auroc"
+        },
+        "S2_VECTRA_PATIENT_LOGMEAN": {
+          "baseline_metric_key": "vectra_patient_auroc",
+          "expected_baseline_value": 0.938776,
+          "expected_delta": 0.020408,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 14,
+          "expected_p_value": 0.002331,
+          "expected_perturbed_value": 0.959184,
+          "p_value_metric_key": "vectra_patient_logmean_mwu_p",
+          "perturbed_metric_key": "vectra_patient_logmean_auroc"
+        },
+        "S3_VECTRA_SPOT_AVERAGED": {
+          "baseline_metric_key": "vectra_patient_auroc",
+          "expected_baseline_value": 0.938776,
+          "expected_delta": 0.0,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 14,
+          "expected_p_value": 0.004079,
+          "expected_perturbed_value": 0.938776,
+          "p_value_metric_key": "vectra_spot_avg_mwu_p",
+          "perturbed_metric_key": "vectra_spot_avg_auroc"
+        },
+        "S4_VECTRA_RNASEQ_MATCHED_SPOTS": {
+          "baseline_metric_key": "vectra_patient_auroc",
+          "expected_baseline_value": 0.938776,
+          "expected_delta": -0.040817,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 14,
+          "expected_p_value": 0.011072,
+          "expected_perturbed_value": 0.897959,
+          "p_value_metric_key": "vectra_rnaseq_matched_mwu_p",
+          "perturbed_metric_key": "vectra_rnaseq_matched_auroc"
+        },
+        "S5_VECTRA_LOOCV_CUTOFF": {
+          "baseline_metric_key": "vectra_insample_cutoff_acc",
+          "expected_baseline_value": 0.928571,
+          "expected_delta": -0.142857,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 14,
+          "expected_perturbed_value": 0.785714,
+          "p_value_must_be_null": true,
+          "perturbed_metric_key": "vectra_loocv_cutoff_acc"
+        },
+        "S6_CODEX_PD1CD4_PATIENT_POWER": {
+          "baseline_metric_key": "codex_all_cd4_patient_auroc",
+          "expected_baseline_value": 0.916667,
+          "expected_delta": -0.083334,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 10,
+          "expected_p_value": 0.114286,
+          "expected_perturbed_value": 0.833333,
+          "p_value_metric_key": "codex_pd1_cd4_patient_mwu_p",
+          "perturbed_metric_key": "codex_pd1_cd4_patient_auroc"
+        },
+        "S7_CODEX_CD8_NEGATIVE_CONTROL": {
+          "baseline_metric_key": "codex_all_cd4_patient_auroc",
+          "expected_baseline_value": 0.916667,
+          "expected_delta": -0.630953,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 13,
+          "expected_p_value": 0.234266,
+          "expected_perturbed_value": 0.285714,
+          "p_value_metric_key": "codex_cd8_patient_mwu_p",
+          "perturbed_metric_key": "codex_cd8_patient_auroc"
+        }
+      },
+      "expected_sensitivity_check_ids": [
+        "S1_VECTRA_PATIENT_MEDIAN",
+        "S2_VECTRA_PATIENT_LOGMEAN",
+        "S3_VECTRA_SPOT_AVERAGED",
+        "S4_VECTRA_RNASEQ_MATCHED_SPOTS",
+        "S5_VECTRA_LOOCV_CUTOFF",
+        "S6_CODEX_PD1CD4_PATIENT_POWER",
+        "S7_CODEX_CD8_NEGATIVE_CONTROL"
+      ],
+      "export_slug": "case_08",
+      "required_files": [
+        "README.md",
+        "case_08_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py",
+        "evidence.json",
+        "intermediate_results.json",
+        "claims_metadata.json",
+        "analysis.ipynb"
+      ],
+      "traceable": true
+    },
     "case_09": {
       "expected_claim_bindings": {
         "C1_DNA_TMB_TCB_AND_LOCKED_OS": {
@@ -829,7 +955,7 @@
         }
       },
       "expected_figure_hashes": {
-        "fig1_layer1_plain_english.png": "c26987fd2421fbafa4ae832026f1a71abdf5b5e0d74cc92e929c0e013ede78ef",
+        "fig1_layer1_plain_english.png": "22693218f8fe170bb5bb8db630bb6f1e98bd89651bd28ed428133b4e2d73b5c5",
         "fig2_layer2_robustness_and_norm.png": "eb7b2cfe6758352ef8171e1249c9587a50c8b110c08c79482cb2281ca769af80"
       },
       "expected_figures": [

@@ -14583,6 +14583,164 @@
         "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8560912/list"
       }
     ],
+    "case_08": [
+      {
+        "fetch_mode": "git",
+        "git_commit": "faf6a2c4270eeb0c3412f66bfce23c42f4baecad",
+        "relative_path": "SpatialScore/README.md",
+        "release": "GitHub SpatialScore@faf6a2c4270e",
+        "sha256": "d3956912a472e7958b396fd0fc88c41b4617eba1515fb153e4296f8adc5ef2c7",
+        "size_bytes": 3929,
+        "source_url": "https://github.com/nolanlab/SpatialScore.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "faf6a2c4270eeb0c3412f66bfce23c42f4baecad",
+        "relative_path": "SpatialScore/SpatialScore_test_data.csv",
+        "release": "GitHub SpatialScore@faf6a2c4270e",
+        "sha256": "2c591ba01791d4f2fccf01f96c24576369faebb3f0f8e9c7e15c06ecfd000821",
+        "size_bytes": 429595,
+        "source_url": "https://github.com/nolanlab/SpatialScore.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "faf6a2c4270eeb0c3412f66bfce23c42f4baecad",
+        "relative_path": "SpatialScore/dt.txt",
+        "release": "GitHub SpatialScore@faf6a2c4270e",
+        "sha256": "e0b332d4752f55719eb77f821e7a50527205e9120ce660cbcc0dc0ad0336408b",
+        "size_bytes": 655377,
+        "source_url": "https://github.com/nolanlab/SpatialScore.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "faf6a2c4270eeb0c3412f66bfce23c42f4baecad",
+        "relative_path": "SpatialScore/dt_celldist_pixel.txt",
+        "release": "GitHub SpatialScore@faf6a2c4270e",
+        "sha256": "9f70b1e5d5a0defa3caff017379b62b8d4d8d6fcad6f651a1c4cec9fc9bc3879",
+        "size_bytes": 2467406,
+        "source_url": "https://github.com/nolanlab/SpatialScore.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "faf6a2c4270eeb0c3412f66bfce23c42f4baecad",
+        "relative_path": "SpatialScore/dt_celldist_ratios_byGroup_meth1.txt",
+        "release": "GitHub SpatialScore@faf6a2c4270e",
+        "sha256": "12952863dc599d0c0ef930b68e28db5c955c235f46551dd97e23fc6ebbf99e12",
+        "size_bytes": 121887,
+        "source_url": "https://github.com/nolanlab/SpatialScore.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "faf6a2c4270eeb0c3412f66bfce23c42f4baecad",
+        "relative_path": "SpatialScore/dt_celldist_ratios_bySpot_meth1.txt",
+        "release": "GitHub SpatialScore@faf6a2c4270e",
+        "sha256": "dc079ed163528ea69a58f1c1ecf625c2a179c4d98f1b431b3fd5317fb65ee815",
+        "size_bytes": 620151,
+        "source_url": "https://github.com/nolanlab/SpatialScore.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "faf6a2c4270eeb0c3412f66bfce23c42f4baecad",
+        "relative_path": "SpatialScore/dt_celldist_ratios_meth2.txt",
+        "release": "GitHub SpatialScore@faf6a2c4270e",
+        "sha256": "ce695d83ffadc37ca97d85ebd703961281af15485f0ad69b8adcc79d4424c1bc",
+        "size_bytes": 498260,
+        "source_url": "https://github.com/nolanlab/SpatialScore.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "faf6a2c4270eeb0c3412f66bfce23c42f4baecad",
+        "relative_path": "SpatialScore/dt_celldist_um.txt",
+        "release": "GitHub SpatialScore@faf6a2c4270e",
+        "sha256": "8c02acc37f3c344a83baff750a47185caedb1bbcb4a051f423a4cea204474e20",
+        "size_bytes": 2478035,
+        "source_url": "https://github.com/nolanlab/SpatialScore.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "faf6a2c4270eeb0c3412f66bfce23c42f4baecad",
+        "relative_path": "SpatialScore/dt_celldist_um_signif_byGroups.txt",
+        "release": "GitHub SpatialScore@faf6a2c4270e",
+        "sha256": "4996b3b5235dc6a6588a2ff58ff81af0c5ee841aea95ddbcfb8a7db88e8c465e",
+        "size_bytes": 21291,
+        "source_url": "https://github.com/nolanlab/SpatialScore.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "faf6a2c4270eeb0c3412f66bfce23c42f4baecad",
+        "relative_path": "SpatialScore/dt_celldist_um_signif_bySpots.txt",
+        "release": "GitHub SpatialScore@faf6a2c4270e",
+        "sha256": "230fba154d6ee94944a95d9f7b437d1ed54212b0b2e0368aebc87d7e8bebd977",
+        "size_bytes": 107995,
+        "source_url": "https://github.com/nolanlab/SpatialScore.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "faf6a2c4270eeb0c3412f66bfce23c42f4baecad",
+        "relative_path": "SpatialScore/dt_with_clusters.txt",
+        "release": "GitHub SpatialScore@faf6a2c4270e",
+        "sha256": "f369fc9fc40b2450d087eb86242920b94a86d0004b6dc3942ec751e8a714764e",
+        "size_bytes": 220680,
+        "source_url": "https://github.com/nolanlab/SpatialScore.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "faf6a2c4270eeb0c3412f66bfce23c42f4baecad",
+        "relative_path": "SpatialScore/spatial_analytics.R",
+        "release": "GitHub SpatialScore@faf6a2c4270e",
+        "sha256": "d8bce66454e93dd2a1173499dee4c7c04c774ddaf2af3ab3bbc5f6f857259ba6",
+        "size_bytes": 84592,
+        "source_url": "https://github.com/nolanlab/SpatialScore.git"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "pmc_open_data/41467_2021_26974_MOESM5_ESM.xlsx",
+        "release": "PMC Open Data PMC8602403.1",
+        "sha256": "8cad98104e7dabe33d013e6bac82940ccd2cc15db9dd76492dc800c4eb1f1283",
+        "size_bytes": 10815,
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8602403.1/41467_2021_26974_MOESM5_ESM.xlsx"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "pmc_open_data/41467_2021_26974_MOESM6_ESM.xlsx",
+        "release": "PMC Open Data PMC8602403.1",
+        "sha256": "1eecdcbcd709c32a8bda76a26e634603594198e3d1c89f6429b23090dcc4dc6c",
+        "size_bytes": 32671704,
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8602403.1/41467_2021_26974_MOESM6_ESM.xlsx"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "pmc_open_data/41467_2021_26974_MOESM7_ESM.xlsx",
+        "release": "PMC Open Data PMC8602403.1",
+        "sha256": "d5af05391039dcb0551f69d307763cb9fa4ad51e79610e2a27c823324e2a0173",
+        "size_bytes": 272122,
+        "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8602403.1/41467_2021_26974_MOESM7_ESM.xlsx"
+      },
+      {
+        "fetch_mode": "bioc",
+        "relative_path": "supplements/PMC8602403/1_41467_2021_26974_MOESM10_ESM.xlsx.bioc.json",
+        "release": "PMC8602403 NCBI BioC supplementary material",
+        "sha256": "29587e1718895094bb5ee19192ab9886d7c9d4b3762c39a8093177142224da0a",
+        "size_bytes": 398484,
+        "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8602403/list"
+      },
+      {
+        "fetch_mode": "bioc",
+        "relative_path": "supplements/PMC8602403/2_41467_2021_26974_MOESM11_ESM.pdf.bioc.json",
+        "release": "PMC8602403 NCBI BioC supplementary material",
+        "sha256": "953f0c18a1a16f1edc1637c86c0a2cd646192e5c516fbca7ce6a846c20deb380",
+        "size_bytes": 17332,
+        "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8602403/list"
+      },
+      {
+        "fetch_mode": "bioc",
+        "relative_path": "supplements/PMC8602403/5_41467_2021_26974_MOESM9_ESM.xlsx.bioc.json",
+        "release": "PMC8602403 NCBI BioC supplementary material",
+        "sha256": "448d339ef24312c3815192231e1ef13a5c9f3f69dc8e8ac4a3ed540e1a4c28c4",
+        "size_bytes": 549606,
+        "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8602403/list"
+      }
+    ],
     "case_09": [
       {
         "fetch_mode": "http",
@@ -16005,8 +16163,8 @@
     ]
   },
   "cluster_id": "clinical_ml_biomarkers_v1",
-  "generated_at": "2026-12-28T15:56:47Z",
+  "generated_at": "2026-12-28T20:25:40Z",
   "schema_version": "1.0",
-  "total_unique_bytes": 1052415803,
-  "total_unique_files": 1652
+  "total_unique_bytes": 1094045064,
+  "total_unique_files": 1670
 }

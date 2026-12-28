@@ -44,11 +44,11 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     _apply_style()
     fig, ax = plt.subplots(figsize=(8.0, 3.2), constrained_layout=True)
     labels = [
-        "Immunosuppressive MDSC\n(Charoentong rank #3 / 28)",
-        "Immunosuppressive Treg\n(Charoentong rank #5 / 28)",
-        "30 Real Housekeeping Genes\n(Negative control: Out=0, In=2)",
-        "30 Real Survival-Null Genes\n(Negative control: Out=0, In=2)",
-        "Cytotoxic CD56dim NK Cells\n(Charoentong rank #28 / 28)",
+        "MDSC (Charoentong #3 / 28)",
+        "Treg (Charoentong #5 / 28)",
+        "Housekeeping Control\n(Joint fit: Out=0, In=2)",
+        "Low-Marginal-|z| Control\n(30 of 500; Joint: Out=0, In=2)",
+        "CD56dim NK (Charoentong #28 / 28)",
     ]
     vals = [
         metrics["charoentong_mdsc_diff"],
@@ -119,8 +119,8 @@ FIGURES = [
     {
         "layer": 1,
         "filename": "fig1_layer1_plain_english.png",
-        "title": "Figure 1 · Plain-English Summary: Housekeeping & Null Controls Are Flagged 'Unfavorable'",
-        "caption": "In TCGA_SKCM06 (N=357), TimiGP places 30 real housekeeping and 30 survival-selected null genes into the unfavorable layer (diff −3.57, Out=0, In=2); Breslow (142 edges) and published Table S5 (141 edges) both rank MDSC #3 and Treg #5 favorable over CD56dim NK #28.",
+        "title": "Figure 1 · Plain-English Summary: Relative Rankings on Housekeeping, Low-|z| Controls & Charoentong",
+        "caption": "In TCGA_SKCM06 (N=357), housekeeping and same-cohort low-marginal-association (30 minimal-|z| of 500) control sets receive unfavorable relative rankings in a joint 2-control fit (−3.57% each, Out=0, In=2; solo fits: −5.36% and −3.64%); Breslow (142 edges) and published Table S5 (141 edges) both show counterintuitive MDSC #3 and Treg #5 vs CD56dim NK #28 relative ranks.",
         "func": "plot_layer1_plain_english",
     },
     {

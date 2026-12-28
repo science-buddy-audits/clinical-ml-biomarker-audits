@@ -1,0 +1,142 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_08",
+  "regeneration_command": "uv run --frozen python case_08/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "citn10_vectra_pretreatment": {
+      "eligible_n": 14,
+      "evaluated_n": 14,
+      "events": 7,
+      "non_events": 7,
+      "note": "14 CITN-10 CTCL patients (7 responders, 7 non-responders) across 67 Vectra TMA spots (2,957 total PD-1+ CD4+ T cells; 1,385 pre-treatment: 776 R, 609 NR). MOESM7 has 62 exact matches to MOESM5 RNA-seq key + 5 imaging-only spots, 0 label conflicts."
+    },
+    "citn10_codex_all_cd4_pretreatment": {
+      "eligible_n": 12,
+      "evaluated_n": 12,
+      "events": 6,
+      "non_events": 6,
+      "note": "12 of 14 CITN-10 patients with pre-treatment CODEX CD4+ or PD-1+ CD4+ T cells (698 pre-treatment cells across 6 responders and 6 non-responders). MOESM6 has 116,451 scored cells across 66 spots (63 exact matches to MOESM5 + 3 imaging-only spots, 0 conflicts)."
+    },
+    "citn10_codex_pd1_cd4_pretreatment": {
+      "eligible_n": 10,
+      "evaluated_n": 10,
+      "events": 4,
+      "non_events": 6,
+      "note": "10 of 14 CITN-10 patients with pre-treatment CODEX PD-1+ CD4+ T cells (144 cells: 45 across 4 responders, 99 across 6 non-responders)."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "n_bootstrap": 2000,
+    "n_trials": 100,
+    "estimator": "Two-sided patient Mann-Whitney U, patient-level AUROC, and REML random-intercept patient LMM (statsmodels.mixedlm)",
+    "notes": "Official PMC Open Data PMC8602403.1 (MOESM5, MOESM6, MOESM7); 2,000-draw patient bootstrap (seed=42) and 100 cell-subsampling iterations."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_VECTRA_PATIENT_MEDIAN",
+      "label": "Vectra per-patient median vs arithmetic mean SpatialScore",
+      "assumption_changed": "Replace right-skewed per-patient arithmetic mean with per-patient median",
+      "baseline_value": 0.938776,
+      "perturbed_value": 0.959184,
+      "delta": 0.020408,
+      "baseline_metric_key": "vectra_patient_auroc",
+      "perturbed_metric_key": "vectra_patient_median_auroc",
+      "p_value_metric_key": "vectra_patient_median_mwu_p",
+      "n_evaluated": 14,
+      "p_value": 0.002331,
+      "direction_preserved": true,
+      "note": "Patient-level median AUROC improves from 0.9388 to 0.9592 (MWU p=0.002331)."
+    },
+    {
+      "check_id": "S2_VECTRA_PATIENT_LOGMEAN",
+      "label": "Vectra per-patient log-mean (geometric mean) vs arithmetic mean",
+      "assumption_changed": "Log-transform distance ratio before per-patient averaging",
+      "baseline_value": 0.938776,
+      "perturbed_value": 0.959184,
+      "delta": 0.020408,
+      "baseline_metric_key": "vectra_patient_auroc",
+      "perturbed_metric_key": "vectra_patient_logmean_auroc",
+      "p_value_metric_key": "vectra_patient_logmean_mwu_p",
+      "n_evaluated": 14,
+      "p_value": 0.002331,
+      "direction_preserved": true,
+      "note": "Geometric-mean aggregation yields AUROC=0.9592 (MWU p=0.002331)."
+    },
+    {
+      "check_id": "S3_VECTRA_SPOT_AVERAGED",
+      "label": "Vectra equal-weight spot averaging vs cell-pooled patient mean",
+      "assumption_changed": "Average SpatialScore within each TMA spot before averaging per patient",
+      "baseline_value": 0.938776,
+      "perturbed_value": 0.938776,
+      "delta": 0.0,
+      "baseline_metric_key": "vectra_patient_auroc",
+      "perturbed_metric_key": "vectra_spot_avg_auroc",
+      "p_value_metric_key": "vectra_spot_avg_mwu_p",
+      "n_evaluated": 14,
+      "p_value": 0.004079,
+      "direction_preserved": true,
+      "note": "Equal spot weighting preserves exact AUROC=0.9388 and MWU p=0.004079."
+    },
+    {
+      "check_id": "S4_VECTRA_RNASEQ_MATCHED_SPOTS",
+      "label": "Vectra restricted to 62 MOESM5 RNA-seq-matched spots vs all 67 spots",
+      "assumption_changed": "Exclude the 5 imaging-only Vectra spots absent from MOESM5 RNA-seq key",
+      "baseline_value": 0.938776,
+      "perturbed_value": 0.897959,
+      "delta": -0.040817,
+      "baseline_metric_key": "vectra_patient_auroc",
+      "perturbed_metric_key": "vectra_rnaseq_matched_auroc",
+      "p_value_metric_key": "vectra_rnaseq_matched_mwu_p",
+      "n_evaluated": 14,
+      "p_value": 0.011072,
+      "direction_preserved": true,
+      "note": "Restricting to the 62 RNA-seq-matched spots shifts AUROC from 0.9388 to 0.8980 (MWU p=0.011072), confirming strong discrimination without requiring RNA-seq linkage."
+    },
+    {
+      "check_id": "S5_VECTRA_LOOCV_CUTOFF",
+      "label": "Strict LOO-CV Youden cutoff vs in-sample 0.7908 cutoff accuracy",
+      "assumption_changed": "Refit optimal Youden threshold on 13 training patients and classify held-out 14th",
+      "baseline_value": 0.928571,
+      "perturbed_value": 0.785714,
+      "delta": -0.142857,
+      "baseline_metric_key": "vectra_insample_cutoff_acc",
+      "perturbed_metric_key": "vectra_loocv_cutoff_acc",
+      "n_evaluated": 14,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "Out-of-sample LOO-CV accuracy is 11/14 (78.6%) vs 13/14 (92.9%) at the in-sample cutoff 0.7908."
+    },
+    {
+      "check_id": "S6_CODEX_PD1CD4_PATIENT_POWER",
+      "label": "CODEX PD-1+ CD4+ per-patient AUROC vs CODEX all-CD4+ per-patient AUROC",
+      "assumption_changed": "Restrict CODEX CD4+ cells to sparse PD-1+ CD4+ subset (144 pre-treatment cells, 10 patients)",
+      "baseline_value": 0.916667,
+      "perturbed_value": 0.833333,
+      "delta": -0.083334,
+      "baseline_metric_key": "codex_all_cd4_patient_auroc",
+      "perturbed_metric_key": "codex_pd1_cd4_patient_auroc",
+      "p_value_metric_key": "codex_pd1_cd4_patient_mwu_p",
+      "n_evaluated": 10,
+      "p_value": 0.114286,
+      "direction_preserved": true,
+      "note": "Per-cell LMM remains significant (p=0.003290), while per-patient MWU is underpowered at n=4 vs 6 (p=0.114286)."
+    },
+    {
+      "check_id": "S7_CODEX_CD8_NEGATIVE_CONTROL",
+      "label": "CODEX CD8+ T cell negative control vs CODEX all-CD4+ T cells",
+      "assumption_changed": "Compute SpatialScore on CD8+ T cells instead of CD4+ T cells (author negative control)",
+      "baseline_value": 0.916667,
+      "perturbed_value": 0.285714,
+      "delta": -0.630953,
+      "baseline_metric_key": "codex_all_cd4_patient_auroc",
+      "perturbed_metric_key": "codex_cd8_patient_auroc",
+      "p_value_metric_key": "codex_cd8_patient_mwu_p",
+      "n_evaluated": 13,
+      "p_value": 0.234266,
+      "direction_preserved": false,
+      "note": "CD8+ SpatialScore is non-predictive (AUROC=0.2857, MWU p=0.234266), confirming CD4+ specificity."
+    }
+  ]
+}
