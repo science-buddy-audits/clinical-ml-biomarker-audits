@@ -13,8 +13,8 @@
     "final_verdict": "FRAGILE",
     "badge_label": "FRAGILE",
     "mixed_evidence": true,
-    "combination_rule": "Primary TCGA_SKCM06 Bindea2013 Cox pipeline reproduces identically (2,773/2,773 pairs, 54/54 edges; C1 HOLDS), but negative-control housekeeping and survival-null genes are placed into the 'unfavorable' layer, published Charoentong Table S5 ranks MDSC #3 and Treg #5 favorable over CD56dim NK #28, and GMNorm=FALSE drops reference edge recovery to 17/54 (C2 FRAGILE), yielding an overall study verdict of FRAGILE.",
-    "rationale": "Exact-Wald Cox PH on staged TCGA_SKCM06 (N=357, 144 deaths) reproduces 2,773/2,773 significant marker pairs and 54/54 cell-cell edges with 50/50 top-pair TSS stability and r=-0.7723 total-immune-adjusted correlation. However, injecting 30 real housekeeping or 30 survival-null genes places both into the bottom unfavorable layer (Out=0, In=2, Diff=-3.5714%), published Table S5 (141 edges) ranks MDSC #3 (+12.06%) and Treg #5 (+6.38%) favorable while CD56dim NK is #28/28 (-11.35%), and disabling cohort median normalization (GMNorm=FALSE) reduces eligible pairs from 110,215 to 51,420 and recovers only 17/54 (31.5%) reference edges."
+    "combination_rule": "Primary TCGA_SKCM06 Bindea2013 Cox pipeline reproduces identically (2,773/2,773 pairs, 54/54 edges; C1 HOLDS), while biological-role and normalization-free interpretations are sensitive: housekeeping and low-marginal-association controls receive unfavorable relative rankings (Out=0, In=2), only 5/46 pairwise X+Y targets independently show adverse survival, Table S5 shows biologically counterintuitive MDSC/Treg vs CD56dim NK rankings, and alternative-specification GMNorm=FALSE recovers 17/54 edges (C2 FRAGILE), yielding an overall study verdict of FRAGILE.",
+    "rationale": "Exact-Wald Cox PH on staged TCGA_SKCM06 (N=357, 144 deaths) reproduces 2,773/2,773 significant marker pairs and 54/54 cell-cell edges with 50/50 top-pair TSS stability and r=-0.7723 total-immune-adjusted correlation. However, housekeeping and same-cohort low-marginal-association (30 minimal-|z| of 500) control gene sets receive unfavorable relative rankings (Out=0, In=2, Diff=-3.5714% each in a joint 2-control fit; solo fits -5.3571% and -3.6364%), illustrating the limits of interpreting relative network direction as independent evidence of adverse biological activity; published Table S5 (141 edges) shows counterintuitive MDSC #3 (+12.06%) and Treg #5 (+6.38%) vs CD56dim NK #28 (-11.35%) rankings; only 5/46 pairwise X+Y targets independently predict adverse survival; and alternative-specification GMNorm=FALSE shifts eligible pairs (110,215 to 51,420) and recovers 17/54 (31.5%) reference edges."
   },
   "inputs": [
     {
@@ -1004,8 +1004,8 @@
       "claim_id": "C2_NULL_CONTROLS_AND_TABLES5",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "In a joint 2-control fit (56 edges), inert housekeeping and survival-selected null genes are misclassified into the unfavorable layer (Out=0, In=2, Diff=-3.5714% each; separate solo fits yield -5.3571% [56 edges] and -3.6364% [55 edges]), published Table S5 (141 edges) ranks MDSC #3 (+12.06%) and Treg #5 (+6.38%) favorable over CD56dim NK #28 (-11.35%), and GMNorm=FALSE recovers only 17/54 edges.",
-      "paper_claim": "TimiGP's favorable vs unfavorable network layers overcome co-infiltration bias to reflect true anti-tumor vs pro-tumor biological roles without requiring cohort-level normalization.",
+      "headline_statement": "Housekeeping and same-cohort low-marginal-association (30 minimal-|z| of 500) control gene sets receive unfavorable relative rankings (Out=0, In=2, Diff=-3.5714% each in a joint 2-control fit of 56 edges; separate solo fits yield -5.3571% [56 edges] and -3.6364% [55 edges]), illustrating the limits of interpreting relative network direction as independent evidence of adverse biological activity; Table S5 (141 edges) shows counterintuitive MDSC #3 (+12.06%) and Treg #5 (+6.38%) vs CD56dim NK #28 (-11.35%) rankings, and alternative-specification GMNorm=FALSE recovers 17/54 edges.",
+      "paper_claim": "TimiGP disentangles immune co-infiltration to infer favorable vs. unfavorable cell roles without requiring complicated normalization.",
       "paper_or_code_location": "Results (Fig. 3-4) & published Table S5 (supplements/PMC10394258/6_mmc6.xlsx.bioc.json)",
       "input_version": {
         "source_label": "CSkylarL/TimiGP + PMC10394258 Table S5",
@@ -1060,9 +1060,9 @@
         "paired_split_summary": null,
         "notes": "Joint 2-control fit yields Out=0, In=2 (Diff=-3.5714%) for both controls; separate solo fits preserve the unfavorable direction with Diff=-5.3571% (Housekeeping_Real, 56 edges) and Diff=-3.6364% (Null_RealGenes_30, 55 edges). Breslow Charoentong (142 edges) closely matches Table S5 (MDSC #3 +12.68%, Treg #5 +6.34%, CD56dim NK #28 -11.27%)."
       },
-      "limitations": "The 30 survival-null control genes were selected using observed minimal |z| survival associations in TCGA_SKCM06; TimiGP scores reflect relative favorability against protective immune genes rather than absolute pro-tumor biology.",
+      "limitations": "The 30 low-marginal-association genes were selected using observed minimal |z| univariate Cox scores from a 500-gene sampled pool within TCGA_SKCM06 (seed=42) rather than independently established biological nulls; TimiGP defines favorability in relative terms, and GMNorm=TRUE is the paper's prescribed specification.",
       "verdict": "FRAGILE",
-      "verdict_rationale": "Inert controls are placed into the unfavorable layer in both the joint 2-control fit (Out=0, In=2, Diff=-3.5714% each) and separate solo fits (Housekeeping_Real -5.3571%, Null_RealGenes_30 -3.6364%), published Table S5 (141 edges) ranks MDSC #3 and Treg #5 favorable over CD56dim NK #28, and disabling cohort normalization (GMNorm=FALSE) drops reference edge recovery to 17/54 (31.5%).",
+      "verdict_rationale": "Housekeeping and same-cohort low-marginal-association control sets receive unfavorable relative rankings in both the joint 2-control fit (Out=0, In=2, Diff=-3.5714% each) and separate solo fits (-5.3571% and -3.6364%), only 5/46 pairwise X+Y targets independently show adverse survival, published Table S5 (141 edges) shows counterintuitive MDSC #3 and Treg #5 vs CD56dim NK #28 rankings, and alternative-specification GMNorm=FALSE recovers 17/54 (31.5%) reference edges.",
       "brief_anchors": [
         "141",
         "12.06",
@@ -1075,47 +1075,47 @@
   "challenges_and_negative_controls": [
     {
       "challenge_id": "CH1_HOUSEKEEPING_NULL_CONTROL",
-      "title": "Real Housekeeping Gene Negative Control Injected into TimiGP",
+      "title": "Housekeeping Gene Relative-Ranking Control Injected into TimiGP",
       "kind": "negative_control",
-      "selection_rationale": "Tests whether biologically inert housekeeping genes remain neutral (Diff ~ 0) or are misclassified as 'unfavorable' pro-tumor cells due to relative ratio comparison against protective immune genes.",
+      "selection_rationale": "Tests whether housekeeping marker genes remain neutral (Diff ~ 0) or receive unfavorable relative rankings when compared against protective immune marker sets.",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "evaluate_null_controls_and_charoentong",
       "metric_key": "hk_real_diff",
       "observed_value": -3.5714,
-      "expected_benchmark": "Near 0.0% (Out=0, In=0) if unfavorable placement reflects true pro-tumor biology",
+      "expected_benchmark": "Near 0.0% (Out=0, In=0) if unfavorable relative ranking implied independent adverse biological activity",
       "supports_authors": false,
-      "material_effect_on_interpretation": "30 real housekeeping genes receive Out=0, In=2 (Diff=-3.5714%), proving that bottom-layer 'unfavorable' placement reflects relative lack of protective signal rather than pro-tumor activity.",
+      "material_effect_on_interpretation": "30 housekeeping candidates receive unfavorable relative rankings (Out=0, In=2, Diff=-3.5714% joint; -5.3571% solo), illustrating the limits of interpreting network direction as independent evidence of adverse biological activity.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(round(ra.evaluate_null_controls_and_charoentong()['hk_real_diff'], 4))\""
     },
     {
       "challenge_id": "CH2_SURVIVAL_NULL30_CONTROL",
-      "title": "Survival-Selected Null Gene Negative Control (30 Minimal-|z| Genes)",
+      "title": "Low-Marginal-Association Control (30 Minimal-|z| Genes of 500 Sampled in TCGA_SKCM06)",
       "kind": "negative_control",
-      "selection_rationale": "Complements housekeeping genes by injecting 30 expressed non-Bindea genes with near-zero univariate Cox z-scores (seed=42) to test whether survival-neutral genes enter the unfavorable layer.",
+      "selection_rationale": "Selects 30 non-Bindea expressed genes with the smallest absolute univariate Cox z-scores from a 500-gene sampled candidate pool within TCGA_SKCM06 (seed=42) to test relative ranking behavior of outcome-selected near-null genes.",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "evaluate_null_controls_and_charoentong",
       "metric_key": "null30_diff",
       "observed_value": -3.5714,
-      "expected_benchmark": "Near 0.0% (Out=0, In=0) under absolute biological interpretation",
+      "expected_benchmark": "Near 0.0% (Out=0, In=0) if unfavorable relative ranking implied independent adverse biological activity",
       "supports_authors": false,
-      "material_effect_on_interpretation": "Replicates the exact same Out=0, In=2 (Diff=-3.5714%) unfavorable-layer artifact as housekeeping genes.",
+      "material_effect_on_interpretation": "Receives unfavorable relative rankings (Out=0, In=2, Diff=-3.5714% joint; -3.6364% solo), illustrating that low-marginal-association sets rank unfavorably relative to protective immune markers.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(round(ra.evaluate_null_controls_and_charoentong()['null30_diff'], 4))\""
     },
     {
       "challenge_id": "CH3_GMNORM_FALSE_SINGLE_SAMPLE",
-      "title": "Single-Sample Normalization Sensitivity (GMNorm=FALSE)",
+      "title": "Alternative-Specification Normalization Sensitivity (GMNorm=FALSE)",
       "kind": "sensitivity_challenge",
-      "selection_rationale": "Tests the paper's claim that gene-pair comparisons operate within single tumor samples without cohort-level normalization by running Bindea2013 with GMNorm=FALSE.",
+      "selection_rationale": "The paper prescribes gene-wise median normalization (GMNorm=TRUE) while framing gene-pair ratios as avoiding complicated normalization in individual samples; tests how disabling GMNorm affects eligible pairs and edge recovery.",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "evaluate_null_controls_and_charoentong",
       "metric_key": "gmnorm_false_ref54_overlap",
       "observed_value": 17,
-      "expected_benchmark": "Close to 54/54 reference edges if cohort median normalization is unnecessary",
+      "expected_benchmark": "Close to 54/54 reference edges if cohort-level median normalization were unnecessary",
       "supports_authors": false,
-      "material_effect_on_interpretation": "Disabling cohort median centering shrinks eligible pairs from 110,215 to 51,420 and drops reference edge recovery to 17/54 (31.5%).",
+      "material_effect_on_interpretation": "As an alternative-specification sensitivity, disabling cohort median centering changes the eligible pair universe (110,215 to 51,420) and recovers 17/54 (31.5%) reference edges, qualifying normalization-free framing without implying the prescribed GMNorm=TRUE pipeline is incorrect.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(ra.evaluate_null_controls_and_charoentong()['gmnorm_false_ref54_overlap'])\""
     },
     {

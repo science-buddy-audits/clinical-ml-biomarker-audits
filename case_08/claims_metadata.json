@@ -1,0 +1,44 @@
+{
+  "case_id": "case_08",
+  "schema_version": "2.0",
+  "claims": [
+    {
+      "claim_id": "C1_VECTRA_SPATIALSCORE_PREDICTION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "paper_location": "Results (Fig. 4j, 4l; Supplementary Fig. 5b-j), Supplementary Data 3 (MOESM5) & Supplementary Data 5 (MOESM7)",
+      "exact_claim": "Pre-treatment Vectra mIHC PD-1+ CD4+ SpatialScore strongly separates pembrolizumab responders from non-responders in CITN-10 CTCL patients (N=14: 7 R, 7 NR; 1,385 pre-treatment cells).",
+      "analysis_type": "original_model_reexecution",
+      "dataset": "CITN-10 CTCL Vectra mIHC TMA (MOESM7: 2,957 PD-1+ CD4+ T cells, 67 spots, 14 patients; 1,385 pre-treatment cells)",
+      "eligible_n": 14,
+      "events": 7,
+      "endpoint": "Pre-treatment pembrolizumab response (7 responders vs 7 non-responders)",
+      "estimator": "Two-sided patient-level Mann-Whitney U, patient-level AUROC (95% bootstrap CI), and per-cell random-intercept LMM",
+      "reference_group": "Responders (Group 1, n=7) vs Non-responders (Group 2, n=7)",
+      "executed_metric_key": "vectra_patient_auroc",
+      "uncertainty": "Patient-level AUROC = 0.9388 (95% bootstrap CI [0.7500, 1.0000]); two-sided MWU p = 0.004079; pre-treatment LMM p = 0.005137; 14/14 LOPO p < 0.05 (max p = 0.008159).",
+      "limitation": "Small cohort (N=14 patients) on serial sections of the same CITN-10 TMA (analytical platform translation rather than independent external patient validation); in-sample cutoff 0.7908 drops from 13/14 (92.9%) to 11/14 (78.6%) under strict LOO-CV.",
+      "verdict": "HOLDS",
+      "rationale": "Exact per-cell means (0.3496 vs 0.7643) and per-patient means (0.3145 vs 1.5227) reproduce the published values; patient-level discrimination holds across mean (AUROC 0.9388, p=0.0041), median (0.9592, p=0.0023), log-mean (0.9592, p=0.0023), spot-averaged (0.9388), RNA-seq-matched (0.8980), 14/14 LOPO, and 98%-100% cell subsampling."
+    },
+    {
+      "claim_id": "C2_CODEX_DISCOVERY_AND_CD8_SPECIFICITY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "paper_location": "Results (Fig. 4b-c; Supplementary Fig. 4a-f), Supplementary Data 4 (MOESM6)",
+      "exact_claim": "CODEX multiplexed imaging pre-treatment CD4+ SpatialScore stratifies pembrolizumab response while CD8+ T cell SpatialScore is non-predictive, confirming CD4+ effector specificity.",
+      "analysis_type": "original_model_reexecution",
+      "dataset": "CITN-10 CTCL CODEX TMA (MOESM6: 116,451 scored cells, 66 spots, 14 patients; 698 pre-treatment all-CD4+ cells across 12 patients; 144 PD-1+ CD4+ cells across 10 patients)",
+      "eligible_n": 12,
+      "events": 6,
+      "endpoint": "Pre-treatment pembrolizumab response across CODEX CD4+ and CD8+ T cell subsets",
+      "estimator": "Per-cell random-intercept LMM and two-sided patient-level Mann-Whitney U / AUROC",
+      "reference_group": "Responders vs Non-responders pre-treatment (CD4+ vs negative-control CD8+)",
+      "executed_metric_key": "codex_all_cd4_patient_auroc",
+      "uncertainty": "CODEX all-CD4+ patient AUROC = 0.9167 (MWU p = 0.015152, LMM p = 0.000249, N=12); CODEX PD-1+ CD4+ LMM p = 0.003290 (patient MWU p = 0.114286 at n=4 vs 6); CD8+ negative control AUROC = 0.2857 (MWU p = 0.234266).",
+      "limitation": "Only 12/14 patients have pre-treatment CODEX CD4+ cells and 10/14 (4 R, 6 NR) have pre-treatment CODEX PD-1+ CD4+ cells, leaving patient-level PD-1+ CD4+ MWU underpowered.",
+      "verdict": "HOLDS",
+      "rationale": "CODEX all-CD4+ SpatialScore replicates both at the per-cell LMM level (p=0.000249) and strict patient level (AUROC=0.9167, p=0.0152), while CD8+ and PD-1+ CD8+ negative controls are null (p=0.234 and p=0.662), confirming CD4+ specificity."
+    }
+  ]
+}

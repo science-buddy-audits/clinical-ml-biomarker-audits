@@ -72,28 +72,43 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
 
 def plot_layer2_kim_and_loocv_artifact(metrics: dict[str, Any]) -> plt.Figure:
     _apply_style()
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.8), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 4.0), constrained_layout=True)
 
-    k_labels = ["NetBio\n(In-Fold)", "T_exhaust\n(p=0.78)", "Size-Matched\nRandK", "All-Reactome\n(C=0.1)"]
+    k_labels = [
+        "NetBio\n(Fixed C=0.1)",
+        "T_exhaust_Pos\n(C=0.1, p=0.778)",
+        "Size-Matched RandK\n(80 draws, p=0.012)",
+        "All-Reactome\n(C=0.1, p=0.040)",
+    ]
     k_vals = [
-        metrics["kim_netbio_infold_auc"],
+        metrics["kim_netbio_c01_auc"],
         metrics["kim_texhaust_c01_auc"],
         metrics["kim_size_matched_randk_mean_auc"],
         metrics["kim_all_reactome_c01_auc"],
     ]
     y1 = np.arange(len(k_labels))[::-1]
-    ax1.barh(y1, k_vals, color=["#0f766e", "#2563eb", "#94a3b8", "#64748b"], height=0.56)
+    ax1.barh(y1, k_vals, color=["#0f766e", "#2563eb", "#94a3b8", "#64748b"], height=0.54)
     ax1.axvline(0.5, color="#334155", linestyle=":", linewidth=0.9)
+    tuned_auc = metrics["kim_netbio_infold_auc"]
+    ax1.axvline(
+        tuned_auc,
+        color="#0f766e",
+        linestyle="--",
+        linewidth=1.1,
+        alpha=0.85,
+        label=f"Outer-fold tuned NetBio ({tuned_auc:.3f})",
+    )
     for y, v in zip(y1, k_vals):
         ax1.text(v + 0.015, y, f"{v:.3f}", va="center", fontsize=8.3, fontweight="bold",
                  bbox=dict(facecolor="white", edgecolor="none", pad=1.0))
     ax1.set_yticks(y1)
-    ax1.set_yticklabels(k_labels, fontsize=8.3)
+    ax1.set_yticklabels(k_labels, fontsize=8.1)
     ax1.set_xlim(0.45, 0.96)
-    ax1.set_xlabel("Kim Gastric Cohort AUROC (N=45)")
-    ax1.set_title("A. Kim Signal vs. T_exhaust_Pos", fontweight="bold", pad=8)
+    ax1.set_xlabel("Kim Gastric Cohort AUROC (N=45, Fixed C=0.1)")
+    ax1.set_title("A. Kim Fixed-C (0.1) Comparative Benchmarks", fontweight="bold", pad=8)
+    ax1.legend(frameon=True, facecolor="white", edgecolor="#cbd5e1", loc="lower right", fontsize=7.6)
 
-    a_labels = ["Kim PD-L1\n(Raw AUC)", "Kim PD-L1\n(1D LOOCV)", "Pure Noise\n(1D LOOCV)"]
+    a_labels = ["Kim PD-L1\n(Raw AUC)", "Kim PD-L1\n(1D LOOCV)", "Pure Noise\n(Min / 30 Trials)"]
     a_vals = [
         metrics["kim_pdl1_raw_auc"],
         metrics["kim_pdl1_loocv_auc"],
@@ -110,7 +125,7 @@ def plot_layer2_kim_and_loocv_artifact(metrics: dict[str, Any]) -> plt.Figure:
             ax2.text(r.get_x() + r.get_width() / 2, v + 0.02, f"{v:.3f}", ha="center", va="bottom",
                      fontsize=8.3, fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(a_labels, fontsize=8.3)
+    ax2.set_xticklabels(a_labels, fontsize=8.1)
     ax2.set_ylim(0, 0.62)
     ax2.set_ylabel("Classification AUROC")
     ax2.set_title("B. 1D Balanced-LOOCV Sign-Flip Artifact", fontweight="bold", pad=8)
@@ -129,8 +144,8 @@ FIGURES = [
     {
         "layer": 2,
         "filename": "fig2_layer2_kim_and_loocv_artifact.png",
-        "title": "Figure 2 · Kim Cohort Signal vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Proof",
-        "caption": "Left: Kim PD1-NetBio (0.806) beats random pathways (p=0.012) but does not significantly beat T_exhaust_Pos (0.793, p=0.778). Right: Balanced 1D LOOCV collapses both uninformative PD-L1 (0.470 → 0.061) and pure noise (0.003).",
+        "title": "Figure 2 · Kim Fixed-C (0.1) Comparisons vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Proof",
+        "caption": "Left (fixed C=0.1): Kim PD1-NetBio (0.818) beats All-Reactome (0.720, boot p=0.040) and size-matched random pathways (0.721, empirical p=0.012 across 80 draws with add-one correction) but does not significantly beat T_exhaust_Pos (0.793, boot p=0.778); dashed line shows separately evaluated outer-fold-scaled tuned NetBio (0.806). Right: Balanced 1D LOOCV collapses uninformative PD-L1 (0.470 → 0.061) and pure noise (minimum 0.003 observed across 30 trials).",
         "func": "plot_layer2_kim_and_loocv_artifact",
     },
 ]

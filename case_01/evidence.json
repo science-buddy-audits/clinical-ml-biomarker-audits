@@ -14,7 +14,7 @@
     "badge_label": "FRAGILE",
     "mixed_evidence": true,
     "combination_rule": "Study-level verdict is FRAGILE because Kim et al. PD1-NetBio prediction genuinely reproduces with in-fold scaling (C1: HOLDS), whereas broader comparative superiority claims collapse under Nadeau-Bengio CV overlap correction (C2: FRAGILE) and 1D balanced-LOOCV inverse-target claims reflect a class-mean sign-flip artifact alongside non-significant gain over T_exhaust_Pos (C3: FRAGILE).",
-    "rationale": "Re-executing Kim PD1-NetBio (N=45, K=292 pathways) with strictly in-fold StandardScaler reproduces strong discrimination (AUROC 0.805556, Acc 84.4%, Fisher p=0.000491) and beats size-matched random pathways (empirical p=0.012346). However, Nadeau-Bengio variance correction reduces 4-cohort Monte Carlo CV significant wins from 55/72 (76.4%) to 21/72 (29.2%) nominally and 10/72 (13.9%) after BH-FDR; Kim NetBio does not significantly beat T_exhaust_Pos (+0.025253, bootstrap p=0.7775, McNemar p=1.000); and 1D balanced LOOCV induces sign-flip near-zero AUROCs on null predictors (pure noise min 0.003103)."
+    "rationale": "Re-executing Kim PD1-NetBio (N=45, K=292 pathways) with outer-fold StandardScaler (fitted on each outer LOOCV training fold prior to inner GridSearchCV) reproduces strong discrimination (AUROC 0.805556, Acc 84.4%, Fisher p=0.000491), and separately under fixed C=0.1 (AUROC 0.818182) NetBio beats All-Reactome (bootstrap p=0.040) and size-matched random pathways (empirical p=0.012346 across 80 draws with add-one correction). However, Nadeau-Bengio variance correction reduces 4-cohort Monte Carlo CV significant wins from 55/72 (76.4%) to 21/72 (29.2%) nominally and 10/72 (13.9%) after BH-FDR; fixed-C Kim NetBio does not significantly beat T_exhaust_Pos (+0.025253, bootstrap p=0.7775, McNemar p=1.000); and 1D balanced LOOCV induces sign-flip near-zero AUROCs on null predictors (pure noise minimum 0.003103 across 30 trials)."
   },
   "inputs": [
     {
@@ -2136,7 +2136,7 @@
       "claim_id": "C1_KIM_NETBIO",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Kim PD1-NetBio (N=45, K=292 pathways) reproduces strong anti-PD-1 prediction with strictly in-fold scaling (AUROC 0.805556, Acc 84.4%, Fisher p=0.000491) and beats All-Reactome and size-matched random pathways.",
+      "headline_statement": "Kim PD1-NetBio (N=45, K=292 pathways) reproduces strong anti-PD-1 prediction with outer-fold scaling (tuned AUROC 0.805556, Acc 84.4%, Fisher p=0.000491), and separately under fixed C=0.1 (AUROC 0.818182) beats All-Reactome (boot p=0.040) and size-matched random pathways (empirical p=0.012346 across 80 draws with add-one correction).",
       "paper_claim": "PD1-NetBio accurately predicts anti-PD-1 response in the Kim gastric cancer cohort and outperforms random pathway sets.",
       "paper_or_code_location": "Results / Fig. 2 (Kim gastric cohort) and NetBio/code/1_within_study_prediction/compute_LOOCV.py",
       "input_version": {
@@ -2190,7 +2190,7 @@
         "p_value": 0.000491,
         "p_value_metric_key": "kim_netbio_infold_fisher_p",
         "p_test": "Two-sided Fisher exact test on in-fold LOOCV 2x2 table (also paired bootstrap p=0.040 vs All-Reactome and empirical p=0.012346 vs 80 size-matched random-K draws)",
-        "paired_split_summary": "Whole-cohort scaling AUROC=0.820707 vs strictly in-fold AUROC=0.805556; fixed C=0.1 NetBio=0.818182 vs All-Reactome=0.719697 (dAUC=+0.098485, p=0.040) and RandK mean=0.721307 (p_emp=0.012346).",
+        "paired_split_summary": "Whole-cohort scaling AUROC=0.820707 vs outer-fold scaling AUROC=0.805556 (StandardScaler fitted on outer LOOCV training fold before inner GridSearchCV); fixed C=0.1 NetBio=0.818182 vs All-Reactome=0.719697 (dAUC=+0.098485, boot p=0.040) and RandK mean=0.721307 (empirical p=0.012346 across 80 draws with add-one correction).",
         "notes": "Confirms genuine Kim PD1-NetBio predictive signal independent of whole-cohort scaling."
       },
       "limitations": "Primary expression matrices are staged only for Kim (N=45); cross-study melanoma and TCGA cohorts are unstaged.",

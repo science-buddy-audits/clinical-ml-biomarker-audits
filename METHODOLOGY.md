@@ -2,7 +2,7 @@
 
 This document specifies the public scientific methodology, study and claim selection rules, analytical taxonomy, verdict and abstention criteria, mixed-evidence combination rules, numerical tolerances, and amendment governance for the **`clinical-ml-biomarker-audits`** repository.
 
-- **Original Pre-Execution Registration:** [`PREREGISTRATION.md`](./PREREGISTRATION.md) (recorded curation cutoff `2026-12-27T09:00:00Z`, original lock commit `02b7c3c` at `2026-12-27T09:58:44Z`, and pre-dossier snapshot `e52d5f1` at `2026-12-27T20:22:06Z` in the private `science-buddy` repository).
+- **Original Pre-Execution Registration:** [`PREREGISTRATION.md`](./PREREGISTRATION.md) (internally locked pre-execution protocol with recorded curation cutoff `2026-12-27T09:00:00Z`, internal lock commit `02b7c3c` at `2026-12-27T09:58:44Z`, and pre-dossier snapshot `e52d5f1` at `2026-12-27T20:22:06Z`; because these historical commits reside in a private build repository, future clusters will use a publicly timestamped archival deposit).
 - **Amendments & Retrospective Revisions Log:** [`REVISION_HISTORY.md`](./REVISION_HISTORY.md) (recorded separately from the original registration so original expectations, post-execution deviations, and Issue #32 amendments never blur).
 
 ---
@@ -13,7 +13,7 @@ This document specifies the public scientific methodology, study and claim selec
 2. **Pre-Flight Screening Rules:**
    - Unretracted studies only, with zero prior analytical errata or published methodological critiques (`PMC8379179` was excluded pre-execution due to an existing 2022 *Matters Arising* critique, `PMID:35803904`), and zero overlap with `poore-2020-tcga-microbiome-audits` or `calibration-negative-controls`.
    - Public code and data artifacts verified reachable over standard HTTP/Git without bypassing anti-bot or WAF challenges, free of 133-byte Git LFS pointer stubs, and loadable in a standard CPU Python environment (excluding raw DICOM GPU imaging pipelines).
-   - Every candidate excluded during pre-flight screening (`11` candidates) is logged with its PMCID, reason code, and specific technical finding in Section 3 of [`PREREGISTRATION.md`](./PREREGISTRATION.md).
+   - Every candidate excluded during pre-flight screening (`11` candidates) is logged with its PMCID, reason code, and specific technical finding in Section 5 of [`PREREGISTRATION.md`](./PREREGISTRATION.md).
 3. **Scope Boundary on Staged Artifacts:** Pre-flight screening verified CPU loadability of *publicly staged artifacts*, not universal public availability of every controlled-access clinical cohort referenced in a paper (such as dbGaP/EGA BAMs or DTA-restricted trial covariates). Where a claim depends on unstaged controlled-access inputs, that limitation is disclosed explicitly in `evidence.json` (`unavailable_inputs_and_manual_review`) and reclassified as `INSUFFICIENT_EVIDENCE` (at the claim level) or `UNDERSPECIFIED_CANNOT_DECIDE` (at the study level) rather than extrapolated.
 
 ---
@@ -70,8 +70,8 @@ When a study presents **two co-equal headline pillars** with divergent audit out
    - `reproduce_audit.py` — non-interactive script writing `audit_metrics.json` and safe aggregate `intermediate_results.json`.
    - `analysis.ipynb` — executable walkthrough importing the **same** analysis functions from `reproduce_audit.py` to walk through input validation, cohort construction, published estimates, sensitivity challenges, and assumption changes, alongside `explore.ipynb` for rapid figure/metric inspection.
 3. **Numerical Tolerances:**
-   - **Locked environment (`uv sync --frozen`, Python 3.11 `arm64`):** deterministic scalar agreement within `1e-6`.
-   - **Cross-platform CPU / BLAS architectures (`x86_64` vs. `arm64`):** agreement within `1e-4` (and exact agreement on integer cohort/event counts).
+   - **Reference environment (`uv sync --frozen`, macOS `arm64`, Python 3.11) or `--strict-tol`:** `verify_publication.py --with-data` enforces `locked_env_abs_tol` (`1e-6`).
+   - **Other CPU / BLAS architectures (`x86_64`, Linux, etc.):** `verify_publication.py --with-data` enforces `cross_platform_abs_tol` (`1e-4`), while always requiring exact equality on integer cohort/event counts. The active tolerance mode is printed during verification.
    - **Narrative prose & KPI cards:** rounded to 3–4 decimal places (`1e-3` display tolerance), linked explicitly to full-precision keys in `audit_metrics.json` and `evidence.json`.
 4. **What Stays Private vs. Public:** Public exports are generated strictly from explicit recursive allowlists of reviewed files and JSON fields, verified by `verify_publication.py` and GitHub Actions CI (`verify-publication.yml`). Public CI runs offline format, recursive allowlist, cross-artifact consistency, PDF/PNG hygiene, and isolated figure-regeneration comparison checks in the frozen `uv` environment; full raw-data re-execution (`verify_publication.py --case <id> --with-data`) runs locally or in dedicated data-provisioned integration jobs after `download_data.py`. Internal agent orchestration, prompts, repair loops, cloud worker infrastructure, unfiltered execution logs, local filesystem paths, credentials, and patient-level data remain private.
 5. **Historical Records & Corrections Policy:**

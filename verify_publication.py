@@ -27,6 +27,7 @@ import hashlib
 import json
 import math
 import os
+import platform
 import re
 import shutil
 import struct
@@ -36,6 +37,10 @@ import tempfile
 import zlib
 from pathlib import Path
 from typing import Any
+
+
+def _is_reference_env() -> bool:
+    return platform.system() == "Darwin" and platform.machine() == "arm64" and sys.version_info[:2] == (3, 11)
 
 REPO_ROOT = Path(__file__).resolve().parent
 
@@ -478,6 +483,7 @@ def _check_traceable_case(
     manifest: dict[str, Any],
     *,
     with_data: bool,
+    strict_tol: bool = False,
 ) -> list[str]:
     errors: list[str] = []
     slug = case_meta["export_slug"]
@@ -1251,8 +1257,15 @@ def _check_traceable_case(
             if not fresh_metrics or not fresh_inter:
                 errors.append(f"{case_id}: regenerated JSON artifacts are empty")
                 return errors
-            errors.extend(_compare_values(metrics, fresh_metrics, path=f"{case_id}.regen.audit_metrics", tol=cross_tol))
-            errors.extend(_compare_values(inter, fresh_inter, path=f"{case_id}.regen.intermediate_results", tol=cross_tol))
+            use_locked = bool(strict_tol or _is_reference_env())
+            active_tol = locked_tol if use_locked else cross_tol
+            tol_label = f"locked_tol={locked_tol:g}" if use_locked else f"cross_tol={cross_tol:g}"
+            print(
+                f"[{case_id}] --with-data tolerance mode: {tol_label} "
+                f"({platform.system()} {platform.machine()}, Python {sys.version_info.major}.{sys.version_info.minor})"
+            )
+            errors.extend(_compare_values(metrics, fresh_metrics, path=f"{case_id}.regen.audit_metrics", tol=active_tol))
+            errors.extend(_compare_values(inter, fresh_inter, path=f"{case_id}.regen.intermediate_results", tol=active_tol))
 
             for nb_name in ("analysis.ipynb", "explore.ipynb"):
                 cap_path = iso_root / f"{nb_name}.captured.json"
@@ -1337,6 +1350,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Verify public audit repository hygiene and claim traceability.")
     parser.add_argument("--case", action="append", default=None, help="Restrict case checks to specific case_id(s)")
     parser.add_argument("--with-data", action="store_true", help="Verify raw SHA-256s and re-run scripts/notebooks/figures in isolation")
+    parser.add_argument("--strict-tol", action="store_true", help="Force locked_env_abs_tol (1e-6) during --with-data verification regardless of platform")
     args = parser.parse_args()
 
     inv_path = REPO_ROOT / "publication_inventory.json"
@@ -1419,7 +1433,7 @@ def main() -> None:
         if meta.get("traceable") or has_traceable_files:
             expected_traceable += 1
             checked_traceable += 1
-            errors.extend(_check_traceable_case(cid, meta, manifest, with_data=args.with_data))
+            errors.extend(_check_traceable_case(cid, meta, manifest, with_data=args.with_data, strict_tol=args.strict_tol))
 
     if target_subst and checked_traceable == 0:
         errors.append("No traceable substantive cases verified (check publication_inventory.json).")

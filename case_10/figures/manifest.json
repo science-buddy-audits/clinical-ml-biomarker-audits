@@ -2,10 +2,10 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: Housekeeping & Null Controls Are Flagged 'Unfavorable'",
-    "caption": "In TCGA_SKCM06 (N=357), TimiGP places 30 real housekeeping and 30 survival-selected null genes into the unfavorable layer (diff \u22123.57, Out=0, In=2); Breslow (142 edges) and published Table S5 (141 edges) both rank MDSC #3 and Treg #5 favorable over CD56dim NK #28.",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Relative Rankings on Housekeeping, Low-|z| Controls & Charoentong",
+    "caption": "In TCGA_SKCM06 (N=357), housekeeping and same-cohort low-marginal-association (30 minimal-|z| of 500) control sets receive unfavorable relative rankings in a joint 2-control fit (\u22123.57% each, Out=0, In=2; solo fits: \u22125.36% and \u22123.64%); Breslow (142 edges) and published Table S5 (141 edges) both show counterintuitive MDSC #3 and Treg #5 vs CD56dim NK #28 relative ranks.",
     "func": "plot_layer1_plain_english",
-    "sha256": "c26987fd2421fbafa4ae832026f1a71abdf5b5e0d74cc92e929c0e013ede78ef",
+    "sha256": "22693218f8fe170bb5bb8db630bb6f1e98bd89651bd28ed428133b4e2d73b5c5",
     "width": 2434,
     "height": 994
   },
