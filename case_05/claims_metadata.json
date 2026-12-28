@@ -1,0 +1,57 @@
+{
+  "case_id": "case_05",
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "C1_TABLE1_MSI_AND_TABLE2",
+      "paper_location": "Results / Tables 1–2 (Yonsei cohort)",
+      "exact_claim": "Molecular subtypes are prognostic (Table 2) with no significant MSI-H difference across groups (Table 1 P=0.36).",
+      "analysis_type": "published_summary_recalculation",
+      "dataset": "Table 1 MSI counts (N=177/567 tested) & Yonsei survival (N=559)",
+      "eligible_n": 177,
+      "events": null,
+      "endpoint": "MSI-H enrichment Pearson chi-square & Yonsei OS HR",
+      "estimator": "Pearson chi-square (2x4), Fisher exact, multivariable Cox PH",
+      "reference_group": "Group 1 vs Groups 2–4",
+      "executed_metric_key": "table1_msi_p",
+      "uncertainty": "Pearson chi2=15.63, p=0.001351 (G1 vs G4 OR=14.6, p=1.5e-4); Yonsei G4 HR=2.18",
+      "limitation": "Patient-level MSI/EBV/LVI covariates are unstaged; Table 2 G2/G3 numerical reversal requires original label-mapping check.",
+      "verdict": "FRAGILE",
+      "rationale": "Printed Table 1 MSI P=0.36 conflicts with Pearson chi-square p=0.00135 on the printed 177-patient counts."
+    },
+    {
+      "claim_id": "C2_EXT_PROGNOSIS_AND_ACTA2",
+      "paper_location": "Results / Table 3 (External validation N=955)",
+      "exact_claim": "32-gene SVM risk score validates overall survival across ACRG, Sohn, and TCGA cohorts.",
+      "analysis_type": "original_model_reexecution",
+      "dataset": "ACRG (300), Sohn (266), TCGA (389), MOESM8",
+      "eligible_n": 955,
+      "events": 425,
+      "endpoint": "Overall survival HR per unit / per SD",
+      "estimator": "Cohort-stratified Cox PH & conditional ACTA2 + SVM31 joint Cox",
+      "reference_group": "Continuous risk score & conditional 31-gene non-ACTA2 score",
+      "executed_metric_key": "ext_rs_strat_hr",
+      "uncertainty": "Stratified HR=1.0584 (p=2.17e-7); within-TCGA repo p=0.114 (MOESM8 r=0.232); ACRG conditional SVM31 p=0.942",
+      "limitation": "ACTA2 joint Cox is conditional incremental evidence; Combat_data_All reproduces PredVal to 3.39e-12 once sorted.",
+      "verdict": "FRAGILE",
+      "rationale": "Pooled prognostic gradient holds, while within-TCGA is non-significant, MOESM8 diverges (r=0.232), and ACRG incremental signal conditional on ACTA2 is null."
+    },
+    {
+      "claim_id": "C3_GROUP3_CHEMO_INTERACTION",
+      "paper_location": "Results / Fig. 3 (Adjuvant 5-FU+platinum benefit)",
+      "exact_claim": "Group 3 derives survival benefit from adjuvant 5-FU+platinum (HR=0.28, P=0.043).",
+      "analysis_type": "alternative_specification",
+      "dataset": "Yonsei adjuvant chemotherapy cohort (N=458, 201 events)",
+      "eligible_n": 458,
+      "events": 201,
+      "endpoint": "OS HR for 5-FU+platinum vs surgery alone & interaction LRT",
+      "estimator": "Full adjusted Cox, unadjusted Cox, Stage II-III restricted Cox, 17 treated-patient LOO",
+      "reference_group": "No adjuvant chemotherapy",
+      "executed_metric_key": "g3_fup_full_hr",
+      "uncertainty": "Full adj HR=0.2748 (p=0.0433), 5-FU+Pt int p=0.0140; omnibus p=0.0684; unadj p=0.142; Stage II-III p=0.0866 (17/17 treated LOO p>=0.05)",
+      "limitation": "LOO deletions concern 17 treated patients in an already non-significant Stage II-III restricted model with penalty 1e-4.",
+      "verdict": "FRAGILE",
+      "rationale": "Full adjusted model and treatment-specific interaction reproduce, but benefit is sensitive to restriction and unadjusted/Stage II-III specifications."
+    }
+  ]
+}

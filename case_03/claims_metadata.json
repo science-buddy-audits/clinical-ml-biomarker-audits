@@ -1,0 +1,57 @@
+{
+  "case_id": "case_03",
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "C1_GC_CORRECTION",
+      "paper_location": "Results / Fig. 2 (377 TFs GC correction)",
+      "exact_claim": "Fragment-length GC correction reduces technical variability across transcription factors in MBC and healthy cfDNA.",
+      "analysis_type": "original_model_reexecution",
+      "dataset": "Commit-pinned Griffin_analyses 377-TF matrices",
+      "eligible_n": 377,
+      "events": null,
+      "endpoint": "Percentage of TFs showing lower RMSE (MBC) and MAD (healthy)",
+      "estimator": "Paired Wilcoxon signed-rank test across 377 TFs",
+      "reference_group": "Uncorrected vs GC-corrected nucleosome profiles",
+      "executed_metric_key": "c1_rmse_imp_frac",
+      "uncertainty": "93.1% of TFs (351/377, p=1.04e-58) MBC RMSE; 96.8% (365/377, p=6.28e-62) healthy MAD",
+      "limitation": "Operates on commit-pinned feature matrices; raw cfDNA BAMs are controlled-access.",
+      "verdict": "HOLDS",
+      "rationale": "GC correction improves variability across >93% of transcription factors."
+    },
+    {
+      "claim_id": "C2_MBC_ER_DISCOVERY_AND_VAL",
+      "paper_location": "Results / Fig. 4 & Supplementary Tables S13–S14",
+      "exact_claim": "Griffin accurately subtypes ER+ vs ER- metastatic breast cancer in discovery CV and external validation (TF >= 0.05).",
+      "analysis_type": "saved_prediction_rescoring",
+      "dataset": "MBC discovery (n=139) & S14 external validation (TF>=0.05 n=36/22/15; TF<0.05 n=35)",
+      "eligible_n": 139,
+      "events": null,
+      "endpoint": "ER+ vs ER- classification AUROC",
+      "estimator": "In-fold scaled logistic regression CV, patient-grouped bootstrap, and S14 saved-prediction AUROC",
+      "reference_group": "ER- vs ER+ MBC; pooled vs Bujak-excluded",
+      "executed_metric_key": "c3_val_nobuj_auc_n22",
+      "uncertainty": "Leak-free discovery CV 0.9013; no-Bujak balanced TF>=0.05 (n=22) 0.9174; TF<0.05 (n=35) 0.3939",
+      "limitation": "S14 validation is saved-prediction rescoring; removing Bujak reduces but does not prove complete elimination of coverage confounding; CRPC untested.",
+      "verdict": "HOLDS",
+      "rationale": "Discovery CV and TF>=0.05 external validation hold after leakage and single-class cohort stress tests."
+    },
+    {
+      "claim_id": "C3_DELFI_LUCAS_DETECTION",
+      "paper_location": "Results / Fig. 5 & Supplementary Tables S6, S8",
+      "exact_claim": "GC-corrected nucleosome profiles detect cancer in DELFI CV and LUCAS validation.",
+      "analysis_type": "saved_prediction_rescoring",
+      "dataset": "DELFI CV & S8 LUCAS validation cohorts",
+      "eligible_n": 208,
+      "events": null,
+      "endpoint": "Cancer vs healthy classification AUROC",
+      "estimator": "GC-corrected CV & S8 saved-prediction rescoring + cross-cohort transfer",
+      "reference_group": "Uncorrected DELFI (0.8409) & cross-cohort DELFI->LUCAS (0.6931)",
+      "executed_metric_key": "c4_lucas_val_auc",
+      "uncertainty": "DELFI GC 0.9411 (+0.100 vs uncorr); LUCAS S8 0.8558; cross-cohort shift 0.6931",
+      "limitation": "S8 LUCAS check is saved-prediction rescoring; cross-cohort batch shift drops transfer to 0.6931.",
+      "verdict": "HOLDS",
+      "rationale": "Within-cohort GC-corrected cancer detection reproduces cleanly with transparent batch-shift caveat."
+    }
+  ]
+}

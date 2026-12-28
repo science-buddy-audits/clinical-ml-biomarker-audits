@@ -1,0 +1,468 @@
+{
+  "schema_version": "2.0",
+  "case_id": "case_02",
+  "execution_status": "ok",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "High-neural epigenetic signature (cutoff 0.41) predicts shorter overall survival in external TCGA-GBM validation (reported P < 0.01, medOS 12.0 vs 17.1 mo) and is an independent prognostic factor.",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C2",
+      "text": "High-neural glioblastomas have higher PIK3CA and TP53 somatic mutation frequencies, confirmed in paired TCGA epigenetic and sequencing data.",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    },
+    {
+      "claim_id": "C3",
+      "text": "High-neural synaptic character is validated in the FFPE tumor proteome (n = 28), and RTK I and RTK II subclasses share comparable high-neural signatures.",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    },
+    {
+      "claim_id": "C4",
+      "text": "Moss et al. bulk DNA methylation deconvolution identifies a malignant neural signature reproducible via 1,289 differentially methylated CpG sites.",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    }
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "E1",
+      "claim_id": "C1",
+      "domain": "epidemiology",
+      "model_or_test_name": "TCGA_deceased_unadj_binary_CoxPH",
+      "metric_name": "hr",
+      "metric_value": 1.4951508238528124,
+      "p_value": 0.0782399963017468,
+      "n": 84,
+      "estimand": "Unadjusted Cox HR (high vs low neural >=0.41, deceased-only TCGA)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E2",
+      "claim_id": "C1",
+      "domain": "epidemiology",
+      "model_or_test_name": "TCGA_deceased_age_sex_adj_binary_CoxPH",
+      "metric_name": "hr",
+      "metric_value": 1.8008846649058594,
+      "p_value": 0.011928243499104879,
+      "n": 84,
+      "estimand": "Age+sex-adjusted conditional Cox HR (high vs low neural >=0.41)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E3",
+      "claim_id": "C1",
+      "domain": "epidemiology",
+      "model_or_test_name": "TCGA_deceased_full_meth_adj_binary_CoxPH",
+      "metric_name": "hr",
+      "metric_value": 1.5334138524352736,
+      "p_value": 0.09020134312989919,
+      "n": 76,
+      "estimand": "Age+sex+year+methylation-cluster-adjusted Cox HR (high vs low neural)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E4",
+      "claim_id": "C1",
+      "domain": "epidemiology",
+      "model_or_test_name": "TCGA_deceased_age_sex_adj_continuous_CoxPH",
+      "metric_name": "hr",
+      "metric_value": 1.000414453429076,
+      "p_value": 0.998188166903171,
+      "n": 84,
+      "estimand": "Age+sex-adjusted Cox HR per +0.10 continuous neural signature score",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E5",
+      "claim_id": "C1",
+      "domain": "epidemiology",
+      "model_or_test_name": "TCGA_ClassicLike_Transcriptome_logrank",
+      "metric_name": "p_value",
+      "metric_value": 0.0009493089004815059,
+      "p_value": 0.0009493089004815059,
+      "n": 25,
+      "estimand": "Two-sided log-rank p-value within CL transcriptome subgroup",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E6",
+      "claim_id": "C2",
+      "domain": "biology",
+      "model_or_test_name": "TCGA_MAF_PIK3CA_Fisher_exact",
+      "metric_name": "or",
+      "metric_value": 0.5757575757575758,
+      "p_value": 0.403557915164077,
+      "n": 86,
+      "estimand": "Odds ratio of PIK3CA mutation in high vs low neural TCGA-GBM",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E7",
+      "claim_id": "C2",
+      "domain": "biology",
+      "model_or_test_name": "TCGA_MAF_TP53_Fisher_exact",
+      "metric_name": "or",
+      "metric_value": 2.216666666666667,
+      "p_value": 0.1460090511982471,
+      "n": 86,
+      "estimand": "Odds ratio of TP53 mutation in high vs low neural TCGA-GBM",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E8",
+      "claim_id": "C3",
+      "domain": "biology",
+      "model_or_test_name": "Proteomics_WGCNA_MEblue_BH_FDR",
+      "metric_name": "p_value",
+      "metric_value": 0.2794783039246663,
+      "p_value": 0.0294187688341754,
+      "n": 27,
+      "estimand": "BH FDR q-value across 19 WGCNA modules for synaptic MEblue-high correlation",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E9",
+      "claim_id": "C3",
+      "domain": "biology",
+      "model_or_test_name": "Proteomics_RTKI_vs_RTKII_Neural_Fisher",
+      "metric_name": "or",
+      "metric_value": 42.0,
+      "p_value": 0.0014916971573318324,
+      "n": 22,
+      "estimand": "Odds ratio of high-neural classification in RTKI vs RTKII proteomics samples",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E10",
+      "claim_id": "C4",
+      "domain": "ml",
+      "model_or_test_name": "LogRegCV_allCpG_Moss_L1_weight_share",
+      "metric_name": "proportion",
+      "metric_value": 0.07929305719986927,
+      "p_value": 0.027211307646180353,
+      "n": 1289,
+      "estimand": "Share of L1 classifier weight on 79 Moss-overlapping CpGs among 1,289 DMPs",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E11",
+      "claim_id": "C4",
+      "domain": "biology",
+      "model_or_test_name": "Example_GBM_NNLS_signature_withGBM_Neuron",
+      "metric_name": "proportion",
+      "metric_value": 0.05842430458464048,
+      "p_value": null,
+      "n": 3136,
+      "estimand": "NNLS Neuron fraction using brain-aware signature_withGBM vs Moss Cortical_neurons",
+      "evidence_origin": "computed"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F1",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E1"
+      ],
+      "referenced_field": "p_value",
+      "claimed_value": 0.0782399963017468,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F2",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E2"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.8008846649058594,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F3",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E3"
+      ],
+      "referenced_field": "p_value",
+      "claimed_value": 0.09020134312989919,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F4",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E4"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.000414453429076,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F5",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E5"
+      ],
+      "referenced_field": "p_value",
+      "claimed_value": 0.0009493089004815059,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "subgroup"
+    },
+    {
+      "finding_id": "F6",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E6"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.5757575757575758,
+      "claimed_operator": "=",
+      "relationship": "refutes_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F7",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E7"
+      ],
+      "referenced_field": "p_value",
+      "claimed_value": 0.1460090511982471,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F8",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E8"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.2794783039246663,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F9",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E9"
+      ],
+      "referenced_field": "p_value",
+      "claimed_value": 0.0014916971573318324,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F10",
+      "claim_id": "C4",
+      "evidence_ids": [
+        "E10"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.07929305719986927,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "auxiliary"
+    },
+    {
+      "finding_id": "F11",
+      "claim_id": "C4",
+      "evidence_ids": [
+        "E11"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.05842430458464048,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    }
+  ],
+  "numeric_assertions": [
+    {
+      "assertion_id": "A1",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.0782399963017468,
+      "referenced_field": "p_value",
+      "evidence_id": "E1",
+      "source_reference": "verify_finding.py:TCGA_deceased_unadj_binary_CoxPH",
+      "entity_label": "F1_E1_p_value"
+    },
+    {
+      "assertion_id": "A2",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.8008846649058594,
+      "referenced_field": "metric_value",
+      "evidence_id": "E2",
+      "source_reference": "verify_finding.py:TCGA_deceased_age_sex_adj_binary_CoxPH",
+      "entity_label": "F2_E2_metric_value"
+    },
+    {
+      "assertion_id": "A3",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.09020134312989919,
+      "referenced_field": "p_value",
+      "evidence_id": "E3",
+      "source_reference": "verify_finding.py:TCGA_deceased_full_meth_adj_binary_CoxPH",
+      "entity_label": "F3_E3_p_value"
+    },
+    {
+      "assertion_id": "A4",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.000414453429076,
+      "referenced_field": "metric_value",
+      "evidence_id": "E4",
+      "source_reference": "verify_finding.py:TCGA_deceased_age_sex_adj_continuous_CoxPH",
+      "entity_label": "F4_E4_metric_value"
+    },
+    {
+      "assertion_id": "A5",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.0009493089004815059,
+      "referenced_field": "p_value",
+      "evidence_id": "E5",
+      "source_reference": "verify_finding.py:TCGA_ClassicLike_Transcriptome_logrank",
+      "entity_label": "F5_E5_p_value"
+    },
+    {
+      "assertion_id": "A6",
+      "metric_family": "or",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.5757575757575758,
+      "referenced_field": "metric_value",
+      "evidence_id": "E6",
+      "source_reference": "verify_finding.py:TCGA_MAF_PIK3CA_Fisher_exact",
+      "entity_label": "F6_E6_metric_value"
+    },
+    {
+      "assertion_id": "A7",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.1460090511982471,
+      "referenced_field": "p_value",
+      "evidence_id": "E7",
+      "source_reference": "verify_finding.py:TCGA_MAF_TP53_Fisher_exact",
+      "entity_label": "F7_E7_p_value"
+    },
+    {
+      "assertion_id": "A8",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.2794783039246663,
+      "referenced_field": "metric_value",
+      "evidence_id": "E8",
+      "source_reference": "verify_finding.py:Proteomics_WGCNA_MEblue_BH_FDR",
+      "entity_label": "F8_E8_metric_value"
+    },
+    {
+      "assertion_id": "A9",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.0014916971573318324,
+      "referenced_field": "p_value",
+      "evidence_id": "E9",
+      "source_reference": "verify_finding.py:Proteomics_RTKI_vs_RTKII_Neural_Fisher",
+      "entity_label": "F9_E9_p_value"
+    },
+    {
+      "assertion_id": "A10",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.07929305719986927,
+      "referenced_field": "metric_value",
+      "evidence_id": "E10",
+      "source_reference": "verify_finding.py:LogRegCV_allCpG_Moss_L1_weight_share",
+      "entity_label": "F10_E10_metric_value"
+    },
+    {
+      "assertion_id": "A11",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.05842430458464048,
+      "referenced_field": "metric_value",
+      "evidence_id": "E11",
+      "source_reference": "verify_finding.py:Example_GBM_NNLS_signature_withGBM_Neuron",
+      "entity_label": "F11_E11_metric_value"
+    },
+    {
+      "assertion_id": "A12",
+      "metric_family": "hr",
+      "quantity_role": "derived_calculation",
+      "origin": "derived",
+      "value": 0.305733841053047,
+      "referenced_field": "metric_value",
+      "source_evidence_ids": [
+        "E2",
+        "E1"
+      ],
+      "derivation_formula": "difference",
+      "source_reference": "verify_finding.py:HR_adj_minus_unadj",
+      "entity_label": "TCGA_binary_Cox_HR_shift_after_age_sex_adjustment"
+    },
+    {
+      "assertion_id": "A13",
+      "metric_family": "n",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 187.0,
+      "referenced_field": "n",
+      "source_reference": "Results: Epigenetic neural signature predicts patients outcome (Fig. 1g)",
+      "entity_label": "Paper_reported_TCGA_GBM_validation_N"
+    },
+    {
+      "assertion_id": "A14",
+      "metric_family": "or",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 1.96,
+      "referenced_field": "metric_value",
+      "source_reference": "Results: Epigenetic neural signature predicts patients outcome (Fig. 1h)",
+      "entity_label": "Paper_reported_clinical_cohort_OS_OR"
+    }
+  ]
+}

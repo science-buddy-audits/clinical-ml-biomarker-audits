@@ -1,0 +1,723 @@
+{
+  "schema_version": "2.0",
+  "case_id": "case_06",
+  "execution_status": "ok",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "Durvalumab window therapy activates immune and stromal/CAF gene expression and reduces proliferation gene expression (A->B biopsies).",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C2",
+      "text": "Proliferation genes act as positive DDFS prognostic factors specifically in the durvalumab arm, with CD274 as the most significant DDFS predictor.",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C3",
+      "text": "Stromal gene expression contributes to immunotherapy resistance and reduced pCR, validated across MEDI4736 and BrighTNess.",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C4",
+      "text": "Immune genes are positive prognostic factors irrespective of therapy, whereas stromal and proliferation genes predict poor prognosis in non-IO survival validation (SCAN-B).",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    }
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "E01",
+      "claim_id": "C3",
+      "domain": "descriptive",
+      "model_or_test_name": "G9_Durva_pCR_univariate_count",
+      "metric_name": "n",
+      "metric_value": 317,
+      "p_value": null,
+      "n": 2545,
+      "estimand": "Count of genes with p<0.05 for durvalumab pCR",
+      "evidence_origin": "computed",
+      "notes": "Exact match to reported 317 genes"
+    },
+    {
+      "evidence_id": "E02",
+      "claim_id": "C2",
+      "domain": "biology",
+      "model_or_test_name": "G9_DDFS_Durva_BH_FDR",
+      "metric_name": "n",
+      "metric_value": 0,
+      "p_value": null,
+      "n": 2543,
+      "estimand": "Count of durvalumab DDFS genes with BH-FDR q<0.25",
+      "evidence_origin": "computed",
+      "notes": "min_q=0.4745; arm*gene interaction q<0.25 count=0 (min_q=0.2972)"
+    },
+    {
+      "evidence_id": "E03",
+      "claim_id": "C2",
+      "domain": "biology",
+      "model_or_test_name": "G9_Prolif_GSG_DDFS_competitive_MW",
+      "metric_name": "hr",
+      "metric_value": 0.8,
+      "p_value": 0.022840537785068865,
+      "n": 275,
+      "estimand": "Median durvalumab DDFS HR in Proliferation GSG vs genome background",
+      "evidence_origin": "computed",
+      "notes": "Worse than genome median HR=0.710 (76.2%<1); placebo medHR=1.130"
+    },
+    {
+      "evidence_id": "E04",
+      "claim_id": "C2",
+      "domain": "biology",
+      "model_or_test_name": "G9_Prolif_GSG_DDFS_armdiff_centered",
+      "metric_name": "beta",
+      "metric_value": -0.158941,
+      "p_value": 0.0024878173563492216,
+      "n": 275,
+      "estimand": "Centered median (logHR_plac - logHR_durva) in Proliferation GSG vs genome",
+      "evidence_origin": "computed",
+      "notes": "Negative shift relative to genome median durvalumab benefit (+0.465)"
+    },
+    {
+      "evidence_id": "E05",
+      "claim_id": "C2",
+      "domain": "epidemiology",
+      "model_or_test_name": "G9_CD274_DDFS_Durva_Cox",
+      "metric_name": "hr",
+      "metric_value": 0.42,
+      "p_value": 0.009073897,
+      "n": 77,
+      "estimand": "Univariate Cox HR for CD274 DDFS in durvalumab arm",
+      "evidence_origin": "computed",
+      "notes": "Rank 19/2543 genome-wide (#1 within Immune GSG); Wald int p=0.0472"
+    },
+    {
+      "evidence_id": "E06",
+      "claim_id": "C1",
+      "domain": "biology",
+      "model_or_test_name": "GeoMx_OLS_AB_Durva_minus_Plac",
+      "metric_name": "r2",
+      "metric_value": 0.315039,
+      "p_value": 2.2167402301788656e-79,
+      "n": 943,
+      "estimand": "OLS R2 of GeoMx PanCK-/PanCK+ predicting AB_durva - AB_plac",
+      "evidence_origin": "computed",
+      "notes": "r=-0.5613, slope=-0.3542"
+    },
+    {
+      "evidence_id": "E07",
+      "claim_id": "C1",
+      "domain": "biology",
+      "model_or_test_name": "GeoMx_adjusted_AB_DP_Immune_GSG",
+      "metric_name": "beta",
+      "metric_value": 0.045244,
+      "p_value": 0.00013988510921504453,
+      "n": 261,
+      "estimand": "Mean GeoMx-residualized AB_durva - AB_plac log2 change in Immune GSG",
+      "evidence_origin": "computed",
+      "notes": "Raw D-P=+0.1171"
+    },
+    {
+      "evidence_id": "E08",
+      "claim_id": "C1",
+      "domain": "biology",
+      "model_or_test_name": "GeoMx_adjusted_AB_DP_Prolif_GSG",
+      "metric_name": "beta",
+      "metric_value": -0.047063,
+      "p_value": 0.00043493040120599295,
+      "n": 133,
+      "estimand": "Mean GeoMx-residualized AB_durva - AB_plac log2 change in Proliferation GSG",
+      "evidence_origin": "computed",
+      "notes": "Raw D-P=-0.1085"
+    },
+    {
+      "evidence_id": "E09",
+      "claim_id": "C1",
+      "domain": "biology",
+      "model_or_test_name": "GeoMx_adjusted_AB_DP_Stromal_NI",
+      "metric_name": "beta",
+      "metric_value": -0.01681,
+      "p_value": 0.40675038210240666,
+      "n": 110,
+      "estimand": "Mean GeoMx-residualized AB_durva - AB_plac log2 change in Stromal Non-Immune GSG",
+      "evidence_origin": "computed",
+      "notes": "Raw D-P=+0.0513; Sig_Stromal adj=+0.0177 (p=0.735)"
+    },
+    {
+      "evidence_id": "E10",
+      "claim_id": "C3",
+      "domain": "ml",
+      "model_or_test_name": "MEDI4736_Immune_Sig_pCR_AUC",
+      "metric_name": "auc",
+      "metric_value": 0.736,
+      "p_value": 0.013803909257783409,
+      "n": 55,
+      "estimand": "ROC-AUC of Immune signature predicting pCR in MEDI4736",
+      "evidence_origin": "computed",
+      "notes": "ImmHi/StrLo=73.3% vs ImmLo/StrHi=13.3% (Fisher p=0.0025)"
+    },
+    {
+      "evidence_id": "E11",
+      "claim_id": "C3",
+      "domain": "epidemiology",
+      "model_or_test_name": "MEDI4736_Stromal_Sig_Univ_Logit",
+      "metric_name": "or",
+      "metric_value": 0.617461,
+      "p_value": 0.10331471608563761,
+      "n": 55,
+      "estimand": "Univariate logistic OR per 1 SD of Stromal signature for pCR in MEDI4736",
+      "evidence_origin": "computed",
+      "notes": "invAUC=0.615, 95% boot CI [0.457,0.783]"
+    },
+    {
+      "evidence_id": "E12",
+      "claim_id": "C3",
+      "domain": "epidemiology",
+      "model_or_test_name": "MEDI4736_Stromal_Sig_MV_Logit",
+      "metric_name": "or",
+      "metric_value": 0.472055,
+      "p_value": 0.029458300687116544,
+      "n": 55,
+      "estimand": "Multivariable logistic OR per 1 SD of Stromal signature (+Imm, +Pro) in MEDI4736",
+      "evidence_origin": "computed",
+      "notes": "Significant after adjusting for Immune and Proliferation"
+    },
+    {
+      "evidence_id": "E13",
+      "claim_id": "C3",
+      "domain": "epidemiology",
+      "model_or_test_name": "Pooled_MEDI_BrighTNess_Univ_IOxStr",
+      "metric_name": "or",
+      "metric_value": 0.744819,
+      "p_value": 0.3419737467864743,
+      "n": 537,
+      "estimand": "Univariate IO*Stromal interaction OR in pooled MEDI4736 + BrighTNess",
+      "evidence_origin": "computed",
+      "notes": "No univariate IO-specificity"
+    },
+    {
+      "evidence_id": "E14",
+      "claim_id": "C3",
+      "domain": "epidemiology",
+      "model_or_test_name": "Pooled_MEDI_BrighTNess_MV_IOxStr",
+      "metric_name": "or",
+      "metric_value": 0.376701,
+      "p_value": 0.007371160276978059,
+      "n": 537,
+      "estimand": "Multivariable IO*Stromal interaction OR (+Imm,+Pro,+ioImm,+ioPro)",
+      "evidence_origin": "computed",
+      "notes": "Confounded by non-randomization & collinearity flip r(Pro,Str): MEDI=-0.045 vs BrighTNess=-0.581"
+    },
+    {
+      "evidence_id": "E15",
+      "claim_id": "C3",
+      "domain": "epidemiology",
+      "model_or_test_name": "BrighTNess_NonIO_Stromal_Univ_Logit",
+      "metric_name": "or",
+      "metric_value": 0.829008,
+      "p_value": 0.04217601129221179,
+      "n": 482,
+      "estimand": "Univariate logistic OR per 1 SD of Stromal signature for pCR in non-IO BrighTNess",
+      "evidence_origin": "computed",
+      "notes": "Pan-therapy gene rho(G9D,BrighTNess)=+0.567 > rho(G9D,MEDI)=+0.453"
+    },
+    {
+      "evidence_id": "E16",
+      "claim_id": "C4",
+      "domain": "epidemiology",
+      "model_or_test_name": "SCANB_Immune_Sig_Univ_Cox_OS",
+      "metric_name": "hr",
+      "metric_value": 0.697916,
+      "p_value": 0.00037881707212202546,
+      "n": 326,
+      "estimand": "Univariate Cox OS HR per 1 SD of Immune signature in SCAN-B",
+      "evidence_origin": "computed",
+      "notes": "91 OS events, penalizer=0.0"
+    },
+    {
+      "evidence_id": "E17",
+      "claim_id": "C4",
+      "domain": "epidemiology",
+      "model_or_test_name": "SCANB_Stromal_Sig_Univ_Cox_OS",
+      "metric_name": "hr",
+      "metric_value": 1.004154,
+      "p_value": 0.9692055493476667,
+      "n": 326,
+      "estimand": "Univariate Cox OS HR per 1 SD of Stromal signature in SCAN-B",
+      "evidence_origin": "computed",
+      "notes": "MV(+Age,N) HR=1.06 (p=0.598)"
+    },
+    {
+      "evidence_id": "E18",
+      "claim_id": "C4",
+      "domain": "epidemiology",
+      "model_or_test_name": "SCANB_Prolif_Sig_Univ_Cox_OS",
+      "metric_name": "hr",
+      "metric_value": 0.941496,
+      "p_value": 0.5514821972671142,
+      "n": 326,
+      "estimand": "Univariate Cox OS HR per 1 SD of Proliferation signature in SCAN-B",
+      "evidence_origin": "computed",
+      "notes": "MV HR=1.28 (p=0.0365); NoSys HR=1.58"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F01",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E01"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 317,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F02",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E02"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F03",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E03"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.8,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F04",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E04"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": -0.158941,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F05",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E05"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.42,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "subgroup"
+    },
+    {
+      "finding_id": "F06",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E06"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.315039,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F07",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E07"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.045244,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F08",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E08"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": -0.047063,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F09",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E09"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": -0.01681,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F10",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E10"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.736,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F11",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E11"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.617461,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F12",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E12"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.472055,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F13",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E13"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.744819,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F14",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E14"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.376701,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F15",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E15"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.829008,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "subgroup"
+    },
+    {
+      "finding_id": "F16",
+      "claim_id": "C4",
+      "evidence_ids": [
+        "E16"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.697916,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F17",
+      "claim_id": "C4",
+      "evidence_ids": [
+        "E17"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.004154,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F18",
+      "claim_id": "C4",
+      "evidence_ids": [
+        "E18"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.941496,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    }
+  ],
+  "numeric_assertions": [
+    {
+      "assertion_id": "A01",
+      "metric_family": "n",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 317,
+      "referenced_field": "metric_value",
+      "evidence_id": "E01",
+      "source_reference": "verify_finding.py",
+      "entity_label": "G9 durvalumab pCR significant gene count"
+    },
+    {
+      "assertion_id": "A02",
+      "metric_family": "n",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0,
+      "referenced_field": "metric_value",
+      "evidence_id": "E02",
+      "source_reference": "verify_finding.py",
+      "entity_label": "G9 durvalumab DDFS BH-FDR<0.25 count"
+    },
+    {
+      "assertion_id": "A03",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.8,
+      "referenced_field": "metric_value",
+      "evidence_id": "E03",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Proliferation GSG median DDFS HR in durvalumab"
+    },
+    {
+      "assertion_id": "A04",
+      "metric_family": "beta",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": -0.158941,
+      "referenced_field": "metric_value",
+      "evidence_id": "E04",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Proliferation GSG centered DDFS arm-interaction shift"
+    },
+    {
+      "assertion_id": "A05",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.42,
+      "referenced_field": "metric_value",
+      "evidence_id": "E05",
+      "source_reference": "verify_finding.py",
+      "entity_label": "CD274 durvalumab DDFS HR"
+    },
+    {
+      "assertion_id": "A06",
+      "metric_family": "r2",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.315039,
+      "referenced_field": "metric_value",
+      "evidence_id": "E06",
+      "source_reference": "verify_finding.py",
+      "entity_label": "GeoMx epithelial-stromal confounding R2 on A->B D-P"
+    },
+    {
+      "assertion_id": "A07",
+      "metric_family": "beta",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.045244,
+      "referenced_field": "metric_value",
+      "evidence_id": "E07",
+      "source_reference": "verify_finding.py",
+      "entity_label": "GeoMx-adjusted Immune GSG A->B D-P shift"
+    },
+    {
+      "assertion_id": "A08",
+      "metric_family": "beta",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": -0.047063,
+      "referenced_field": "metric_value",
+      "evidence_id": "E08",
+      "source_reference": "verify_finding.py",
+      "entity_label": "GeoMx-adjusted Proliferation GSG A->B D-P shift"
+    },
+    {
+      "assertion_id": "A09",
+      "metric_family": "beta",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": -0.01681,
+      "referenced_field": "metric_value",
+      "evidence_id": "E09",
+      "source_reference": "verify_finding.py",
+      "entity_label": "GeoMx-adjusted Stromal Non-Immune A->B D-P shift"
+    },
+    {
+      "assertion_id": "A10",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.736,
+      "referenced_field": "metric_value",
+      "evidence_id": "E10",
+      "source_reference": "verify_finding.py",
+      "entity_label": "MEDI4736 Immune signature pCR AUC"
+    },
+    {
+      "assertion_id": "A11",
+      "metric_family": "or",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.617461,
+      "referenced_field": "metric_value",
+      "evidence_id": "E11",
+      "source_reference": "verify_finding.py",
+      "entity_label": "MEDI4736 univariate Stromal signature pCR OR"
+    },
+    {
+      "assertion_id": "A12",
+      "metric_family": "or",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.472055,
+      "referenced_field": "metric_value",
+      "evidence_id": "E12",
+      "source_reference": "verify_finding.py",
+      "entity_label": "MEDI4736 multivariable Stromal signature pCR OR"
+    },
+    {
+      "assertion_id": "A13",
+      "metric_family": "or",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.744819,
+      "referenced_field": "metric_value",
+      "evidence_id": "E13",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Pooled univariate IO x Stromal interaction OR"
+    },
+    {
+      "assertion_id": "A14",
+      "metric_family": "or",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.376701,
+      "referenced_field": "metric_value",
+      "evidence_id": "E14",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Pooled multivariable IO x Stromal interaction OR"
+    },
+    {
+      "assertion_id": "A15",
+      "metric_family": "or",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.829008,
+      "referenced_field": "metric_value",
+      "evidence_id": "E15",
+      "source_reference": "verify_finding.py",
+      "entity_label": "BrighTNess non-IO univariate Stromal pCR OR"
+    },
+    {
+      "assertion_id": "A16",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.697916,
+      "referenced_field": "metric_value",
+      "evidence_id": "E16",
+      "source_reference": "verify_finding.py",
+      "entity_label": "SCAN-B univariate Immune OS HR"
+    },
+    {
+      "assertion_id": "A17",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.004154,
+      "referenced_field": "metric_value",
+      "evidence_id": "E17",
+      "source_reference": "verify_finding.py",
+      "entity_label": "SCAN-B univariate Stromal OS HR"
+    },
+    {
+      "assertion_id": "A18",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.941496,
+      "referenced_field": "metric_value",
+      "evidence_id": "E18",
+      "source_reference": "verify_finding.py",
+      "entity_label": "SCAN-B univariate Proliferation OS HR"
+    },
+    {
+      "assertion_id": "AP01",
+      "metric_family": "n",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 317,
+      "referenced_field": "metric_value",
+      "source_reference": "Denkert et al. 2024 Results Fig 3A",
+      "entity_label": "Reported G9 durvalumab pCR significant genes"
+    },
+    {
+      "assertion_id": "AP02",
+      "metric_family": "hr",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 0.34,
+      "referenced_field": "metric_value",
+      "source_reference": "Denkert et al. 2024 Results (DDFS biomarker cohort)",
+      "entity_label": "Reported G9 durvalumab vs placebo stratified DDFS HR"
+    }
+  ]
+}

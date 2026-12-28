@@ -1,0 +1,581 @@
+{
+  "schema_version": "2.0",
+  "case_id": "case_05",
+  "execution_status": "ok",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "Yonsei 32-gene molecular subtypes are independently prognostic of OS and show no difference in MSI-H proportion (Table 1 P=0.36; Table 2 G2 HR=1.97, G3 HR=1.73, G4 HR=2.18).",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C2",
+      "text": "Linear SVM 32-gene risk score validates prognostic utility for overall survival across ACRG, Sohn, and TCGA cohorts (Table 3 HR=1.06, P<0.001).",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C3",
+      "text": "Molecular subtypes predict survival benefit from adjuvant 5-FU+platinum in Group 3 (HR=0.28, P=0.043) and harm in Group 1 (HR=6.80, P=0.015).",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C4",
+      "text": "Molecular subtypes predict response to immune checkpoint blockade in metastatic/recurrent gastric cancer (Fig 4 P=0.001).",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    }
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "E1",
+      "claim_id": "C1",
+      "domain": "descriptive",
+      "model_or_test_name": "Table 1 MSI 2x4 Chi-square test",
+      "metric_name": "p_value",
+      "metric_value": 0.001351,
+      "p_value": 0.001351,
+      "n": 177,
+      "estimand": "Chi-square p-value for MSI-H across Groups 1-4",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E2",
+      "claim_id": "C1",
+      "domain": "epidemiology",
+      "model_or_test_name": "Yonsei Table 2 Multivariable Cox (Group 4 vs 1)",
+      "metric_name": "hr",
+      "metric_value": 2.1818,
+      "p_value": 0.000247,
+      "n": 559,
+      "estimand": "Adjusted HR Group 4 vs Group 1",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E3",
+      "claim_id": "C1",
+      "domain": "epidemiology",
+      "model_or_test_name": "Yonsei Table 2 Multivariable Cox (Group 2 vs 1 swap check)",
+      "metric_name": "hr",
+      "metric_value": 1.7257,
+      "p_value": 0.012948,
+      "n": 559,
+      "estimand": "Adjusted HR Group 2 vs Group 1 (swapped with G3 in printed Table 2)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E4",
+      "claim_id": "C2",
+      "domain": "epidemiology",
+      "model_or_test_name": "External Risk Score Cohort-Stratified Cox (ACRG+Sohn+TCGA)",
+      "metric_name": "hr",
+      "metric_value": 1.0584,
+      "p_value": 2.168e-07,
+      "n": 955,
+      "estimand": "Cohort-stratified HR per unit risk score",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E5",
+      "claim_id": "C2",
+      "domain": "epidemiology",
+      "model_or_test_name": "Within-TCGA Repo Risk Score Cox",
+      "metric_name": "hr",
+      "metric_value": 1.0283,
+      "p_value": 0.1139,
+      "n": 389,
+      "estimand": "TCGA unadjusted HR per unit risk score (non-significant)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E6",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Combat_data_All Saved LIBSVM vs PredVal Distribution Check",
+      "metric_name": "r",
+      "metric_value": 1.0,
+      "p_value": null,
+      "n": 976,
+      "estimand": "Sorted Pearson r between saved LIBSVM on Combat_data_All.Xtst and published PredVal (order-independent)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E7",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "ACRG Joint Cox: 31-gene Non-ACTA2 SVM Adjusted for ACTA2",
+      "metric_name": "hr",
+      "metric_value": 1.007,
+      "p_value": 0.9415,
+      "n": 300,
+      "estimand": "HR per SD of 31-gene non-ACTA2 SVM adjusted for single-gene ACTA2 in ACRG",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E8",
+      "claim_id": "C2",
+      "domain": "descriptive",
+      "model_or_test_name": "Yonsei-Sohn Non-Overlap 32-Gene Z-Score Benchmark",
+      "metric_name": "r",
+      "metric_value": 0.6825,
+      "p_value": null,
+      "n": 267,
+      "estimand": "Median max sample correlation Yonsei-Sohn vs within-Yonsei (0.725)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E9",
+      "claim_id": "C3",
+      "domain": "epidemiology",
+      "model_or_test_name": "Pooled Cox LRT: Group x 5-FU+Platinum Interaction (df=3)",
+      "metric_name": "p_value",
+      "metric_value": 0.014,
+      "p_value": 0.014,
+      "n": 458,
+      "estimand": "LRT p-value for Group x 5-FU+Pt interaction across all regimens",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E10",
+      "claim_id": "C3",
+      "domain": "epidemiology",
+      "model_or_test_name": "Pooled Cox LRT: Omnibus Group x 4-Regimen Interaction (df=9)",
+      "metric_name": "p_value",
+      "metric_value": 0.0684,
+      "p_value": 0.0684,
+      "n": 458,
+      "estimand": "Omnibus LRT p-value for Group x Regimen interaction",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E11",
+      "claim_id": "C3",
+      "domain": "epidemiology",
+      "model_or_test_name": "Group 3 Author Full-Covariate Cox (5-FU+Pt vs None)",
+      "metric_name": "hr",
+      "metric_value": 0.2748,
+      "p_value": 0.0433,
+      "n": 128,
+      "estimand": "Adjusted HR 5-FU+Pt vs None in Group 3",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E12",
+      "claim_id": "C3",
+      "domain": "epidemiology",
+      "model_or_test_name": "Group 3 Stage 2-3 Sensitivity Cox (5-FU+Pt vs None)",
+      "metric_name": "hr",
+      "metric_value": 0.3536,
+      "p_value": 0.0866,
+      "n": 118,
+      "estimand": "Stage 2-3 adjusted HR 5-FU+Pt vs None in Group 3 (17/17 LOO p>=0.05)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E13",
+      "claim_id": "C3",
+      "domain": "epidemiology",
+      "model_or_test_name": "Group 1 Stage 2-3 Sensitivity Cox (5-FU+Pt vs None)",
+      "metric_name": "hr",
+      "metric_value": 5.4449,
+      "p_value": 0.0305,
+      "n": 85,
+      "estimand": "Stage 2-3 adjusted HR 5-FU+Pt vs None in Group 1 (unadjusted for 28.6% MSI-H)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E14",
+      "claim_id": "C4",
+      "domain": "epidemiology",
+      "model_or_test_name": "Fig 4 ICI Response 2x4 Chi-Square & G1+3 vs G2+4 Fisher OR",
+      "metric_name": "or",
+      "metric_value": 7.713,
+      "p_value": 0.0001245,
+      "n": 90,
+      "estimand": "Odds ratio of RECIST CR/PR in Groups 1+3 vs Groups 2+4",
+      "evidence_origin": "computed"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F1",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E1"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.001351,
+      "claimed_operator": "=",
+      "relationship": "refutes_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F2",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E2"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 2.1818,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F3",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E3"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.7257,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "auxiliary"
+    },
+    {
+      "finding_id": "F4",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E4"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.0584,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F5",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E5"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.0283,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "subgroup"
+    },
+    {
+      "finding_id": "F6",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E6"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.0,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "auxiliary"
+    },
+    {
+      "finding_id": "F7",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E7"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.007,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F8",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E8"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.6825,
+      "claimed_operator": "=",
+      "relationship": "neutral",
+      "materiality": "non_material",
+      "scope": "auxiliary"
+    },
+    {
+      "finding_id": "F9",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E9"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.014,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F10",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E10"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.0684,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F11",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E11"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.2748,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F12",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E12"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.3536,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F13",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E13"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 5.4449,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "subgroup"
+    },
+    {
+      "finding_id": "F14",
+      "claim_id": "C4",
+      "evidence_ids": [
+        "E14"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 7.713,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    }
+  ],
+  "numeric_assertions": [
+    {
+      "assertion_id": "A1",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.001351,
+      "referenced_field": "metric_value",
+      "evidence_id": "E1",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Table 1 MSI chi-square p-value"
+    },
+    {
+      "assertion_id": "A2",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 2.1818,
+      "referenced_field": "metric_value",
+      "evidence_id": "E2",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Table 2 Group 4 adjusted HR"
+    },
+    {
+      "assertion_id": "A3",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.7257,
+      "referenced_field": "metric_value",
+      "evidence_id": "E3",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Table 2 Group 2 adjusted HR"
+    },
+    {
+      "assertion_id": "A4",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.0584,
+      "referenced_field": "metric_value",
+      "evidence_id": "E4",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Cohort-stratified external risk score HR"
+    },
+    {
+      "assertion_id": "A5",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.0283,
+      "referenced_field": "metric_value",
+      "evidence_id": "E5",
+      "source_reference": "verify_finding.py",
+      "entity_label": "TCGA repo risk score HR"
+    },
+    {
+      "assertion_id": "A6",
+      "metric_family": "r",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.0,
+      "referenced_field": "metric_value",
+      "evidence_id": "E6",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Combat_All LIBSVM vs PredVal sorted correlation"
+    },
+    {
+      "assertion_id": "A7",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.007,
+      "referenced_field": "metric_value",
+      "evidence_id": "E7",
+      "source_reference": "verify_finding.py",
+      "entity_label": "ACRG 31-gene SVM HR adjusted for ACTA2"
+    },
+    {
+      "assertion_id": "A8",
+      "metric_family": "r",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.6825,
+      "referenced_field": "metric_value",
+      "evidence_id": "E8",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Yonsei-Sohn median max correlation"
+    },
+    {
+      "assertion_id": "A9",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.014,
+      "referenced_field": "metric_value",
+      "evidence_id": "E9",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Pooled Group x 5-FU+Pt interaction p-value"
+    },
+    {
+      "assertion_id": "A10",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.0684,
+      "referenced_field": "metric_value",
+      "evidence_id": "E10",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Omnibus Group x Regimen interaction p-value"
+    },
+    {
+      "assertion_id": "A11",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.2748,
+      "referenced_field": "metric_value",
+      "evidence_id": "E11",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Group 3 full-covariate 5-FU+Pt HR"
+    },
+    {
+      "assertion_id": "A12",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.3536,
+      "referenced_field": "metric_value",
+      "evidence_id": "E12",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Group 3 Stage 2-3 5-FU+Pt HR"
+    },
+    {
+      "assertion_id": "A13",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 5.4449,
+      "referenced_field": "metric_value",
+      "evidence_id": "E13",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Group 1 Stage 2-3 5-FU+Pt HR"
+    },
+    {
+      "assertion_id": "A14",
+      "metric_family": "or",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 7.713,
+      "referenced_field": "metric_value",
+      "evidence_id": "E14",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Fig 4 ICI G1+3 vs G2+4 Fisher OR"
+    },
+    {
+      "assertion_id": "P1",
+      "metric_family": "p_value",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 0.36,
+      "referenced_field": "metric_value",
+      "source_reference": "Table 1 MSI",
+      "entity_label": "Paper reported Table 1 MSI p-value"
+    },
+    {
+      "assertion_id": "P2",
+      "metric_family": "hr",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 1.97,
+      "referenced_field": "metric_value",
+      "source_reference": "Table 2 Group 2",
+      "entity_label": "Paper reported Table 2 Group 2 HR"
+    },
+    {
+      "assertion_id": "P3",
+      "metric_family": "hr",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 1.06,
+      "referenced_field": "metric_value",
+      "source_reference": "Table 3 Risk Score",
+      "entity_label": "Paper reported Table 3 Risk Score HR"
+    },
+    {
+      "assertion_id": "P4",
+      "metric_family": "hr",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 0.28,
+      "referenced_field": "metric_value",
+      "source_reference": "Results Group 3 5-FU+Pt",
+      "entity_label": "Paper reported Group 3 5-FU+Pt HR"
+    }
+  ]
+}

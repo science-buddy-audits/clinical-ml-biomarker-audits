@@ -2,15 +2,15 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: Pure Gaussian Noise Beats Leak-Free 28-PM",
-    "caption": "Running RSF_final.ipynb's perm.fit(Xtest, ytest) top-28 selection on pure Gaussian noise scores C=0.692, outperforming every leak-free 20-split survival model on real Cohort 3 data (OOB-28 RSF C=0.571; RSF-147 C=0.541).",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Matched Test-Set vs. Training-Only Feature Selection",
+    "caption": "In matched custom FastRSF comparisons (fixed k=28), test-informed selection raises C-index over training-OOB selection by +0.102 on Cohort 3 (0.673 vs 0.571; higher in 18/20 splits) and by +0.206 on Gaussian noise (0.692 vs 0.487). Saved risk_score.xlsx (n=60, 10 deaths) reproduces C=0.826.",
     "func": "plot_layer1_plain_english"
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_dual_pillar_comparison.png",
-    "title": "Figure 2 \u00b7 Dual-Pillar Verdict: 10-DM Diagnostic Holds While 28-PM Prognostic Collapses",
-    "caption": "Left: Co-equal 10-DM diagnostic model holds cleanly on external Cohort 2 (AUROC 0.920; no-Batch1 RF 0.946; OOS sensitivity 86% vs 50%). Right: Co-equal 28-PM collapses from leaked 0.826 to 0.521\u20130.620 across all leak-free survival models.",
+    "title": "Figure 2 \u00b7 Mixed-Evidence Breakdown: External Diagnostic Signal vs. Prognostic Leakage",
+    "caption": "Left: External Cohort 2 saved 10-DM scores (AUROC 0.920), fixed-panel no-Batch1 retraining (AUROC 0.912 notebook order / 0.925 matrix order), and complete-case external sensitivity (52/59 vs 34/59, McNemar p=0.00028). Right: Saved 28-PM (0.826) vs matched FastRSF and alternative leak-free survival models (0.521\u20130.620).",
     "func": "plot_layer2_dual_pillar_comparison"
   }
 ]

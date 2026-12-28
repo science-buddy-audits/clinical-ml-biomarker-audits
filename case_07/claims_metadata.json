@@ -1,0 +1,40 @@
+{
+  "case_id": "case_07",
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "C1_MESENCHYMAL_AND_PRC2",
+      "paper_location": "Results / Fig. 1, 6 (TIME, GISTIC2, PRC2i cell lines)",
+      "exact_claim": "Mesenchymal TNBC is immune-cold and PRC2 inhibition derepresses HLA-B in TNBC cell lines.",
+      "analysis_type": "original_model_reexecution",
+      "dataset": "TIME, TCGA xCell, GISTIC2, BT549/CAL120/CAL51 RNA-seq",
+      "eligible_n": 9,
+      "events": null,
+      "endpoint": "Immune-cold proportion & HLA-B log2FC",
+      "estimator": "Fisher exact, Pearson r, differential expression",
+      "reference_group": "Non-M TNBC subtypes; DMSO vehicle",
+      "executed_metric_key": "prc2_hlab_mean_log2fc",
+      "uncertainty": "TIME M cold 90.7% (p=4e-10); HLA-B +3.57 log2FC (9/9 significant)",
+      "limitation": "Wet-lab assays, 4T1 mice, and controlled METABRIC/MET500/GDC HM450/ATAC are unstaged.",
+      "verdict": "HOLDS",
+      "rationale": "Core immune-cold biology and cell-intrinsic PRC2-inhibitor HLA-B induction reproduce cleanly."
+    },
+    {
+      "claim_id": "C2_DEPMAP_PDTX_CPTAC_AND_BUGS",
+      "paper_location": "Results / Fig. 2–5 & repository scripts",
+      "exact_claim": "DepMap/PDTX screens identify subtype vulnerabilities and bulk CPTAC shows M-subtype MHC-I repression.",
+      "analysis_type": "alternative_specification",
+      "dataset": "DepMap CRISPR (N=14 lines), RNAi, PDTX, CPTAC bulk RNA-seq (N=27), Cox/ChIP/heatmap files",
+      "eligible_n": 27,
+      "events": null,
+      "endpoint": "BH-FDR vulnerability hits, leukocyte-adjusted OLS beta, Cox HR",
+      "estimator": "50-permutation null + BH-FDR, leukocyte-adjusted OLS (binary & continuous M), Cox PH",
+      "reference_group": "Permutation null; leukocyte-adjusted bulk RNA-seq; one-vs-rest vs aggregate-reference Cox",
+      "executed_metric_key": "cptac_cont_m_adj_min_p",
+      "uncertainty": "CRISPR 2,245 < 3,236 null (0 q<0.10); RNAi 3 q<0.10 (0 q<0.05); CPTAC binary HLA-A p=0.510 & cont-M p>=0.153; duplicated Cox BL2 p=0.1102 vs 1-vs-rest p=0.0522",
+      "limitation": "CPTAC staged matrix is bulk RNA-seq (not proteome); duplicated Cox reflects aggregate-reference artifact rather than demonstrated significance inflation.",
+      "verdict": "FRAGILE",
+      "rationale": "DepMap/PDTX fail FDR<0.05, CPTAC bulk RNA-seq MHC-I collapses after leukocyte adjustment, and repository artifacts contain Cox duplication, CAL51 BED ID inconsistency, and HLA-B==HLA-C duplication."
+    }
+  ]
+}

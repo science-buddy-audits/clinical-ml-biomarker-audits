@@ -43,9 +43,9 @@ Cheong et al. (2022) proposed a 32-gene signature classifying gastric cancer int
 Five findings separate what holds from what is fragile:
 
 1. **Core multi-cohort prognostic signal holds, though TCGA alone is non-significant:** Across N = 955 external validation patients, the continuous risk score predicts survival cleanly under cohort-stratified Cox regression (HR **1.058**, p = 2.2 × 10⁻⁷), and Yonsei Group 4 vs. 1 reproduces (HR **2.18**, p = 2.5 × 10⁻⁴). However, within TCGA alone the score is non-significant (repo p = 0.114; `MOESM8` p = 0.084), and barcode-matched `MOESM8` vs. repo TCGA risk scores correlate at only **r = 0.232**.
-2. **Table 1 MSI p-value is a severe misreporting error:** Table 1 prints P = 0.36 for microsatellite instability (MSI) across subtypes, yet exact χ² testing on the printed counts yields **p = 0.00135** (χ² = 15.63): Group 1 is **28.6% MSI-H** versus **2.7%** in Group 4 (Fisher OR = **14.6**, p = 1.5 × 10⁻⁴), leaving MSI-H unadjusted in chemotherapy and immunotherapy claims.
-3. **Single-gene `ACTA2` dominance in ACRG:** In ACRG, `ACTA2` alone drives survival (HR/SD = **1.52**); fitting the remaining 31 genes jointly (`SVM31`) collapses completely to **HR = 1.007 (p = 0.942)**.
-4. **Group 3 5-FU+Pt chemotherapy benefit is fragile:** Unadjusted Group 3 5-FU+Pt benefit is non-significant (p = **0.142**), Stage II–III adjusted HR = 0.354 is non-significant (p = **0.087**), and **17 of 17** leave-one-out deletions yield p ≥ 0.05 (while Group 1 shows worse Stage II–III survival with 5-FU+Pt, HR = 5.44, p = 0.031). In addition, Table 2 swaps Group 2 and Group 3 hazard ratios (1.73 vs. 1.97).
+2. **Table 1 MSI p-value discrepancy (Pearson χ² on N = 177/567 tested):** Table 1 prints P = 0.36 for microsatellite instability (MSI) across subtypes, yet Pearson χ² testing on the printed 2×4 counts (N = 177 of 567 patients with MSI data) yields **p = 0.00135** (χ² = 15.63): Group 1 is **28.6% MSI-H** versus **2.7%** in Group 4 (Fisher OR = **14.6**, p = 1.5 × 10⁻⁴), leaving MSI-H unadjusted in chemotherapy models.
+3. **Conditional incremental evidence for `ACTA2` in ACRG:** In ACRG, `ACTA2` alone shows HR/SD = **1.52**; conditional on `ACTA2`, the remaining 31-gene linear SVM (`SVM31`) adds negligible incremental prognostic signal (**HR = 1.007, p = 0.942**; in Sohn, `SVM31` HR = 1.214, p = 0.061).
+4. **Group 3 5-FU+Pt benefit reproduces in the full adjusted model but is sensitive to restriction:** Both the full-covariate Group 3 model (**HR = 0.275, p = 0.0433**) and the pooled treatment-specific Group × 5-FU+Pt interaction (**df = 3, p = 0.0140**) reproduce. However, the omnibus 4-regimen interaction is borderline (**df = 9, p = 0.0684**), unadjusted Group 3 benefit is non-significant (p = **0.142**), restricting to Stage II–III yields baseline **HR = 0.354, p = 0.0866**, and all **17/17** single treated-patient leave-one-out deletions within that already non-significant restricted model (with fallback penalizer `1e-4`) remain p ≥ 0.05. Printed Table 2 also reverses Group 2 and Group 3 HRs (1.73 vs. 1.97) relative to our reconstructed model (pending verification of original group-label mapping).
 
 ### Figure 1 · Plain-English Summary: Prognostic Gradient Holds, Yet ACTA2 Alone Drives ACRG
 
@@ -65,9 +65,9 @@ All values below are reproduced offline by `case_05/reproduce_audit.py` (`audit_
 | Audit Check | Cohort / Artifact | Audit Result | Sensitivity / Discrepancy | Status |
 | --- | --- | --- | --- | --- |
 | **Cohort-Stratified Prognosis** | Validation N=955; Yonsei N=559 | Strat HR **1.0584** (p=2.2×10⁻⁷); G4 HR **2.18** | Table 2 G2/G3 HRs (**1.73 / 1.97**) swapped | Holds |
-| **Table 1 MSI Misreporting** | n = 177 / 567 tested | Exact χ² = **15.63**, **p = 0.00135** | Printed P = 0.36; G1 vs G4 **OR = 14.6** (p=1.5×10⁻⁴) | Error |
-| **ACRG Single-Gene Dominance** | ACRG (32-gene SVM) | `ACTA2` alone HR/SD = **1.517** | Remaining 31 genes (`SVM31`): HR **1.007** (p=**0.942**) | Fragile |
-| **Group 3 5-FU+Pt Benefit** | Yonsei chemo subset | Unadj **p = 0.142**; Stage II–III **p = 0.087** | **17 / 17** LOO deletions p ≥ 0.05; G1 HR **5.44** | Fragile |
+| **Table 1 MSI (Pearson χ²)** | N = 177 / 567 MSI-tested | Pearson χ² = **15.63**, **p = 0.00135** | Printed P = 0.36; G1 vs G4 **OR = 14.6** (p=1.5×10⁻⁴) | Discrepancy |
+| **ACRG Conditional ACTA2** | ACRG (32-gene SVM) | `ACTA2` alone HR/SD = **1.517** | Remaining 31 genes (`SVM31`): HR **1.007** (p=**0.942**) | Fragile |
+| **Group 3 5-FU+Pt Benefit** | Yonsei chemo (int p=0.014, omn 0.068) | Full adj **HR 0.275 (p=0.043)**; Unadj **p=0.142** | Stage II–III **p=0.087** (17/17 treated LOO p≥0.05) | Sensitive |
 | **Barcode-Matched TCGA** | `MOESM8` vs. repo TCGA | Score correlation **r = 0.2317** | Within-TCGA NS: repo **p=0.114**, `MOESM8` **p=0.084** | Divergent |
 
 ### Figure 2 · MSI Misreporting, Group 3 Chemo Fragility & Barcode-Matched TCGA Divergence

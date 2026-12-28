@@ -76,7 +76,7 @@ def plot_layer2_robustness_and_norm(metrics: dict[str, Any]) -> plt.Figure:
     _apply_style()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.8), constrained_layout=True)
 
-    r_labels = ["Bindea Ref\nEdges (GM=T)", "TSS-Stratified\nTop Pairs", "GMNorm=FALSE\nRef Overlap", "Joint Total-Imm\nCox Sig."]
+    r_labels = ["Bindea Ref\nEdges (GM=T)", "TSS-Stratified\nTop-50 Pairs", "GMNorm=FALSE\nRef Overlap", "Pairwise X+Y\nAdverse Y Sig."]
     r_vals = [
         metrics["bindea_ref_edge_overlap"] / metrics["bindea_sig_edges"] * 100.0,
         metrics["tss_prop_p_lt_001"] * 100.0,
@@ -120,14 +120,14 @@ FIGURES = [
         "layer": 1,
         "filename": "fig1_layer1_plain_english.png",
         "title": "Figure 1 · Plain-English Summary: Housekeeping & Null Controls Are Flagged 'Unfavorable'",
-        "caption": "In TCGA_SKCM06 (N=357), TimiGP places 30 real housekeeping and 30 survival-null genes into the unfavorable layer (diff −3.57, Out=0, In=2), while Charoentong ranks MDSC #3 and Treg #5 favorable over CD56dim NK #28.",
+        "caption": "In TCGA_SKCM06 (N=357), TimiGP places 30 real housekeeping and 30 survival-selected null genes into the unfavorable layer (diff −3.57, Out=0, In=2); Breslow (142 edges) and published Table S5 (141 edges) both rank MDSC #3 and Treg #5 favorable over CD56dim NK #28.",
         "func": "plot_layer1_plain_english",
     },
     {
         "layer": 2,
         "filename": "fig2_layer2_robustness_and_norm.png",
         "title": "Figure 2 · Exact Cox Repro vs. Normalization Sensitivity & Marker-Size Confounding",
-        "caption": "Left: Primary Bindea2013 edges (54/54) and TSS stratification (100%) hold, but GMNorm=FALSE drops recovery to 31.5% (17/54) and joint total-immune Cox retains only 10.9% (5/46). Right: In-degree correlates with marker-set size (r=0.585).",
+        "caption": "Left: Primary Bindea2013 edges (54/54) and top-50 TSS stratification (100%) hold, while GMNorm=FALSE (51,420 eligible pairs) recovers 31.5% (17/54) and pairwise X+Y Cox retains adverse significant Y in 10.9% (5/46). Right: Total-immune-adjusted survival correlation (|r|=0.772) vs marker-set size confounding (r=0.585).",
         "func": "plot_layer2_robustness_and_norm",
     },
 ]

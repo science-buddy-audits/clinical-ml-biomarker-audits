@@ -1,0 +1,551 @@
+{
+  "schema_version": "2.0",
+  "case_id": "case_09",
+  "execution_status": "ok",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "WES-derived TMBhigh and TCBDNAhigh subgroup predicts longer OS (HR=2.28, p=3.6e-4) and higher CPB response (OR=2.18, p=0.028) in melanoma (n=187).",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C2",
+      "text": "RNA gene-pair model MAP4K1+TBX3 predicts OS and CPB response and validates in the independent secondary cohort (n=180, Bonferroni p<0.0167 for both OS and response).",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C3",
+      "text": "RNA gene-pair model MAP4K1+AGER validates in the independent secondary cohort (n=180) combining immune (MAP4K1) and tumor (AGER) expression.",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    },
+    {
+      "claim_id": "C4",
+      "text": "RNA-seq Immune melanoma subtype is associated with longer post-immunotherapy OS in primary (n=154) and secondary (n=180) cohorts.",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    }
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "E1",
+      "claim_id": "C1",
+      "domain": "biology",
+      "model_or_test_name": "DNA_TMBhigh_TCBhigh_OS_Cox_LogRank",
+      "metric_name": "hr",
+      "metric_value": 2.280643,
+      "p_value": 0.00036386,
+      "n": 187,
+      "estimand": "OS HR (other vs TMBhigh+TCBhigh)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E2",
+      "claim_id": "C1",
+      "domain": "biology",
+      "model_or_test_name": "DNA_TMBhigh_TCBhigh_Response_Fisher",
+      "metric_name": "or",
+      "metric_value": 2.185224,
+      "p_value": 0.02835433,
+      "n": 187,
+      "estimand": "Response OR (TMBhigh+TCBhigh vs other)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E3",
+      "claim_id": "C1",
+      "domain": "biology",
+      "model_or_test_name": "DNA_TMBhigh_TCBhigh_Depth_Cohort_Stratified_Cox",
+      "metric_name": "hr",
+      "metric_value": 2.205403,
+      "p_value": 0.0011214,
+      "n": 187,
+      "estimand": "OS HR adjusted for aligned read depth and stratified by cohort",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E4",
+      "claim_id": "C1",
+      "domain": "biology",
+      "model_or_test_name": "DNA_TMBhigh_TCBhigh_Exclude_ZeroTCR_OS",
+      "metric_name": "hr",
+      "metric_value": 2.25966,
+      "p_value": 0.00053835,
+      "n": 170,
+      "estimand": "OS HR excluding zero-TCR pseudocount samples",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E5",
+      "claim_id": "C1",
+      "domain": "biology",
+      "model_or_test_name": "TCGA_Stage34_NonCPB_TMBhigh_TCBhigh_OS",
+      "metric_name": "hr",
+      "metric_value": 1.756807,
+      "p_value": 0.02490342,
+      "n": 191,
+      "estimand": "Non-CPB melanoma OS HR in TCGA Stage III/IV",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E6",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Secondary_MAP4K1_TBX3_Refit_Cox_OS",
+      "metric_name": "c_index",
+      "metric_value": 0.626795,
+      "p_value": 6.202e-05,
+      "n": 180,
+      "estimand": "Secondary cohort refit Cox C-index (author Figure4.Rmd)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E7",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Secondary_MAP4K1_TBX3_Refit_Logit_Response",
+      "metric_name": "auc",
+      "metric_value": 0.608454,
+      "p_value": 0.01205808,
+      "n": 180,
+      "estimand": "Secondary cohort refit logistic ROC AUC (author Figure4.Rmd)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E8",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Secondary_MAP4K1_TBX3_LockedPrimary_Cox_OS",
+      "metric_name": "c_index",
+      "metric_value": 0.622801,
+      "p_value": 2.083e-05,
+      "n": 180,
+      "estimand": "Secondary cohort out-of-sample C-index using frozen primary Cox weights",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E9",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Secondary_MAP4K1_TBX3_LockedPrimary_Logit_Response",
+      "metric_name": "auc",
+      "metric_value": 0.576567,
+      "p_value": 0.07641002,
+      "n": 180,
+      "estimand": "Secondary cohort out-of-sample ROC AUC using frozen primary logistic weights",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E10",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Secondary_TBX3_Univariate_Response",
+      "metric_name": "auc",
+      "metric_value": 0.508837,
+      "p_value": 0.83894726,
+      "n": 180,
+      "estimand": "Univariate TBX3 response ROC AUC in secondary cohort",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E11",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Secondary_DeLong_Locked_MAP4K1_TBX3_vs_MAP4K1_Only",
+      "metric_name": "auc",
+      "metric_value": 0.605426,
+      "p_value": 0.48870527,
+      "n": 180,
+      "estimand": "Single-gene MAP4K1 response ROC AUC and DeLong p vs locked MAP4K1+TBX3",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E12",
+      "claim_id": "C3",
+      "domain": "biology",
+      "model_or_test_name": "Secondary_MAP4K1_AGER_Refit_Cox_AGER_Coef",
+      "metric_name": "beta",
+      "metric_value": 0.098274,
+      "p_value": 0.41997248,
+      "n": 180,
+      "estimand": "Secondary refit Cox log-HR for AGER (attenuated from primary +0.34, p=0.4200)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E13",
+      "claim_id": "C4",
+      "domain": "biology",
+      "model_or_test_name": "Secondary_Immune_Subtype_CohortStratified_Cox",
+      "metric_name": "hr",
+      "metric_value": 0.558536,
+      "p_value": 0.04961009,
+      "n": 180,
+      "estimand": "Cohort-stratified OS HR for Immune subtype vs other subtypes",
+      "evidence_origin": "computed"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F1",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E1"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 2.280643,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F2",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E2"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 2.185224,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F3",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E3"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 2.205403,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F4",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E4"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 2.25966,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F5",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E5"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.756807,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "auxiliary"
+    },
+    {
+      "finding_id": "F6",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E6"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.626795,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F7",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E7"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.608454,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F8",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E8"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.622801,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F9",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E9"
+      ],
+      "referenced_field": "p_value",
+      "claimed_value": 0.07641002,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F10",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E10"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.508837,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F11",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E11"
+      ],
+      "referenced_field": "p_value",
+      "claimed_value": 0.48870527,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F12",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E12"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.098274,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F13",
+      "claim_id": "C4",
+      "evidence_ids": [
+        "E13"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.558536,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "headline"
+    }
+  ],
+  "numeric_assertions": [
+    {
+      "assertion_id": "A1",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 2.280643,
+      "referenced_field": "metric_value",
+      "evidence_id": "E1",
+      "source_reference": "verify_finding.py",
+      "entity_label": "DNA_TMBhigh_TCBhigh_OS_Cox_LogRank"
+    },
+    {
+      "assertion_id": "A2",
+      "metric_family": "or",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 2.185224,
+      "referenced_field": "metric_value",
+      "evidence_id": "E2",
+      "source_reference": "verify_finding.py",
+      "entity_label": "DNA_TMBhigh_TCBhigh_Response_Fisher"
+    },
+    {
+      "assertion_id": "A3",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 2.205403,
+      "referenced_field": "metric_value",
+      "evidence_id": "E3",
+      "source_reference": "verify_finding.py",
+      "entity_label": "DNA_TMBhigh_TCBhigh_Depth_Cohort_Stratified_Cox"
+    },
+    {
+      "assertion_id": "A4",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 2.25966,
+      "referenced_field": "metric_value",
+      "evidence_id": "E4",
+      "source_reference": "verify_finding.py",
+      "entity_label": "DNA_TMBhigh_TCBhigh_Exclude_ZeroTCR_OS"
+    },
+    {
+      "assertion_id": "A5",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.756807,
+      "referenced_field": "metric_value",
+      "evidence_id": "E5",
+      "source_reference": "verify_finding.py",
+      "entity_label": "TCGA_Stage34_NonCPB_TMBhigh_TCBhigh_OS"
+    },
+    {
+      "assertion_id": "A6",
+      "metric_family": "c_index",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.626795,
+      "referenced_field": "metric_value",
+      "evidence_id": "E6",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Secondary_MAP4K1_TBX3_Refit_Cox_OS"
+    },
+    {
+      "assertion_id": "A7",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.608454,
+      "referenced_field": "metric_value",
+      "evidence_id": "E7",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Secondary_MAP4K1_TBX3_Refit_Logit_Response"
+    },
+    {
+      "assertion_id": "A8",
+      "metric_family": "c_index",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.622801,
+      "referenced_field": "metric_value",
+      "evidence_id": "E8",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Secondary_MAP4K1_TBX3_LockedPrimary_Cox_OS"
+    },
+    {
+      "assertion_id": "A9",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.07641002,
+      "referenced_field": "p_value",
+      "evidence_id": "E9",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Secondary_MAP4K1_TBX3_LockedPrimary_Logit_Response"
+    },
+    {
+      "assertion_id": "A10",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.508837,
+      "referenced_field": "metric_value",
+      "evidence_id": "E10",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Secondary_TBX3_Univariate_Response"
+    },
+    {
+      "assertion_id": "A11",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.48870527,
+      "referenced_field": "p_value",
+      "evidence_id": "E11",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Secondary_DeLong_Locked_MAP4K1_TBX3_vs_MAP4K1_Only"
+    },
+    {
+      "assertion_id": "A12",
+      "metric_family": "beta",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.098274,
+      "referenced_field": "metric_value",
+      "evidence_id": "E12",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Secondary_MAP4K1_AGER_Refit_Cox_AGER_Coef"
+    },
+    {
+      "assertion_id": "A13",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.558536,
+      "referenced_field": "metric_value",
+      "evidence_id": "E13",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Secondary_Immune_Subtype_CohortStratified_Cox"
+    },
+    {
+      "assertion_id": "A14",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.576567,
+      "referenced_field": "metric_value",
+      "evidence_id": "E9",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Secondary_MAP4K1_TBX3_LockedPrimary_AUC"
+    },
+    {
+      "assertion_id": "A15",
+      "metric_family": "auc",
+      "quantity_role": "derived_calculation",
+      "origin": "derived",
+      "value": 0.031887,
+      "referenced_field": "metric_value",
+      "source_evidence_ids": [
+        "E7",
+        "E9"
+      ],
+      "derivation_formula": "difference",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Secondary_MAP4K1_TBX3_Refit_Minus_Locked_AUC"
+    },
+    {
+      "assertion_id": "A16",
+      "metric_family": "hr",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 2.28,
+      "referenced_field": "metric_value",
+      "source_reference": "Freeman et al. 2022 Results Fig 2L-M",
+      "entity_label": "Paper_DNA_TMBhigh_TCBhigh_OS_HR"
+    },
+    {
+      "assertion_id": "A17",
+      "metric_family": "or",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 2.18,
+      "referenced_field": "metric_value",
+      "source_reference": "Freeman et al. 2022 Results Fig 2N",
+      "entity_label": "Paper_DNA_TMBhigh_TCBhigh_Response_OR"
+    }
+  ]
+}

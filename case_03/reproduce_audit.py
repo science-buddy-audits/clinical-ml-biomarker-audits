@@ -288,9 +288,7 @@ def run_audit(data_dir: Path | None = None) -> dict:
         proof = {'c1_rmse_imp_frac': round(prop_rmse_imp, 4), 'c1_rmse_p': float(w_rmse.pvalue), 'c1_mad_imp_frac': round(prop_mad_imp, 4), 'c1_mad_p': float(w_mad.pvalue), 'c2_s13_auc': round(s13_auc, 4), 'c2_boot_med_auc': round(boot_med_auc, 4), 'c2_clean_cv_auc': round(mbc_infold, 4), 'c2_global_cv_auc': round(mbc_global, 4), 'c2_uncorr_cv_auc': round(mbc_uncorr, 4), 'c2_mean_only_auc': round(mbc_mean_only, 4), 'c2_cent_only_auc': round(mbc_cent_only, 4), 'c2_boot_dup_auc': round(boot_dup_auc, 4), 'c2_boot_grp_auc': round(boot_grp_auc, 4), 'c3_val_auc_n36': round(val_auc36, 4), 'c3_val_nobuj_auc_n22': round(val_nobuj_auc, 4), 'c3_val_indep_auc_n15': round(val_ind_auc, 4), 'c3_val_lowtf_auc_n35': round(val_auclo, 4), 'c4_delfi_s6_auc': round(delfi_s6_auc, 4), 'c4_delfi_gc_cv_auc': round(delfi_gc_cv, 4), 'c4_delfi_uncorr_cv_auc': round(delfi_un_cv, 4), 'c4_lucas_val_auc': round(lucas_xfer_auc, 4), 'c4_delfi_to_lucas_auc': round(delfi_to_lucas_auc, 4), 'c5_erloss_p_mm': float(p_loss_mm), 'c5_erloss_p_pp': float(p_loss_pp), 'c5_erloss_auc_known': round(erloss_auc_known, 4), 'c5_erloss_auc_imp': round(erloss_auc_imp, 4)}
         print('PROOF_METRICS_JSON: ' + json.dumps(proof), flush=True)
         # --- End verified audit computation ---
-    _ev_tmp = Path(__file__).resolve().parent / "evidence.json"
-    if _ev_tmp.exists():
-        _ev_tmp.unlink()
+    # Preserve structured evidence.json alongside audit_metrics.json (Rev. 2)
     _pm = {}
     _m = _re.search(r"PROOF_METRICS_JSON:\s*(\{.*\})", _buf.getvalue())
     if _m:

@@ -23,9 +23,9 @@ uv run python case_02/make_figures.py
 
 | Metric | Result | Details |
 | --- | --- | --- |
-| **TCGA Deceased (N=84)** | `Unadj p = 0.077` | Adj age/sex HR 1.80 (p=0.012); full meth-adj p=0.090; cont. HR 1.00 |
+| **TCGA Survival Proxy** | `Insufficient (N=84)` | Full N=187 censoring unstaged; age/sex HR 1.80 (p=0.012), cont. CI 0.70–1.43 |
 | **Proteomics RTKI/II** | `OR = 42.0 (n=28)` | p = 0.0015; WGCNA MEblue BH q = 0.279; 0/11 TCGA mutations sig. |
-| **NNLS Ref Sensitivity** | `0.287 → 0.058` | 4.9× single-sample neuron-fraction drop with brain/GBM-aware ref |
+| **NNLS Ref Sensitivity** | `0.287 → 0.058` | Single-profile sensitivity check: neuron fraction with brain/GBM-aware ref |
 
 > [!WARNING]
 > **At a Glance — Three-Layer Reading Guide**
@@ -42,10 +42,10 @@ Drexler et al. (2024) proposed a DNA-methylation signature capturing 'high-neura
 
 Four findings define the scope of fragility on the staged repository artifacts:
 
-1. **TCGA survival depends on binary dichotomization and drops with methylation-subclass adjustment:** In the staged TCGA-GBM table (N = 121; 84 deceased, 36 alive lacking follow-up times—which the authors' own notebook collapses via deceased-only `.mean()`), binary high- vs. low-neural survival is significant adjusted for age and sex (HR **1.80**, p = 0.012), but unadjusted log-rank is borderline (p = **0.077**, median OS 8.3 vs. 12.4 months), full methylation-subclass adjustment attenuates to p = **0.090**, and the continuous neural score is completely null (HR **1.000** per 10%, p = **0.998**).
-2. **Zero of 11 TCGA somatic mutations replicate significantly:** None of the 11 tested mutations reach significance (`PIK3CA` trends in the opposite direction, OR = 0.58, p = 0.404, q = 0.810; `TP53` OR = 2.22, p = 0.146, q = 0.529).
-3. **FFPE proteomics (n = 28) is strongly confounded by methylation subclass:** High- vs. low-neural status in the 28-patient proteomics cohort aligns heavily with `RTKI/RTKII` methylation subclasses (OR = **42.0**, p = 0.0015; 19.5% missingness), and the highlighted synaptic WGCNA module `MEblue` fails multiple-testing correction (BH q = **0.279**).
-4. **Neuron-fraction deconvolution drops 4.9-fold with a GBM-aware reference:** On the repository's example GBM beta matrix, estimated neuron fraction falls from **28.7%** under the Moss pan-tissue atlas down to **5.8%** under a brain- and GBM-aware reference.
+1. **Published TCGA survival validation is insufficient evidence without full censoring:** The paper reports TCGA-GBM survival on N = 187, whereas the staged repository table contains N = 121 (84 deceased and 36 alive lacking follow-up times). Within this deceased-only N = 84 proxy, binary high- vs. low-neural survival is significant adjusted for age and sex (HR **1.80**, p = 0.012) and exhibits a nonlinear quadratic IDH-WT term (HR **1.54**, p = **0.018**), whereas unadjusted log-rank is borderline (p = **0.077**, median OS 8.3 vs. 12.4 months), complete-case full methylation-subclass + diagnosis-year adjustment (N = 76) attenuates to p = **0.090**, and the continuous linear neural score is null (HR **1.000** per 10%, 95% CI **0.700–1.431**, p = **0.998**).
+2. **Zero of 11 TCGA somatic mutations replicate significantly:** None of the 11 tested mutations reach significance (`PIK3CA` OR = 0.58, p = 0.404, q = 0.810; `TP53` OR = 2.22, p = 0.146, q = 0.529).
+3. **FFPE proteomics (n = 28) strongly overlaps methylation subclass:** High- vs. low-neural status in the 28-patient proteomics cohort aligns closely with `RTKI/RTKII` methylation subclasses (classification OR = **42.0**, p = 0.0015; 19.5% missingness—indicating strong collinearity rather than established causal confounding), and the highlighted synaptic WGCNA module `MEblue` fails multiple-testing correction (BH q = **0.279**).
+4. **Single-profile NNLS deconvolution sensitivity check:** On the repository's single example GBM beta profile, estimated neuron fraction shifts from **28.7%** under the Moss pan-tissue atlas to **5.8%** under a brain- and GBM-aware reference (a single-profile sensitivity check rather than a cohort-level estimate).
 
 ### Figure 1 · Plain-English Summary: TCGA Survival Depends on Binary Dichotomization
 
@@ -64,11 +64,11 @@ All values below are reproduced offline by `case_02/reproduce_audit.py` (`audit_
 
 | Audit Check | Staged Cohort / Artifact | Audit Result | Sensitivity / Adjustment | Status |
 | --- | --- | --- | --- | --- |
-| **TCGA-GBM Binary Survival** | N=84 deceased (36 alive no FU) | Unadj HR **1.50** (p=0.078, LR p=**0.077**) | Age+Sex HR **1.80** (p=0.012); Full Meth HR **1.53** (p=0.090) | Fragile |
-| **TCGA Continuous Neural Score** | N=84 deceased (per 10%) | Adj HR = **1.0004** (p = **0.998**) | Signal vanishes without binary dichotomization | Null |
+| **TCGA-GBM Survival (Insufficient FU)** | Paper N=187; staged 121 / dec 84 / adj 76 | Unadj HR **1.50** (LR p=**0.077**); Age+Sex **1.80** (p=0.012) | Full meth+year (N=76) **p=0.090**; Quad IDH-WT **p=0.0179** | Insufficient |
+| **TCGA Continuous Neural Score** | N=84 deceased (per 10%) | Adj HR = **1.0004** (95% CI **0.700–1.431**, p=**0.998**) | Linear continuous term null (quadratic IDH-WT p=0.0179) | Null |
 | **TCGA Somatic Mutations** | 11 driver genes (staged TCGA) | **0 / 11** significant | `PIK3CA` OR **0.58** (q=0.81); `TP53` OR **2.22** (q=0.53) | Null |
-| **FFPE Proteomics & WGCNA** | n = 28 (19.5% missingness) | RTKI/II confounding **OR = 42.0** (p=0.0015) | `MEblue` r=0.419 (BH q=**0.279**); `MEbrown` q=0.046 | Confounded |
-| **NNLS Neuron Deconvolution** | Example GBM beta matrix | Moss atlas: **0.2866** (28.7%) | Brain/GBM-aware ref: **0.0584** (**4.9× drop**) | Sensitive |
+| **FFPE Proteomics & WGCNA** | n = 28 (19.5% missingness) | RTKI/II subclass overlap **OR = 42.0** (p=0.0015) | `MEblue` r=0.419 (BH q=**0.279**); `MEbrown` q=0.046 | Collinear |
+| **NNLS Single-Profile Check** | 1 example GBM beta profile | Moss atlas: **0.2866** (28.7%) | Brain/GBM-aware ref: **0.0584** (**4.9× drop**) | Sensitive |
 
 ### Figure 2 · 4.9× NNLS Reference Sensitivity & Mutation/Proteomics Multiplicity
 
@@ -81,5 +81,5 @@ All values below are reproduced offline by `case_02/reproduce_audit.py` (`audit_
 Every metric above is deterministically reproduced offline by `uv run python case_02/reproduce_audit.py` (`audit_metrics.json`) using `imsb-uke/epigenetic-neural-glioblastoma` in `data/case_02/` (SHA-256 checksums in `data_manifest.json`).
 
 ### 1. Executed Metrics (`case_02/reproduce_audit.py` → `audit_metrics.json`)
-- **TCGA-GBM Deceased-Only Proxy (`tcga_staged_n = 121`, `tcga_deceased_n = 84`, `tcga_alive_no_followup_n = 36`):** Median OS Low = 12.39 mo vs. High = 8.35 mo (log-rank p = 0.0772; unadjusted binary Cox HR = 1.4952, p = 0.0782; age+sex adjusted HR = 1.8009, p = 0.0119; full methylation-subclass adjusted HR = 1.5334, p = 0.0902; quadratic IDHwt HR = 1.5363, p = 0.0179; continuous per-10% adjusted HR = 1.0004, p = 0.9982; PH min p = 0.4064).
+- **TCGA-GBM Deceased-Only Proxy (`tcga_staged_n = 121`, `tcga_deceased_n = 84`, `tcga_alive_no_followup_n = 36`):** Median OS Low = 12.39 mo vs. High = 8.35 mo (log-rank p = 0.0772; unadjusted binary Cox HR = 1.4952, p = 0.0782; age+sex adjusted HR = 1.8009, p = 0.0119; complete-case full methylation-subclass + diagnosis-year (N = 76) HR = 1.5334, p = 0.0902; quadratic IDH-WT HR = 1.5363, p = 0.0179; continuous per-10% adjusted HR = 1.0004 (95% CI 0.700–1.431, p = 0.9982); PH min p = 0.4064).
 - **Mutations, Proteomics & Deconvolution:** `PIK3CA` OR = 0.5758 (p = 0.4036, q = 0.8101); `TP53` OR = 2.2167 (p = 0.1460, q = 0.5289); FFPE proteomics missingness = 19.5%, RTKI/RTKII OR = 42.0 (p = 0.0015), `MEblue` r = 0.4194 (p = 0.0294, BH q = 0.2795), `MEbrown` r = −0.5596 (q = 0.0457); DMP Moss overlap = 79 (4.25× fold), LogReg L1 Moss share = 7.93%; NNLS neuron fraction = 0.2866 (Moss) vs. 0.0584 (GBM-aware).

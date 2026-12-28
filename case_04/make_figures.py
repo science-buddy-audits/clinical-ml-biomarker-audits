@@ -44,30 +44,30 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     _apply_style()
     fig, ax = plt.subplots(figsize=(8.0, 3.3), constrained_layout=True)
     labels = [
-        "Published 28-PM Prognostic\n(Leaked perm.fit(Xtest, ytest))",
-        "Pure Random Gaussian Noise\n(Same leaky perm(Xtest) top-28)",
-        "Leak-Free 28-PM (20 Splits)\n(Training-OOB top-28 RSF)",
-        "Leak-Free 147-Metab. RSF\n(20 splits, no test snooping)",
-        "Pure Random Gaussian Noise\n(Leak-free RSF-147 baseline)",
+        "Saved risk_score.xlsx (n=60)\n(Test-selected 28-PM RSF)",
+        "Matched FastRSF (20 Splits)\nTest-Informed Top-28 Selection",
+        "Matched FastRSF (20 Splits)\nTraining-OOB Top-28 Selection",
+        "Matched Gaussian Null (10 Trials)\nTest-Informed Top-28 Selection",
+        "Matched Gaussian Null (10 Trials)\nTraining-OOB Top-28 Selection",
     ]
     vals = [
         metrics["prog_repro_c"],
-        metrics["prog_noise_leaky28_c"],
+        metrics["prog_leaky_real_c"],
         metrics["prog_lf_rsf_oob28_c"],
-        metrics["prog_lf_rsf147_c"],
-        metrics["prog_noise_rsf147_c"],
+        metrics["prog_noise_leaky28_c"],
+        metrics["prog_noise_oob28_c"],
     ]
     y = np.arange(len(labels))[::-1]
-    ax.barh(y, vals, color=["#64748b", "#d97706", "#b91c1c", "#dc2626", "#94a3b8"], height=0.56)
+    ax.barh(y, vals, color=["#64748b", "#d97706", "#0f766e", "#b91c1c", "#94a3b8"], height=0.56)
     ax.axvline(0.5, color="#334155", linestyle=":", linewidth=1.0)
     for yi, v in zip(y, vals):
         ax.text(v + 0.015, yi, f"C = {v:.3f}", va="center", fontweight="bold", fontsize=8.8, color="#0f172a",
                 bbox=dict(facecolor="white", edgecolor="none", pad=1.2))
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=8.3)
+    ax.set_yticklabels(labels, fontsize=8.2)
     ax.set_xlim(0.35, 0.96)
     ax.set_xticks([0.4, 0.5, 0.6, 0.7, 0.8, 0.9])
-    ax.set_xlabel("Prognostic Survival Concordance Index (0.50 = Coin Flip, 1.00 = Perfect)")
+    ax.set_xlabel("Prognostic Survival Concordance Index (0.50 = Chance, 1.00 = Perfect)")
     return fig
 
 
@@ -75,11 +75,11 @@ def plot_layer2_dual_pillar_comparison(metrics: dict[str, Any]) -> plt.Figure:
     _apply_style()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.8), constrained_layout=True)
 
-    # Panel A: Pillar 1 (10-DM Diagnostic) HOLDS
-    d_labels = ["Cohort 2\n10-DM AUROC", "No-Batch1 RF\nCohort 2", "OOS 10-DM\nSensitivity", "OOS 3-Bio\nSensitivity"]
+    # Panel A: Diagnostic Pillar (External Cohort 2 Discrimination & Complete-Case Comparison)
+    d_labels = ["Ext2 Saved\n10-DM AUROC", "No-B1 Fixed\n10-DM (Nb)", "Ext2 CC\n10-DM Sens", "Ext2 CC\n3-Bio Sens"]
     d_vals = [
         metrics["diag_ext2_auc"],
-        metrics["diag_nob1_ext2_auc"],
+        metrics["diag_nob1_ext2_auc_nb_order"],
         metrics["c4_oos_10dm_sens"],
         metrics["c4_oos_3bio_sens"],
     ]
@@ -93,20 +93,20 @@ def plot_layer2_dual_pillar_comparison(metrics: dict[str, Any]) -> plt.Figure:
     ax1.set_ylim(0.30, 1.08)
     ax1.set_yticks([0.4, 0.6, 0.8, 1.0])
     ax1.set_ylabel("AUROC / Sensitivity")
-    ax1.set_title("A. Pillar 1: 10-DM Diagnostic Holds", fontweight="bold", pad=8)
+    ax1.set_title("A. Diagnostic Pillar (External Cohort 2)", fontweight="bold", pad=8)
 
-    # Panel B: Pillar 2 (28-PM Prognostic) COLLAPSES across all leak-free models
-    p_labels = ["Repro Leaked\n28-PM", "Leaky Noise\nTop-28", "Leak-Free\nL1 Cox", "Leak-Free\nOOB-28 RSF", "Leak-Free\nRSF-147", "Leak-Free\nRidge Cox"]
+    # Panel B: Prognostic Pillar (Matched FastRSF & Alternative Leak-Free Models)
+    p_labels = ["Saved 28-PM\n(risk_score)", "FastRSF\nTest-Perm 28", "FastRSF\nOOB-28", "Alternative\nL1 Cox", "Alternative\nRSF-147", "Alternative\nRidge Cox"]
     p_vals = [
         metrics["prog_repro_c"],
-        metrics["prog_noise_leaky28_c"],
-        metrics["prog_lf_lasso_c"],
+        metrics["prog_leaky_real_c"],
         metrics["prog_lf_rsf_oob28_c"],
+        metrics["prog_lf_lasso_c"],
         metrics["prog_lf_rsf147_c"],
         metrics["prog_lf_ridge_c"],
     ]
     y2 = np.arange(len(p_labels))[::-1]
-    ax2.barh(y2, p_vals, color=["#64748b", "#d97706", "#b91c1c", "#b91c1c", "#dc2626", "#991b1b"], height=0.58)
+    ax2.barh(y2, p_vals, color=["#64748b", "#d97706", "#0f766e", "#b91c1c", "#dc2626", "#991b1b"], height=0.58)
     ax2.axvline(0.5, color="#334155", linestyle=":", linewidth=1.0)
     for y, v in zip(y2, p_vals):
         ax2.text(v + 0.014, y, f"{v:.3f}", va="center", fontsize=8.1, fontweight="bold",
@@ -115,7 +115,7 @@ def plot_layer2_dual_pillar_comparison(metrics: dict[str, Any]) -> plt.Figure:
     ax2.set_yticklabels(p_labels, fontsize=7.9)
     ax2.set_xlim(0.35, 0.96)
     ax2.set_xlabel("Cohort 3 Survival C-Index (N=181)")
-    ax2.set_title("B. Pillar 2: 28-PM Collapses Leak-Free", fontweight="bold", pad=8)
+    ax2.set_title("B. Prognostic Pillar (Matched & Alt. Models)", fontweight="bold", pad=8)
     return fig
 
 
@@ -123,15 +123,15 @@ FIGURES = [
     {
         "layer": 1,
         "filename": "fig1_layer1_plain_english.png",
-        "title": "Figure 1 · Plain-English Summary: Pure Gaussian Noise Beats Leak-Free 28-PM",
-        "caption": "Running RSF_final.ipynb's perm.fit(Xtest, ytest) top-28 selection on pure Gaussian noise scores C=0.692, outperforming every leak-free 20-split survival model on real Cohort 3 data (OOB-28 RSF C=0.571; RSF-147 C=0.541).",
+        "title": "Figure 1 · Plain-English Summary: Matched Test-Set vs. Training-Only Feature Selection",
+        "caption": "In matched custom FastRSF comparisons (fixed k=28), test-informed selection raises C-index over training-OOB selection by +0.102 on Cohort 3 (0.673 vs 0.571; higher in 18/20 splits) and by +0.206 on Gaussian noise (0.692 vs 0.487). Saved risk_score.xlsx (n=60, 10 deaths) reproduces C=0.826.",
         "func": "plot_layer1_plain_english",
     },
     {
         "layer": 2,
         "filename": "fig2_layer2_dual_pillar_comparison.png",
-        "title": "Figure 2 · Dual-Pillar Verdict: 10-DM Diagnostic Holds While 28-PM Prognostic Collapses",
-        "caption": "Left: Co-equal 10-DM diagnostic model holds cleanly on external Cohort 2 (AUROC 0.920; no-Batch1 RF 0.946; OOS sensitivity 86% vs 50%). Right: Co-equal 28-PM collapses from leaked 0.826 to 0.521–0.620 across all leak-free survival models.",
+        "title": "Figure 2 · Mixed-Evidence Breakdown: External Diagnostic Signal vs. Prognostic Leakage",
+        "caption": "Left: External Cohort 2 saved 10-DM scores (AUROC 0.920), fixed-panel no-Batch1 retraining (AUROC 0.912 notebook order / 0.925 matrix order), and complete-case external sensitivity (52/59 vs 34/59, McNemar p=0.00028). Right: Saved 28-PM (0.826) vs matched FastRSF and alternative leak-free survival models (0.521–0.620).",
         "func": "plot_layer2_dual_pillar_comparison",
     },
 ]

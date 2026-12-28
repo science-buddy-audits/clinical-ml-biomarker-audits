@@ -1,0 +1,462 @@
+{
+  "schema_version": "2.0",
+  "case_id": "case_10",
+  "execution_status": "ok",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "On TCGA_SKCM06 (N=357), TimiGP with Bindea2013 identifies 54/462 significant interactions with Cytotoxic most favorable and Tumor most unfavorable, retaining relative signal across TSS batches and total immune infiltration.",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C2",
+      "text": "TimiGP overcomes co-infiltration prognostic bias so top-layer favorable and bottom-layer unfavorable cells reflect true anti-tumor and pro-tumor roles.",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C3",
+      "text": "TimiGP compares paired gene expressions within individual tumor samples without requiring cohort-level normalization.",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    }
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "E1",
+      "claim_id": "C1",
+      "domain": "biology",
+      "model_or_test_name": "TimiGP exact Wald Bindea2013 (GMNorm=TRUE)",
+      "metric_name": "n",
+      "metric_value": 54,
+      "p_value": null,
+      "n": 462,
+      "estimand": "significant_cell_interactions_fdr05",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E2",
+      "claim_id": "C1",
+      "domain": "epidemiology",
+      "model_or_test_name": "TimiGP exact Wald Cox PH Bindea2013 marker pairs",
+      "metric_name": "n",
+      "metric_value": 2773,
+      "p_value": null,
+      "n": 110215,
+      "estimand": "significant_marker_pairs_qv05",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E3",
+      "claim_id": "C1",
+      "domain": "epidemiology",
+      "model_or_test_name": "TSS-stratified Cox PH on top-50 Bindea2013 pairs",
+      "metric_name": "proportion",
+      "metric_value": 1.0,
+      "p_value": null,
+      "n": 50,
+      "estimand": "prop_top50_pairs_p_lt_001_tss_stratified",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E4",
+      "claim_id": "C1",
+      "domain": "epidemiology",
+      "model_or_test_name": "Spearman correlation: total-immune-adjusted Cox z vs 54-edge Diff",
+      "metric_name": "correlation",
+      "metric_value": -0.772301,
+      "p_value": 2.539027158638803e-05,
+      "n": 22,
+      "estimand": "spearman_r_total_immune_adj_z_vs_diff",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E5",
+      "claim_id": "C2",
+      "domain": "biology",
+      "model_or_test_name": "TimiGP exact Wald Charoentong2017 MDSC favorability",
+      "metric_name": "score",
+      "metric_value": 12.676056,
+      "p_value": null,
+      "n": 142,
+      "estimand": "mdsc_favorability_diff_pct",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E6",
+      "claim_id": "C2",
+      "domain": "biology",
+      "model_or_test_name": "TimiGP exact Wald Bindea2013 + real housekeeping/null controls",
+      "metric_name": "score",
+      "metric_value": -3.571429,
+      "p_value": null,
+      "n": 56,
+      "estimand": "housekeeping_real_favorability_diff_pct",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E7",
+      "claim_id": "C2",
+      "domain": "epidemiology",
+      "model_or_test_name": "Joint multivariable Cox PH (X+Y) on 46 immune-immune edges",
+      "metric_name": "proportion",
+      "metric_value": 0.108696,
+      "p_value": null,
+      "n": 46,
+      "estimand": "prop_immune_edges_conditional_hr_y_gt1_p05",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E8",
+      "claim_id": "C2",
+      "domain": "epidemiology",
+      "model_or_test_name": "Spearman correlation: mean univariate gene Cox z vs 54-edge Diff",
+      "metric_name": "correlation",
+      "metric_value": -0.835334,
+      "p_value": 1.3155962336928712e-06,
+      "n": 22,
+      "estimand": "spearman_r_univariate_gene_z_vs_diff",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E9",
+      "claim_id": "C2",
+      "domain": "biology",
+      "model_or_test_name": "Spearman correlation: marker count vs 54-edge In-degree",
+      "metric_name": "correlation",
+      "metric_value": 0.585165,
+      "p_value": 0.0042259260135648815,
+      "n": 22,
+      "estimand": "spearman_r_marker_count_vs_indegree",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E10",
+      "claim_id": "C3",
+      "domain": "biology",
+      "model_or_test_name": "TimiGP exact Wald Bindea2013 GMNorm=FALSE overlap with ref 54",
+      "metric_name": "n",
+      "metric_value": 17,
+      "p_value": null,
+      "n": 54,
+      "estimand": "single_sample_edge_overlap_with_gmnorm_true",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E11",
+      "claim_id": "C3",
+      "domain": "biology",
+      "model_or_test_name": "Spearman correlation: GMNorm=TRUE vs GMNorm=FALSE Diff",
+      "metric_name": "correlation",
+      "metric_value": 0.552727,
+      "p_value": 0.007635486068864265,
+      "n": 22,
+      "estimand": "spearman_r_gmnorm_true_vs_false_diff",
+      "evidence_origin": "computed"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F1",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E1"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 54,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F2",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E2"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 2773,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F3",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E3"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.0,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F4",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E4"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": -0.772301,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F5",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E5"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 12.676056,
+      "claimed_operator": "=",
+      "relationship": "refutes_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F6",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E6"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": -3.571429,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F7",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E7"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.108696,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F8",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E8"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": -0.835334,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F9",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E9"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.585165,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F10",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E10"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 17,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F11",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E11"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.552727,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    }
+  ],
+  "numeric_assertions": [
+    {
+      "assertion_id": "A1",
+      "metric_family": "n",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 54,
+      "referenced_field": "metric_value",
+      "evidence_id": "E1",
+      "source_reference": "verify_finding.py",
+      "entity_label": "significant_cell_interactions_fdr05"
+    },
+    {
+      "assertion_id": "A2",
+      "metric_family": "n",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 2773,
+      "referenced_field": "metric_value",
+      "evidence_id": "E2",
+      "source_reference": "verify_finding.py",
+      "entity_label": "significant_marker_pairs_qv05"
+    },
+    {
+      "assertion_id": "A3",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.0,
+      "referenced_field": "metric_value",
+      "evidence_id": "E3",
+      "source_reference": "verify_finding.py",
+      "entity_label": "prop_top50_pairs_p_lt_001_tss_stratified"
+    },
+    {
+      "assertion_id": "A4",
+      "metric_family": "correlation",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": -0.772301,
+      "referenced_field": "metric_value",
+      "evidence_id": "E4",
+      "source_reference": "verify_finding.py",
+      "entity_label": "spearman_r_total_immune_adj_z_vs_diff"
+    },
+    {
+      "assertion_id": "A5",
+      "metric_family": "score",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 12.676056,
+      "referenced_field": "metric_value",
+      "evidence_id": "E5",
+      "source_reference": "verify_finding.py",
+      "entity_label": "mdsc_favorability_diff_pct"
+    },
+    {
+      "assertion_id": "A6",
+      "metric_family": "score",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": -3.571429,
+      "referenced_field": "metric_value",
+      "evidence_id": "E6",
+      "source_reference": "verify_finding.py",
+      "entity_label": "housekeeping_real_favorability_diff_pct"
+    },
+    {
+      "assertion_id": "A7",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.108696,
+      "referenced_field": "metric_value",
+      "evidence_id": "E7",
+      "source_reference": "verify_finding.py",
+      "entity_label": "prop_immune_edges_conditional_hr_y_gt1_p05"
+    },
+    {
+      "assertion_id": "A8",
+      "metric_family": "correlation",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": -0.835334,
+      "referenced_field": "metric_value",
+      "evidence_id": "E8",
+      "source_reference": "verify_finding.py",
+      "entity_label": "spearman_r_univariate_gene_z_vs_diff"
+    },
+    {
+      "assertion_id": "A9",
+      "metric_family": "correlation",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.585165,
+      "referenced_field": "metric_value",
+      "evidence_id": "E9",
+      "source_reference": "verify_finding.py",
+      "entity_label": "spearman_r_marker_count_vs_indegree"
+    },
+    {
+      "assertion_id": "A10",
+      "metric_family": "n",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 17,
+      "referenced_field": "metric_value",
+      "evidence_id": "E10",
+      "source_reference": "verify_finding.py",
+      "entity_label": "single_sample_edge_overlap_with_gmnorm_true"
+    },
+    {
+      "assertion_id": "A11",
+      "metric_family": "correlation",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.552727,
+      "referenced_field": "metric_value",
+      "evidence_id": "E11",
+      "source_reference": "verify_finding.py",
+      "entity_label": "spearman_r_gmnorm_true_vs_false_diff"
+    },
+    {
+      "assertion_id": "A12",
+      "metric_family": "n",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 54,
+      "referenced_field": "metric_value",
+      "source_reference": "Paper Results Fig 3",
+      "entity_label": "reported_bindea_sig_edges"
+    },
+    {
+      "assertion_id": "A13",
+      "metric_family": "n",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 141,
+      "referenced_field": "metric_value",
+      "source_reference": "Paper STAR Methods TimiRS",
+      "entity_label": "reported_charoentong_sig_edges"
+    },
+    {
+      "assertion_id": "A14",
+      "metric_family": "ratio",
+      "quantity_role": "derived_calculation",
+      "origin": "derived",
+      "value": 0.314815,
+      "referenced_field": "metric_value",
+      "source_evidence_ids": [
+        "E10",
+        "E1"
+      ],
+      "derivation_formula": "ratio",
+      "source_reference": "verify_finding.py",
+      "entity_label": "gmnorm_false_edge_retention_ratio"
+    }
+  ]
+}

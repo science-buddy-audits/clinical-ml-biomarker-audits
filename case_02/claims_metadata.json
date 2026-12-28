@@ -1,0 +1,57 @@
+{
+  "case_id": "case_02",
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "C1_TCGA_SURVIVAL",
+      "paper_location": "Results / Fig. 1g (TCGA-GBM external validation)",
+      "exact_claim": "High-neural epigenetic signature predicts worse overall survival in TCGA-GBM (paper N=187).",
+      "analysis_type": "alternative_specification",
+      "dataset": "Staged TCGA-GBM table (N=121 total, N=84 deceased, N=36 alive without follow-up, N=76 complete-case adj)",
+      "eligible_n": 84,
+      "events": 84,
+      "endpoint": "Overall survival (days/months to death, deceased-only proxy)",
+      "estimator": "Log-rank test & Cox PH (binary, continuous linear, quadratic IDH-WT, full methylation + year)",
+      "reference_group": "Low-neural vs high-neural GBM",
+      "executed_metric_key": "tcga_cont10_adj_hr",
+      "uncertainty": "Age/sex binary HR=1.80 (p=0.012); unadj LR p=0.077; cont HR=1.000 (95% CI 0.700-1.431, p=0.998); quad IDH-WT p=0.0179; full meth+year N=76 p=0.090",
+      "limitation": "Published TCGA survival validation is insufficient evidence without recovering right-censored follow-up for the 36 alive patients and full N=187 cohort.",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "rationale": "Deceased-only proxy shows age/sex binary HR 1.80 and quadratic IDH-WT p=0.018, but null linear continuous score and missing censoring."
+    },
+    {
+      "claim_id": "C2_TCGA_MUTATIONS_PROTEOMICS",
+      "paper_location": "Results / Fig. 2–3 (TCGA mutations & FFPE proteomics WGCNA)",
+      "exact_claim": "High-neural tumors show distinct somatic mutations and synaptic proteomic modules (MEblue).",
+      "analysis_type": "original_model_reexecution",
+      "dataset": "Staged TCGA mutation table & FFPE proteomics (n=28, WGCNA n=27)",
+      "eligible_n": 28,
+      "events": null,
+      "endpoint": "Mutation enrichment OR, RTKI/II classification OR, WGCNA module correlation",
+      "estimator": "Fisher exact + BH-FDR; WGCNA Pearson correlation + BH-FDR",
+      "reference_group": "Low-neural vs high-neural",
+      "executed_metric_key": "wgcna_meblue_q",
+      "uncertainty": "0/11 mutations pass FDR (PIK3CA OR=0.58 q=0.81); RTKI/II overlap OR=42.0 (p=0.0015); MEblue r=0.419 (BH q=0.279)",
+      "limitation": "Classification OR=42.0 indicates strong subclass overlap/collinearity rather than proven causal confounding.",
+      "verdict": "FRAGILE",
+      "rationale": "Zero TCGA mutations survive FDR and MEblue fails multiple-testing control in the small subclass-overlapping proteomics cohort."
+    },
+    {
+      "claim_id": "C3_NNLS_DECONVOLUTION",
+      "paper_location": "Results / Fig. 1 (Moss atlas neuron deconvolution)",
+      "exact_claim": "DNA methylation deconvolution estimates elevated neuron fraction in high-neural GBM.",
+      "analysis_type": "alternative_specification",
+      "dataset": "Repository single example GBM beta profile",
+      "eligible_n": 1,
+      "events": null,
+      "endpoint": "Estimated neuron fraction",
+      "estimator": "NNLS deconvolution under Moss pan-tissue vs brain/GBM-aware reference",
+      "reference_group": "Moss atlas (0.2866) vs brain/GBM-aware reference (0.0584)",
+      "executed_metric_key": "nnls_withGBM_neuron",
+      "uncertainty": "Single-profile sensitivity check (0.2866 -> 0.0584)",
+      "limitation": "Evaluated on a single staged example profile; cohort-wide GSE240704 IDATs are unstaged.",
+      "verdict": "FRAGILE",
+      "rationale": "Single-profile sensitivity check shows strong reference-matrix dependence."
+    }
+  ]
+}

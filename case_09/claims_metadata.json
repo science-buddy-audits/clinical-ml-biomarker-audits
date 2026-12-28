@@ -1,0 +1,40 @@
+{
+  "case_id": "case_09",
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "C1_DNA_TMB_TCB_AND_LOCKED_OS",
+      "paper_location": "Results / Fig. 2 & Fig. 4 (WES & secondary RNA OS)",
+      "exact_claim": "DNA TMBhigh+TCBhigh predicts CPB OS/response and MAP4K1+TBX3 predicts secondary OS.",
+      "analysis_type": "original_model_reexecution",
+      "dataset": "Primary WES (n=187), TCGA Stg 3-4 (n=191), Secondary RNA (n=180)",
+      "eligible_n": 187,
+      "events": null,
+      "endpoint": "OS HR (other vs TMBhigh+TCBhigh), CPB response OR, locked Cox C-index",
+      "estimator": "Cox PH, Fisher exact, locked-weight survival concordance",
+      "reference_group": "TMBhigh+TCBhigh (HR 2.28 is other vs double-high); locked discovery weights",
+      "executed_metric_key": "dna_tmb_tcb_n187_hr",
+      "uncertainty": "DNA OS HR=2.281 (p=3.6e-4), OR=2.185 (p=0.028); locked MAP4K1+TBX3 OS C=0.6228 (p=2.1e-5)",
+      "limitation": "Secondary cohort spans pooled melanoma studies.",
+      "verdict": "HOLDS",
+      "rationale": "DNA biomarker and locked-weight RNA overall survival replicate cleanly."
+    },
+    {
+      "claim_id": "C2_SECONDARY_RNA_RESPONSE_LOCK",
+      "paper_location": "Results / Fig. 4 & Figure4.Rmd (defs L1208/1319, calls L1418/1424)",
+      "exact_claim": "MAP4K1+TBX3 validates CPB response in the independent secondary cohort (Bonferroni p < 0.0167).",
+      "analysis_type": "alternative_specification",
+      "dataset": "Secondary melanoma RNA-seq cohort (n=180)",
+      "eligible_n": 180,
+      "events": null,
+      "endpoint": "CPB response AUROC under in-sample refit vs locked discovery weights",
+      "estimator": "Frozen discovery logistic weights vs in-sample refit + DeLong test",
+      "reference_group": "In-sample refit (0.6085) & single-gene MAP4K1 (0.6054)",
+      "executed_metric_key": "rna_sec_mt_locked_auc",
+      "uncertainty": "Locked AUC=0.5766 (2-sided MW p=0.0764; derived 1-sided p=0.0382, Bonferroni p_adj=0.1146); DeLong vs MAP4K1 p=0.489 (NS)",
+      "limitation": "One-sided p=0.0382 is derived as p_two_sided/2 rather than re-running R roc.area; DeLong p=0.489 does not establish statistical inferiority vs MAP4K1.",
+      "verdict": "FRAGILE",
+      "rationale": "Figure4.Rmd refits weights in-sample (association replication); locked prediction drops to AUC 0.577 and fails the 0.0167 Bonferroni threshold."
+    }
+  ]
+}

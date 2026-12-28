@@ -1,0 +1,579 @@
+{
+  "schema_version": "2.0",
+  "case_id": "case_07",
+  "execution_status": "ok",
+  "claims": [
+    {
+      "claim_id": "C1_immune_cold_cnv",
+      "text": "M-subtype TNBC tumors are immune-cold (TIME ID/MR, low immune scores) and enriched for B2M/DNA-repair/SWI-SNF deletions.",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C2_survival_cox_tmb",
+      "text": "TCGA TNBC subtypes show differential PFI hazards (BL1 HR 0.81, BL2 HR 1.87, SR HR 0.59) and high TMB improves PFI in BL1.",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    },
+    {
+      "claim_id": "C3_cptac_mhci_repression",
+      "text": "M-subtype TNBC tumors display intrinsic transcriptional repression of MHC-I antigen presentation genes in CPTAC bulk RNA-seq.",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C4_depmap_pdtx_screens",
+      "text": "DepMap RNAi (3,129 genes), CRISPR (2,245 genes), and PDTX drug screens identify reproducible subtype-specific vulnerabilities.",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C5_prc2_mhci_restoration",
+      "text": "PRC2 inhibitors (tazemetostat, CPI-1205, MAK-683) derepress MHC-I via decreased H3K27me3 in M-subtype TNBC cell lines without >50% cytotoxicity.",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    }
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "E1_time_cold",
+      "claim_id": "C1_immune_cold_cnv",
+      "domain": "biology",
+      "model_or_test_name": "Fisher_exact_TCGA_TIME_ID_MR",
+      "metric_name": "proportion",
+      "metric_value": 0.907407,
+      "p_value": 4e-10,
+      "n": 183,
+      "estimand": "Proportion of M-subtype tumors classified as TIME ID or MR",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E2_xcell_corr",
+      "claim_id": "C1_immune_cold_cnv",
+      "domain": "biology",
+      "model_or_test_name": "Pearson_TCGA_M_vs_xCell_ImmuneScore",
+      "metric_name": "r",
+      "metric_value": -0.638144,
+      "p_value": 2.57e-22,
+      "n": 183,
+      "estimand": "Pearson r between M centroid and xCell ImmuneScore",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E3_b2m_del",
+      "claim_id": "C1_immune_cold_cnv",
+      "domain": "biology",
+      "model_or_test_name": "Fisher_exact_GISTIC2_B2M_del_lt_neg0.7",
+      "metric_name": "proportion",
+      "metric_value": 0.304348,
+      "p_value": 3.5561e-06,
+      "n": 167,
+      "estimand": "Proportion of M-subtype tumors with B2M GISTIC2 score < -0.7",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E4_cox_dup_bl2",
+      "claim_id": "C2_survival_cox_tmb",
+      "domain": "epidemiology",
+      "model_or_test_name": "Author_Duplicated_Cohort_CoxPH_BL2_PFI",
+      "metric_name": "hr",
+      "metric_value": 1.866223,
+      "p_value": 0.110242,
+      "n": 356,
+      "estimand": "Duplicated-cohort Cox PH HR for BL2 vs TNBC all (356 rows from 178 patients)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E5_cox_prop_bl2",
+      "claim_id": "C2_survival_cox_tmb",
+      "domain": "epidemiology",
+      "model_or_test_name": "Proper_NonDuplicated_CoxPH_BL2_vs_Rest_PFI",
+      "metric_name": "hr",
+      "metric_value": 2.296387,
+      "p_value": 0.052163,
+      "n": 178,
+      "estimand": "Non-duplicated 1-vs-rest Cox PH HR for BL2 adjusted for Age and Stage",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E6a_cptac_hlaa_unadj",
+      "claim_id": "C3_cptac_mhci_repression",
+      "domain": "biology",
+      "model_or_test_name": "CPTAC_OLS_HLAA_on_BinaryM_Unadjusted",
+      "metric_name": "beta",
+      "metric_value": -0.659728,
+      "p_value": 0.136834,
+      "n": 27,
+      "estimand": "Unadjusted OLS slope of HLA-A expression on binary M subtype",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E6b_cptac_hlaa_adj",
+      "claim_id": "C3_cptac_mhci_repression",
+      "domain": "biology",
+      "model_or_test_name": "CPTAC_OLS_HLAA_on_BinaryM_plus_Leuk9",
+      "metric_name": "beta",
+      "metric_value": -0.218068,
+      "p_value": 0.509641,
+      "n": 27,
+      "estimand": "Leukocyte-adjusted OLS slope of HLA-A expression on binary M subtype",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E7_cptac_tap1_adj",
+      "claim_id": "C3_cptac_mhci_repression",
+      "domain": "biology",
+      "model_or_test_name": "CPTAC_OLS_TAP1_on_BinaryM_plus_Leuk9",
+      "metric_name": "beta",
+      "metric_value": -0.670716,
+      "p_value": 0.076456,
+      "n": 27,
+      "estimand": "Leukocyte-adjusted OLS slope of TAP1 expression on binary M subtype",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E8_crispr_fdr10",
+      "claim_id": "C4_depmap_pdtx_screens",
+      "domain": "biology",
+      "model_or_test_name": "DepMap_CRISPR_BH_FDR_lt_0.10_Union",
+      "metric_name": "count",
+      "metric_value": 0,
+      "p_value": 0.62404,
+      "n": 14,
+      "estimand": "CRISPR genes passing BH-FDR < 0.10 across 4 subtypes (vs 2245 raw p<0.05)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E9_rnai_fdr05",
+      "claim_id": "C4_depmap_pdtx_screens",
+      "domain": "biology",
+      "model_or_test_name": "DepMap_RNAi_BH_FDR_lt_0.05_Union",
+      "metric_name": "count",
+      "metric_value": 0,
+      "p_value": 0.078019,
+      "n": 32,
+      "estimand": "RNAi genes passing BH-FDR < 0.05 across 4 subtypes (vs 3346 raw p<0.05)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E10_pdtx_fdr05",
+      "claim_id": "C4_depmap_pdtx_screens",
+      "domain": "biology",
+      "model_or_test_name": "PDTX_Models_BH_FDR_lt_0.05_Total",
+      "metric_name": "count",
+      "metric_value": 0,
+      "p_value": null,
+      "n": 9,
+      "estimand": "PDTX model drug-subtype pairs passing BH-FDR < 0.05",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E11_prc2_hlab",
+      "claim_id": "C5_prc2_mhci_restoration",
+      "domain": "biology",
+      "model_or_test_name": "CellLine_PRC2i_HLAB_Mean_log2FC_9contrasts",
+      "metric_name": "log2fc",
+      "metric_value": 3.570294,
+      "p_value": 5.956e-05,
+      "n": 9,
+      "estimand": "Mean log2(x+1) FC of HLA-B across 3 M-subtype lines x 3 PRC2 inhibitors",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E12_cal51_swap",
+      "claim_id": "C5_prc2_mhci_restoration",
+      "domain": "descriptive",
+      "model_or_test_name": "CAL51_ChIPseq_DMSOvTAZ_InternalLabelSwapRate",
+      "metric_name": "proportion",
+      "metric_value": 1.0,
+      "p_value": null,
+      "n": 58968,
+      "estimand": "Fraction of peaks in CAL51 DMSOvTAZ BED file internally labeled TAZvDMSO",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E13_heat_dup",
+      "claim_id": "C5_prc2_mhci_restoration",
+      "domain": "descriptive",
+      "model_or_test_name": "NLRC5_HLA_heat_HLAB_equals_HLAC_Rate",
+      "metric_name": "proportion",
+      "metric_value": 1.0,
+      "p_value": null,
+      "n": 36,
+      "estimand": "Fraction of rows in NLRC5_HLA_heat.csv where HLA-B equals HLA-C identically",
+      "evidence_origin": "computed"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F1_time_cold",
+      "claim_id": "C1_immune_cold_cnv",
+      "evidence_ids": [
+        "E1_time_cold"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.907407,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F2_xcell_corr",
+      "claim_id": "C1_immune_cold_cnv",
+      "evidence_ids": [
+        "E2_xcell_corr"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": -0.638144,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F3_b2m_del",
+      "claim_id": "C1_immune_cold_cnv",
+      "evidence_ids": [
+        "E3_b2m_del"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.304348,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F4_cox_dup_bug",
+      "claim_id": "C2_survival_cox_tmb",
+      "evidence_ids": [
+        "E4_cox_dup_bl2"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.866223,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F5_cox_prop",
+      "claim_id": "C2_survival_cox_tmb",
+      "evidence_ids": [
+        "E5_cox_prop_bl2"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 2.296387,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F6_cptac_hlaa_adj",
+      "claim_id": "C3_cptac_mhci_repression",
+      "evidence_ids": [
+        "E6b_cptac_hlaa_adj"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": -0.218068,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F7_cptac_tap1_adj",
+      "claim_id": "C3_cptac_mhci_repression",
+      "evidence_ids": [
+        "E7_cptac_tap1_adj"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": -0.670716,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F8_crispr_fdr",
+      "claim_id": "C4_depmap_pdtx_screens",
+      "evidence_ids": [
+        "E8_crispr_fdr10"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0,
+      "claimed_operator": "=",
+      "relationship": "refutes_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F9_rnai_fdr",
+      "claim_id": "C4_depmap_pdtx_screens",
+      "evidence_ids": [
+        "E9_rnai_fdr05"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0,
+      "claimed_operator": "=",
+      "relationship": "refutes_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F10_pdtx_fdr",
+      "claim_id": "C4_depmap_pdtx_screens",
+      "evidence_ids": [
+        "E10_pdtx_fdr05"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F11_prc2_hlab",
+      "claim_id": "C5_prc2_mhci_restoration",
+      "evidence_ids": [
+        "E11_prc2_hlab"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 3.570294,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F12_cal51_swap",
+      "claim_id": "C5_prc2_mhci_restoration",
+      "evidence_ids": [
+        "E12_cal51_swap"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.0,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "auxiliary"
+    },
+    {
+      "finding_id": "F13_heat_dup",
+      "claim_id": "C5_prc2_mhci_restoration",
+      "evidence_ids": [
+        "E13_heat_dup"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 1.0,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "auxiliary"
+    }
+  ],
+  "numeric_assertions": [
+    {
+      "assertion_id": "A_E1_time_cold",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.907407,
+      "referenced_field": "metric_value",
+      "evidence_id": "E1_time_cold",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Fisher_exact_TCGA_TIME_ID_MR"
+    },
+    {
+      "assertion_id": "A_E2_xcell_corr",
+      "metric_family": "r",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": -0.638144,
+      "referenced_field": "metric_value",
+      "evidence_id": "E2_xcell_corr",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Pearson_TCGA_M_vs_xCell_ImmuneScore"
+    },
+    {
+      "assertion_id": "A_E3_b2m_del",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.304348,
+      "referenced_field": "metric_value",
+      "evidence_id": "E3_b2m_del",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Fisher_exact_GISTIC2_B2M_del_lt_neg0.7"
+    },
+    {
+      "assertion_id": "A_E4_cox_dup_bl2",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.866223,
+      "referenced_field": "metric_value",
+      "evidence_id": "E4_cox_dup_bl2",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Author_Duplicated_Cohort_CoxPH_BL2_PFI"
+    },
+    {
+      "assertion_id": "A_E5_cox_prop_bl2",
+      "metric_family": "hr",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 2.296387,
+      "referenced_field": "metric_value",
+      "evidence_id": "E5_cox_prop_bl2",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Proper_NonDuplicated_CoxPH_BL2_vs_Rest_PFI"
+    },
+    {
+      "assertion_id": "A_E6a_cptac_hlaa_unadj",
+      "metric_family": "beta",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": -0.659728,
+      "referenced_field": "metric_value",
+      "evidence_id": "E6a_cptac_hlaa_unadj",
+      "source_reference": "verify_finding.py",
+      "entity_label": "CPTAC_OLS_HLAA_on_BinaryM_Unadjusted"
+    },
+    {
+      "assertion_id": "A_E6b_cptac_hlaa_adj",
+      "metric_family": "beta",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": -0.218068,
+      "referenced_field": "metric_value",
+      "evidence_id": "E6b_cptac_hlaa_adj",
+      "source_reference": "verify_finding.py",
+      "entity_label": "CPTAC_OLS_HLAA_on_BinaryM_plus_Leuk9"
+    },
+    {
+      "assertion_id": "A_E7_cptac_tap1_adj",
+      "metric_family": "beta",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": -0.670716,
+      "referenced_field": "metric_value",
+      "evidence_id": "E7_cptac_tap1_adj",
+      "source_reference": "verify_finding.py",
+      "entity_label": "CPTAC_OLS_TAP1_on_BinaryM_plus_Leuk9"
+    },
+    {
+      "assertion_id": "A_E8_crispr_fdr10",
+      "metric_family": "count",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0,
+      "referenced_field": "metric_value",
+      "evidence_id": "E8_crispr_fdr10",
+      "source_reference": "verify_finding.py",
+      "entity_label": "DepMap_CRISPR_BH_FDR_lt_0.10_Union"
+    },
+    {
+      "assertion_id": "A_E9_rnai_fdr05",
+      "metric_family": "count",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0,
+      "referenced_field": "metric_value",
+      "evidence_id": "E9_rnai_fdr05",
+      "source_reference": "verify_finding.py",
+      "entity_label": "DepMap_RNAi_BH_FDR_lt_0.05_Union"
+    },
+    {
+      "assertion_id": "A_E10_pdtx_fdr05",
+      "metric_family": "count",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0,
+      "referenced_field": "metric_value",
+      "evidence_id": "E10_pdtx_fdr05",
+      "source_reference": "verify_finding.py",
+      "entity_label": "PDTX_Models_BH_FDR_lt_0.05_Total"
+    },
+    {
+      "assertion_id": "A_E11_prc2_hlab",
+      "metric_family": "log2fc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 3.570294,
+      "referenced_field": "metric_value",
+      "evidence_id": "E11_prc2_hlab",
+      "source_reference": "verify_finding.py",
+      "entity_label": "CellLine_PRC2i_HLAB_Mean_log2FC_9contrasts"
+    },
+    {
+      "assertion_id": "A_E12_cal51_swap",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.0,
+      "referenced_field": "metric_value",
+      "evidence_id": "E12_cal51_swap",
+      "source_reference": "verify_finding.py",
+      "entity_label": "CAL51_ChIPseq_DMSOvTAZ_InternalLabelSwapRate"
+    },
+    {
+      "assertion_id": "A_E13_heat_dup",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 1.0,
+      "referenced_field": "metric_value",
+      "evidence_id": "E13_heat_dup",
+      "source_reference": "verify_finding.py",
+      "entity_label": "NLRC5_HLA_heat_HLAB_equals_HLAC_Rate"
+    },
+    {
+      "assertion_id": "A_REP_crispr_hits",
+      "metric_family": "count",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 2245,
+      "referenced_field": "metric_value",
+      "source_reference": "Lehmann et al. 2021 Results",
+      "entity_label": "Paper reported DepMap CRISPR hits"
+    },
+    {
+      "assertion_id": "A_REP_rnai_hits",
+      "metric_family": "count",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 3129,
+      "referenced_field": "metric_value",
+      "source_reference": "Lehmann et al. 2021 Results",
+      "entity_label": "Paper reported DepMap RNAi hits"
+    },
+    {
+      "assertion_id": "A_REP_bl2_hr",
+      "metric_family": "hr",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 1.87,
+      "referenced_field": "metric_value",
+      "source_reference": "Lehmann et al. 2021 Results / Fig S1b",
+      "entity_label": "Paper reported BL2 PFI hazard ratio"
+    },
+    {
+      "assertion_id": "A_DER_hlaa_ratio",
+      "metric_family": "ratio",
+      "quantity_role": "derived_calculation",
+      "origin": "derived",
+      "value": 0.330542,
+      "referenced_field": "metric_value",
+      "source_evidence_ids": [
+        "E6b_cptac_hlaa_adj",
+        "E6a_cptac_hlaa_unadj"
+      ],
+      "derivation_formula": "ratio",
+      "source_reference": "verify_finding.py",
+      "entity_label": "CPTAC HLA-A leukocyte-adjusted to unadjusted beta ratio"
+    }
+  ]
+}

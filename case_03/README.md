@@ -23,14 +23,14 @@ uv run python case_03/make_figures.py
 
 | Metric | Result | Details |
 | --- | --- | --- |
-| **GC Variability Drop** | `93.1% / 96.8%` | MBC RMSE (351/377 TFs) & healthy MAD (365/377); p < 1e-58 |
-| **MBC ER Subtyping** | `0.901 / 0.917` | Leak-free discovery CV (n=139) & balanced ext. val. without Bujak (n=22) |
+| **TFs Improved by GC** | `93.1% / 96.8%` | Of 377 TFs: 351/377 MBC RMSE & 365/377 healthy MAD improved (p < 1e-58) |
+| **MBC ER Subtyping** | `0.901 / 0.917` | Leak-free discovery CV (n=139) & TF≥0.05 ext. val. no-Bujak (n=22) |
 | **DELFI / LUCAS Detect** | `0.941 / 0.856` | GC-corrected CV (+0.100 vs uncorr.); DELFI→LUCAS shift = 0.693 |
 
 > [!TIP]
 > **At a Glance — Three-Layer Reading Guide**
 >
-> This brief audits *Doebley et al.* (*Nature Communications*, 2022, `PMC9719521`, `adoebley/Griffin_analyses`), which introduces `Griffin` for cell-free DNA (cfDNA) nucleosome profiling and cancer subtyping. *Scope disclosure:* this audit operates on commit-pinned upstream nucleosome feature matrices from `adoebley/Griffin_analyses` (raw cfDNA BAM sequencing files are controlled-access dbGaP/EGA).
+> This brief audits *Doebley et al.* (*Nature Communications*, 2022, `PMC9719521`, `adoebley/Griffin_analyses`), which introduces `Griffin` for cell-free DNA (cfDNA) nucleosome profiling and cancer subtyping. *Scope disclosure:* this audit operates on commit-pinned upstream nucleosome feature matrices from `adoebley/Griffin_analyses` (raw cfDNA BAM sequencing files are controlled-access dbGaP/EGA; CRPC subtyping claims were not re-executed here, and S14/S8 checks are saved-prediction rescoring analyses).
 >
 > - **Layer 1 (Plain English):** Confirms that Griffin's core claims—fragment-length GC bias reduction, leak-free breast-cancer ER subtyping, balanced external validation, and DELFI/LUCAS cancer detection—all hold across 3 adversarial challenge rounds.
 > - **Layer 2 (Methodological Walkthrough):** Exact leakage stress tests (in-fold scaling, patient-grouped bootstrap, single-class Bujak exclusion) and minor caveats (`±1 kb` window dominance, cross-cohort batch shift, small ER-loss n = 9).
@@ -38,14 +38,14 @@ uv run python case_03/make_figures.py
 
 ## Layer 1 · Plain-English Summary (For Laypeople & Decision-Makers)
 
-Doebley et al. (2022) developed Griffin, a liquid-biopsy framework that corrects GC-content sequencing bias in cell-free DNA nucleosome footprints to subtype breast cancer (ER+ vs. ER−) and detect cancer from low-coverage blood sequencing. Auditing the authors' commit-pinned nucleosome feature matrices across three full adversarial challenge rounds confirms that every core empirical claim holds (see Figure 1). *(Scope disclosure: this audit operates on commit-pinned upstream nucleosome feature matrices from `adoebley/Griffin_analyses`; raw cfDNA BAM files are controlled-access dbGaP/EGA.)*
+Doebley et al. (2022) developed Griffin, a liquid-biopsy framework that corrects GC-content sequencing bias in cell-free DNA nucleosome footprints to subtype breast cancer (ER+ vs. ER−) and detect cancer from low-coverage blood sequencing. Auditing the authors' commit-pinned nucleosome feature matrices across three full adversarial challenge rounds confirms that every core empirical claim holds (see Figure 1). *(Scope disclosure: this audit operates on commit-pinned upstream nucleosome feature matrices from `adoebley/Griffin_analyses`; raw cfDNA BAM files are controlled-access dbGaP/EGA, CRPC subtyping is untested here, and S14/S8 checks rescore saved predictions.)*
 
-Four independent stress tests verify the paper's main conclusions:
+Four independent stress tests verify the paper's main conclusions (retaining a **qualified Holds** verdict):
 
-1. **Fragment-length GC correction massively reduces technical variability:** Across 377 transcription factors, Griffin's GC correction reduces inter-sample regression RMSE in **93.1% of TFs** in metastatic breast cancer (p = 1.0 × 10⁻⁵⁸) and reduces median absolute deviation in **96.8% of TFs** in healthy donors (p = 6.3 × 10⁻⁶²).
-2. **Breast cancer ER subtyping is immune to scaling and bootstrap leakage:** Fixing global feature scaling and patient-duplication in inner-CV bootstraps shifts discovery AUROC by less than 0.001 (**0.901** leak-free vs. 0.902 global; patient-grouped bootstrap **0.883** vs. 0.885 duplicate).
-3. **External validation holds even after removing a single-class cohort:** Pooled external validation (n = 36, AUROC 0.956) included the single-class Bujak cohort (14 ER+, 0 ER−), introducing coverage confounding. Stripping Bujak completely removes that confounding while preserving **AUROC = 0.917** on the balanced external validation set (n = 22) and **0.821** on the independent subset (n = 15).
-4. **Cancer detection reproduces cleanly with transparent caveats:** GC-corrected DELFI CV achieves **AUROC = 0.941** (a +0.100 jump over uncorrected 0.841) and LUCAS validation achieves **0.856**. Minor caveats include `±1 kb` mean-coverage dominance (0.902 vs. 0.833 central-dip only), cross-cohort DELFI→LUCAS batch shift (0.693), and small ER-loss sample size (n = 9, AUC 0.721).
+1. **Fragment-length GC correction improves nearly all transcription factors:** Across 377 transcription factors, Griffin's GC correction lowers inter-sample regression RMSE in **93.1% of TFs (351/377)** in metastatic breast cancer (p = 1.0 × 10⁻⁵⁸) and lowers median absolute deviation in **96.8% of TFs (365/377)** in healthy donors (p = 6.3 × 10⁻⁶²).
+2. **Breast cancer ER subtyping is robust to scaling and bootstrap leakage:** Fixing global feature scaling and patient-duplication in inner-CV bootstraps shifts discovery AUROC by less than 0.001 (**0.901** leak-free vs. 0.902 global; patient-grouped bootstrap **0.883** vs. 0.885 duplicate).
+3. **External validation holds on TF ≥ 0.05 samples even without the single-class Bujak cohort:** Pooled external validation on tumor fraction ≥ 0.05 samples (S14 saved predictions, n = 36, AUROC 0.956) included the single-class Bujak cohort (14 ER+, 0 ER−). Removing Bujak reduces coverage confounding while preserving **AUROC = 0.917** on the balanced TF ≥ 0.05 validation set (n = 22) and **0.821** on the independent subset (n = 15); below the authors' acknowledged TF ≥ 0.05 eligibility threshold (n = 35), AUROC is **0.394**.
+4. **Cancer detection reproduces cleanly with transparent caveats:** GC-corrected DELFI CV achieves **AUROC = 0.941** (+0.100 over uncorrected 0.841) and LUCAS validation (S8 saved predictions) achieves **0.856**. Caveats include ±1 kb mean-coverage dominance (0.902 vs. 0.833 central-dip only), cross-cohort DELFI→LUCAS batch shift (0.693), small ER-loss n = 9 (AUC 0.721), and untested CRPC scope.
 
 ### Figure 1 · Plain-English Summary: Griffin Subtyping & Detection Hold Under Stress Tests
 
@@ -64,10 +64,10 @@ All values below are reproduced offline by `case_03/reproduce_audit.py` (`audit_
 
 | Claim / Stress Test | Cohort / Scope | Audit Result | Adversarial Control | Status |
 | --- | --- | --- | --- | --- |
-| **GC Variability Reduction** | 377 TFs (MBC & Healthy) | RMSE ↓ **93.1%**; MAD ↓ **96.8%** | Wilcoxon p = **1.0×10⁻⁵⁸** / **6.3×10⁻⁶²** | Holds |
+| **GC Improvement (% of TFs)** | 377 TFs (MBC & Healthy) | **93.1%** (351/377) RMSE; **96.8%** (365/377) MAD | Wilcoxon p = **1.0×10⁻⁵⁸** / **6.3×10⁻⁶²** | Holds |
 | **Leak-Free MBC ER Subtyping** | MBC discovery (n=139) | Clean in-fold CV **0.9013** (S13: 0.8994) | Global 0.9016 (<0.001 Δ); Grp boot **0.8834** | Holds |
-| **Balanced External Validation** | MBC ext. val. (n=36 → 22) | Pooled **0.9564** → No-Bujak **0.9174** | Indep. (n=15) **0.8214**; TF<0.05 (n=35) **0.3939** | Holds |
-| **DELFI / LUCAS Detection** | 1–2× ULP-WGS cohorts | DELFI GC **0.9411** (uncorr **0.8409**) | LUCAS val **0.8558**; DELFI→LUCAS shift **0.6931** | Holds |
+| **External Validation (S14 Saved)** | TF≥0.05 (n=36→22); TF<0.05 (n=35) | Pooled **0.9564** → No-Bujak **0.9174** | Indep. (n=15) **0.8214**; TF<0.05 (n=35) **0.3939** | Holds |
+| **DELFI CV & LUCAS (S8 Saved)** | 1–2× ULP-WGS cohorts | DELFI GC **0.9411** (uncorr **0.8409**) | LUCAS val **0.8558**; DELFI→LUCAS shift **0.6931** | Holds |
 | **Feature Ablation & ER-Loss** | ±1 kb vs central; ER-loss n=9 | Mean-only **0.9021** vs central **0.8330** | ER-loss AUC **0.7209** (p=0.043 vs +/+, 3.7×10⁻⁴ vs −/−) | Caveat |
 
 ### Figure 2 · In-Fold Leakage Stability, GC Correction Gain & Cross-Cohort Batch Shift

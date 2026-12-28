@@ -1,0 +1,57 @@
+{
+  "case_id": "case_01",
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "C1_KIM_NETBIO",
+      "paper_location": "Results / Fig. 2 (Kim gastric cohort)",
+      "exact_claim": "PD1-NetBio accurately predicts anti-PD-1 response in the Kim gastric cancer cohort and outperforms random pathway sets.",
+      "analysis_type": "original_model_reexecution",
+      "dataset": "SBIlab/NetBio Kim gastric cohort",
+      "eligible_n": 45,
+      "events": null,
+      "endpoint": "ICI clinical response (binary)",
+      "estimator": "L2-regularized logistic regression (nested in-fold scaling & fixed C=0.1)",
+      "reference_group": "Non-responders vs responders; All-Reactome & size-matched random pathways",
+      "executed_metric_key": "kim_netbio_infold_auc",
+      "uncertainty": "Bootstrap p=0.040 vs All-Reactome; empirical p=0.0123 vs RandK",
+      "limitation": "Primary expression matrices staged only for Kim (N=45); cross-study melanoma/TCGA unstaged.",
+      "verdict": "HOLDS",
+      "rationale": "In-fold scaling reproduces AUROC 0.8056 (Acc 84.4%, Fisher p=4.91e-4) and beats random pathways."
+    },
+    {
+      "claim_id": "C2_MC_CV_SUPERIORITY",
+      "paper_location": "Results / Fig. 2–3 (4-cohort Monte Carlo CV)",
+      "exact_claim": "NetBio significantly outperforms conventional biomarkers across 72 cohort-by-baseline Monte Carlo CV comparisons.",
+      "analysis_type": "published_summary_recalculation",
+      "dataset": "SBIlab/NetBio saved 4-cohort 80/20 CV result tables",
+      "eligible_n": 72,
+      "events": null,
+      "endpoint": "Comparative AUROC/F1 win rate across 72 comparisons",
+      "estimator": "Nadeau-Bengio variance-corrected paired t-test + BH-FDR",
+      "reference_group": "Conventional ICI biomarkers across 4 cohorts",
+      "executed_metric_key": "mc_nadeau_bengio_sig_better_of_72",
+      "uncertainty": "Naive 55/72 (76.4%) -> NB-corrected 21/72 (29.2%) -> BH-FDR 10/72 (13.9%)",
+      "limitation": "Assumes matched pairing across study, iteration, and patient membership from saved CV tables.",
+      "verdict": "FRAGILE",
+      "rationale": "Accounting for overlapping training folds cuts significant comparative wins from 76.4% to 29.2% nominal / 13.9% FDR."
+    },
+    {
+      "claim_id": "C3_TEXHAUST_AND_LOOCV",
+      "paper_location": "Results / Fig. 2 (Kim vs T_exhaust_Pos & 1D LOOCV)",
+      "exact_claim": "NetBio outperforms T_exhaust_Pos on Kim and PD-L1/PD-1 show near-zero LOOCV performance.",
+      "analysis_type": "simulation",
+      "dataset": "Kim gastric (N=45), Liu PD-1 saved outputs, 30-trial Gaussian null",
+      "eligible_n": 45,
+      "events": null,
+      "endpoint": "AUROC difference & 1D balanced-LOOCV sign-flip behavior",
+      "estimator": "Fixed-C=0.1 logistic regression + 30-trial Gaussian null simulation",
+      "reference_group": "T_exhaust_Pos (AUROC 0.7929) & pure Gaussian noise",
+      "executed_metric_key": "noise_sim_liu_min_loocv_auc",
+      "uncertainty": "NetBio vs T_exhaust_Pos delta=+0.0253 (boot p=0.778, McNemar p=1.000); min null LOOCV=0.0031 over 30 trials",
+      "limitation": "Extreme null value reflects minimum over 30 simulation trials; Kim PD-L1 and Liu PD-1 analyzed separately.",
+      "verdict": "FRAGILE",
+      "rationale": "Comparative superiority over T_exhaust_Pos is non-significant and 1D balanced-LOOCV induces mean-shift sign-flips."
+    }
+  ]
+}

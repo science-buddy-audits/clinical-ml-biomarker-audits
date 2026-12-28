@@ -25,7 +25,7 @@ uv run python case_06/make_figures.py
 | --- | --- | --- |
 | **Durvalumab DDFS FDR** | `0 / 2,543 (q<0.25)` | Min BH q = 0.475 (DDFS) & 0.297 (interaction); CD274 rank #19/2,543 |
 | **Panel-Wide HR Shift** | `76.2% HR < 1` | 1,932/2,535 durva genes HR<1; Prolif median HR 0.80 > panel median 0.71 |
-| **GeoMx Stromal Shift** | `Adj p = 0.407 (NS)` | Cellularity residualization collapses window-phase Stromal Δ (−0.017) |
+| **GeoMx Proxy Residual** | `Adj p = 0.407 (NS)` | Gene-level compartment-expression proxy residualization (Stromal Δ −0.017) |
 
 > [!WARNING]
 > **At a Glance — Three-Layer Reading Guide**
@@ -40,12 +40,12 @@ uv run python case_06/make_figures.py
 
 Denkert et al. (2024) analyzed the Phase II GeparNuevo trial to identify immune, proliferation, and stromal gene signatures predicting response to neoadjuvant durvalumab immunotherapy in triple-negative breast cancer. Auditing the authors' public GitHub/Zenodo archive confirms the core immune-pathway and MEDI4736 quadrant pCR patterns while surfacing four statistical fragilities (see Figure 1). *(Scope disclosure: GBG legal restrictions keep GeparNuevo patient-level data n = 148 unstaged, so GeparNuevo is audited via the official 2,549-gene summary workbook while `MEDI4736` N = 55, `BrighTNess` N = 482, and `SCAN-B` N = 326 audit patient-level RNA-seq; the authors' Limitations section transparently notes exploratory unadjusted p-values.)*
 
-Four verified findings define the scope of fragility:
+Four verified findings separate exploratory/pathway signals from individual-gene qualifications:
 
-1. **What genuinely holds:** Exact GeparNuevo gene-level counts (317 durvalumab pCR, 181 DDFS; 148 placebo pCR, 84 DDFS), `MEDI4736` quadrant pCR separation (**73.3%** ImmHi/StrLo vs. **13.3%** ImmLo/StrHi; ImmHi/ProHi **77.8%**), and immune-pathway associations with pCR and survival (`SCAN-B` immune HR = **0.70**, p = 3.8 × 10⁻⁴) reproduce cleanly.
-2. **Zero individual genes pass multiple-testing correction for durvalumab DDFS or treatment interaction:** Across 2,543 tested genes, **0 genes** survive BH-FDR q < 0.25 for durvalumab DDFS (minimum q = **0.475**) or arm-by-gene interaction (2,523 valid genes; 180 nominal p < 0.05, minimum q = **0.297**); highlighted `CD274` ranks #19 / 2,543 (p = 0.0091, interaction p = 0.047).
-3. **Panel-wide durvalumab HR shift explains apparent proliferation benefit:** Using `.dropna()`, **76.2%** of all genes (1,932 / 2,535) have HR < 1 in the durvalumab arm (panel median HR = **0.71** vs. **1.13** placebo). Proliferation genes have median HR = **0.80**—actually *weaker* than the panel-wide median of 0.71 (competitive p = 0.023).
-4. **Stromal window-phase shifts collapse after cellularity adjustment:** In GeoMx spatial profiling, tumor-cellularity / abundance accounts for R² = **0.315** (p = 2.2 × 10⁻⁷⁹); residualizing cellularity collapses the window-phase Stromal change to **p = 0.407** (and univariate Stromal pCR is non-significant in `MEDI4736` p = 0.103 and pooled IO p = 0.342).
+1. **What genuinely holds (exploratory pathway & external signals):** Exact GeparNuevo gene-level counts (317 durvalumab pCR, 181 DDFS; 148 placebo pCR, 84 DDFS), the paper's GSEA pathway-level multiplicity control, `MEDI4736` quadrant pCR separation (**73.3%** ImmHi/StrLo vs. **13.3%** ImmLo/StrHi; ImmHi/ProHi **77.8%**), adjusted `MEDI4736` stromal pCR (**MV OR = 0.472, p = 0.0295**), and immune-pathway survival (`SCAN-B` immune HR = **0.70**, p = 3.8 × 10⁻⁴) reproduce cleanly.
+2. **Individual-gene DDFS & summary-data interaction approximations fail BH-FDR:** Separating individual-gene claims from pathway-level GSEA, **0 of 2,543** genes survive BH-FDR q < 0.25 for durvalumab DDFS (min q = **0.475**), and summary-data Wald approximations for arm-by-gene interaction (2,523 valid genes) yield **0** genes at q < 0.25 (180 nominal p < 0.05, min q = **0.297**); highlighted `CD274` ranks #19 / 2,543 (p = 0.0091, approx. interaction p = 0.047).
+3. **Panel-wide durvalumab HR shift vs. proliferation genes:** Using `.dropna()`, **76.2%** of genes (1,932 / 2,535) have HR < 1 in the durvalumab arm (panel median HR = **0.71** vs. **1.13** placebo). Proliferation genes have median HR = **0.80**—above the panel median of 0.71 (unadjusted competitive Mann–Whitney p = 0.023; note inter-gene correlation is not modeled in unadjusted competitive tests).
+4. **Gene-level GeoMx compartment-expression proxy residualization & stromal sensitivity:** Regressing A→B log2 differences on the GeoMx PanCK−/PanCK+ compartment-expression proxy yields gene-level R² = **0.315** (p = 2.2 × 10⁻⁷⁹); after this gene-level proxy residualization (not patient-level cellularity adjustment, and subject to inter-gene correlation), the Stromal change attenuates to **p = 0.407**. In `MEDI4736`, univariate stromal pCR is non-significant (OR = 0.618, p = 0.103) whereas multivariable stromal OR is significant (**0.472, p = 0.0295**), and the pooled study-by-score interaction (`ioS`) is non-significant univariately (p = 0.342).
 
 ### Figure 1 · Plain-English Summary: Panel-Wide Durvalumab HR Shift Drives Apparent Proliferation Effect
 
@@ -67,8 +67,8 @@ All values below are reproduced offline by `case_06/reproduce_audit.py` (`audit_
 | **MEDI4736 & SCAN-B Immune** | MEDI4736 N=55; SCAN-B N=326 | ImmHi/StrLo **73.3%** vs **13.3%**; Imm AUC **0.736** | Non-IO `SCAN-B` Immune HR **0.698** (p=3.8×10⁻⁴) | Holds |
 | **GeparNuevo DDFS Multiplicity** | 2,543 genes (summary table) | **0 / 2,543** pass BH q < 0.25 (min **0.4745**) | Arm×gene interaction (2,523 valid): **0** q<0.25 (min **0.2972**) | Fragile |
 | **Panel-Wide Durva HR Shift** | 2,535 non-NA genes | **76.2%** (1,932/2,535) have HR < 1 | Prolif med HR **0.80** > panel med **0.71** (p=0.023) | Fragile |
-| **GeoMx Cellularity Residual** | Window-phase GeoMx ROIs | Abundance R² = **0.315** (p=2.2×10⁻⁷⁹) | Cellularity-adj Stromal Δ = **−0.017** (p=**0.407**) | Confounded |
-| **Stromal pCR Univariate** | MEDI4736 & pooled IO | MEDI4736 univ OR **0.618** (p=**0.103**) | Pooled univ OR **0.745** (p=**0.342**); MV p=0.007 | Sensitive |
+| **GeoMx Compartment Proxy** | Gene-level PanCK−/PanCK+ proxy | Proxy R² = **0.315** (p=2.2×10⁻⁷⁹) | Proxy-residual Stromal Δ = **−0.017** (p=**0.407**) | Proxy-Sens. |
+| **Stromal pCR & Study×Score** | MEDI4736 & pooled cohorts | MEDI univ OR **0.618** (p=0.103); **MV OR 0.472 (p=0.030)** | Pooled study×score univ OR **0.745** (p=0.342); MV p=0.007 | Sensitive |
 
 ### Figure 2 · DDFS Multiplicity Collapse & Patient-Level External Cohort Verification
 

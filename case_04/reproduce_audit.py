@@ -168,37 +168,106 @@ def run_audit(data_dir: Path | None = None) -> dict:
         print(f'Model C2_Diag_Test1: AUROC={auc_t1:.4f}, 90%CI={ci90_t1}, 95%CI={ci95_t1}, Sens={sens_t1:.4f}, Spec={spec_t1:.4f}, N={len(yt1)}', flush=True)
         print(f'Model C3_Diag_ExtTest2: AUROC={auc_t2:.4f}, p={p_t2:.4e}, 90%CI={ci90_t2}, 95%CI={ci95_t2}, Sens(>0.5)={sens_t2_gt:.4f}, Sens(>=0.5)={sens_t2_ge:.4f}, Spec={spec_t2:.4f}, StageIA_AUROC={auc_ia2:.4f}, N={len(yt2)}', flush=True)
 
+        from sklearn.metrics import roc_curve
         bt_map = dict(zip(disc_d['sample_id'].astype(str), disc_d['batch']))
+        assert disc_d['sample_id'].is_unique, 'discovery_set sample_id not unique'
+        id_tr = set(Xtr_d['sample_id'].astype(str))
+        id_te = set(Xte_d['sample_id'].astype(str))
+        id_ex = set(Xex_d['sample_id'].astype(str))
+        assert id_tr.isdisjoint(id_te) and id_tr.isdisjoint(id_ex) and id_te.isdisjoint(id_ex), 'Diagnostic splits overlap'
+        assert set(disc_d['sample_id'].astype(str)) == (id_tr | id_te), 'discovery_set != Train U Test1'
+
+        # Audit diagnostic feature-selection resampling provenance (first 20 batch-stratified resamples)
+        seen_resamp = set()
+        for _seed in range(20):
+            for _, _g in disc_d.groupby('batch'):
+                _tr_i, _ = next(StratifiedShuffleSplit(n_splits=1, test_size=0.33, random_state=_seed).split(_g, _g['type']))
+                seen_resamp.update(_g.iloc[_tr_i]['sample_id'].astype(str))
+        test1_in_20_resamples_n = len(seen_resamp & id_te)
+
+        # Notebook execution counters (nonsequential provenance check)
+        run_nb_obj = json.loads((d_dir.parent / 'run.ipynb').read_text(encoding='utf-8'))
+        rsf_nb_obj = json.loads((p_dir.parent / 'RSF_final.ipynb').read_text(encoding='utf-8'))
+        run_exec_counters = [c.get('execution_count') for c in run_nb_obj.get('cells', [])]
+        rsf_exec_counters = [c.get('execution_count') for c in rsf_nb_obj.get('cells', [])]
+        diag_lasso_alpha_005 = ('alpha=0.005' in diag_src or 'alpha = 0.005' in diag_src)
+
         b_tr, b_te = Xtr_d['sample_id'].astype(str).map(bt_map).values, Xte_d['sample_id'].astype(str).map(bt_map).values
         pred_te_b = pred_te['sample_id'].astype(str).map(bt_map).values
         auc_b2 = float(roc_auc_score(yt1[pred_te_b == 'batch2'], sc1[pred_te_b == 'batch2']))
         auc_b3 = float(roc_auc_score(yt1[pred_te_b == 'batch3'], sc1[pred_te_b == 'batch3']))
-        nb_idx = [4, 15, 66, 78, 80, 100, 127, 132, 137, 140]
-        X_tr_n, y_tr_n = Xtr_d[meta_cols].values.astype(float), ytr_d['state'].values.astype(int)
-        X_te_n, y_te_n = Xte_d[meta_cols].values.astype(float), yte_d['state'].values.astype(int)
-        X_ex_n, y_ex_n = Xex_d[meta_cols].values.astype(float), yex_d['state'].values.astype(int)
-        m_tr23, m_te23 = np.isin(b_tr, ['batch2', 'batch3']), np.isin(b_te, ['batch2', 'batch3'])
-        rf_no_b1 = RandomForestClassifier(n_estimators=200, random_state=0).fit(X_tr_n[m_tr23][:, nb_idx], y_tr_n[m_tr23])
-        sc_nb1_ex = rf_no_b1.predict_proba(X_ex_n[:, nb_idx])[:, 1]
-        auc_nb1_t1 = float(roc_auc_score(y_te_n[m_te23], rf_no_b1.predict_proba(X_te_n[m_te23][:, nb_idx])[:, 1]))
-        auc_nb1_ex = float(roc_auc_score(y_ex_n, sc_nb1_ex)); p_nb1_ex = float(stats.mannwhitneyu(sc_nb1_ex[y_ex_n==1], sc_nb1_ex[y_ex_n==0]).pvalue)
-        print(f'Model C2_Diag_NoBatch1: WithinTest1_B2_AUC={auc_b2:.4f}, WithinTest1_B3_AUC={auc_b3:.4f}, NoB1_Test1_B23_AUC={auc_nb1_t1:.4f}, NoB1_Ext2_AUC={auc_nb1_ex:.4f}, p={p_nb1_ex:.4e}, N={len(y_ex_n)}', flush=True)
 
+        # Named-column validation for the exact 10-DM panel (excluding Argininosuccinic acid & Glycerate-2P/3P)
+        PANEL_10DM_NOTEBOOK_ORDER = [
+            'Succinate_neg-079',
+            'Uridine_neg-088',
+            'S-Adenosyl-methionine_pos-139',
+            'N-Acetyl-D-glucosamine 6-phosphate_neg-061',
+            'Serotonin_pos-142',
+            'Pyroglutamic acid_neg-072',
+            'Neopterin_pos-117',
+            'Lactic acid_neg-055',
+            '2-Aminooctanoic acid_pos-006',
+            'NMN_pos-162',
+        ]
+        EXCLUDED_METABS = {'Argininosuccinic acid_pos-039', 'Glycerate-2P_Glycerate-3P_neg-006'}
+        assert len(PANEL_10DM_NOTEBOOK_ORDER) == 10 and EXCLUDED_METABS.isdisjoint(PANEL_10DM_NOTEBOOK_ORDER)
+        for _df_chk in (Xtr_d, Xte_d, Xex_d):
+            assert all(c in _df_chk.columns for c in PANEL_10DM_NOTEBOOK_ORDER), 'Missing 10-DM named column'
+        PANEL_10DM_MATRIX_ORDER = sorted(PANEL_10DM_NOTEBOOK_ORDER, key=list(Xtr_d.columns).index)
+
+        y_tr_n = ytr_d['state'].values.astype(int)
+        y_te_n = yte_d['state'].values.astype(int)
+        y_ex_n = yex_d['state'].values.astype(int)
+        m_tr23, m_te23 = np.isin(b_tr, ['batch2', 'batch3']), np.isin(b_te, ['batch2', 'batch3'])
+
+        # Fixed-panel Batch 2+3 retraining (notebook order & matrix order)
+        rf_nb_ord = RandomForestClassifier(n_estimators=200, random_state=0).fit(
+            Xtr_d.loc[m_tr23, PANEL_10DM_NOTEBOOK_ORDER].values.astype(float), y_tr_n[m_tr23]
+        )
+        sc_nb_ord_ex = rf_nb_ord.predict_proba(Xex_d[PANEL_10DM_NOTEBOOK_ORDER].values.astype(float))[:, 1]
+        auc_nb1_ex_nb = float(roc_auc_score(y_ex_n, sc_nb_ord_ex))
+        p_nb1_ex = float(stats.mannwhitneyu(sc_nb_ord_ex[y_ex_n == 1], sc_nb_ord_ex[y_ex_n == 0]).pvalue)
+
+        rf_mat_ord = RandomForestClassifier(n_estimators=200, random_state=0).fit(
+            Xtr_d.loc[m_tr23, PANEL_10DM_MATRIX_ORDER].values.astype(float), y_tr_n[m_tr23]
+        )
+        sc_mat_ord_ex = rf_mat_ord.predict_proba(Xex_d[PANEL_10DM_MATRIX_ORDER].values.astype(float))[:, 1]
+        auc_nb1_ex_mat = float(roc_auc_score(y_ex_n, sc_mat_ord_ex))
+        auc_nb1_t1 = float(roc_auc_score(y_te_n[m_te23], rf_nb_ord.predict_proba(Xte_d.loc[m_te23, PANEL_10DM_NOTEBOOK_ORDER].values.astype(float))[:, 1]))
+        print(f'Model C2_Diag_NoBatch1_FixedPanel: N_train23={int(m_tr23.sum())}, WithinTest1_B2={auc_b2:.4f}, B3={auc_b3:.4f}, FixedPanel_Ext2_NbOrder={auc_nb1_ex_nb:.4f}, MatOrder={auc_nb1_ex_mat:.4f}, Test1_in_20resamp={test1_in_20_resamples_n}/142, N={len(y_ex_n)}', flush=True)
+
+        # Explicit external-only 1:1 linkage and complete-case 3-biomarker comparison
         bio1, bio2 = pd.read_excel(d_dir/'Biomarker_clinical.xlsx', sheet_name='Sheet1'), pd.read_excel(d_dir/'Biomarker_clinical.xlsx', sheet_name='Sheet2')
         bio1['_id'], bio2['_id'] = bio1['orinumber'].astype(str), bio2['orinumber'].astype(str)
-        bio_m = bio1.merge(bio2, on='_id', how='left')
-        id_tr, id_te, id_ex = set(Xtr_d['sample_id'].astype(str)), set(Xte_d['sample_id'].astype(str)), set(Xex_d['sample_id'].astype(str))
-        bio_m['_split'] = np.where(bio_m['_id'].isin(id_tr), 'Train', np.where(bio_m['_id'].isin(id_te), 'Test1', 'Ext2'))
+        bio_m = bio1.merge(bio2, on='_id', how='inner', validate='1:1')
+        assert len(bio_m) == len(bio1), 'Biomarker_clinical Sheet1/Sheet2 1:1 merge mismatch'
+        bio_m['_split'] = np.where(bio_m['_id'].isin(id_tr), 'Train', np.where(bio_m['_id'].isin(id_te), 'Test1', np.where(bio_m['_id'].isin(id_ex), 'Ext2', 'Unmatched')))
         c199, c724, ccea = bio1.columns[1], bio1.columns[2], bio1.columns[3]
         for c in [c199, c724, ccea]: bio_m[c] = pd.to_numeric(bio_m[c], errors='coerce')
-        bio_m['p3'] = (bio_m[c199] > 27.0) | (bio_m[c724] > 6.9) | (bio_m[ccea] > 5.0); bio_m['p10'] = bio_m['pred_score'] > 0.5
+        bio_m['p3'] = (bio_m[c199] > 27.0) | (bio_m[c724] > 6.9) | (bio_m[ccea] > 5.0)
+        bio_m['p10'] = bio_m['pred_score'] > 0.5
         n_bio_train = int((bio_m['_split'] == 'Train').sum())
-        sens_pool_10 = float(bio_m['p10'].mean())
-        bio_ho = bio_m[bio_m['_split'].isin(['Test1', 'Ext2']) & bio_m[[c199, c724, ccea]].notna().any(axis=1)]
-        sens_oos_10, sens_oos_3 = float(bio_ho['p10'].mean()), float(bio_ho['p3'].mean())
-        disc_b, disc_c = int((bio_ho['p10'] & ~bio_ho['p3']).sum()), int((~bio_ho['p10'] & bio_ho['p3']).sum())
-        p_mcnemar = float(stats.binomtest(min(disc_b, disc_c), disc_b + disc_c, 0.5).pvalue)
-        print(f'Model C4_Biomarker_OOS: TrainPooled={n_bio_train}/{len(bio_m)}, Pooled_10DM={sens_pool_10:.4f}, HeldOut_10DM={sens_oos_10:.4f}, HeldOut_3Bio={sens_oos_3:.4f}, McNemar_p={p_mcnemar:.4e}, N={len(bio_ho)}', flush=True)
+
+        # External-only complete-case panel (explicit id_ex membership)
+        bio_ex = bio_m[bio_m['_id'].isin(id_ex)].copy()
+        assert (bio_ex['state'] == 1).all(), 'Expected GC-only rows in external Biomarker_clinical subset'
+        qp_ex = bio_ex.merge(pred_ex, left_on='_id', right_on='sample_id', validate='1:1')
+        ext_bio_concordance_n = int(np.isclose(qp_ex['pred_score_x'], qp_ex['pred_score_y']).sum())
+        assert ext_bio_concordance_n == len(bio_ex) == 63
+        ok_complete = bio_ex[[c199, c724, ccea]].notna().all(axis=1)
+        bio_ex_cc = bio_ex[ok_complete].copy()
+        n_ex_cc = int(len(bio_ex_cc))
+        n_ex_cc_10dm = int(bio_ex_cc['p10'].sum())
+        n_ex_cc_3bio = int(bio_ex_cc['p3'].sum())
+        sens_oos_10, sens_oos_3 = float(bio_ex_cc['p10'].mean()), float(bio_ex_cc['p3'].mean())
+        disc_b = int((bio_ex_cc['p10'] & ~bio_ex_cc['p3']).sum())
+        disc_c = int((~bio_ex_cc['p10'] & bio_ex_cc['p3']).sum())
+        p_mcnemar = float(stats.binomtest(disc_b, disc_b + disc_c, 0.5).pvalue)
+        n_ext_gc_gt05 = int(np.sum(sc2[yt2 == 1] > 0.5))
+        n_ext_gc_ge05 = int(np.sum(sc2[yt2 == 1] >= 0.5))
+        n_ext_ngc_le05 = int(np.sum(sc2[yt2 == 0] <= 0.5))
+        print(f'Model C4_Biomarker_ExtComplete: TrainPooled={n_bio_train}/{len(bio_m)}, ExtComplete={n_ex_cc}/63, 10DM={n_ex_cc_10dm} ({sens_oos_10:.4f}), 3Bio={n_ex_cc_3bio} ({sens_oos_3:.4f}), Discordant={disc_b}/{disc_c}, ExactMcNemar_p={p_mcnemar:.6e}', flush=True)
 
         # 3. Prognostic Pillar (C5-C6): Exact Reproduction, Leak-Free Multiverse, Pure-Noise Leakage
         Xtr_p, ytr_p = pd.read_excel(p_dir/'Xtrain.xlsx', index_col=0), pd.read_excel(p_dir/'ytrain.xlsx', index_col=0)
@@ -212,55 +281,72 @@ def run_audit(data_dir: Path | None = None) -> dict:
         high = r_sc > 2.1
         lr_prog = float(logrank_test(r_os[high], r_os[~high], r_st[high], r_st[~high]).p_value)
         sens_p21, spec_p21 = float(np.mean(high[r_st == 1])), float(np.mean(~high[r_st == 0]))
-        print(f'Model C5_Prog_Author28_Repro: C_index={c_prog_repro:.4f}, BinAUC={auc_prog_repro:.4f}, 90%CI={ci90_p}, 95%CI={ci95_p}, Cut2.1_Sens={sens_p21:.3f}, Spec={spec_p21:.3f}, LogRank_p={lr_prog:.4e}, N={len(r_st)}', flush=True)
+        fpr_p, tpr_p, thr_p = roc_curve(r_st, r_sc, drop_intermediate=False)
+        youden_idx = int(np.argmax(tpr_p - fpr_p))
+        youden_thr = float(thr_p[youden_idx])
+        cut21_tp = int(np.sum(high & (r_st == 1)))
+        cut21_fn = int(np.sum((~high) & (r_st == 1)))
+        cut21_fp = int(np.sum(high & (r_st == 0)))
+        cut21_tn = int(np.sum((~high) & (r_st == 0)))
+        print(f'Model C5_Prog_Author28_Repro: C_index={c_prog_repro:.4f}, BinAUC={auc_prog_repro:.4f}, 90%CI={ci90_p}, 95%CI={ci95_p}, Youden={youden_thr:.6f}, Cut2.1(TP={cut21_tp},FN={cut21_fn},FP={cut21_fp},TN={cut21_tn}), LogRank_p={lr_prog:.4e}, N={len(r_st)} (events={int(r_st.sum())})', flush=True)
 
         X_p = np.vstack([Xtr_p[p_cols].values.astype(float), Xte_p[p_cols].values.astype(float)])
         t_p = np.concatenate([ytr_p['OS'].values.astype(float), yte_p['OS'].values.astype(float)])
         e_p = np.concatenate([ytr_p['OS_State'].values.astype(int), yte_p['OS_State'].values.astype(int)])
 
-        # 20 repeated stratified 121/60 splits: leak-free vs author leaky test-set permutation
+        # 20 repeated stratified 121/60 splits: matched custom FastRSF & penalized Cox (no overlapping-split t-tests)
         sss_p = StratifiedShuffleSplit(n_splits=20, test_size=60, random_state=42)
         c_rsf147, c_oob28, c_ridge, c_lasso, c_leaky = [], [], [], [], []
+        ridge_pens, lasso_pens = [], []
         for si, (tri, tei) in enumerate(sss_p.split(X_p, e_p)):
             m0 = FastRSF(60, random_state=si).fit(X_p[tri], t_p[tri], e_p[tri])
-            c_rsf147.append(concordance_index(t_p[tei], -m0.predict(X_p[tei]), e_p[tei]))
+            c_rsf147.append(float(concordance_index(t_p[tei], -m0.predict(X_p[tei]), e_p[tei])))
             t28o = np.argsort(perm_imp(m0, X_p[tri], t_p[tri], e_p[tri], n_iter=2, oob=True, seed=si))[::-1][:28]
             mo = FastRSF(60, random_state=si).fit(X_p[tri][:, t28o], t_p[tri], e_p[tri])
-            c_oob28.append(concordance_index(t_p[tei], -mo.predict(X_p[tei][:, t28o]), e_p[tei]))
+            c_oob28.append(float(concordance_index(t_p[tei], -mo.predict(X_p[tei][:, t28o]), e_p[tei])))
             t28l = np.argsort(perm_imp(m0, X_p[tei], t_p[tei], e_p[tei], n_iter=2, oob=False, seed=si))[::-1][:28]
             ml = FastRSF(60, random_state=si).fit(X_p[tri][:, t28l], t_p[tri], e_p[tri])
-            c_leaky.append(concordance_index(t_p[tei], -ml.predict(X_p[tei][:, t28l]), e_p[tei]))
+            c_leaky.append(float(concordance_index(t_p[tei], -ml.predict(X_p[tei][:, t28l]), e_p[tei])))
             sc = StandardScaler().fit(X_p[tri])
             d1 = pd.DataFrame(sc.transform(X_p[tri])); d1['t'], d1['e'] = t_p[tri], e_p[tri]
             d2 = pd.DataFrame(sc.transform(X_p[tei]))
-            ph_r, _ = fit_cox_safe(d1, d2, 10.0, 0.0); c_ridge.append(concordance_index(t_p[tei], -ph_r, e_p[tei]))
-            ph_l, _ = fit_cox_safe(d1, d2, 0.1, 1.0); c_lasso.append(concordance_index(t_p[tei], -ph_l, e_p[tei]))
+            ph_r, pr_used = fit_cox_safe(d1, d2, 10.0, 0.0)
+            ridge_pens.append(float(pr_used))
+            c_ridge.append(float(concordance_index(t_p[tei], -ph_r, e_p[tei])))
+            ph_l, pl_used = fit_cox_safe(d1, d2, 0.1, 1.0)
+            lasso_pens.append(float(pl_used))
+            c_lasso.append(float(concordance_index(t_p[tei], -ph_l, e_p[tei])))
 
-        p_vs83_oob = float(stats.ttest_1samp(c_oob28, 0.8261).pvalue)
-        p_vs83_147 = float(stats.ttest_1samp(c_rsf147, 0.8261).pvalue)
-        p_vs83_las = float(stats.ttest_1samp(c_lasso, 0.8261).pvalue)
-        print(f'Model C5_Prog_LeakFree_RSF147: C_index={np.mean(c_rsf147):.4f}, SD={np.std(c_rsf147):.4f}, p_vs_0.826={p_vs83_147:.4e}, N=181', flush=True)
-        print(f'Model C5_Prog_LeakFree_RSF_OOB28: C_index={np.mean(c_oob28):.4f}, SD={np.std(c_oob28):.4f}, p_vs_0.826={p_vs83_oob:.4e}, N=181', flush=True)
-        print(f'Model C5_Prog_LeakFree_RidgeCox: C_index={np.mean(c_ridge):.4f}, SD={np.std(c_ridge):.4f}, N=181', flush=True)
-        print(f'Model C5_Prog_LeakFree_LassoCox: C_index={np.mean(c_lasso):.4f}, SD={np.std(c_lasso):.4f}, p_vs_0.826={p_vs83_las:.4e}, N=181', flush=True)
-        print(f'Model C5_Prog_Leaky_TestPerm28: C_index={np.mean(c_leaky):.4f}, SD={np.std(c_leaky):.4f}, N=181', flush=True)
+        paired_real_diffs = [a - b for a, b in zip(c_leaky, c_oob28)]
+        real_test_beats_oob_n = int(sum(d > 0 for d in paired_real_diffs))
+        real_paired_mean_diff = float(np.mean(paired_real_diffs))
+        real_paired_median_diff = float(np.median(paired_real_diffs))
+        print(f'Model C5_Prog_MatchedFastRSF: RSF147={np.mean(c_rsf147):.4f}, OOB28={np.mean(c_oob28):.4f}, TestPerm28={np.mean(c_leaky):.4f}, PairedDiffMean={real_paired_mean_diff:.4f}, Median={real_paired_median_diff:.4f}, TestHigher={real_test_beats_oob_n}/20, Ridge={np.mean(c_ridge):.4f}, L1Cox={np.mean(c_lasso):.4f}, N=181', flush=True)
 
-        # Pure-noise simulation (10 trials, n=181, p=147) of authors' perm.fit(Xtest, ytest)
+        # Matched Gaussian pure-noise simulation (10 trials, n=181, p=147): OOB top-28 vs test-informed top-28
         rng_n = np.random.RandomState(99)
-        n_147, n_leak = [], []
+        n_147, n_oob, n_leak = [], [], []
         for s in range(10):
             Xn = rng_n.randn(181, 147); tri, tei = np.arange(121), np.arange(121, 181)
             m0 = FastRSF(60, random_state=s).fit(Xn[tri], t_p[tri], e_p[tri])
-            n_147.append(concordance_index(t_p[tei], -m0.predict(Xn[tei]), e_p[tei]))
+            n_147.append(float(concordance_index(t_p[tei], -m0.predict(Xn[tei]), e_p[tei])))
+            j_oob = np.argsort(perm_imp(m0, Xn[tri], t_p[tri], e_p[tri], n_iter=2, oob=True, seed=s))[::-1][:28]
+            m_hon = FastRSF(60, random_state=s).fit(Xn[tri][:, j_oob], t_p[tri], e_p[tri])
+            n_oob.append(float(concordance_index(t_p[tei], -m_hon.predict(Xn[tei][:, j_oob]), e_p[tei])))
             t28n = np.argsort(perm_imp(m0, Xn[tei], t_p[tei], e_p[tei], n_iter=2, oob=False, seed=s))[::-1][:28]
             m1 = FastRSF(60, random_state=s).fit(Xn[tri][:, t28n], t_p[tri], e_p[tri])
-            n_leak.append(concordance_index(t_p[tei], -m1.predict(Xn[tei][:, t28n]), e_p[tei]))
-        p_noise = float(stats.ttest_1samp(n_leak, 0.5).pvalue)
-        print(f'Model C5_Prog_PureNoise_Leaky: RSF147_C={np.mean(n_147):.4f}, LeakyTestPerm28_C={np.mean(n_leak):.4f}, SD={np.std(n_leak):.4f}, p_vs_0.50={p_noise:.4e}, N=181', flush=True)
+            n_leak.append(float(concordance_index(t_p[tei], -m1.predict(Xn[tei][:, t28n]), e_p[tei])))
+        mean_noob = float(np.mean(n_oob))
+        print(f'Model C5_Prog_PureNoise_Matched: RSF147={np.mean(n_147):.4f}, OOB28={mean_noob:.4f}, TestPerm28={np.mean(n_leak):.4f}, SD_test={np.std(n_leak):.4f}, N=181', flush=True)
 
         # 4. Emit standardized EvidenceEnvelope v2.0 -> evidence.json
         mean_oob, mean_147, mean_las, mean_nleak = float(np.mean(c_oob28)), float(np.mean(c_rsf147)), float(np.mean(c_lasso)), float(np.mean(n_leak))
-        leak_gap = round(c_prog_repro - mean_oob, 6)
+        auc_nb1_ex = auc_nb1_ex_nb
+        p_vs83_oob = None
+        p_vs83_las = None
+        p_noise = None
+        bio_ho = bio_ex_cc
+        leak_gap = round(real_paired_mean_diff, 6)
         evidence = {
             'schema_version': '2.0',
             'case_id': 'case_04',
@@ -310,20 +396,41 @@ def run_audit(data_dir: Path | None = None) -> dict:
         out_path.write_text(json.dumps(evidence, indent=2))
         summary = {
             'rsf_test_perm_leak': rsf_test_leak, 'ci90_as_95_rsf': ci90_bug_rsf, 'ci90_as_95_diag': ci90_bug_diag,
+            'diag_lasso_alpha_005_in_notebook': diag_lasso_alpha_005,
+            'diag_test1_in_first20_resamples_n': test1_in_20_resamples_n,
+            'run_ipynb_exec_counters': run_exec_counters, 'rsf_ipynb_exec_counters': rsf_exec_counters,
             'c1_diff_metabolites': n_diff_c1, 'c1_batch_chi2': round(float(chi2_b), 4), 'c1_batch_p': float(p_b),
-            'diag_test1_auc': round(auc_t1, 4), 'diag_ext2_auc': round(auc_t2, 4), 'diag_ext2_sens_gt05': round(sens_t2_gt, 4),
-            'diag_ext2_sens_ge05': round(sens_t2_ge, 4), 'diag_ext2_spec': round(spec_t2, 4), 'diag_nob1_ext2_auc': round(auc_nb1_ex, 4),
-            'c4_train_pooled': n_bio_train, 'c4_oos_10dm_sens': round(sens_oos_10, 4), 'c4_oos_3bio_sens': round(sens_oos_3, 4), 'c4_mcnemar_p': p_mcnemar,
-            'prog_repro_c': round(c_prog_repro, 4), 'prog_repro_auc': round(auc_prog_repro, 4), 'prog_90ci': ci90_p, 'prog_95ci': ci95_p,
-            'prog_lf_rsf147_c': round(mean_147, 4), 'prog_lf_rsf_oob28_c': round(mean_oob, 4), 'prog_lf_ridge_c': round(float(np.mean(c_ridge)), 4),
-            'prog_lf_lasso_c': round(mean_las, 4), 'prog_leaky_real_c': round(float(np.mean(c_leaky)), 4),
-            'prog_noise_rsf147_c': round(float(np.mean(n_147)), 4), 'prog_noise_leaky28_c': round(mean_nleak, 4)
+            'diag_test1_auc': round(auc_t1, 4), 'diag_ext2_auc': round(auc_t2, 6),
+            'diag_ext2_gc_gt05_n': n_ext_gc_gt05, 'diag_ext2_gc_ge05_n': n_ext_gc_ge05, 'diag_ext2_ngc_le05_n': n_ext_ngc_le05,
+            'diag_ext2_sens_gt05': round(sens_t2_gt, 4), 'diag_ext2_sens_ge05': round(sens_t2_ge, 4), 'diag_ext2_spec': round(spec_t2, 4),
+            'diag_nob1_train_n': int(m_tr23.sum()),
+            'diag_nob1_ext2_auc_nb_order': round(auc_nb1_ex_nb, 6), 'diag_nob1_ext2_auc_mat_order': round(auc_nb1_ex_mat, 6),
+            'c4_train_pooled': n_bio_train, 'c4_ext_bio_concordance_n': ext_bio_concordance_n,
+            'c4_ext_complete_n': n_ex_cc, 'c4_ext_complete_10dm_n': n_ex_cc_10dm, 'c4_ext_complete_3bio_n': n_ex_cc_3bio,
+            'c4_ext_discordant_10dm_only': disc_b, 'c4_ext_discordant_3bio_only': disc_c,
+            'c4_oos_10dm_sens': round(sens_oos_10, 4), 'c4_oos_3bio_sens': round(sens_oos_3, 4), 'c4_mcnemar_p': p_mcnemar,
+            'prog_repro_n': int(len(r_st)), 'prog_repro_events': int(r_st.sum()),
+            'prog_repro_c': round(c_prog_repro, 6), 'prog_repro_auc': round(auc_prog_repro, 6),
+            'prog_90ci': [round(x, 6) for x in ci90_p], 'prog_95ci': [round(x, 6) for x in ci95_p],
+            'prog_youden_threshold': round(youden_thr, 6),
+            'prog_cut21_tp': cut21_tp, 'prog_cut21_fn': cut21_fn, 'prog_cut21_fp': cut21_fp, 'prog_cut21_tn': cut21_tn,
+            'prog_lf_rsf147_c': round(mean_147, 4), 'prog_lf_rsf_oob28_c': round(mean_oob, 4),
+            'prog_lf_ridge_c': round(float(np.mean(c_ridge)), 4), 'prog_lf_lasso_c': round(mean_las, 4),
+            'prog_leaky_real_c': round(float(np.mean(c_leaky)), 4),
+            'prog_real_paired_mean_diff': round(real_paired_mean_diff, 4),
+            'prog_real_paired_median_diff': round(real_paired_median_diff, 6),
+            'prog_real_test_beats_oob_n': real_test_beats_oob_n,
+            'prog_noise_rsf147_c': round(float(np.mean(n_147)), 4),
+            'prog_noise_oob28_c': round(mean_noob, 6), 'prog_noise_leaky28_c': round(mean_nleak, 4),
+            'prog_ridge_penalties_used': sorted(set(ridge_pens)), 'prog_lasso_penalties_used': sorted(set(lasso_pens)),
+            'prog_real_oob_trials': [round(x, 6) for x in c_oob28],
+            'prog_real_test_trials': [round(x, 6) for x in c_leaky],
+            'prog_noise_oob_trials': [round(x, 6) for x in n_oob],
+            'prog_noise_test_trials': [round(x, 6) for x in n_leak],
         }
         print('PROOF_METRICS_JSON: ' + json.dumps(summary), flush=True)
         # --- End verified audit computation ---
-    _ev_tmp = Path(__file__).resolve().parent / "evidence.json"
-    if _ev_tmp.exists():
-        _ev_tmp.unlink()
+    # Preserve structured evidence.json alongside audit_metrics.json (Rev. 2)
     _pm = {}
     _m = _re.search(r"PROOF_METRICS_JSON:\s*(\{.*\})", _buf.getvalue())
     if _m:

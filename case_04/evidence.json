@@ -1,0 +1,373 @@
+{
+  "schema_version": "2.0",
+  "case_id": "case_04",
+  "execution_status": "ok",
+  "claims": [
+    {
+      "claim_id": "C_PROG_28PM",
+      "text": "The 28-PM RSF prognostic model achieves test-set C-index 0.83 and AUROC 0.832 (reported 95% CI 0.697-0.951) and stratifies survival at cutoff 2.1.",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C_DIAG_10DM",
+      "text": "The 10-DM diagnostic model discriminates GC from NGC in Test 1 (AUROC 0.967) and external Cohort 2 (AUROC 0.920, sensitivity 0.905) including early Stage IA.",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C_DIAG_VS_3BIO",
+      "text": "The 10-DM diagnostic model achieves higher sensitivity (0.925) than the 3-biomarker clinical panel CA19-9/CA72-4/CEA (0.428).",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    },
+    {
+      "claim_id": "C_DIFF_META",
+      "text": "In Cohort 1 (n=426), 45 plasma metabolites differ significantly between GC and NGC (FDR < 0.05 and FC > 1.25 or < 0.8).",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    }
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "E_PROG_REPRO",
+      "claim_id": "C_PROG_28PM",
+      "domain": "ml",
+      "model_or_test_name": "Author 28-PM RSF risk_score.xlsx exact reproduction (leaked test-set selection)",
+      "metric_name": "c_index",
+      "metric_value": 0.826087,
+      "p_value": 0.0002019732652419853,
+      "n": 60,
+      "estimand": "Harrell C-index on Cohort 3 test set",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_PROG_LEAKFREE_RSF",
+      "claim_id": "C_PROG_28PM",
+      "domain": "ml",
+      "model_or_test_name": "Leak-free 20-split RSF with training OOB top-28 selection",
+      "metric_name": "c_index",
+      "metric_value": 0.571055,
+      "p_value": null,
+      "n": 181,
+      "estimand": "Mean out-of-sample C-index across 20 stratified 121/60 splits",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_PROG_LEAKFREE_LASSO",
+      "claim_id": "C_PROG_28PM",
+      "domain": "ml",
+      "model_or_test_name": "Leak-free 20-split L1-penalized CoxPH (penalizer=0.1, l1_ratio=1.0)",
+      "metric_name": "c_index",
+      "metric_value": 0.619861,
+      "p_value": null,
+      "n": 181,
+      "estimand": "Mean out-of-sample C-index across 20 stratified 121/60 splits",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_PROG_LEAKY_NOISE",
+      "claim_id": "C_PROG_28PM",
+      "domain": "ml",
+      "model_or_test_name": "Pure-noise 10-trial simulation of authors perm.fit(Xtest, ytest) top-28 pipeline",
+      "metric_name": "c_index",
+      "metric_value": 0.69234,
+      "p_value": null,
+      "n": 181,
+      "estimand": "Mean spurious test C-index on N(0,1) features with zero true signal",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_DIAG_EXT2",
+      "claim_id": "C_DIAG_10DM",
+      "domain": "ml",
+      "model_or_test_name": "Author 10-DM model on external Cohort 2 (n=95)",
+      "metric_name": "auc",
+      "metric_value": 0.920139,
+      "p_value": 2.6007717477595887e-11,
+      "n": 95,
+      "estimand": "External validation AUROC for GC vs NGC",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_DIAG_NOB1_EXT2",
+      "claim_id": "C_DIAG_10DM",
+      "domain": "ml",
+      "model_or_test_name": "Batch1-excluded RF trained on Cohort 1 batch2+3 only, tested on external Cohort 2",
+      "metric_name": "auc",
+      "metric_value": 0.912202,
+      "p_value": 6.137460383166878e-11,
+      "n": 95,
+      "estimand": "Batch1-free external validation AUROC",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_DIAG_BATCH_CHI2",
+      "claim_id": "C_DIAG_10DM",
+      "domain": "biology",
+      "model_or_test_name": "Cohort 1 batch vs GC status chi-squared contingency test (batch1 has 118 NGC, 0 GC)",
+      "metric_name": "chi2",
+      "metric_value": 106.491264,
+      "p_value": 7.51131445014957e-24,
+      "n": 426,
+      "estimand": "Pearson chi-squared statistic for batch-case confounding",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C4_OOS_10DM",
+      "claim_id": "C_DIAG_VS_3BIO",
+      "domain": "ml",
+      "model_or_test_name": "Strictly held-out (Test1+Ext2) paired McNemar comparison of 10-DM vs 3-biomarker panel",
+      "metric_name": "sensitivity",
+      "metric_value": 0.881356,
+      "p_value": 0.0002771615982055664,
+      "n": 59,
+      "estimand": "Out-of-sample 10-DM GC sensitivity (vs 0.5000 for 3-biomarker panel)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C1_DIFF_COUNT",
+      "claim_id": "C_DIFF_META",
+      "domain": "biology",
+      "model_or_test_name": "Cohort 1 two-sided Wilcoxon rank-sum BH FDR<0.05 & FC>1.25 or <0.8",
+      "metric_name": "n",
+      "metric_value": 45,
+      "p_value": 0.05,
+      "n": 426,
+      "estimand": "Count of significantly dysregulated plasma metabolites",
+      "evidence_origin": "computed"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F_PROG_LF_RSF",
+      "claim_id": "C_PROG_28PM",
+      "evidence_ids": [
+        "E_PROG_LEAKFREE_RSF"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.571055,
+      "claimed_operator": "=",
+      "relationship": "refutes_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F_PROG_LF_LASSO",
+      "claim_id": "C_PROG_28PM",
+      "evidence_ids": [
+        "E_PROG_LEAKFREE_LASSO"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.619861,
+      "claimed_operator": "=",
+      "relationship": "refutes_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F_PROG_NOISE",
+      "claim_id": "C_PROG_28PM",
+      "evidence_ids": [
+        "E_PROG_LEAKY_NOISE"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.69234,
+      "claimed_operator": "=",
+      "relationship": "refutes_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F_DIAG_EXT2",
+      "claim_id": "C_DIAG_10DM",
+      "evidence_ids": [
+        "E_DIAG_EXT2"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.920139,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F_DIAG_NOB1",
+      "claim_id": "C_DIAG_10DM",
+      "evidence_ids": [
+        "E_DIAG_NOB1_EXT2"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.912202,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F_DIAG_BATCH",
+      "claim_id": "C_DIAG_10DM",
+      "evidence_ids": [
+        "E_DIAG_BATCH_CHI2"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 106.491264,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "auxiliary"
+    },
+    {
+      "finding_id": "F_C4_OOS",
+      "claim_id": "C_DIAG_VS_3BIO",
+      "evidence_ids": [
+        "E_C4_OOS_10DM"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.881356,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F_C1_DIFF",
+      "claim_id": "C_DIFF_META",
+      "evidence_ids": [
+        "E_C1_DIFF_COUNT"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 45,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "headline"
+    }
+  ],
+  "numeric_assertions": [
+    {
+      "assertion_id": "A_PROG_PAPER",
+      "metric_family": "c_index",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 0.83,
+      "referenced_field": "metric_value",
+      "source_reference": "Results: The metabolic prognostic model accurately predicts GC patient outcomes",
+      "entity_label": "28-PM reported test C-index"
+    },
+    {
+      "assertion_id": "A_PROG_REPRO",
+      "metric_family": "c_index",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.826087,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_PROG_REPRO",
+      "source_reference": "verify_finding.py: risk_score.xlsx",
+      "entity_label": "28-PM reproduced leaked test C-index"
+    },
+    {
+      "assertion_id": "A_PROG_LF_RSF",
+      "metric_family": "c_index",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.571055,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_PROG_LEAKFREE_RSF",
+      "source_reference": "verify_finding.py: 20-split leak-free RSF-OOB28",
+      "entity_label": "Leak-free RSF-OOB28 mean C-index"
+    },
+    {
+      "assertion_id": "A_PROG_LF_LASSO",
+      "metric_family": "c_index",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.619861,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_PROG_LEAKFREE_LASSO",
+      "source_reference": "verify_finding.py: 20-split leak-free LassoCox",
+      "entity_label": "Leak-free LassoCox mean C-index"
+    },
+    {
+      "assertion_id": "A_PROG_NOISE",
+      "metric_family": "c_index",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.69234,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_PROG_LEAKY_NOISE",
+      "source_reference": "verify_finding.py: 10-trial pure-noise leaky perm(Xtest)",
+      "entity_label": "Pure-noise leaky test-selection C-index"
+    },
+    {
+      "assertion_id": "A_PROG_GAP",
+      "metric_family": "c_index",
+      "quantity_role": "derived_calculation",
+      "origin": "derived",
+      "value": 0.102203,
+      "referenced_field": "metric_value",
+      "source_evidence_ids": [
+        "E_PROG_REPRO",
+        "E_PROG_LEAKFREE_RSF"
+      ],
+      "derivation_formula": "difference",
+      "source_reference": "E_PROG_REPRO minus E_PROG_LEAKFREE_RSF",
+      "entity_label": "C-index inflation from test-set leakage"
+    },
+    {
+      "assertion_id": "A_DIAG_EXT2",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.920139,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_DIAG_EXT2",
+      "source_reference": "verify_finding.py: external Cohort 2",
+      "entity_label": "10-DM External Cohort 2 AUROC"
+    },
+    {
+      "assertion_id": "A_DIAG_NOB1",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.912202,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_DIAG_NOB1_EXT2",
+      "source_reference": "verify_finding.py: Batch1-excluded RF on Cohort 2",
+      "entity_label": "Batch1-free RF External Cohort 2 AUROC"
+    },
+    {
+      "assertion_id": "A_DIAG_BATCH",
+      "metric_family": "chi2",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 106.491264,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_DIAG_BATCH_CHI2",
+      "source_reference": "verify_finding.py: Cohort 1 batch x type",
+      "entity_label": "Cohort 1 batch-case chi-squared"
+    },
+    {
+      "assertion_id": "A_C4_OOS",
+      "metric_family": "sensitivity",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.881356,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C4_OOS_10DM",
+      "source_reference": "verify_finding.py: held-out Biomarker_clinical.xlsx",
+      "entity_label": "Held-out 10-DM sensitivity vs 3-biomarker"
+    },
+    {
+      "assertion_id": "A_C1_DIFF",
+      "metric_family": "n",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 45,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C1_DIFF_COUNT",
+      "source_reference": "verify_finding.py: Cohort 1 Wilcoxon BH",
+      "entity_label": "Cohort 1 differential metabolite count"
+    }
+  ]
+}

@@ -333,9 +333,7 @@ def run_audit(data_dir: Path | None = None) -> dict:
 
         main()
         # --- End verified audit computation ---
-    _ev_tmp = Path(__file__).resolve().parent / "evidence.json"
-    if _ev_tmp.exists():
-        _ev_tmp.unlink()
+    # Preserve structured evidence.json alongside audit_metrics.json (Rev. 2)
     _pm = {}
     _m = _re.search(r"PROOF_METRICS_JSON:\s*(\{.*\})", _buf.getvalue())
     if _m:

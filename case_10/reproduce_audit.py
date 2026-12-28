@@ -232,6 +232,21 @@ def run_audit(data_dir: Path | None = None) -> dict:
         treg_diff, nk_diff = float(fsc_ch_i.loc['Treg', 'Diff']), float(fsc_ch_i.loc['CD56dim NK', 'Diff'])
         print(f'Model E (Charoentong2017 Exact Wald): sigMP={ns_ch}, sigEdges={len(sige_ch)} (paper=141), MDSC rank=#{mdsc_rank} Diff={mdsc_diff:+.2f}%, Treg Diff={treg_diff:+.2f}%, CD56dim NK Diff={nk_diff:+.2f}%', flush=True)
 
+        # Executable parser for published Table S5 (141 edges in 6_mmc6.xlsx.bioc.json)
+        from collections import Counter
+        s5_paths = sorted((DATA_DIR / 'supplements').glob('*/*mmc6*'))
+        assert s5_paths, 'Missing published Table S5 (6_mmc6) BioC supplement'
+        s5_txt = json.loads(s5_paths[0].read_text(encoding='utf-8'))[0]['documents'][0]['passages'][1]['text']
+        s5_rows = [[v.strip() for v in r.split('\u2028')] for r in s5_txt.split('\u2029') if r.strip() and r.strip()[0].isdigit()]
+        s5_counts = Counter(r[3] for r in s5_rows)
+        s5_counts.subtract(r[4] for r in s5_rows)
+        s5_ranked = {cell: (rk, 100.0 * cnt / len(s5_rows)) for rk, (cell, cnt) in enumerate(s5_counts.most_common(), 1)}
+        s5_n_edges = len(s5_rows)
+        s5_mdsc_rank, s5_mdsc_diff = s5_ranked['MDSC']
+        s5_treg_rank, s5_treg_diff = s5_ranked['Treg']
+        s5_nk_rank, s5_nk_diff = s5_ranked['CD56dim NK']
+        print(f'Model E_TableS5 (Published 141 edges): MDSC=#{s5_mdsc_rank} ({s5_mdsc_diff:+.4f}), Treg=#{s5_treg_rank} ({s5_treg_diff:+.4f}), CD56dim NK=#{s5_nk_rank} ({s5_nk_diff:+.4f})', flush=True)
+
         np_r, ns_r, _, _, sige_r, fsc_r = run_exact_wald_timigp(b_markers, gmnorm=False)
         ov_raw = len(set(sige_r['Int']) & ref_edges)
         cmp_g = fsc_g[['Cell', 'Diff']].set_index('Cell').join(fsc_r[['Cell', 'Diff']].set_index('Cell'), lsuffix='_T', rsuffix='_F')
@@ -291,14 +306,15 @@ def run_audit(data_dir: Path | None = None) -> dict:
             'hk_real_in': hk_in, 'hk_real_diff': round(hk_diff, 4), 'null30_in': null_in, 'null30_diff': round(null_diff, 4),
             'charoentong_sig_edges': int(len(sige_ch)), 'charoentong_mdsc_rank': mdsc_rank, 'charoentong_mdsc_diff': round(mdsc_diff, 4),
             'charoentong_treg_diff': round(treg_diff, 4), 'charoentong_cd56dim_nk_diff': round(nk_diff, 4),
+            'table_s5_edges': int(s5_n_edges), 'table_s5_mdsc_rank': int(s5_mdsc_rank), 'table_s5_mdsc_diff': round(float(s5_mdsc_diff), 7),
+            'table_s5_treg_rank': int(s5_treg_rank), 'table_s5_treg_diff': round(float(s5_treg_diff), 7),
+            'table_s5_cd56dim_nk_rank': int(s5_nk_rank), 'table_s5_cd56dim_nk_diff': round(float(s5_nk_diff), 7),
             'gmnorm_false_pairs': int(np_r), 'gmnorm_false_sig_mp': int(ns_r), 'gmnorm_false_edges': int(len(sige_r)),
             'gmnorm_false_ref54_overlap': int(ov_raw), 'r_gmnorm_true_false_diff': round(float(r_gmn), 4), 'p_gmnorm_true_false_diff': float(p_gmn)
         }
         print('PROOF_METRICS_JSON: ' + json.dumps(metrics), flush=True)
         # --- End verified audit computation ---
-    _ev_tmp = Path(__file__).resolve().parent / "evidence.json"
-    if _ev_tmp.exists():
-        _ev_tmp.unlink()
+    # Preserve structured evidence.json alongside audit_metrics.json (Rev. 2)
     _pm = {}
     _m = _re.search(r"PROOF_METRICS_JSON:\s*(\{.*\})", _buf.getvalue())
     if _m:

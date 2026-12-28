@@ -1,0 +1,740 @@
+{
+  "schema_version": "2.0",
+  "case_id": "case_03",
+  "execution_status": "ok",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "Griffin fragment-length GC correction reduces inter-sample accessibility variability across 377 TFs in MBC ULP-WGS (RMSE) and healthy donor WGS (MAD).",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C2",
+      "text": "Griffin predicts ER subtype in 139 MBC patients with >=5% ctDNA from 0.1x ULP-WGS with AUC=0.89 (0.92 for TF>=0.10, 0.75 for TF 0.05-0.10).",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C3",
+      "text": "Griffin ER subtype classifier generalizes to independent MBC validation cohorts (n=36, TF>=0.05) with AUC=0.96 and accuracy=0.92.",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "C4",
+      "text": "Griffin TFBS nucleosome profiling detects cancer in DELFI (AUC=0.94, GC-corrected vs 0.83 uncorrected) and LUCAS validation (AUC=0.86), despite cross-cohort batch effects.",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    },
+    {
+      "claim_id": "C5",
+      "text": "Among MBC patients with TF>=0.10, ER-loss (primary ER+/met ER-) shows enriched ER+ cfDNA predictions (5/9) relative to concordant ER- (p=3.7e-4) and ER+ (p=0.043) groups, with ER-loss AUC=0.74.",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    }
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "E_C1_MBC_RMSE",
+      "claim_id": "C1",
+      "domain": "biology",
+      "model_or_test_name": "Wilcoxon signed-rank (377 TFs, MBC RMSE)",
+      "metric_name": "proportion",
+      "metric_value": 0.9310344827586207,
+      "p_value": 1.044314980441293e-58,
+      "n": 377,
+      "estimand": "Fraction of 377 TFs with lower RMSE after GC correction",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C1_HD_MAD",
+      "claim_id": "C1",
+      "domain": "biology",
+      "model_or_test_name": "Wilcoxon signed-rank (377 TFs, Healthy MAD)",
+      "metric_name": "proportion",
+      "metric_value": 0.9681697612732095,
+      "p_value": 6.2836636954966175e-62,
+      "n": 377,
+      "estimand": "Fraction of 377 TFs with lower MAD after GC correction",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C2_MBC_S13",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Griffin L2 LogReg (S13 first-sample median prob)",
+      "metric_name": "auc",
+      "metric_value": 0.8993762993762994,
+      "p_value": null,
+      "n": 139,
+      "estimand": "ROC AUC for ER+ vs ER- in 139 MBC patients",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C2_MBC_CLEAN_CV",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Patient-grouped 10x5-fold CV (in-fold StandardScaler)",
+      "metric_name": "auc",
+      "metric_value": 0.9013260073260072,
+      "p_value": null,
+      "n": 139,
+      "estimand": "Leakage-free patient-level CV AUC (12 ATAC features)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C2_MBC_GLOBAL_CV",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Patient-grouped 10x5-fold CV (global StandardScaler)",
+      "metric_name": "auc",
+      "metric_value": 0.9016336996336995,
+      "p_value": null,
+      "n": 139,
+      "estimand": "Global-scaled CV AUC to quantify scaling leakage",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C2_MBC_UNCORR_CV",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Patient-grouped 10x5-fold CV (uncorrected ATAC)",
+      "metric_name": "auc",
+      "metric_value": 0.8773919413919414,
+      "p_value": null,
+      "n": 139,
+      "estimand": "Uncorrected MBC ER subtyping CV AUC",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C2_MBC_MEAN_ONLY",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Patient-grouped 10x5-fold CV (4 mean_coverage features)",
+      "metric_name": "auc",
+      "metric_value": 0.902080586080586,
+      "p_value": null,
+      "n": 139,
+      "estimand": "AUC from +-1 kb mean_coverage features alone",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C2_MBC_CENT_ONLY",
+      "claim_id": "C2",
+      "domain": "ml",
+      "model_or_test_name": "Patient-grouped 10x5-fold CV (4 central_coverage features)",
+      "metric_name": "auc",
+      "metric_value": 0.833018315018315,
+      "p_value": null,
+      "n": 139,
+      "estimand": "AUC from +-30 bp central_coverage features alone",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C3_VAL_POOLED",
+      "claim_id": "C3",
+      "domain": "ml",
+      "model_or_test_name": "Locked MBC Griffin model on S14 (TF>=0.05)",
+      "metric_name": "auc",
+      "metric_value": 0.9563636363636363,
+      "p_value": null,
+      "n": 36,
+      "estimand": "Pooled external validation ROC AUC (3 cohorts)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C3_VAL_NO_BUJAK",
+      "claim_id": "C3",
+      "domain": "ml",
+      "model_or_test_name": "Locked MBC Griffin model on S14 excl. single-class Bujak",
+      "metric_name": "auc",
+      "metric_value": 0.9173553719008265,
+      "p_value": null,
+      "n": 22,
+      "estimand": "Two-class external validation ROC AUC (Ahuno + Indep MBC)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C3_VAL_INDEP",
+      "claim_id": "C3",
+      "domain": "ml",
+      "model_or_test_name": "Locked MBC Griffin model on Independent_MBC_cohort",
+      "metric_name": "auc",
+      "metric_value": 0.8214285714285714,
+      "p_value": null,
+      "n": 15,
+      "estimand": "Within-cohort ROC AUC on Independent_MBC_cohort",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C3_VAL_LOWTF",
+      "claim_id": "C3",
+      "domain": "ml",
+      "model_or_test_name": "Locked MBC Griffin model on S14 (TF<0.05)",
+      "metric_name": "auc",
+      "metric_value": 0.393939393939394,
+      "p_value": null,
+      "n": 35,
+      "estimand": "Sub-limit (<5% ctDNA) external validation ROC AUC",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C4_DELFI_GC_CV",
+      "claim_id": "C4",
+      "domain": "ml",
+      "model_or_test_name": "DELFI 5x5-fold CV (in-fold scale + PCA80 + L2)",
+      "metric_name": "auc",
+      "metric_value": 0.9411241660589365,
+      "p_value": null,
+      "n": 423,
+      "estimand": "Clean CV AUC for DELFI cancer detection (GC-corrected)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C4_DELFI_UNCORR_CV",
+      "claim_id": "C4",
+      "domain": "ml",
+      "model_or_test_name": "DELFI 5x5-fold CV (uncorrected TFBS)",
+      "metric_name": "auc",
+      "metric_value": 0.8409026821165222,
+      "p_value": null,
+      "n": 423,
+      "estimand": "Clean CV AUC for DELFI cancer detection (uncorrected)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C4_LUCAS_VAL_XFER",
+      "claim_id": "C4",
+      "domain": "ml",
+      "model_or_test_name": "LUCAS-trained PCA35+L2 applied to LUCAS Validation",
+      "metric_name": "auc",
+      "metric_value": 0.8558441558441557,
+      "p_value": null,
+      "n": 431,
+      "estimand": "External validation AUC in LUCAS Validation cohort",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C4_DELFI_LUCAS_XFER",
+      "claim_id": "C4",
+      "domain": "ml",
+      "model_or_test_name": "DELFI-trained PCA+L2 applied to LUCAS cohort",
+      "metric_name": "auc",
+      "metric_value": 0.6930625061328624,
+      "p_value": null,
+      "n": 287,
+      "estimand": "Cross-cohort transfer AUC under DELFI-LUCAS batch shift",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C5_ERLOSS_MM",
+      "claim_id": "C5",
+      "domain": "biology",
+      "model_or_test_name": "Two-sided Fisher exact test (ER-loss vs ER-/ER-)",
+      "metric_name": "p_value",
+      "metric_value": 0.0003664235856650288,
+      "p_value": 0.0003664235856650288,
+      "n": 49,
+      "estimand": "Enrichment of ER+ predictions in ER-loss vs concordant ER-",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C5_ERLOSS_PP",
+      "claim_id": "C5",
+      "domain": "biology",
+      "model_or_test_name": "Two-sided Fisher exact test (ER-loss vs ER+/ER+)",
+      "metric_name": "p_value",
+      "metric_value": 0.04315001350863924,
+      "p_value": 0.04315001350863924,
+      "n": 50,
+      "estimand": "Difference in ER+ predictions in ER-loss vs concordant ER+",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "E_C5_ERLOSS_AUC",
+      "claim_id": "C5",
+      "domain": "ml",
+      "model_or_test_name": "ROC AUC among primary ER+ patients (known met, n=50)",
+      "metric_name": "auc",
+      "metric_value": 0.7208672086720868,
+      "p_value": null,
+      "n": 50,
+      "estimand": "Discrimination of ER loss among primary ER+ patients",
+      "evidence_origin": "computed"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F1",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E_C1_MBC_RMSE"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.9310344827586207,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F2",
+      "claim_id": "C1",
+      "evidence_ids": [
+        "E_C1_HD_MAD"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.9681697612732095,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F3",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E_C2_MBC_S13"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.8993762993762994,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F4",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E_C2_MBC_CLEAN_CV"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.9013260073260072,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F5",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E_C2_MBC_UNCORR_CV"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.8773919413919414,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F6",
+      "claim_id": "C2",
+      "evidence_ids": [
+        "E_C2_MBC_MEAN_ONLY"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.902080586080586,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F7",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E_C3_VAL_POOLED"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.9563636363636363,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F8",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E_C3_VAL_NO_BUJAK"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.9173553719008265,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F9",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E_C3_VAL_INDEP"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.8214285714285714,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "subgroup"
+    },
+    {
+      "finding_id": "F10",
+      "claim_id": "C3",
+      "evidence_ids": [
+        "E_C3_VAL_LOWTF"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.393939393939394,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "subgroup"
+    },
+    {
+      "finding_id": "F11",
+      "claim_id": "C4",
+      "evidence_ids": [
+        "E_C4_DELFI_GC_CV"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.9411241660589365,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F12",
+      "claim_id": "C4",
+      "evidence_ids": [
+        "E_C4_LUCAS_VAL_XFER"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.8558441558441557,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F13",
+      "claim_id": "C4",
+      "evidence_ids": [
+        "E_C4_DELFI_LUCAS_XFER"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.6930625061328624,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "F14",
+      "claim_id": "C5",
+      "evidence_ids": [
+        "E_C5_ERLOSS_MM"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.0003664235856650288,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F15",
+      "claim_id": "C5",
+      "evidence_ids": [
+        "E_C5_ERLOSS_PP"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.04315001350863924,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "minor",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "F16",
+      "claim_id": "C5",
+      "evidence_ids": [
+        "E_C5_ERLOSS_AUC"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.7208672086720868,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "minor",
+      "scope": "sensitivity"
+    }
+  ],
+  "numeric_assertions": [
+    {
+      "assertion_id": "NA_F1",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.9310344827586207,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C1_MBC_RMSE",
+      "source_reference": "verify_finding.py",
+      "entity_label": "MBC 377-TF RMSE reduction proportion"
+    },
+    {
+      "assertion_id": "NA_F2",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.9681697612732095,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C1_HD_MAD",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Healthy 377-TF MAD reduction proportion"
+    },
+    {
+      "assertion_id": "NA_F3",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.8993762993762994,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C2_MBC_S13",
+      "source_reference": "verify_finding.py",
+      "entity_label": "MBC discovery S13 first-sample AUC (n=139)"
+    },
+    {
+      "assertion_id": "NA_F4",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.9013260073260072,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C2_MBC_CLEAN_CV",
+      "source_reference": "verify_finding.py",
+      "entity_label": "MBC leakage-free patient-grouped CV AUC"
+    },
+    {
+      "assertion_id": "NA_F5",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.8773919413919414,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C2_MBC_UNCORR_CV",
+      "source_reference": "verify_finding.py",
+      "entity_label": "MBC uncorrected CV AUC (modest +0.024 GC gain)"
+    },
+    {
+      "assertion_id": "NA_F6",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.902080586080586,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C2_MBC_MEAN_ONLY",
+      "source_reference": "verify_finding.py",
+      "entity_label": "MBC +-1kb mean_coverage alone matches full 12-feature AUC"
+    },
+    {
+      "assertion_id": "NA_F7",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.9563636363636363,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C3_VAL_POOLED",
+      "source_reference": "verify_finding.py",
+      "entity_label": "MBC pooled external validation AUC (n=36)"
+    },
+    {
+      "assertion_id": "NA_F8",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.9173553719008265,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C3_VAL_NO_BUJAK",
+      "source_reference": "verify_finding.py",
+      "entity_label": "MBC two-class external validation AUC excl. single-class Bujak (n=22)"
+    },
+    {
+      "assertion_id": "NA_F9",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.8214285714285714,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C3_VAL_INDEP",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Independent_MBC_cohort within-cohort AUC (n=15)"
+    },
+    {
+      "assertion_id": "NA_F10",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.393939393939394,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C3_VAL_LOWTF",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Sub-limit (<5% TF) external validation AUC confirms detection floor"
+    },
+    {
+      "assertion_id": "NA_F11",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.9411241660589365,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C4_DELFI_GC_CV",
+      "source_reference": "verify_finding.py",
+      "entity_label": "DELFI clean 5x5-fold CV AUC (GC-corrected)"
+    },
+    {
+      "assertion_id": "NA_F12",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.8558441558441557,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C4_LUCAS_VAL_XFER",
+      "source_reference": "verify_finding.py",
+      "entity_label": "LUCAS to LUCAS Validation external transfer AUC"
+    },
+    {
+      "assertion_id": "NA_F13",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.6930625061328624,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C4_DELFI_LUCAS_XFER",
+      "source_reference": "verify_finding.py",
+      "entity_label": "DELFI to LUCAS cross-cohort transfer AUC under batch shift"
+    },
+    {
+      "assertion_id": "NA_F14",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.0003664235856650288,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C5_ERLOSS_MM",
+      "source_reference": "verify_finding.py",
+      "entity_label": "ER-loss vs ER-/ER- Fisher exact p-value"
+    },
+    {
+      "assertion_id": "NA_F15",
+      "metric_family": "p_value",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.04315001350863924,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C5_ERLOSS_PP",
+      "source_reference": "verify_finding.py",
+      "entity_label": "ER-loss vs ER+/ER+ Fisher exact p-value"
+    },
+    {
+      "assertion_id": "NA_F16",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.7208672086720868,
+      "referenced_field": "metric_value",
+      "evidence_id": "E_C5_ERLOSS_AUC",
+      "source_reference": "verify_finding.py",
+      "entity_label": "ER-loss ROC AUC on known-metastatic primary ER+ subset (n=50)"
+    },
+    {
+      "assertion_id": "NA_REP_C2",
+      "metric_family": "auc",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 0.89,
+      "referenced_field": "metric_value",
+      "source_reference": "Abstract / Fig 4d",
+      "entity_label": "Paper-reported MBC discovery AUC (n=139)"
+    },
+    {
+      "assertion_id": "NA_REP_C3",
+      "metric_family": "auc",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 0.96,
+      "referenced_field": "metric_value",
+      "source_reference": "Abstract / Fig 4e",
+      "entity_label": "Paper-reported MBC external validation AUC (n=36)"
+    },
+    {
+      "assertion_id": "NA_REP_C4_DELFI",
+      "metric_family": "auc",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 0.94,
+      "referenced_field": "metric_value",
+      "source_reference": "Results / Fig 3a",
+      "entity_label": "Paper-reported DELFI 1-2x WGS AUC"
+    },
+    {
+      "assertion_id": "NA_REP_C4_LUCAS",
+      "metric_family": "auc",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 0.86,
+      "referenced_field": "metric_value",
+      "source_reference": "Results / Fig 3d",
+      "entity_label": "Paper-reported LUCAS Validation 1-2x WGS AUC"
+    },
+    {
+      "assertion_id": "NA_DER_DELFI_GC",
+      "metric_family": "auc",
+      "quantity_role": "derived_calculation",
+      "origin": "derived",
+      "value": 0.10022148394241426,
+      "referenced_field": "metric_value",
+      "source_evidence_ids": [
+        "E_C4_DELFI_GC_CV",
+        "E_C4_DELFI_UNCORR_CV"
+      ],
+      "derivation_formula": "difference",
+      "source_reference": "verify_finding.py",
+      "entity_label": "DELFI GC-correction AUC gain"
+    },
+    {
+      "assertion_id": "NA_DER_MBC_GC",
+      "metric_family": "auc",
+      "quantity_role": "derived_calculation",
+      "origin": "derived",
+      "value": 0.023934065934065774,
+      "referenced_field": "metric_value",
+      "source_evidence_ids": [
+        "E_C2_MBC_CLEAN_CV",
+        "E_C2_MBC_UNCORR_CV"
+      ],
+      "derivation_formula": "difference",
+      "source_reference": "verify_finding.py",
+      "entity_label": "MBC GC-correction AUC gain"
+    },
+    {
+      "assertion_id": "NA_DER_BUJAK_DELTA",
+      "metric_family": "auc",
+      "quantity_role": "derived_calculation",
+      "origin": "derived",
+      "value": 0.039008264462809805,
+      "referenced_field": "metric_value",
+      "source_evidence_ids": [
+        "E_C3_VAL_POOLED",
+        "E_C3_VAL_NO_BUJAK"
+      ],
+      "derivation_formula": "difference",
+      "source_reference": "verify_finding.py",
+      "entity_label": "Validation pooled AUC shift from single-class Bujak cohort"
+    }
+  ]
+}

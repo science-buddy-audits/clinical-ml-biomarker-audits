@@ -30,5 +30,12 @@
   "r_marker_count_indegree": 0.5852,
   "r_total_imm_adj_z_diff": -0.7723,
   "r_univariate_gene_z_diff": -0.8353,
+  "table_s5_cd56dim_nk_diff": -11.3475177,
+  "table_s5_cd56dim_nk_rank": 28,
+  "table_s5_edges": 141,
+  "table_s5_mdsc_diff": 12.0567376,
+  "table_s5_mdsc_rank": 3,
+  "table_s5_treg_diff": 6.3829787,
+  "table_s5_treg_rank": 5,
   "tss_prop_p_lt_001": 1.0
 }

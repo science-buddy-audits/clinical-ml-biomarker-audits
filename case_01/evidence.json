@@ -1,0 +1,420 @@
+{
+  "schema_version": "2.0",
+  "case_id": "case_01",
+  "execution_status": "ok",
+  "claims": [
+    {
+      "claim_id": "claim_primary_overall",
+      "text": "NetBio-based ML consistently and significantly outperforms conventional ICI biomarkers (drug targets and TME markers) across 4 cohorts in within-study LOOCV (71/72 comparisons) and Monte-Carlo CV (70/72 better or equal; 55/72 significantly better).",
+      "evidence_origin": "reported",
+      "claim_importance": "primary"
+    },
+    {
+      "claim_id": "claim_secondary_kim_repro",
+      "text": "In Kim et al. (N=45), PD1-seeded NetBio selects 292 Reactome pathways and achieves accurate LOOCV prediction superior to unguided/data-driven pathway baselines.",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    },
+    {
+      "claim_id": "claim_secondary_inverse_target",
+      "text": "Single-gene drug target expression (PD1 in Liu et al., PD-L1 in Kim et al.) is inversely predictive of ICI response in LOOCV.",
+      "evidence_origin": "reported",
+      "claim_importance": "secondary"
+    }
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "ev_loocv_wins",
+      "claim_id": "claim_primary_overall",
+      "domain": "ml",
+      "model_or_test_name": "Author LOOCV win-rate audit across 4 cohorts x 9 controls x 2 metrics",
+      "metric_name": "proportion",
+      "metric_value": 0.986111,
+      "p_value": null,
+      "n": 72,
+      "estimand": "Fraction of 72 LOOCV accuracy/F1 comparisons where NetBio strictly exceeds controls",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "ev_mc_naive_sig",
+      "claim_id": "claim_primary_overall",
+      "domain": "ml",
+      "model_or_test_name": "Monte-Carlo CV naive unpaired t-test (100x 80/20 splits)",
+      "metric_name": "proportion",
+      "metric_value": 0.763889,
+      "p_value": null,
+      "n": 72,
+      "estimand": "Fraction of 72 Monte-Carlo comparisons significantly better under naive unpaired t-test",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "ev_mc_nb_sig",
+      "claim_id": "claim_primary_overall",
+      "domain": "ml",
+      "model_or_test_name": "Monte-Carlo CV Nadeau-Bengio corrected resampled t-test (n_test/n_train=0.25)",
+      "metric_name": "proportion",
+      "metric_value": 0.291667,
+      "p_value": null,
+      "n": 72,
+      "estimand": "Fraction of 72 Monte-Carlo comparisons significantly better after Nadeau-Bengio variance correction (p<0.05)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "ev_mc_nb_fdr",
+      "claim_id": "claim_primary_overall",
+      "domain": "ml",
+      "model_or_test_name": "Monte-Carlo CV Nadeau-Bengio corrected t-test with BH-FDR<0.05",
+      "metric_name": "proportion",
+      "metric_value": 0.138889,
+      "p_value": null,
+      "n": 72,
+      "estimand": "Fraction of 72 Monte-Carlo comparisons significantly better after Nadeau-Bengio + BH-FDR<0.05",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "ev_kim_nb_infold",
+      "claim_id": "claim_secondary_kim_repro",
+      "domain": "ml",
+      "model_or_test_name": "Kim_et_al PD1-NetBio (K=292) LOOCV LogisticRegression with in-fold StandardScaler & 5-fold GCV",
+      "metric_name": "auc",
+      "metric_value": 0.805556,
+      "p_value": 0.000491,
+      "n": 45,
+      "estimand": "Leakage-free LOOCV ROC AUC of PD1-NetBio on Kim_et_al gastric cancer cohort",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "ev_kim_nb_c01",
+      "claim_id": "claim_secondary_kim_repro",
+      "domain": "ml",
+      "model_or_test_name": "Kim_et_al PD1-NetBio (K=292, C=0.1, in-fold) vs All-Reactome & size-matched Random-K null",
+      "metric_name": "auc",
+      "metric_value": 0.818182,
+      "p_value": 0.04,
+      "n": 45,
+      "estimand": "In-fold LOOCV ROC AUC of PD1-NetBio (C=0.1); paired bootstrap p vs All-Reactome",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "ev_kim_all_c01",
+      "claim_id": "claim_secondary_kim_repro",
+      "domain": "ml",
+      "model_or_test_name": "Kim_et_al All-Reactome (K=1554, C=0.1, in-fold) LOOCV LogisticRegression",
+      "metric_name": "auc",
+      "metric_value": 0.719697,
+      "p_value": 0.04,
+      "n": 45,
+      "estimand": "In-fold LOOCV ROC AUC of All-Reactome baseline (C=0.1)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "ev_kim_tex_c01",
+      "claim_id": "claim_primary_overall",
+      "domain": "ml",
+      "model_or_test_name": "Kim_et_al T_exhaust_Pos (p=46, C=0.1, in-fold) paired comparison against PD1-NetBio",
+      "metric_name": "auc",
+      "metric_value": 0.792929,
+      "p_value": 0.7775,
+      "n": 45,
+      "estimand": "In-fold LOOCV ROC AUC of T_exhaust_Pos control; paired bootstrap p vs PD1-NetBio",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "ev_kim_pdl1_loocv",
+      "claim_id": "claim_secondary_inverse_target",
+      "domain": "ml",
+      "model_or_test_name": "Kim_et_al PD-L1 (CD274) 1D balanced LOOCV sign-flip artifact check",
+      "metric_name": "auc",
+      "metric_value": 0.060606,
+      "p_value": 0.396093,
+      "n": 45,
+      "estimand": "1D balanced LOOCV ROC AUC of null PD-L1 expression (raw AUC=0.470, Pearson p=0.396)",
+      "evidence_origin": "computed"
+    },
+    {
+      "evidence_id": "ev_liu_pd1_loocv",
+      "claim_id": "claim_secondary_inverse_target",
+      "domain": "ml",
+      "model_or_test_name": "Liu_et_al PD1 author LOOCV accuracy & compressed probability audit",
+      "metric_name": "accuracy",
+      "metric_value": 0.067227,
+      "p_value": 0.0,
+      "n": 119,
+      "estimand": "Author LOOCV accuracy of 1D PD1 model on Liu melanoma cohort (probs compressed in [0.474,0.511])",
+      "evidence_origin": "computed"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "f_loocv_71_72",
+      "claim_id": "claim_primary_overall",
+      "evidence_ids": [
+        "ev_loocv_wins"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.986111,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "f_mc_nb_collapse",
+      "claim_id": "claim_primary_overall",
+      "evidence_ids": [
+        "ev_mc_nb_sig"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.291667,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "headline"
+    },
+    {
+      "finding_id": "f_mc_fdr_collapse",
+      "claim_id": "claim_primary_overall",
+      "evidence_ids": [
+        "ev_mc_nb_fdr"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.138889,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "f_kim_vs_tex",
+      "claim_id": "claim_primary_overall",
+      "evidence_ids": [
+        "ev_kim_tex_c01"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.792929,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "f_kim_infold_repro",
+      "claim_id": "claim_secondary_kim_repro",
+      "evidence_ids": [
+        "ev_kim_nb_infold"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.805556,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "f_kim_vs_all_reactome",
+      "claim_id": "claim_secondary_kim_repro",
+      "evidence_ids": [
+        "ev_kim_nb_c01"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.818182,
+      "claimed_operator": "=",
+      "relationship": "supports_claim",
+      "materiality": "material",
+      "scope": "sensitivity"
+    },
+    {
+      "finding_id": "f_kim_pdl1_signflip",
+      "claim_id": "claim_secondary_inverse_target",
+      "evidence_ids": [
+        "ev_kim_pdl1_loocv"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.060606,
+      "claimed_operator": "=",
+      "relationship": "refutes_claim",
+      "materiality": "material",
+      "scope": "auxiliary"
+    },
+    {
+      "finding_id": "f_liu_pd1_artifact",
+      "claim_id": "claim_secondary_inverse_target",
+      "evidence_ids": [
+        "ev_liu_pd1_loocv"
+      ],
+      "referenced_field": "metric_value",
+      "claimed_value": 0.067227,
+      "claimed_operator": "=",
+      "relationship": "weakens_claim",
+      "materiality": "material",
+      "scope": "auxiliary"
+    }
+  ],
+  "numeric_assertions": [
+    {
+      "assertion_id": "na_loocv_wins",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.986111,
+      "referenced_field": "metric_value",
+      "evidence_id": "ev_loocv_wins",
+      "source_reference": "LOOCV_LogisticRegression_predictProba_False.txt",
+      "entity_label": "NetBio LOOCV strict win rate (71/72)"
+    },
+    {
+      "assertion_id": "na_mc_naive_sig",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.763889,
+      "referenced_field": "metric_value",
+      "evidence_id": "ev_mc_naive_sig",
+      "source_reference": "monteCarlo_testsize_0.2_LogisticRegression.txt",
+      "entity_label": "Monte-Carlo CV naive unpaired t-test significant win rate (55/72)"
+    },
+    {
+      "assertion_id": "na_mc_nb_sig",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.291667,
+      "referenced_field": "metric_value",
+      "evidence_id": "ev_mc_nb_sig",
+      "source_reference": "monteCarlo_testsize_0.2_LogisticRegression.txt",
+      "entity_label": "Monte-Carlo CV Nadeau-Bengio corrected significant win rate (21/72)"
+    },
+    {
+      "assertion_id": "na_mc_nb_fdr",
+      "metric_family": "proportion",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.138889,
+      "referenced_field": "metric_value",
+      "evidence_id": "ev_mc_nb_fdr",
+      "source_reference": "monteCarlo_testsize_0.2_LogisticRegression.txt",
+      "entity_label": "Monte-Carlo CV Nadeau-Bengio + BH-FDR significant win rate (10/72)"
+    },
+    {
+      "assertion_id": "na_kim_nb_infold",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.805556,
+      "referenced_field": "metric_value",
+      "evidence_id": "ev_kim_nb_infold",
+      "source_reference": "Kim_et_al expression/ssGSEA in-fold LOOCV GCV",
+      "entity_label": "Kim_et_al PD1-NetBio leakage-free LOOCV AUC"
+    },
+    {
+      "assertion_id": "na_kim_nb_c01",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.818182,
+      "referenced_field": "metric_value",
+      "evidence_id": "ev_kim_nb_c01",
+      "source_reference": "Kim_et_al PD1-NetBio in-fold LOOCV C=0.1",
+      "entity_label": "Kim_et_al PD1-NetBio LOOCV AUC (C=0.1)"
+    },
+    {
+      "assertion_id": "na_kim_all_c01",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.719697,
+      "referenced_field": "metric_value",
+      "evidence_id": "ev_kim_all_c01",
+      "source_reference": "Kim_et_al All-Reactome in-fold LOOCV C=0.1",
+      "entity_label": "Kim_et_al All-Reactome LOOCV AUC (C=0.1)"
+    },
+    {
+      "assertion_id": "na_kim_tex_c01",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.792929,
+      "referenced_field": "metric_value",
+      "evidence_id": "ev_kim_tex_c01",
+      "source_reference": "Kim_et_al T_exhaust_Pos in-fold LOOCV C=0.1",
+      "entity_label": "Kim_et_al T_exhaust_Pos LOOCV AUC (C=0.1)"
+    },
+    {
+      "assertion_id": "na_kim_pdl1_loocv",
+      "metric_family": "auc",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.060606,
+      "referenced_field": "metric_value",
+      "evidence_id": "ev_kim_pdl1_loocv",
+      "source_reference": "Kim_et_al CD274 1D balanced LOOCV",
+      "entity_label": "Kim_et_al PD-L1 1D LOOCV sign-flip AUC"
+    },
+    {
+      "assertion_id": "na_liu_pd1_loocv",
+      "metric_family": "accuracy",
+      "quantity_role": "executed_empirical_result",
+      "origin": "computed",
+      "value": 0.067227,
+      "referenced_field": "metric_value",
+      "evidence_id": "ev_liu_pd1_loocv",
+      "source_reference": "LOOCV_LogisticRegression_predictProba_False.txt",
+      "entity_label": "Liu_et_al PD1 author LOOCV accuracy"
+    },
+    {
+      "assertion_id": "na_derived_dauc_all",
+      "metric_family": "auc",
+      "quantity_role": "derived_calculation",
+      "origin": "derived",
+      "value": 0.098485,
+      "referenced_field": "metric_value",
+      "source_evidence_ids": [
+        "ev_kim_nb_c01",
+        "ev_kim_all_c01"
+      ],
+      "derivation_formula": "difference",
+      "source_reference": "Kim_et_al paired LOOCV comparison",
+      "entity_label": "Kim_et_al dAUC (PD1-NetBio minus All-Reactome)"
+    },
+    {
+      "assertion_id": "na_derived_dauc_tex",
+      "metric_family": "auc",
+      "quantity_role": "derived_calculation",
+      "origin": "derived",
+      "value": 0.025253,
+      "referenced_field": "metric_value",
+      "source_evidence_ids": [
+        "ev_kim_nb_c01",
+        "ev_kim_tex_c01"
+      ],
+      "derivation_formula": "difference",
+      "source_reference": "Kim_et_al paired LOOCV comparison",
+      "entity_label": "Kim_et_al dAUC (PD1-NetBio minus T_exhaust_Pos)"
+    },
+    {
+      "assertion_id": "na_derived_mc_drop",
+      "metric_family": "proportion",
+      "quantity_role": "derived_calculation",
+      "origin": "derived",
+      "value": 0.472222,
+      "referenced_field": "metric_value",
+      "source_evidence_ids": [
+        "ev_mc_naive_sig",
+        "ev_mc_nb_sig"
+      ],
+      "derivation_formula": "difference",
+      "source_reference": "Monte-Carlo CV Nadeau-Bengio audit",
+      "entity_label": "Drop in Monte-Carlo CV significant win rate after Nadeau-Bengio correction"
+    },
+    {
+      "assertion_id": "na_paper_loocv_71_72",
+      "metric_family": "proportion",
+      "quantity_role": "paper_reported_result",
+      "origin": "reported",
+      "value": 0.986111,
+      "referenced_field": "metric_value",
+      "source_reference": "Kong et al. 2022 Results Fig 2h-o",
+      "entity_label": "Paper-reported LOOCV win rate (71/72)"
+    }
+  ]
+}

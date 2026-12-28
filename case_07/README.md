@@ -23,9 +23,9 @@ uv run python case_07/make_figures.py
 
 | Metric | Result | Details |
 | --- | --- | --- |
-| **DepMap & PDTX FDR** | `0 / 0 Hits Pass` | CRISPR 2,245 < 3,236 perm null (0 q<0.10); RNAi & PDTX 0 q<0.05 |
+| **DepMap & PDTX FDR** | `0 / 0 Hits Pass` | CRISPR (N=14) 2,245 < 3,236 null (0 q<0.10); RNAi 3 q<0.10 (0 q<0.05); PDTX 0 |
 | **CPTAC Leukocyte Adj.** | `HLA-A p = 0.510` | Binary & continuous M collapse HLA-A/B2M/TAP2/NLRC5 (p≥0.153); TAP1 p=0.077 |
-| **Repo Code/Data Bugs** | `3 Verified Defects` | 356-row rbind Cox duplication, CAL51 ChIP BED swap, HLA-B==HLA-C col |
+| **Repo Code/Data Bugs** | `3 Verified Defects` | 356-row rbind Cox (BL2 p=0.110 vs 0.052), CAL51 BED ID mismatch, HLA-B==C |
 
 > [!WARNING]
 > **At a Glance — Three-Layer Reading Guide**
@@ -43,9 +43,9 @@ Lehmann et al. (2021) integrated genomics, proteomics, DepMap screens, and PRC2-
 Four findings separate robust biology from fragile computational claims:
 
 1. **What genuinely holds:** Mesenchymal (M) TNBC tumors are unmistakably immune-cold (TIME ID+MR **90.7%** vs. 42.6%, p = 4.0 × 10⁻¹⁰; TCGA xCell r = **−0.638**, p = 2.6 × 10⁻²²), GISTIC2 `B2M` deletions are enriched (30.4%, p = 3.6 × 10⁻⁶), and pure TNBC cell lines show strong cell-intrinsic `HLA-B` derepression under EZH2/PRC2 inhibition (mean log2FC **+3.57**, **9/9** drug-by-line contrasts significant).
-2. **DepMap and PDTX subtype-vulnerability screens fail multiple-testing control:** The paper's 2,245 DepMap CRISPR hits at unadjusted p < 0.05 are actually *fewer* than the **3,236 hits** expected under random label permutations, yielding **0 hits at FDR < 0.10**; DepMap RNAi (3,346 nominal) and PDTX drug screens likewise yield **0 hits at FDR < 0.05**.
+2. **DepMap (N = 14 CRISPR lines) and PDTX subtype-vulnerability screens fail multiple-testing control:** Across N = 14 TNBC cell lines, the paper's 2,245 DepMap CRISPR hits at unadjusted p < 0.05 fall below the 50-permutation null mean (**3,236** hits) and yield **0 hits at FDR < 0.10**; DepMap RNAi (3,346 nominal) yields **3 hits at FDR < 0.10** and **0 at FDR < 0.05**, and PDTX drug screens yield **0 hits at FDR < 0.05**.
 3. **Bulk CPTAC MHC-I RNA-seq repression collapses after leukocyte adjustment:** Adjusting CPTAC bulk RNA-seq for leukocyte infiltration collapses binary-M `HLA-A` (β −0.66 → −0.22, p = **0.510**) and `TAP1` (p = **0.077**), and continuous-M centroid regressions similarly collapse `HLA-A`, `B2M`, `TAP2`, and `NLRC5` from p ≤ 0.0075 to **p ≥ 0.153**.
-4. **Three verified repository code and data bugs:** (a) The survival script `rbind`s the 178-patient cohort twice (356 rows, artificially shrinking SEs; properly deduplicated BL2 Cox HR = 2.30, p = **0.052**); (b) `CAL51` ChIP-seq DMSO and TAZ BED filenames are 100% swapped; and (c) `NLRC5_HLA_heat.csv` duplicates `HLA-B` identically into `HLA-C` (correlation = **1.000**).
+4. **Three verified repository code and artifact defects:** (a) The survival script `rbind`s the 178-patient cohort twice (356 rows, comparing each subtype against an overlapping aggregate reference: duplicated-model BL2 HR = 1.87, p = **0.110**, versus properly deduplicated one-vs-rest BL2 HR = 2.30, p = **0.052**—an artifact of cohort duplication rather than demonstrated significance inflation); (b) `CAL51` ChIP-seq DMSO and TAZ BED filenames exhibit a 100% identifier inconsistency; and (c) `NLRC5_HLA_heat.csv` duplicates `HLA-B` identically into `HLA-C` (correlation = **1.000**).
 
 ### Figure 1 · Plain-English Summary: DepMap CRISPR Hits Fall Below Permutation Null (0 Pass FDR)
 
@@ -65,10 +65,10 @@ All values below are reproduced offline by `case_07/reproduce_audit.py` (`audit_
 | Audit Check | Dataset / Artifact | Audit Result | Control / Bug Detail | Status |
 | --- | --- | --- | --- | --- |
 | **M Immune-Cold & PRC2 HLA-B** | TIME, TCGA xCell, 3 TNBC lines | Cold **90.7%** (p=4×10⁻¹⁰); `HLA-B` **+3.57** (9/9) | Cell-intrinsic derepression holds cleanly | Holds |
-| **DepMap CRISPR & RNAi Screens** | Subtype vulnerability screens | CRISPR **2,245** raw → **0** FDR<0.10 | 50-perm null mean = **3,236**; RNAi **0** FDR<0.05 | Null |
+| **DepMap CRISPR & RNAi Screens** | Subtype vulnerability (N=14 CRISPR) | CRISPR **2,245** raw → **0** FDR<0.10 | 50-perm null mean = **3,236**; RNAi **3** FDR<0.10 (**0** <0.05) | Null |
 | **PDTX Drug Screens** | Subtype drug sensitivity | **0** hits at BH-FDR < 0.05 | Nominal p<0.05 counts do not survive FDR | Null |
 | **CPTAC Bulk MHC-I RNA-seq** | Binary-M & continuous-M | `HLA-A` β **−0.66 → −0.22** (p=**0.510**) | `TAP1` p=**0.077**; cont-M `HLA-A/B2M/TAP2/NLRC5` p≥**0.153** | Confounded |
-| **Repo Code & Data Defects** | Cox, ChIP BEDs, `NLRC5_HLA` | 356-row `rbind` dup (proper BL2 **p=0.052**) | `CAL51` DMSO/TAZ swap (**1.0**); `HLA-B==HLA-C` (**1.0**) | Code Bugs |
+| **Repo Code & Artifact Defects** | Cox, ChIP BEDs, `NLRC5_HLA` | 356-row `rbind` BL2 **p=0.110** vs 1-vs-rest **p=0.052** | `CAL51` BED ID inconsistency (**1.0**); `HLA-B==HLA-C` (**1.0**) | Code Bugs |
 
 ### Figure 2 · CPTAC Leukocyte Confounding vs. Robust Cell-Line PRC2 Induction
 
@@ -83,4 +83,4 @@ Every metric above is deterministically reproduced offline by `uv run python cas
 ### 1. Executed Metrics (`case_07/reproduce_audit.py` → `audit_metrics.json`)
 - **Verified Core Signals:** TIME M immune-cold proportion = 90.74% (p = 4.00 × 10⁻¹⁰); TCGA xCell r = −0.6381 (p = 2.57 × 10⁻²²); GISTIC2 B2M M proportion = 30.43% (p = 3.56 × 10⁻⁶); PRC2-inhibitor `HLA-B` mean log2FC = 3.5703 (`9/9` significant; DE upregulated %: BT549 93.9%, CAL120 90.1%, CAL51 96.7%; viability min at 20 μM: CPI 53.9%, MAK 55.5%, TAZ 65.3%).
 - **Multiplicity & Leukocyte Confounding:** DepMap CRISPR raw p < 0.05 = 2,245 vs. 50-permutation null mean = 3,235.7 (`depmap_crispr_fdr10 = 0`); RNAi raw = 3,346 (`fdr05 = 0`, `fdr10 = 3`); PDTX `fdr05 = 0`. CPTAC bulk RNA-seq leukocyte-adjusted binary-M: `HLA-A` β = −0.6597 → −0.2181 (p = 0.5096), `TAP1` β = −1.2381 → −0.6707 (p = 0.0765); continuous-M centroid regressions collapse `HLA-A`, `B2M`, `TAP2`, and `NLRC5` from p ≤ 0.0075 to p ≥ 0.153.
-- **Repository Bugs:** Duplicated 356-row Cox (`cox_dup_bl2_hr = 1.866`) vs. properly deduplicated 178-row Cox (`cox_prop_bl2_hr = 2.296, p = 0.0522`); `cal51_chip_swap_d2t = 1.0`, `cal51_chip_swap_t2d = 1.0`; `heatmap_hlab_eq_hlac = 1.0`; `tmb_over10y_events = 0`.
+- **Repository Bugs:** Duplicated 356-row aggregate-reference Cox (`cox_dup_bl2_hr = 1.866`, p = 0.1102) vs. properly deduplicated 178-row one-vs-rest Cox (`cox_prop_bl2_hr = 2.296, p = 0.0522`); `CAL51` BED identifier inconsistency (`cal51_chip_swap_d2t = 1.0`, `cal51_chip_swap_t2d = 1.0`); `heatmap_hlab_eq_hlac = 1.0`; `tmb_over10y_events = 0`.
