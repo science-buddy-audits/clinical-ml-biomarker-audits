@@ -1,579 +1,1315 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "public_evidence_v1",
   "case_id": "case_07",
-  "execution_status": "ok",
-  "claims": [
+  "study": {
+    "title": "Multi-omics analysis identifies therapeutic vulnerabilities in triple-negative breast cancer subtypes",
+    "citation": "Lehmann et al., Nature Communications (2021)",
+    "doi": "10.1038/s41467-021-26502-6",
+    "pmcid": "PMC8560912",
+    "journal": "Nature Communications",
+    "pub_year": 2021
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Core mesenchymal (M) immune-cold biology (90.7%, p=4.0e-10; xCell r=-0.638), GISTIC2 B2M deletions (30.4%, p=3.6e-6), and cell-intrinsic PRC2-inhibitor HLA-B induction (+3.57 log2FC, 9/9 significant) hold cleanly, whereas DepMap CRISPR/RNAi and PDTX screens fail BH-FDR<0.05 (with CRISPR below the 50-permutation null), bulk CPTAC MHC-I RNA-seq collapses after leukocyte adjustment, and three repository code/artifact defects affect survival, ChIP BED, and heatmap files; therefore the study-level verdict is FRAGILE.",
+    "rationale": "Robust cell-intrinsic PRC2/MHC-I derepression and TCGA M-subtype immune-cold phenotypes reproduce, but genome-wide vulnerability screening claims collapse under multiple-testing control and permutation nulls, bulk CPTAC MHC-I repression is confounded by leukocyte infiltration, and three repository code/data defects are verified."
+  },
+  "inputs": [
     {
-      "claim_id": "C1_immune_cold_cnv",
-      "text": "M-subtype TNBC tumors are immune-cold (TIME ID/MR, low immune scores) and enriched for B2M/DNA-repair/SWI-SNF deletions.",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "TNBC_analysis/01_data_download.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "ca787ca419571c70354450ed494566b8d259a3172a5bbb173e40971dff333d67",
+      "size_bytes": 25309,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
     },
     {
-      "claim_id": "C2_survival_cox_tmb",
-      "text": "TCGA TNBC subtypes show differential PFI hazards (BL1 HR 0.81, BL2 HR 1.87, SR HR 0.59) and high TMB improves PFI in BL1.",
-      "evidence_origin": "reported",
-      "claim_importance": "secondary"
+      "relative_path": "TNBC_analysis/README.md",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "15aeea332b7208f4ca5b6b516ba110b01115011a34aba4dc395f47757a09efa8",
+      "size_bytes": 9691,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
     },
     {
-      "claim_id": "C3_cptac_mhci_repression",
-      "text": "M-subtype TNBC tumors display intrinsic transcriptional repression of MHC-I antigen presentation genes in CPTAC bulk RNA-seq.",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "TNBC_analysis/analysis/CPTAC/CPTAC_heatmap_figure2A.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "93725eed794f0965e6de4b3d695aae794b36a04f0ab41dbf375a6fe5ede8e068",
+      "size_bytes": 12946,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
     },
     {
-      "claim_id": "C4_depmap_pdtx_screens",
-      "text": "DepMap RNAi (3,129 genes), CRISPR (2,245 genes), and PDTX drug screens identify reproducible subtype-specific vulnerabilities.",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "TNBC_analysis/analysis/CPTAC/Pathway_genes_analysis_results_ballon_plot_figure2_b_c_d_e.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "9476ba9bd05cbdf9327888a76f9bfe465a407cad6581d730f565bd4ddf7c607f",
+      "size_bytes": 7092,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
     },
     {
-      "claim_id": "C5_prc2_mhci_restoration",
-      "text": "PRC2 inhibitors (tazemetostat, CPI-1205, MAK-683) derepress MHC-I via decreased H3K27me3 in M-subtype TNBC cell lines without >50% cytotoxicity.",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "TNBC_analysis/analysis/CPTAC/figureS6C_cptac_heatmap_rna_prot_phospo.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "22b80eb4fd940cef56fff7a9ac881b1fbedbcac19770bba9af01d4ea1846d51a",
+      "size_bytes": 16466,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/ChIP_seq/ChiP_annot_peak_figure6B.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "ae0f2bef33f80309ada817d5b87d55a23cf4aabccef2e82d5e121fe69b887aa7",
+      "size_bytes": 5547,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/GDSC/Pharmacologic_dependency_figure_3C.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "bc59722767cd669b2c4ab9d663f5d55c726e28fdccb74bbcffd3da8b0bba11b1",
+      "size_bytes": 4163,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/MET500_METABRIC/MET500_METABRIC_heatmap_S4F.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d1428e79255358665c449edb4d48e72c168654c45a4235aa5fb4881eb6f20c4e",
+      "size_bytes": 12540,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/MET500_METABRIC/metabric_survival_S4C_S4D.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "189200f755e9e6384d7ca89c97b91681523ef1217b3061bac8156d0fb11def2b",
+      "size_bytes": 3966,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/PDTX/PDTX_drug_dependancy_figure_3D.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "f9ad2833e5bb53a14ea4b461dd21e487541e37cb9f22773f57ce293dbd53e6cd",
+      "size_bytes": 4218,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/PDTX/pdtx_analysis.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "428ca60190a47f544be3ea5a366d1f8be85a2edadc68215382cc96252aa7e19b",
+      "size_bytes": 3746,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/CNV/CNVplot.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "28ed0ed629a8a44b24fd158fbe96bc4f5f8c7cb7a175f0766fe3c766467dae3c",
+      "size_bytes": 9027,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/CNV/VisualizeCNplot.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "cb2bb47e21e4bc1c283ddb23ff1b1bb3015b8a270e841e8c079599f84fb96de7",
+      "size_bytes": 17279,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/DNA_methylation/DMRbarplot.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d1f9b4beec2b8ac4d6d34654255f3dc7065aafc1d54de6c7ce879dafeb9adf70",
+      "size_bytes": 3382,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/DNA_methylation/TCGA_methylation_centroid.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "81dd6d521d94a8dc27b2e4bb5337adbd41db21cf8fe2c18f9bc2d56a946c3ec2",
+      "size_bytes": 4576,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/DNA_methylation/TCGA_methylation_centroid_barplot_Number_of_diff_cpgs_fig4B.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "c71ceceece5c1a9c15e76133835da16517629e46b283a2d6dbbcbb5519555ec9",
+      "size_bytes": 3278,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/DNA_methylation/TCGA_methylation_centroid_barplot_perc_Cpg_pie_chart_figure4C_4D.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e3842c86b4e3f558a7907b7201a70ac256e0a7398416f15ce49c4457c93c40d3",
+      "size_bytes": 5261,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/DNAm_and_RNA_seq/ELMER_analysis_figure_S8d.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "3517390773181f6392a6fd0bd91265fd84fb5e0ea5911795660e5247a8210745",
+      "size_bytes": 12676,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/DNAm_and_RNA_seq/Starburst_plot_CpG_promtoer_avg_vs_RNA_exp.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d15f07682363167e0b0c093a0e18a7cafd40d54c78874219090c30b3550e1b5b",
+      "size_bytes": 4653,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/TCGA_heatmap_RNA_protein_mutation_CNV_figure_1B.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "c887cd37acd6a25e959099140d3fa1dfbe94a495dddad130f1aef9425cb344f7",
+      "size_bytes": 27535,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/clinical/Time_class_barplot_figure_1D.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "b8612d4cebaa9b4ca6f8cf7c58ec91a4f798b831319d75d32c93b3fea8e8e532",
+      "size_bytes": 2680,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/clinical/xcell_immune_score_barplot_S4E.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "83f56cdd7ca4a3c083c5918f063241aefd6167852d63c879805abf8f365ea969",
+      "size_bytes": 3546,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/mutation/Distribution_mutation_signatures_S5D.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "94a62185fcda117f797c8be16ca7af794c427c97ecabd55556dd42d39fd209e2",
+      "size_bytes": 2434,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/mutation/TCGA_beeswarm_S5E.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "9c81e0e5c92f275f003ac0a90f2e9d460991f50d62f1d6f7f26e6c21c5cac8b2",
+      "size_bytes": 2517,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/mutation/TCGA_mutation_burden_survival_S5A_S5C.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "91ef15a2e93c17b88471e6f19ef5c71b0242a8f2bc26316db4a4f70a35160988",
+      "size_bytes": 4634,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/rna_seq/TCGA_RNASeq_limma.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "bebdb0c28314bb23bb87d538f10a6b502f42e4739e1b63fc6a2520393a1ae2b7",
+      "size_bytes": 4015,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/rna_seq/consensusCluster_figureS2C.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "4e03f4086bceac0bdf64fec75173458a48637431aaecdb6496a1d29d1758f12d",
+      "size_bytes": 9244,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/rna_seq/heatmap_gsva_pathways_KEGG_REACTOME_Hallmark_figure_S6A.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7fa2b11b394aba54c182be5cd157e32d2b1ac20c2ef52335c1a0089122bca83c",
+      "size_bytes": 10497,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/rppa/TCGA_RPPA_centroid.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "1fc499410ac7eeee6ef9efef58c2da449d4ed3384f6a39d4007b62fb08842edd",
+      "size_bytes": 3983,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/TCGA/survival/TNBC_survival_figS1B-D.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d79f60c78355fcc4aea1d033bfeb47c2211a8872c4629e0d793e2c09a0aff552",
+      "size_bytes": 5577,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/cell_lines/Dose_response_fig_5D.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "1373cb87966d836fd0d500a83b0bf28ce574bd816839f1fa638db0b0d4b3696f",
+      "size_bytes": 3905,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/cell_lines/HLA_heatmaps_fig5F.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d11d1b0b83162a79bba59f4eeec521fc96820376efe09cf4ee3eaf55c7d67d1f",
+      "size_bytes": 4321,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/cell_lines/cell_lines_DE_genes_heatmap_fig5f.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a782b406fcf0192dee9c087140c58d223dcf900434614c7c7de604f0124baa2d",
+      "size_bytes": 8400,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/cell_lines/venn_diagram_chipseq_figS11_B_C.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "9ea67dcd7853cf92370438660b5f8b9a6ebe6fe775e66c1eb3b7d1d9d9dbd7f5",
+      "size_bytes": 2417,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/depmap/Genetic_dependency_figure_3B.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "26a5fec9bd2062ef8cd871d2e0dd48c10cb03623cd05336e1956e661a954a8f8",
+      "size_bytes": 4137,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/depmap/cell_lines_correlation_S7b.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "b4248f892ca88255a19f14efa390af7121cb03b234e062366fc4e68e7468d08b",
+      "size_bytes": 3700,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/depmap/depmap_analysis.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "8924741ac4d946fe07eccad0e255829fdbc1288071831f05e439975d075c68eb",
+      "size_bytes": 3616,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/depmap/depmap_knockdown_heatmap_fig_S7C.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "27a02ecd7e9fa6e8e3090981739d337420e1d8b93ff640d70d62d594271d2d0e",
+      "size_bytes": 3710,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/analysis/scRNA_analysis_GSE118389/scRNA_GSE118389_seraut.R",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "31404d73578c01e6dac34d4cf1f9b757fa6d7f143689da5ae0bba284c6f79f04",
+      "size_bytes": 8497,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/CPTAC/BL1_centroid_RNAseq_testing.csv.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5a5067f477c07844dfd059f6b63783fa61e94feb2efac69c82fe7387b974c37c",
+      "size_bytes": 1564154,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/CPTAC/BL2_centroid_RNAseq_testing.csv.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "0ad7bddaf13f9463af07834074f862f6476f8a4ecca169b6ef7e7b58ca36e0fd",
+      "size_bytes": 1547179,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/CPTAC/CPTAC prospective revised.xlsx",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5d5cff839e02ed2fdc7bd57ce0c0c1b21190ffc87f98e11c9968ee1f96cc4d6c",
+      "size_bytes": 85316,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/CPTAC/CPTAC_genelist_prospective.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "992dbcf7c32a7f658f2048d0716c892b06a17526c1130a58c4e01da82e964372",
+      "size_bytes": 2966,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/CPTAC/CPTAC_protein_SIG_LFC1.xlsx",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d7c0a754ae3946e808461c8db6903c8d0d44349d8f8fba9a48192455c1623f42",
+      "size_bytes": 67604,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/CPTAC/LAR_centroid_RNAseq_testing.csv.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "70482d57eb27a6740cafec0b0d2fee3d21d58c9a2cc2ca0c149c31bcfd9b3e27",
+      "size_bytes": 1576297,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/CPTAC/M_centroid_RNAseq_testing.csv.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "74536aa24bf9a7a7589007f775d050b65c195706760ea83719561f45529697c0",
+      "size_bytes": 1553512,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/CPTAC_GENES_retro.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "72150b85cf72aba83a97052f68ebe6346ad0594591009244fcdf1d1480d36fd2",
+      "size_bytes": 1672,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/CPTAC_GENES_v5.2.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "95510e12ba698e36e2da4c25624ef0ac0c0418db3225c1e5c1d0870141733d8c",
+      "size_bytes": 2343,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/ChIP_seq/BT549/BT549_H3K27_DMSOvTAZ_peaks_filtered_sig.txt",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "bf6d0e841b24629cce4bf03139375965e560b5e3044a0914078ea7f3c789412e",
+      "size_bytes": 21703678,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/ChIP_seq/BT549/BT549_H3K27_TAZvDMSO_peaks_filtered_sig.txt",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "1516924d997d7d3738c1fbc3d8b1051199a7f2a24c1befae2a6be719485e7c23",
+      "size_bytes": 5091,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/ChIP_seq/CAL120/CAL120_H3K27_DMSOvTAZ_peaks_filtered_sig.bed",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "8fa51e1b799ebfd0d88d8589076a5e40d4f57db1ab65c0bbff4d8f1a86ffdb50",
+      "size_bytes": 5341718,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/ChIP_seq/CAL120/CAL120_H3K27_TAZvDMSO_peaks_filtered_sig.bed",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5cba692c6ec54eda2dc91dd5171903524548ae7be5d920334ca289232c40d616",
+      "size_bytes": 3390098,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/ChIP_seq/CAL51/CAL51_H3K27_DMSOvTAZ_peaks.filtered.bed",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "09d2f2df1847b08d9d1128d9de1917eef6e15e80823257604c8d67fc539db83a",
+      "size_bytes": 4994386,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/ChIP_seq/CAL51/CAL51_H3K27_TAZvDMSO_peaks.filtered.bed",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "de87f84bfe4f10ea6e8b6a35e2cf8b6178ccdd0254b8567162024a9fbe97fdbb",
+      "size_bytes": 3088172,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/ChIP_seq/HOX_genes.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "c2a00fa96ede96fdde5126603affac8b32e196482eea09a1a643df03bf0f17b5",
+      "size_bytes": 160,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GDSC/GDS_less0.1_T.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "1c1adbd34b133d124ef7fe9e8726dd4eaa1af6861cd9d87665ef150cb0ec167b",
+      "size_bytes": 7292,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/BL1_57/BL1.57.scna.seg.all_data_by_genes.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7f1a32d28eb3dabc19539fd4340797897a4a1fc009038b04100bd060053f2a0f",
+      "size_bytes": 361018,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/BL1_57/BL1.57.scna.seg.amp_genes.conf_99.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "21dd9ff5f19209bb39f40c7b11bafe0db4eb59992dc126779acf046b7f665123",
+      "size_bytes": 11919,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/BL1_57/BL1.57.scna.seg.del_genes.conf_99.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "197a3f21258ce5e2d1c05e5346e0e3dca654a361b0c2a270ad16ff6be33fc4de",
+      "size_bytes": 24088,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/BL1_57/BL1.57.scna.seg.scores.gistic.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "07ee7e8a88d62852cb3ea9699ff30533d0fb74f6da8328ab08839d0db5df6c93",
+      "size_bytes": 173952,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/BL2_33/BL2.scna.33.seg.all_data_by_genes.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "35cf9570d8e033f4189a60c15db2ef7ecb3769f64efeaa7466df4c9bedd549d0",
+      "size_bytes": 281720,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/BL2_33/BL2.scna.33.seg.amp_genes.conf_99.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "be86dac2bd009ed2aa6830c214f8e0e8e8ba1c02422ab38fa568adc351fa3ff0",
+      "size_bytes": 15378,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/BL2_33/BL2.scna.33.seg.del_genes.conf_99.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7faaefc82b805d61bbd1d1a8b6859421122035a618ab23d6476aa5f616020dfc",
+      "size_bytes": 11809,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/BL2_33/BL2.scna.33.seg.scores.gistic.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d9ba9ec2a1579cf1467928e2d46d2a071bed466dbee33d14ed56f36d90758ba3",
+      "size_bytes": 61211,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/LAR_31/LAR.scna.31.seg.all_data_by_genes.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d8fec31744ff16b90826a29c1fb4e11e5da8bfa124169bb09a985f9d1c2f5a88",
+      "size_bytes": 269999,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/LAR_31/LAR.scna.31.seg.amp_genes.conf_99.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d5a66ceb25c2dd21489622ba16b8dcf79e39a341385efe797e702910ab7cd8bb",
+      "size_bytes": 78,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/LAR_31/LAR.scna.31.seg.del_genes.conf_99.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "cfdd179a834f49aeaba389bb71f2011c6f5fa8b77c1d6fcff20e0f4222bcaa0d",
+      "size_bytes": 16470,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/LAR_31/LAR.scna.31.seg.scores.gistic.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "82ffb26735bdc123b303af0c63d3effdfc42014cf3ea09f47c407b1a3118ffe6",
+      "size_bytes": 58095,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/M_46/M.scna.46.seg.all_data_by_genes.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5b26ad20a869020a37a4b9d986a994c5de6ee9221ee7383f12f62f195f8bc426",
+      "size_bytes": 345615,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/M_46/M.scna.46.seg.amp_genes.conf_99.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "aee1702c6d84d15162501be150d184c88744e0c209c709f261a6b45b05fda0f1",
+      "size_bytes": 10515,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/M_46/M.scna.46.seg.del_genes.conf_99.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "cf86ad6fad7a1bfbad9b1fd87d46f07bd0786c5a4610b691097cbc8bb0d12cab",
+      "size_bytes": 31512,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/M_46/M.scna.46.seg.scores.gistic.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d57725d0c5c363a8ce185b367b7fcd9b59221ba5216c54685cab809450e53295",
+      "size_bytes": 186058,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/TNBCall_167/scna.167.noA0RE.seg.amp_genes.conf_99.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7706d356027ae1fa6cfba5b5b69d84b96fad04f722495fa177fcbe77d400de7d",
+      "size_bytes": 9278,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/TNBCall_167/scna.167.noA0RE.seg.del_genes.conf_99.txt.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "13c11147a3930cd45f9e94570ec4823deec0735d8add00ebd889ceed88467eec",
+      "size_bytes": 23670,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/GISTIC/TNBCall_167/scna.167.noA0RE.seg.scores.gistic.gz",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7b66f470691158dfbb452de8198c7e947c1b42f23214b02797d89ff311d2f4de",
+      "size_bytes": 387947,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/Genetic_dependancy/RNAi_sgRNA_depmap_merged_select_seq_break.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "db578a6b06782e238816499c22e73232645146ab4325c7f2ed761b22bb49dd91",
+      "size_bytes": 13221,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/PCA pathway list_new_AC.xlsx",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d205330b2b3fc8519d9e5f0aff35903ea1947e331c7625b022c83fe34a0a222f",
+      "size_bytes": 11145,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/PDTX/Caldas_samples_tvalue_selected.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "688f41026eafe2b4b08e4b76e79ad8dc7b9ec73e385674291675505149b0b660",
+      "size_bytes": 16092,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/PDTX/DrugResponsesAUCModels.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "cec851f4adac903ea1f7e7f6b50839a76466decb87502cadc14659dfa68e1a8e",
+      "size_bytes": 117185,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/PDTX/DrugResponsesAUCSamples.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "c114443cff118e86be0fb370dec46a4b2e97def492f66676d78fb8892608493a",
+      "size_bytes": 217485,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/PDTX/PDTX_models_result.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "8d06a53d36bc722956cb698eadd5a2e9ac32ffa25f32f12a8c52e7be0e6bf4c2",
+      "size_bytes": 2232,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/PDTX/PDTX_samples_result.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5035e3e9be86e605377965b40373d0203ce76b55c856297ca4da5e9cd2a7bd3c",
+      "size_bytes": 10345,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/PDTX/drug_sample_key.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "f6d147357fb6b752a80412582c5bb94ddfc50723b790676b76cdb5c4db1e22c3",
+      "size_bytes": 449,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/RPPA_fig1_genes.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5669e86a8dca78c1e30a0c9b08e2fb4fc0722f0993e4e598c806fbb77c63eca8",
+      "size_bytes": 1380,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/TCGA/mdanderson.org_BRCA.MDA_RPPA_Core.antibody_annotation.txt",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5ed32abecb6c2c20d11bacaffd0b1a26d6734bab27bc11baf334501fa429e6d2",
+      "size_bytes": 237649,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/Table_S2_TNBCsubtype clinical information and signatures.xlsx",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "0f7657472fd25103bb7ebb6c4ed53f69456a404aac73fb61572cbd8187949b1c",
+      "size_bytes": 425925,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/cell_lines/CIITA_HLA_heat.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e907d45761f484cf0b4d87390d8bb2d951924b63e5a67d477b0607c638581087",
+      "size_bytes": 3857,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/cell_lines/DE_anno_BT549.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "ec912de8303a48b9851fb29c7dcd9e0edc20ceaed5a415e4bab2ba035e95e970",
+      "size_bytes": 3048110,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/cell_lines/DE_anno_CAL120.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "348140c5f44f98451ff6c4590b6ec7160a2c690508264a4198d446f88902ca5d",
+      "size_bytes": 3065790,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/cell_lines/DE_anno_CAL51.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e5b5bd1795c818b2e9b571e4cc1709c334d4b86d41cb6381b4ca7025e4d525dd",
+      "size_bytes": 3059173,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/cell_lines/H3K27_peak_union.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "6ab22aac6e1e91e1edb4f7e0fcb87a20893132b30a7dacff9de28ce6a9440c76",
+      "size_bytes": 4658,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/cell_lines/NLRC5_HLA_heat.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "4b45e1fbb9aa6cce8bf3036c87b124b75f6ccfa0067fa37ace846792866e1a4e",
+      "size_bytes": 3779,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/cell_lines/Promoter_peaks.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "19d3b7a0b78d4021aa24445601cdfe94bad5980dee1db85e0c0584b902cb62e1",
+      "size_bytes": 201781,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/cell_lines/genes_to_label_FIG5C.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "6568c42b3d2968cee913783cb5b44a3d264d0c334816b9053e27d1f8fa95eac5",
+      "size_bytes": 830,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/depmap/TNBC_cell_line_consensus.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "daa88cd1098062163015714b7b43521bc8a1b43ef5ecdca70a52072b577be540",
+      "size_bytes": 1182,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/depmap/TNBCtype_screen_V2.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7f3296b65557ba169cd91b99684debe5fd9769f1b0e0be19e425f3a2afed3570",
+      "size_bytes": 4145,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/depmap/depmap_RNAi_TNBC.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e2850f7b1bb81b0d16088e83c26f84e510cef6a2d80ab85284ab249dcf5ab205",
+      "size_bytes": 7194731,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/depmap/depmap_sig_TNBCtype.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "72d37944d060e3f22226a5a1683958e65e7c61fb98c4099dea859d650c0f5d01",
+      "size_bytes": 179382,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/depmap/depmap_sig_sgRNA_TNBCtype.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "cea0e6b61c1b5dbb95d13a747a55f0662af10e80575190517a941160a23df734",
+      "size_bytes": 143229,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/depmap/sgRNA_gene_effect_TNBC.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "f0fc1ca4b3cd04effc98eb1b4515911c2206324c2d5a60e3b7f11c4f54f55681",
+      "size_bytes": 3356236,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/drug_response/CPI_drug.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7b01a241e704c9d505076fab219311a5aeaf0593128e0999466a35c4bd1c146b",
+      "size_bytes": 3187,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/drug_response/MAK_drug.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "914c2674f96a1981c781781d53382278be4b4dc523b0f9f0635c5690aa37e38b",
+      "size_bytes": 3190,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/drug_response/TAZ_drug.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7549c68b7d0d001b9d31bb759e9a75ff631333bb1240ba147830742676628ebb",
+      "size_bytes": 3188,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/gene_list_cna_mutation_fig1B.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "3785047a22aeadb8beb54ccb875368f3596a067f4683fcee6489c8a151cc9538",
+      "size_bytes": 1314,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/scRNA_data/kara_meta.csv",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "0ee8e458f9dcafc9c0ac83892d34d627c62cc9a67eec3aca4c94546075b6272c",
+      "size_bytes": 158302,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "TNBC_analysis/data/summary_heatmap_all_data_BDL.xlsx",
+      "source_url": "https://github.com/TransBioInfoLab/TNBC_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "2f13c94aaa1437cc20f6cbc9d8966c1c04496ea8866f2d7a2be6a03821e0c101",
+      "size_bytes": 12178,
+      "git_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+      "release": "GitHub TNBC_analysis@cbfe410e4df1"
+    },
+    {
+      "relative_path": "supplements/PMC8560912/1_41467_2021_26502_MOESM10_ESM.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8560912/list",
+      "fetch_mode": "bioc",
+      "sha256": "646df85ec68b837df3a35cf5e8135e46daf720c2d0f31bc9a1b12beeaca8dcf3",
+      "size_bytes": 1173822,
+      "release": "PMC8560912 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC8560912/2_41467_2021_26502_MOESM11_ESM.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8560912/list",
+      "fetch_mode": "bioc",
+      "sha256": "8a9c5e744e5ccaf3f555b5235a4d45959b1316c7e245e0cf76f33c29481bf539",
+      "size_bytes": 454,
+      "release": "PMC8560912 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC8560912/7_41467_2021_26502_MOESM4_ESM.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8560912/list",
+      "fetch_mode": "bioc",
+      "sha256": "425414b2bbaa2724c960506dd5ef4bffaf0b71c8a5deb188722d4ee64412fc6d",
+      "size_bytes": 938321,
+      "release": "PMC8560912 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC8560912/8_41467_2021_26502_MOESM5_ESM.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8560912/list",
+      "fetch_mode": "bioc",
+      "sha256": "e6af874b6c324ff5449412a1c8726074e621c354b43bff890a6ff8ef6a6fff12",
+      "size_bytes": 748061,
+      "release": "PMC8560912 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC8560912/9_41467_2021_26502_MOESM6_ESM.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8560912/list",
+      "fetch_mode": "bioc",
+      "sha256": "ebda1c11580c20fa98da7ef5124232f9b725774bb5dd33db3ccac6c6eaf29e9f",
+      "size_bytes": 921860,
+      "release": "PMC8560912 NCBI BioC supplementary material"
     }
   ],
-  "evidence_items": [
+  "unavailable_inputs_and_manual_review": [
     {
-      "evidence_id": "E1_time_cold",
-      "claim_id": "C1_immune_cold_cnv",
-      "domain": "biology",
-      "model_or_test_name": "Fisher_exact_TCGA_TIME_ID_MR",
-      "metric_name": "proportion",
-      "metric_value": 0.907407,
-      "p_value": 4e-10,
-      "n": 183,
-      "estimand": "Proportion of M-subtype tumors classified as TIME ID or MR",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E2_xcell_corr",
-      "claim_id": "C1_immune_cold_cnv",
-      "domain": "biology",
-      "model_or_test_name": "Pearson_TCGA_M_vs_xCell_ImmuneScore",
-      "metric_name": "r",
-      "metric_value": -0.638144,
-      "p_value": 2.57e-22,
-      "n": 183,
-      "estimand": "Pearson r between M centroid and xCell ImmuneScore",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E3_b2m_del",
-      "claim_id": "C1_immune_cold_cnv",
-      "domain": "biology",
-      "model_or_test_name": "Fisher_exact_GISTIC2_B2M_del_lt_neg0.7",
-      "metric_name": "proportion",
-      "metric_value": 0.304348,
-      "p_value": 3.5561e-06,
-      "n": 167,
-      "estimand": "Proportion of M-subtype tumors with B2M GISTIC2 score < -0.7",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E4_cox_dup_bl2",
-      "claim_id": "C2_survival_cox_tmb",
-      "domain": "epidemiology",
-      "model_or_test_name": "Author_Duplicated_Cohort_CoxPH_BL2_PFI",
-      "metric_name": "hr",
-      "metric_value": 1.866223,
-      "p_value": 0.110242,
-      "n": 356,
-      "estimand": "Duplicated-cohort Cox PH HR for BL2 vs TNBC all (356 rows from 178 patients)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E5_cox_prop_bl2",
-      "claim_id": "C2_survival_cox_tmb",
-      "domain": "epidemiology",
-      "model_or_test_name": "Proper_NonDuplicated_CoxPH_BL2_vs_Rest_PFI",
-      "metric_name": "hr",
-      "metric_value": 2.296387,
-      "p_value": 0.052163,
-      "n": 178,
-      "estimand": "Non-duplicated 1-vs-rest Cox PH HR for BL2 adjusted for Age and Stage",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E6a_cptac_hlaa_unadj",
-      "claim_id": "C3_cptac_mhci_repression",
-      "domain": "biology",
-      "model_or_test_name": "CPTAC_OLS_HLAA_on_BinaryM_Unadjusted",
-      "metric_name": "beta",
-      "metric_value": -0.659728,
-      "p_value": 0.136834,
-      "n": 27,
-      "estimand": "Unadjusted OLS slope of HLA-A expression on binary M subtype",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E6b_cptac_hlaa_adj",
-      "claim_id": "C3_cptac_mhci_repression",
-      "domain": "biology",
-      "model_or_test_name": "CPTAC_OLS_HLAA_on_BinaryM_plus_Leuk9",
-      "metric_name": "beta",
-      "metric_value": -0.218068,
-      "p_value": 0.509641,
-      "n": 27,
-      "estimand": "Leukocyte-adjusted OLS slope of HLA-A expression on binary M subtype",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E7_cptac_tap1_adj",
-      "claim_id": "C3_cptac_mhci_repression",
-      "domain": "biology",
-      "model_or_test_name": "CPTAC_OLS_TAP1_on_BinaryM_plus_Leuk9",
-      "metric_name": "beta",
-      "metric_value": -0.670716,
-      "p_value": 0.076456,
-      "n": 27,
-      "estimand": "Leukocyte-adjusted OLS slope of TAP1 expression on binary M subtype",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E8_crispr_fdr10",
-      "claim_id": "C4_depmap_pdtx_screens",
-      "domain": "biology",
-      "model_or_test_name": "DepMap_CRISPR_BH_FDR_lt_0.10_Union",
-      "metric_name": "count",
-      "metric_value": 0,
-      "p_value": 0.62404,
-      "n": 14,
-      "estimand": "CRISPR genes passing BH-FDR < 0.10 across 4 subtypes (vs 2245 raw p<0.05)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E9_rnai_fdr05",
-      "claim_id": "C4_depmap_pdtx_screens",
-      "domain": "biology",
-      "model_or_test_name": "DepMap_RNAi_BH_FDR_lt_0.05_Union",
-      "metric_name": "count",
-      "metric_value": 0,
-      "p_value": 0.078019,
-      "n": 32,
-      "estimand": "RNAi genes passing BH-FDR < 0.05 across 4 subtypes (vs 3346 raw p<0.05)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E10_pdtx_fdr05",
-      "claim_id": "C4_depmap_pdtx_screens",
-      "domain": "biology",
-      "model_or_test_name": "PDTX_Models_BH_FDR_lt_0.05_Total",
-      "metric_name": "count",
-      "metric_value": 0,
-      "p_value": null,
-      "n": 9,
-      "estimand": "PDTX model drug-subtype pairs passing BH-FDR < 0.05",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E11_prc2_hlab",
-      "claim_id": "C5_prc2_mhci_restoration",
-      "domain": "biology",
-      "model_or_test_name": "CellLine_PRC2i_HLAB_Mean_log2FC_9contrasts",
-      "metric_name": "log2fc",
-      "metric_value": 3.570294,
-      "p_value": 5.956e-05,
-      "n": 9,
-      "estimand": "Mean log2(x+1) FC of HLA-B across 3 M-subtype lines x 3 PRC2 inhibitors",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E12_cal51_swap",
-      "claim_id": "C5_prc2_mhci_restoration",
-      "domain": "descriptive",
-      "model_or_test_name": "CAL51_ChIPseq_DMSOvTAZ_InternalLabelSwapRate",
-      "metric_name": "proportion",
-      "metric_value": 1.0,
-      "p_value": null,
-      "n": 58968,
-      "estimand": "Fraction of peaks in CAL51 DMSOvTAZ BED file internally labeled TAZvDMSO",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E13_heat_dup",
-      "claim_id": "C5_prc2_mhci_restoration",
-      "domain": "descriptive",
-      "model_or_test_name": "NLRC5_HLA_heat_HLAB_equals_HLAC_Rate",
-      "metric_name": "proportion",
-      "metric_value": 1.0,
-      "p_value": null,
-      "n": 36,
-      "estimand": "Fraction of rows in NLRC5_HLA_heat.csv where HLA-B equals HLA-C identically",
-      "evidence_origin": "computed"
+      "item": "Wet-lab assays, 4T1 syngeneic mouse experiments (Fig. 6g\u2013l), and controlled-access METABRIC/MET500/raw GDC HM450 & ATAC datasets",
+      "status": "unstaged_external_or_wetlab",
+      "impact_on_audit": "Audit evaluates all staged public multi-omic TCGA, GISTIC2, CPTAC bulk RNA-seq, DepMap, PDTX, and TNBC cell-line matrices; controlled-access external cohorts and in-vivo 4T1 assays cannot be re-executed offline.",
+      "manual_review_or_reopening_path": "Obtain controlled-access METABRIC/MET500/GDC HM450 & ATAC datasets and raw CPTAC proteomics to extend leukocyte-adjusted checks beyond staged bulk RNA-seq."
     }
   ],
-  "findings": [
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0001,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic scalar match within 1e-6 on locked Python 3.11 environment; 1e-4 across CPU/BLAS platforms; 1e-3 for 3-decimal brief display rounding."
+  },
+  "headline_claims": [
     {
-      "finding_id": "F1_time_cold",
-      "claim_id": "C1_immune_cold_cnv",
-      "evidence_ids": [
-        "E1_time_cold"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.907407,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
+      "claim_id": "C1_MESENCHYMAL_AND_PRC2",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Mesenchymal TNBC is strongly immune-cold (90.7% TIME ID+MR, p=4.0e-10; xCell r=-0.6381) and PRC2 inhibition robustly derepresses HLA-B in pure TNBC cell lines (mean log2FC +3.5703, 9/9 contrasts significant).",
+      "paper_claim": "Mesenchymal TNBC is immune-cold and PRC2 inhibition derepresses HLA-B in TNBC cell lines.",
+      "paper_or_code_location": "Results / Fig. 1, 6 and TNBC_analysis/data/cell_lines/DE_anno_*.csv",
+      "input_version": {
+        "source_label": "TransBioInfoLab/TNBC_analysis",
+        "version_or_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+        "manifest_paths": [
+          "TNBC_analysis/data/Table_S2_TNBCsubtype clinical information and signatures.xlsx",
+          "TNBC_analysis/data/GISTIC/M_46/M.scna.46.seg.all_data_by_genes.txt.gz",
+          "TNBC_analysis/data/cell_lines/DE_anno_BT549.csv",
+          "TNBC_analysis/data/cell_lines/DE_anno_CAL120.csv",
+          "TNBC_analysis/data/cell_lines/DE_anno_CAL51.csv",
+          "TNBC_analysis/data/drug_response/TAZ_drug.csv",
+          "TNBC_analysis/data/drug_response/CPI_drug.csv",
+          "TNBC_analysis/data/drug_response/MAK_drug.csv"
+        ],
+        "file_checksums": {
+          "TNBC_analysis/data/Table_S2_TNBCsubtype clinical information and signatures.xlsx": "0f7657472fd25103bb7ebb6c4ed53f69456a404aac73fb61572cbd8187949b1c",
+          "TNBC_analysis/data/GISTIC/M_46/M.scna.46.seg.all_data_by_genes.txt.gz": "5b26ad20a869020a37a4b9d986a994c5de6ee9221ee7383f12f62f195f8bc426",
+          "TNBC_analysis/data/cell_lines/DE_anno_BT549.csv": "ec912de8303a48b9851fb29c7dcd9e0edc20ceaed5a415e4bab2ba035e95e970",
+          "TNBC_analysis/data/cell_lines/DE_anno_CAL120.csv": "348140c5f44f98451ff6c4590b6ec7160a2c690508264a4198d446f88902ca5d",
+          "TNBC_analysis/data/cell_lines/DE_anno_CAL51.csv": "e5b5bd1795c818b2e9b571e4cc1709c334d4b86d41cb6381b4ca7025e4d525dd",
+          "TNBC_analysis/data/drug_response/TAZ_drug.csv": "7549c68b7d0d001b9d31bb759e9a75ff631333bb1240ba147830742676628ebb",
+          "TNBC_analysis/data/drug_response/CPI_drug.csv": "7b01a241e704c9d505076fab219311a5aeaf0593128e0999466a35c4bd1c146b",
+          "TNBC_analysis/data/drug_response/MAK_drug.csv": "914c2674f96a1981c781781d53382278be4b4dc523b0f9f0635c5690aa37e38b"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_mesenchymal_biology_and_prc2",
+      "metric": {
+        "name": "prc2_hlab_mean_log2fc",
+        "metric_key": "prc2_hlab_mean_log2fc",
+        "value": 3.5703,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Mean log2(x+1) fold change across 9 drug-by-line contrasts",
+        "paper_reported_value": 3.57,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.5,
+          "rationale": "Strong cell-intrinsic HLA-B derepression across all 9 PRC2-inhibitor contrasts."
+        }
+      },
+      "denominator": {
+        "cohort": "Cell-intrinsic PRC2-inhibitor HLA-B induction contrasts (3 M-subtype lines x 3 inhibitors)",
+        "cohort_accounting_key": "prc2_cell_line_contrasts",
+        "eligible_n": 9,
+        "evaluated_n": 9,
+        "events": 9,
+        "exclusions_or_missing": "None (all 9 contrasts across BT549, CAL120, CAL51 x TAZ, CPI-1205, MAK-683 are statistically significant; TCGA TIME N=183 and GISTIC2 N=167 also evaluated)."
+      },
+      "uncertainty": {
+        "estimand": "Mean log2 fold change of HLA-B expression under PRC2 inhibition vs untreated controls",
+        "estimate_type": "two_sample_ttest_across_9_contrasts",
+        "interval_type": "none_applicable",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "All 9/9 drug-by-line contrasts reach two-sided t-test p<0.05 with positive log2FC; TCGA TIME Fisher exact p=4.0e-10; GISTIC2 B2M Fisher exact p=3.6e-6",
+        "paired_split_summary": null,
+        "notes": "DE upregulated fraction is 93.85% (BT549), 90.07% (CAL120), 96.73% (CAL51); 20 uM viability min is 53.9% (CPI), 55.5% (MAK), 65.3% (TAZ)."
+      },
+      "limitations": "Wet-lab assays, 4T1 mouse experiments (Fig. 6g\u2013l), and controlled-access METABRIC/MET500/GDC HM450 & ATAC datasets are unstaged.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Core mesenchymal immune-cold biology, GISTIC2 B2M deletions, and cell-intrinsic PRC2-inhibitor HLA-B induction reproduce cleanly.",
+      "brief_anchors": [
+        "90.7%",
+        "0.638",
+        "3.57",
+        "9/9"
+      ]
     },
     {
-      "finding_id": "F2_xcell_corr",
-      "claim_id": "C1_immune_cold_cnv",
-      "evidence_ids": [
-        "E2_xcell_corr"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": -0.638144,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F3_b2m_del",
-      "claim_id": "C1_immune_cold_cnv",
-      "evidence_ids": [
-        "E3_b2m_del"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.304348,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F4_cox_dup_bug",
-      "claim_id": "C2_survival_cox_tmb",
-      "evidence_ids": [
-        "E4_cox_dup_bl2"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 1.866223,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F5_cox_prop",
-      "claim_id": "C2_survival_cox_tmb",
-      "evidence_ids": [
-        "E5_cox_prop_bl2"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 2.296387,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "minor",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F6_cptac_hlaa_adj",
-      "claim_id": "C3_cptac_mhci_repression",
-      "evidence_ids": [
-        "E6b_cptac_hlaa_adj"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": -0.218068,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F7_cptac_tap1_adj",
-      "claim_id": "C3_cptac_mhci_repression",
-      "evidence_ids": [
-        "E7_cptac_tap1_adj"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": -0.670716,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F8_crispr_fdr",
-      "claim_id": "C4_depmap_pdtx_screens",
-      "evidence_ids": [
-        "E8_crispr_fdr10"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0,
-      "claimed_operator": "=",
-      "relationship": "refutes_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F9_rnai_fdr",
-      "claim_id": "C4_depmap_pdtx_screens",
-      "evidence_ids": [
-        "E9_rnai_fdr05"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0,
-      "claimed_operator": "=",
-      "relationship": "refutes_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F10_pdtx_fdr",
-      "claim_id": "C4_depmap_pdtx_screens",
-      "evidence_ids": [
-        "E10_pdtx_fdr05"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F11_prc2_hlab",
-      "claim_id": "C5_prc2_mhci_restoration",
-      "evidence_ids": [
-        "E11_prc2_hlab"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 3.570294,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F12_cal51_swap",
-      "claim_id": "C5_prc2_mhci_restoration",
-      "evidence_ids": [
-        "E12_cal51_swap"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 1.0,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "auxiliary"
-    },
-    {
-      "finding_id": "F13_heat_dup",
-      "claim_id": "C5_prc2_mhci_restoration",
-      "evidence_ids": [
-        "E13_heat_dup"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 1.0,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "minor",
-      "scope": "auxiliary"
+      "claim_id": "C2_DEPMAP_PDTX_CPTAC_AND_BUGS",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "DepMap CRISPR (2,245 raw < 3,236 50-perm null; 0 FDR<0.10), RNAi (0 FDR<0.05), and PDTX (0 FDR<0.05) fail multiplicity, bulk CPTAC MHC-I collapses after leukocyte adjustment (binary HLA-A p=0.510; cont-M p>=0.153), and three repository code/data defects are verified.",
+      "paper_claim": "DepMap/PDTX screens identify subtype vulnerabilities and bulk CPTAC shows M-subtype MHC-I repression.",
+      "paper_or_code_location": "Results / Fig. 2\u20135 and TNBC_analysis/data/{CPTAC,depmap,PDTX,ChIP_seq,cell_lines}",
+      "input_version": {
+        "source_label": "TransBioInfoLab/TNBC_analysis",
+        "version_or_commit": "cbfe410e4df1fd35cdd97bda548f176362844c08",
+        "manifest_paths": [
+          "TNBC_analysis/data/CPTAC/M_centroid_RNAseq_testing.csv.gz",
+          "TNBC_analysis/data/CPTAC/CPTAC prospective revised.xlsx",
+          "TNBC_analysis/data/depmap/TNBCtype_screen_V2.csv",
+          "TNBC_analysis/data/depmap/depmap_RNAi_TNBC.csv",
+          "TNBC_analysis/data/depmap/sgRNA_gene_effect_TNBC.csv",
+          "TNBC_analysis/data/PDTX/DrugResponsesAUCModels.csv",
+          "TNBC_analysis/data/PDTX/PDTX_models_result.csv",
+          "TNBC_analysis/data/ChIP_seq/CAL51/CAL51_H3K27_DMSOvTAZ_peaks.filtered.bed",
+          "TNBC_analysis/data/ChIP_seq/CAL51/CAL51_H3K27_TAZvDMSO_peaks.filtered.bed",
+          "TNBC_analysis/data/cell_lines/NLRC5_HLA_heat.csv"
+        ],
+        "file_checksums": {
+          "TNBC_analysis/data/CPTAC/M_centroid_RNAseq_testing.csv.gz": "74536aa24bf9a7a7589007f775d050b65c195706760ea83719561f45529697c0",
+          "TNBC_analysis/data/CPTAC/CPTAC prospective revised.xlsx": "5d5cff839e02ed2fdc7bd57ce0c0c1b21190ffc87f98e11c9968ee1f96cc4d6c",
+          "TNBC_analysis/data/depmap/TNBCtype_screen_V2.csv": "7f3296b65557ba169cd91b99684debe5fd9769f1b0e0be19e425f3a2afed3570",
+          "TNBC_analysis/data/depmap/depmap_RNAi_TNBC.csv": "e2850f7b1bb81b0d16088e83c26f84e510cef6a2d80ab85284ab249dcf5ab205",
+          "TNBC_analysis/data/depmap/sgRNA_gene_effect_TNBC.csv": "f0fc1ca4b3cd04effc98eb1b4515911c2206324c2d5a60e3b7f11c4f54f55681",
+          "TNBC_analysis/data/PDTX/DrugResponsesAUCModels.csv": "cec851f4adac903ea1f7e7f6b50839a76466decb87502cadc14659dfa68e1a8e",
+          "TNBC_analysis/data/PDTX/PDTX_models_result.csv": "8d06a53d36bc722956cb698eadd5a2e9ac32ffa25f32f12a8c52e7be0e6bf4c2",
+          "TNBC_analysis/data/ChIP_seq/CAL51/CAL51_H3K27_DMSOvTAZ_peaks.filtered.bed": "09d2f2df1847b08d9d1128d9de1917eef6e15e80823257604c8d67fc539db83a",
+          "TNBC_analysis/data/ChIP_seq/CAL51/CAL51_H3K27_TAZvDMSO_peaks.filtered.bed": "de87f84bfe4f10ea6e8b6a35e2cf8b6178ccdd0254b8567162024a9fbe97fdbb",
+          "TNBC_analysis/data/cell_lines/NLRC5_HLA_heat.csv": "4b45e1fbb9aa6cce8bf3036c87b124b75f6ccfa0067fa37ace846792866e1a4e"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_screens_cptac_and_repo_defects",
+      "metric": {
+        "name": "cptac_cont_m_adj_min_p",
+        "metric_key": "cptac_cont_m_adj_min_p",
+        "value": 0.1533,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Minimum leukocyte-adjusted OLS p-value across HLA-A, B2M, TAP2, NLRC5",
+        "paper_reported_value": 0.0075,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.05,
+          "rationale": "All four continuous-M MHC-I regressions lose statistical significance (p >= 0.1533) after leukocyte adjustment."
+        }
+      },
+      "denominator": {
+        "cohort": "CPTAC prospective TNBC bulk RNA-seq cohort (N=27, 9 M-subtype tumors)",
+        "cohort_accounting_key": "cptac_bulk_rnaseq",
+        "eligible_n": 27,
+        "evaluated_n": 27,
+        "events": 9,
+        "exclusions_or_missing": "None in CPTAC bulk RNA-seq (N=27); accompanying screens evaluate DepMap CRISPR (14 lines), DepMap RNAi (32 lines), PDTX (9 models), and TCGA PFI survival (178 unique patients)."
+      },
+      "uncertainty": {
+        "estimand": "Minimum two-sided OLS p-value for continuous-M centroid across HLA-A, B2M, TAP2, and NLRC5 after 9-gene leukocyte adjustment",
+        "estimate_type": "leukocyte_adjusted_ols_regression",
+        "interval_type": "ols_t_test",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.1533,
+        "p_value_metric_key": "cptac_cont_m_adj_min_p",
+        "p_test": "Two-sided OLS t-test adjusting for 9-gene leukocyte infiltration score (unadjusted max p=0.0075 -> adjusted min p=0.1533; binary HLA-A p=0.5096)",
+        "paired_split_summary": null,
+        "notes": "DepMap CRISPR 50-permutation null mean is 3,235.7 hits vs 2,245 observed (seed=42); duplicated 356-row Cox gives BL2 HR=1.866 vs deduplicated 178-row 1-vs-rest HR=2.296 (p=0.0522)."
+      },
+      "limitations": "CPTAC staged matrix is bulk RNA-seq (not proteome); duplicated Cox reflects an aggregate-reference coding artifact rather than demonstrated significance inflation.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "DepMap/PDTX screens fail FDR<0.05, bulk CPTAC MHC-I RNA-seq collapses after leukocyte adjustment, and three repository code/data defects are verified.",
+      "brief_anchors": [
+        "2,245",
+        "3,236",
+        "0.510",
+        "0.153",
+        "0.052"
+      ]
     }
   ],
-  "numeric_assertions": [
+  "challenges_and_negative_controls": [
     {
-      "assertion_id": "A_E1_time_cold",
-      "metric_family": "proportion",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.907407,
-      "referenced_field": "metric_value",
-      "evidence_id": "E1_time_cold",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Fisher_exact_TCGA_TIME_ID_MR"
+      "challenge_id": "CH1_DEPMAP_CRISPR_PERM_NULL",
+      "title": "DepMap CRISPR 50-Permutation Negative Control & BH-FDR Multiplicity Check",
+      "kind": "negative_control",
+      "selection_rationale": "Permutes subtype labels 50 times across the 14 TNBC CRISPR cell lines (seed=42) to establish expected false positives at unadjusted p<0.05 and checks BH-FDR < 0.10.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_screens_cptac_and_repo_defects",
+      "metric_key": "depmap_crispr_perm50_mean",
+      "observed_value": 3235.7,
+      "expected_benchmark": "Observed nominal hits (2,245) should substantially exceed random permutation null (3,235.7) and survive BH-FDR",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Observed 2,245 nominal CRISPR hits fall below the 50-permutation random null mean (3,235.7) and yield 0 hits at BH-FDR < 0.10.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_07'); import reproduce_audit as ra; print(ra.audit_screens_cptac_and_repo_defects()['depmap_crispr_perm50_mean'])\""
     },
     {
-      "assertion_id": "A_E2_xcell_corr",
-      "metric_family": "r",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": -0.638144,
-      "referenced_field": "metric_value",
-      "evidence_id": "E2_xcell_corr",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Pearson_TCGA_M_vs_xCell_ImmuneScore"
+      "challenge_id": "CH2_CPTAC_HLAA_LEUKOCYTE_CONFOUNDING",
+      "title": "CPTAC Bulk RNA-seq Leukocyte-Adjusted HLA-A Regression",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether bulk CPTAC RNA-seq M-subtype MHC-I repression reflects tumor-intrinsic silencing or reduced leukocyte infiltration by adding a 9-gene leukocyte score.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_screens_cptac_and_repo_defects",
+      "metric_key": "cptac_hlaa_adj_p",
+      "observed_value": 0.5096,
+      "expected_benchmark": "p < 0.05 after leukocyte adjustment if bulk CPTAC HLA-A repression is independent of immune cell abundance",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Collapses binary-M HLA-A beta from -0.6597 to -0.2181 (p=0.5096) and continuous-M HLA-A/B2M/TAP2/NLRC5 from p<=0.0075 to p>=0.1533.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_07'); import reproduce_audit as ra; print(ra.audit_screens_cptac_and_repo_defects()['cptac_hlaa_adj_p'])\""
     },
     {
-      "assertion_id": "A_E3_b2m_del",
-      "metric_family": "proportion",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.304348,
-      "referenced_field": "metric_value",
-      "evidence_id": "E3_b2m_del",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Fisher_exact_GISTIC2_B2M_del_lt_neg0.7"
+      "challenge_id": "CH3_COX_DEDUPLICATED_1VSREST",
+      "title": "TCGA Survival Deduplicated One-vs-Rest Cox PH Check",
+      "kind": "provenance_check",
+      "selection_rationale": "Tests the effect of removing the 356-row cohort duplication in the authors' survival script (which compares each subtype against an overlapping 'TNBC all' aggregate).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_screens_cptac_and_repo_defects",
+      "metric_key": "cox_prop_bl2_hr",
+      "observed_value": 2.296,
+      "expected_benchmark": "Proper 1-vs-rest BL2 HR (2.296, p=0.0522) vs duplicated-cohort aggregate-reference HR (1.866, p=0.1102)",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Verifies the 356-row cohort duplication artifact in the survival script while clarifying it attenuates rather than inflates BL2 significance.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_07'); import reproduce_audit as ra; print(ra.audit_screens_cptac_and_repo_defects()['cox_prop_bl2_hr'])\""
     },
     {
-      "assertion_id": "A_E4_cox_dup_bl2",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 1.866223,
-      "referenced_field": "metric_value",
-      "evidence_id": "E4_cox_dup_bl2",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Author_Duplicated_Cohort_CoxPH_BL2_PFI"
-    },
-    {
-      "assertion_id": "A_E5_cox_prop_bl2",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 2.296387,
-      "referenced_field": "metric_value",
-      "evidence_id": "E5_cox_prop_bl2",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Proper_NonDuplicated_CoxPH_BL2_vs_Rest_PFI"
-    },
-    {
-      "assertion_id": "A_E6a_cptac_hlaa_unadj",
-      "metric_family": "beta",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": -0.659728,
-      "referenced_field": "metric_value",
-      "evidence_id": "E6a_cptac_hlaa_unadj",
-      "source_reference": "verify_finding.py",
-      "entity_label": "CPTAC_OLS_HLAA_on_BinaryM_Unadjusted"
-    },
-    {
-      "assertion_id": "A_E6b_cptac_hlaa_adj",
-      "metric_family": "beta",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": -0.218068,
-      "referenced_field": "metric_value",
-      "evidence_id": "E6b_cptac_hlaa_adj",
-      "source_reference": "verify_finding.py",
-      "entity_label": "CPTAC_OLS_HLAA_on_BinaryM_plus_Leuk9"
-    },
-    {
-      "assertion_id": "A_E7_cptac_tap1_adj",
-      "metric_family": "beta",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": -0.670716,
-      "referenced_field": "metric_value",
-      "evidence_id": "E7_cptac_tap1_adj",
-      "source_reference": "verify_finding.py",
-      "entity_label": "CPTAC_OLS_TAP1_on_BinaryM_plus_Leuk9"
-    },
-    {
-      "assertion_id": "A_E8_crispr_fdr10",
-      "metric_family": "count",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0,
-      "referenced_field": "metric_value",
-      "evidence_id": "E8_crispr_fdr10",
-      "source_reference": "verify_finding.py",
-      "entity_label": "DepMap_CRISPR_BH_FDR_lt_0.10_Union"
-    },
-    {
-      "assertion_id": "A_E9_rnai_fdr05",
-      "metric_family": "count",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0,
-      "referenced_field": "metric_value",
-      "evidence_id": "E9_rnai_fdr05",
-      "source_reference": "verify_finding.py",
-      "entity_label": "DepMap_RNAi_BH_FDR_lt_0.05_Union"
-    },
-    {
-      "assertion_id": "A_E10_pdtx_fdr05",
-      "metric_family": "count",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0,
-      "referenced_field": "metric_value",
-      "evidence_id": "E10_pdtx_fdr05",
-      "source_reference": "verify_finding.py",
-      "entity_label": "PDTX_Models_BH_FDR_lt_0.05_Total"
-    },
-    {
-      "assertion_id": "A_E11_prc2_hlab",
-      "metric_family": "log2fc",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 3.570294,
-      "referenced_field": "metric_value",
-      "evidence_id": "E11_prc2_hlab",
-      "source_reference": "verify_finding.py",
-      "entity_label": "CellLine_PRC2i_HLAB_Mean_log2FC_9contrasts"
-    },
-    {
-      "assertion_id": "A_E12_cal51_swap",
-      "metric_family": "proportion",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 1.0,
-      "referenced_field": "metric_value",
-      "evidence_id": "E12_cal51_swap",
-      "source_reference": "verify_finding.py",
-      "entity_label": "CAL51_ChIPseq_DMSOvTAZ_InternalLabelSwapRate"
-    },
-    {
-      "assertion_id": "A_E13_heat_dup",
-      "metric_family": "proportion",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 1.0,
-      "referenced_field": "metric_value",
-      "evidence_id": "E13_heat_dup",
-      "source_reference": "verify_finding.py",
-      "entity_label": "NLRC5_HLA_heat_HLAB_equals_HLAC_Rate"
-    },
-    {
-      "assertion_id": "A_REP_crispr_hits",
-      "metric_family": "count",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 2245,
-      "referenced_field": "metric_value",
-      "source_reference": "Lehmann et al. 2021 Results",
-      "entity_label": "Paper reported DepMap CRISPR hits"
-    },
-    {
-      "assertion_id": "A_REP_rnai_hits",
-      "metric_family": "count",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 3129,
-      "referenced_field": "metric_value",
-      "source_reference": "Lehmann et al. 2021 Results",
-      "entity_label": "Paper reported DepMap RNAi hits"
-    },
-    {
-      "assertion_id": "A_REP_bl2_hr",
-      "metric_family": "hr",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 1.87,
-      "referenced_field": "metric_value",
-      "source_reference": "Lehmann et al. 2021 Results / Fig S1b",
-      "entity_label": "Paper reported BL2 PFI hazard ratio"
-    },
-    {
-      "assertion_id": "A_DER_hlaa_ratio",
-      "metric_family": "ratio",
-      "quantity_role": "derived_calculation",
-      "origin": "derived",
-      "value": 0.330542,
-      "referenced_field": "metric_value",
-      "source_evidence_ids": [
-        "E6b_cptac_hlaa_adj",
-        "E6a_cptac_hlaa_unadj"
-      ],
-      "derivation_formula": "ratio",
-      "source_reference": "verify_finding.py",
-      "entity_label": "CPTAC HLA-A leukocyte-adjusted to unadjusted beta ratio"
+      "challenge_id": "CH4_CAL51_BED_AND_HEATMAP_DEFECTS",
+      "title": "CAL51 ChIP-seq BED Identifier Swap & NLRC5_HLA_heat.csv Duplication Check",
+      "kind": "provenance_check",
+      "selection_rationale": "Audits raw staged ChIP-seq BED peak IDs and NLRC5_HLA_heat.csv columns for repository data-integrity defects.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_screens_cptac_and_repo_defects",
+      "metric_key": "cal51_chip_swap_d2t",
+      "observed_value": 1.0,
+      "expected_benchmark": "0.0 swap rate if BED filenames match internal peak identifiers (and HLA-B != HLA-C in heatmap CSV)",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Confirms 100% identifier swap in CAL51 BED files and 100% identical HLA-B/HLA-C columns in NLRC5_HLA_heat.csv.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_07'); import reproduce_audit as ra; print(ra.audit_screens_cptac_and_repo_defects()['cal51_chip_swap_d2t'])\""
     }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_TIME_M_IMMUNE_COLD",
+      "summary": "In TCGA TNBC (N=183), 90.74% (49/54) of mesenchymal (M) tumors fall into immune-cold TIME classes (ID+MR) vs 42.6% of non-M tumors (Fisher exact p=4.00e-10; xCell r=-0.6381, p=2.57e-22).",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_mesenchymal_biology_and_prc2",
+      "metric_key": "time_m_cold_prop",
+      "observed_value": 0.9074,
+      "how_it_supports_authors_or_temp_criticism": "Strongly confirms the authors' foundational finding that mesenchymal TNBC is immune-cold."
+    },
+    {
+      "counterevidence_id": "CE2_PRC2_CELL_INTRINSIC_HLAB",
+      "summary": "In pure M-subtype TNBC cell lines (BT549, CAL120, CAL51), all three PRC2 inhibitors (tazemetostat, CPI-1205, MAK-683) robustly induce HLA-B expression (mean log2FC +3.5703, 9/9 contrasts significant) without >50% cytotoxicity at 20 uM.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_mesenchymal_biology_and_prc2",
+      "metric_key": "prc2_hlab_mean_log2fc",
+      "observed_value": 3.5703,
+      "how_it_supports_authors_or_temp_criticism": "Confirms cell-intrinsic PRC2-mediated MHC-I derepression in leukocyte-free cell lines, supporting a Fragile rather than Invalidated study verdict."
+    }
+  ],
+  "allowed_metric_keys": [
+    "cal51_chip_swap_d2t",
+    "cal51_chip_swap_t2d",
+    "cox_dup_bl1_hr",
+    "cox_dup_bl2_hr",
+    "cox_dup_sr_hr",
+    "cox_prop_bl2_hr",
+    "cox_prop_bl2_p",
+    "cptac_cont_m_adj_min_p",
+    "cptac_cont_m_unadj_max_p",
+    "cptac_hlaa_adj_beta",
+    "cptac_hlaa_adj_p",
+    "cptac_hlaa_unadj_beta",
+    "cptac_tap1_adj_beta",
+    "cptac_tap1_adj_p",
+    "cptac_tap1_unadj_beta",
+    "depmap_crispr_fdr10",
+    "depmap_crispr_perm50_mean",
+    "depmap_crispr_raw",
+    "depmap_rnai_fdr05",
+    "depmap_rnai_fdr10",
+    "depmap_rnai_raw",
+    "gistic_b2m_m_prop",
+    "gistic_b2m_p",
+    "heatmap_hlab_eq_hlac",
+    "pdtx_fdr05",
+    "prc2_de_up_pct_bt549",
+    "prc2_de_up_pct_cal120",
+    "prc2_de_up_pct_cal51",
+    "prc2_hlab_mean_log2fc",
+    "prc2_hlab_sig_9",
+    "tcga_xcell_p",
+    "tcga_xcell_r",
+    "time_m_cold_prop",
+    "time_p",
+    "tmb_all_p",
+    "tmb_bl1_p",
+    "tmb_over10y_events",
+    "viab_min_20uM_pct_cpi",
+    "viab_min_20uM_pct_mak",
+    "viab_min_20uM_pct_taz"
   ]
 }

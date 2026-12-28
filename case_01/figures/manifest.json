@@ -4,13 +4,19 @@
     "filename": "fig1_layer1_plain_english.png",
     "title": "Figure 1 \u00b7 Plain-English Summary: Overlap-Corrected CV Cuts NetBio Wins From 76% to 14%",
     "caption": "Correcting the overlapping 80/20 Monte Carlo CV t-tests via Nadeau\u2013Bengio cuts NetBio wins from 55/72 (76.4%) to 21/72 (29.2%) nominally and 10/72 (13.9%) after BH-FDR.",
-    "func": "plot_layer1_plain_english"
+    "func": "plot_layer1_plain_english",
+    "sha256": "835e6abe28d0e1174f470036d8c36ddafe5eb0f8a617d600ea38861a1ef2c037",
+    "width": 2434,
+    "height": 994
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_kim_and_loocv_artifact.png",
     "title": "Figure 2 \u00b7 Kim Cohort Signal vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Proof",
     "caption": "Left: Kim PD1-NetBio (0.806) beats random pathways (p=0.012) but does not significantly beat T_exhaust_Pos (0.793, p=0.778). Right: Balanced 1D LOOCV collapses both uninformative PD-L1 (0.470 \u2192 0.061) and pure noise (0.003).",
-    "func": "plot_layer2_kim_and_loocv_artifact"
+    "func": "plot_layer2_kim_and_loocv_artifact",
+    "sha256": "cd8f13b63d12c74bc026d60ed6b4cd5bff148d63edc52c56011a9ec2e9cddb64",
+    "width": 2854,
+    "height": 1174
   }
 ]

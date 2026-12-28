@@ -1,0 +1,98 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_01",
+  "regeneration_command": "uv run --frozen python case_01/reproduce_audit.py",
+  "redistribution_policy": "Safe aggregate cohort counts, model settings, and sensitivity summaries only; no raw expression matrices, ssGSEA profiles, or patient identifiers are exported.",
+  "cohort_accounting": {
+    "kim_gastric_cohort": {
+      "description": "Kim et al. gastric cancer anti-PD-1 cohort with matched mRNA and Reactome ssGSEA matrices.",
+      "eligible_n": 45,
+      "evaluated_n": 45,
+      "events": 12,
+      "non_events": 33,
+      "note": "Primary expression/ssGSEA matrices staged only for Kim (N=45, 12 responders, 33 non-responders, K=292 PD1-NetBio pathways)."
+    },
+    "mc_cv_72_comparisons": {
+      "description": "Saved 4-cohort (Gide, Liu, Kim, IMvigor210) x 9 controls x 2 metrics (accuracy, F1) Monte Carlo 80/20 CV comparison table.",
+      "eligible_n": 72,
+      "evaluated_n": 72,
+      "n_repeated_evaluations": 100,
+      "note": "Each of 72 pairs summarizes 100 repeated 80/20 Monte Carlo splits (n_test/n_train = 0.25 for Nadeau-Bengio correction)."
+    },
+    "liu_gaussian_null_sim": {
+      "description": "30-trial pure Gaussian noise 1D balanced LOOCV simulation sized to Liu melanoma cohort (N=119, 47 responders, 72 non-responders).",
+      "eligible_n": 119,
+      "evaluated_n": 119,
+      "events": 47,
+      "non_events": 72,
+      "n_repeated_evaluations": 30,
+      "note": "Matches Liu PD-1 saved LOOCV cohort size (N=119, 47 R / 72 NR) to test 1D class-balanced LOOCV sign-flip behavior under zero signal."
+    }
+  },
+  "model_settings_and_seeds": {
+    "estimator": "LogisticRegression(class_weight='balanced', solver='lbfgs')",
+    "seed": 2025,
+    "n_bootstrap": 4000,
+    "n_permutations": 80,
+    "n_trials": 30,
+    "cv_folds": 5,
+    "regularization": "L2 (GridSearchCV C in 0.1..1.0; fixed C=0.1 for paired controls)",
+    "alpha": 0.05,
+    "metric_scale": "AUROC [0, 1], Accuracy [0, 1], F1 [0, 1]",
+    "notes": "Paired bootstrap uses seed=7 (B=4000); size-matched random-K (80 draws) and 30-trial Gaussian null use np.random.default_rng(2025)."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_KIM_WHOLE_VS_INFOLD_SCALING",
+      "label": "Kim PD1-NetBio whole-cohort vs strictly in-fold StandardScaler",
+      "assumption_changed": "Move feature standardization strictly inside each LOOCV fold (nested CV)",
+      "baseline_value": 0.820707,
+      "perturbed_value": 0.805556,
+      "delta": -0.015151,
+      "n_evaluated": 45,
+      "p_value": 0.000491,
+      "direction_preserved": true,
+      "note": "In-fold scaling preserves strong Kim PD1-NetBio discrimination (0.820707 -> 0.805556; Acc=84.4%)."
+    },
+    {
+      "check_id": "S2_MC_CV_NADEAU_BENGIO_CORRECTION",
+      "label": "Monte Carlo CV naive unpaired t-test vs Nadeau-Bengio corrected t-test",
+      "assumption_changed": "Account for overlapping 80/20 training folds via Nadeau-Bengio variance factor (1/n + 0.25)",
+      "baseline_value": 55.0,
+      "perturbed_value": 21.0,
+      "delta": -34.0,
+      "n_evaluated": 72,
+      "p_value": null,
+      "direction_preserved": false,
+      "note": "Significant wins drop from 55/72 (76.4%) to 21/72 (29.2%) nominal and 10/72 (13.9%) after BH-FDR."
+    },
+    {
+      "check_id": "S3_KIM_NETBIO_VS_TEXHAUST_POS",
+      "label": "Kim PD1-NetBio (C=0.1) minus existing T_exhaust_Pos signature (C=0.1)",
+      "assumption_changed": "Contrast published 46-gene T_exhaust_Pos baseline (0.792929) vs PD1-NetBio (0.818182) on identical Kim LOOCV folds",
+      "baseline_value": 0.792929,
+      "perturbed_value": 0.818182,
+      "delta": 0.025253,
+      "baseline_metric_key": "kim_texhaust_c01_auc",
+      "perturbed_metric_key": "kim_netbio_c01_auc",
+      "p_value_metric_key": "kim_dauc_vs_texhaust_boot_p",
+      "n_evaluated": 45,
+      "p_value": 0.7775,
+      "direction_preserved": true,
+      "note": "Contrast is PD1-NetBio minus T_exhaust_Pos (+0.025253 AUROC); difference is non-significant by two-sided paired bootstrap (p=0.7775) and McNemar exact test (p=1.000)."
+    },
+    {
+      "check_id": "S4_KIM_PDL1_RAW_VS_1D_LOOCV",
+      "label": "Kim PD-L1 (CD274) raw AUROC vs 1D balanced LOOCV AUROC",
+      "assumption_changed": "Evaluate null single-gene predictor under class-balanced 1D LOOCV",
+      "baseline_value": 0.469697,
+      "perturbed_value": 0.060606,
+      "delta": -0.409091,
+      "n_evaluated": 45,
+      "p_value": 0.396093,
+      "direction_preserved": false,
+      "note": "Null PD-L1 (raw AUROC 0.469697, Pearson p=0.396) collapses to LOOCV AUROC 0.060606 due to leave-one-out class-mean shift."
+    }
+  ],
+  "paired_trials": {}
+}

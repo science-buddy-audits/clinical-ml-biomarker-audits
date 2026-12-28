@@ -1,373 +1,1162 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "public_evidence_v1",
   "case_id": "case_04",
-  "execution_status": "ok",
-  "claims": [
+  "study": {
+    "title": "Metabolomic machine learning predictor for diagnosis and prognosis of gastric cancer",
+    "citation": "Chen et al., Nature Communications (2024)",
+    "doi": "10.1038/s41467-024-46043-y",
+    "pmcid": "PMC10891053",
+    "journal": "Nature Communications",
+    "pub_year": 2024
+  },
+  "verdict": {
+    "final_verdict": "INVALIDATED",
+    "badge_label": "Mixed Evidence \u2014 Prognostic Validation Invalidated",
+    "mixed_evidence": true,
+    "combination_rule": "Multi-pillar study with co-equal diagnostic (10-DM) and prognostic (28-PM) models: because the co-equal 28-PM prognostic validation is invalidated by test-outcome feature selection in RSF_final.ipynb (C3A, supported by matched FastRSF checks C3B and C3C), the study-level scorecard status is INVALIDATED, while the brief badge is qualified as 'Mixed Evidence \u2014 Prognostic Validation Invalidated' and all supporting diagnostic evidence (C1, C2) is retained.",
+    "rationale": "External Cohort 2 10-DM diagnostic discrimination (saved AUROC 0.920139; Batch-1-excluded fixed-panel refit 0.912202\u20130.924603) and complete-case external sensitivity advantage over CA19-9/CA72-4/CEA (52/59 vs 34/59, exact McNemar p=0.000277) reproduce, whereas co-equal 28-PM prognostic validation is invalidated by test-set permutation feature selection in zero-based cells 5\u201310 (one-based cells 6\u201311) of RSF_final.ipynb (confirmed by matched paired FastRSF real splits and pure-noise Gaussian negative controls)."
+  },
+  "inputs": [
     {
-      "claim_id": "C_PROG_28PM",
-      "text": "The 28-PM RSF prognostic model achieves test-set C-index 0.83 and AUROC 0.832 (reported 95% CI 0.697-0.951) and stratifies survival at cutoff 2.1.",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Confusion matrix.ipynb",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "2b720151dcbbda90521de2aa59e9b9c8c05eac0563230cd7f5fe8cf871cac1b5",
+      "size_bytes": 11608,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
     },
     {
-      "claim_id": "C_DIAG_10DM",
-      "text": "The 10-DM diagnostic model discriminates GC from NGC in Test 1 (AUROC 0.967) and external Cohort 2 (AUROC 0.920, sensitivity 0.905) including early Stage IA.",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/Biomarker_clinical.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "91e3196e876a11299f4788518423082e939ca3e38f0053764d64ad6e52d77f25",
+      "size_bytes": 30512,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
     },
     {
-      "claim_id": "C_DIAG_VS_3BIO",
-      "text": "The 10-DM diagnostic model achieves higher sensitivity (0.925) than the 3-biomarker clinical panel CA19-9/CA72-4/CEA (0.428).",
-      "evidence_origin": "reported",
-      "claim_importance": "secondary"
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/Xexternal_test.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "25e10fa1da31476b2916a30e17ded72aaa575e90b8618226e1166aba761767eb",
+      "size_bytes": 193668,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
     },
     {
-      "claim_id": "C_DIFF_META",
-      "text": "In Cohort 1 (n=426), 45 plasma metabolites differ significantly between GC and NGC (FDR < 0.05 and FC > 1.25 or < 0.8).",
-      "evidence_origin": "reported",
-      "claim_importance": "secondary"
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/Xtest.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "4b387d58a364aeb67416fca0702ca773fbe3c70d0403811370164fb220900962",
+      "size_bytes": 285758,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/Xtrain.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "66f672420ad4ed63b957311ef20f7ee199c44f52c05ad98c91e89921de9d3c42",
+      "size_bytes": 564306,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/cohort_information.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "cdcfe5e84c058392a563aec6e94fb418846eb36a9ee4c9c74ae1a8e0e67d0790",
+      "size_bytes": 16649,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/discovery_set.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "38a6567c60da3bda1855d11b650e97a10419664a29c436af4cf17bb716d3aff8",
+      "size_bytes": 946166,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/model_prediction_results_for_external_test.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "da1fe3ee59c279d78e492bc771e8f6480fb5e535e0693597b932d5174d591af9",
+      "size_bytes": 9887,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/model_prediction_results_for_test.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "f6ebb4c2556ce0fbb41b3be1c444b7ef69d61e5ae45f8925d7a6f638e7aa8c00",
+      "size_bytes": 11669,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/pred_score_for_external_test.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "d089875629c4af57900ca7a5a870b3f4d8329c8f16b4ae1923b2dcd79e2df217",
+      "size_bytes": 194929,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/pred_score_for_test.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "1c138484759347e1fd301aa265bf72db36616284f1164e0cb8613089d6a47e76",
+      "size_bytes": 287575,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/yexternal_test.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "af47842af4a1640cdca6dfcfa64dc3f96f3d8f8e60b2cde511b374450af06d3e",
+      "size_bytes": 6073,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/ytest.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "e5a064316a203a894266a64ace5076d13c2d11b4774a7842b95dab5f20e760db",
+      "size_bytes": 6496,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Data/ytrain.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "9cdb5658a12e3a0bbf0dd5ccdf062769cd9fe7dcd6770e5f06ec4f4c78301837",
+      "size_bytes": 8101,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Clinical_Model_comparison/Comparison of Prediction Accuracy Between CA199 and RF Model.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "1602984c98b56611a49571b919e30e6e51300766763a7ad088d7431264a75567",
+      "size_bytes": 15872,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Clinical_Model_comparison/Comparison of Prediction Accuracy Between CA724 and RF Model.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "ff5e3b6a8c59c16c38b7ae4b0c5b80c974c6944e874337a4ff2fe1ae9c86f3c8",
+      "size_bytes": 15514,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Clinical_Model_comparison/Comparison of Prediction Accuracy Between CEA and RF Model.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "1d96e0347472f65c6fe0c6a0718fc2967889c0ed25d6fc65d296fa93572271b8",
+      "size_bytes": 15965,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_external_test_for_all_stage.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "250e6d938cde77fcd9c5c0dbe042f8cc057811324692a365ea3de3ce9459e0e6",
+      "size_bytes": 16600,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_external_test_for_stage_IA.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "c5f96e6cd15d3502ed0dd9f86e85f918ef70f47c0f4a6a97d888f6bc39ffd6c2",
+      "size_bytes": 16601,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_external_test_for_stage_IB.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "420585c9b0db753fd635b6c10d9c7a854c4b75bc244e4859d8d248ca86b6f13e",
+      "size_bytes": 16121,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_external_test_for_stage_II.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "757af3f7df062d22b7aab1b6b85c10da1d4327fc30aa61dde6d009476e3ab98c",
+      "size_bytes": 16164,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_external_test_for_stage_III.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "c520eb57a4868facc6c7c041550e6b03a12bcf72ca9ea528c0af1747c3741a5c",
+      "size_bytes": 16167,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_external_test_for_stage_IV.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "6c0257999ecf4267bfda59be1912c50ac96651ddeb4c9cef5204e6360d852376",
+      "size_bytes": 16597,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_test_for_all_stage.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "fc441ff763894de22f6cd19d17d7f190f0ea36834b382c89b472ea4b609aa2e9",
+      "size_bytes": 16601,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_test_for_stage_IA.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "cfec73bc38d12ed1187178aee501f7a818ae33ce381c7e52383808b1da465332",
+      "size_bytes": 16599,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_test_for_stage_IB.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "3372c815080ecaffea61b6e6aeb737a2740dd753e078eb36057404b8d729072d",
+      "size_bytes": 16599,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_test_for_stage_II.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "66dd12dbb97859ad8f78cb8cc51ac477653048778d4d7520adc8532120e697d4",
+      "size_bytes": 16595,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_test_for_stage_III.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "da5dd663c8994ff2a5808e51c5bc3bb1c9cd9c2f60488f14e64e08cfdd9faea4",
+      "size_bytes": 16598,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Confusion_matrix/confusion_matrix_test_for_stage_IV.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "fe429a77ccddf7503f1d8347be460e123052d433fd36166017a5064d253d3a3c",
+      "size_bytes": 16599,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Model_performance/Model_performance_prediction_external_test_all_stage.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "b2f0a12f6dbb1ba831d9525e92a5e56df198467039d5ba5b6199afe1436bbe40",
+      "size_bytes": 10449,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Model_performance/Model_performance_prediction_test_all_stage.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "19241bd5d7359d815218ade43cb5e7843ad84e43a79367243e6466dffa744634",
+      "size_bytes": 13277,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Model_performance/PCA_External_test.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "b8d5d943e86f0bdf7c484dfba2f8080fc447e59217623bc655fb03df2edba4b1",
+      "size_bytes": 11353,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Model_performance/PCA_Test.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "667aa92e33944696f2c6e57a94cfa2963823d47ef77b41e5abdf507594059251",
+      "size_bytes": 14196,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Test_external_test_roc.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "3532e4ab309cef5b97f88799804304b793b34e448ea7eb45be6b8563c81f035d",
+      "size_bytes": 15696,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Figures/Test_roc.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "36555154cd41ba1a46f46019f084268487604fc5b1bd3965ac357b3acae30c95",
+      "size_bytes": 14787,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/LICENSE.txt",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "a03acaea02517706329f1e65e14b720dada75ff0f559692f8a89c162b09e6de9",
+      "size_bytes": 1073,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/README.md",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "933de78f5ed50b48087a83a3b8b4e44edc358cea0141b33defde00dc4f4ff159",
+      "size_bytes": 569,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Rscript/Clinical_Model_comparison.R",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "857f88619256c777239a83aa0557ef852eddbf1eb8450acd11da389d25be8032",
+      "size_bytes": 5016,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/Rscript/model_performance.R",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "63fd65a2d12ee42fadf50c08dafc5ece21a89bb8fe1cdc0f6d25583cd9cf8ed7",
+      "size_bytes": 5902,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/__pycache__/model.cpython-38.pyc",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "93e7bd2201850b6ece37e5affb0f19a61fb363004a43c620c64ba15f1c7f7f01",
+      "size_bytes": 2822,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/model.py",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "b87ffbd9f5881c2e1d2280d9ed526b0ea5483db9222ed95d7008177faca4ca22",
+      "size_bytes": 2533,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_diagnosis_model/run.ipynb",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "80a43d2d50a97513d9750956b9f22417669d75e7411acb9aa6ac1f859dfbff68",
+      "size_bytes": 3436641,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_prognosis_model/Data/Xtest.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "5bd22ff8c6f79095cde01d2621597609817e25589905fd10a47ee8f1d397f9a2",
+      "size_bytes": 125368,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_prognosis_model/Data/Xtrain.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "fdc116923eb948033c3884ccb8c814100db0cf7d5645de3b269d7e1edc62652b",
+      "size_bytes": 245061,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_prognosis_model/Data/prognosis_feature_importances.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "35d519fc387459de62d155bbc1c47e6a2c4af5c32d014051f8b16f221af5ea3f",
+      "size_bytes": 6235,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_prognosis_model/Data/risk_score.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "337e5e66abe58c4ba676e20f189152ce2e4272828af646f743fddf147769baeb",
+      "size_bytes": 6768,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_prognosis_model/Data/ytest.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "d4815f72f270662f57e2bb8736c10553fab632d46dff58d4b73a90c063dc37dd",
+      "size_bytes": 6260,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_prognosis_model/Data/ytrain.xlsx",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "a89ff77526655159de7ef94a998dfcee2eb2d84e8fb059c7c62fdc4402370446",
+      "size_bytes": 7557,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_prognosis_model/Figures/GC_prognostic_OS_AUC.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "fa0c54905ecc15e0a88050702cf1539dd31851d604825c2d45541ea33b3413c6",
+      "size_bytes": 14011,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_prognosis_model/README.md",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "125245e439b844cd771dc639a92c3d87e926e6275561434e4b3ffddb749e0411",
+      "size_bytes": 663,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_prognosis_model/RSF_final.ipynb",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "08f2b31633ef2818e46f8083c2f9011bdcf474bbfb8b4b1cb759ebdf0d188f87",
+      "size_bytes": 1128335,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_prognosis_model/Rscript/Model_prediction_performance.pdf",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "33e5657087c9760060a580f2746500a485ac8a3cc7cd4c5b795cbfb5e6d65066",
+      "size_bytes": 8310,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/GC_prognosis_model/Rscript/model_prediction_performance.R",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "c27faa81f0e22734f3ab5d1c6ab3cca6c9032776717c5da8d515b4866772671c",
+      "size_bytes": 1126,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
+    },
+    {
+      "relative_path": "GC_NC-Res/README.md",
+      "source_url": "https://github.com/Yangzi-Chen2023/GC_NC-Res.git",
+      "fetch_mode": "git",
+      "sha256": "d990ef0b794c3ee3c1897b6822af577ccba7e9af809dc1b5c028432362fd0c39",
+      "size_bytes": 1092,
+      "git_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+      "release": "GitHub GC_NC-Res@20b818cdc1d3"
     }
   ],
-  "evidence_items": [
+  "unavailable_inputs_and_manual_review": [
     {
-      "evidence_id": "E_PROG_REPRO",
-      "claim_id": "C_PROG_28PM",
-      "domain": "ml",
-      "model_or_test_name": "Author 28-PM RSF risk_score.xlsx exact reproduction (leaked test-set selection)",
-      "metric_name": "c_index",
-      "metric_value": 0.826087,
-      "p_value": 0.0002019732652419853,
-      "n": 60,
-      "estimand": "Harrell C-index on Cohort 3 test set",
-      "evidence_origin": "computed"
+      "item": "Author prognostic runtime: scikit-survival v.0.17.1 and Python v.3.7.4 (Methods)",
+      "status": "unstaged_legacy_dependency",
+      "impact_on_audit": "Saved RSF predictions in risk_score.xlsx (Harrell C=0.826087) are rescored directly, while training-only vs test-informed feature-selection optimism is quantified strictly within a matched custom FastRSF approximation rather than subtracting across implementations.",
+      "manual_review_or_reopening_path": "Reproduce verbatim in Python 3.7.4 with scikit-survival 0.17.1 and eli5 (or as an alternative modernized environment, Python 3.8 with scikit-survival 0.17.2) to replay RSF_final.ipynb zero-based cells 4\u201310."
     },
     {
-      "evidence_id": "E_PROG_LEAKFREE_RSF",
-      "claim_id": "C_PROG_28PM",
-      "domain": "ml",
-      "model_or_test_name": "Leak-free 20-split RSF with training OOB top-28 selection",
-      "metric_name": "c_index",
-      "metric_value": 0.571055,
-      "p_value": null,
-      "n": 181,
-      "estimand": "Mean out-of-sample C-index across 20 stratified 121/60 splits",
-      "evidence_origin": "computed"
+      "item": "Cohort 3 patient-level clinical covariates (TNM stage, age, sex, adjuvant chemotherapy)",
+      "status": "not_deposited_in_public_repo",
+      "impact_on_audit": "Prevents multivariable Cox adjustment of the 28-PM metabolic score against clinical TNM stage in Cohort 3.",
+      "manual_review_or_reopening_path": "Deposit de-identified Cohort 3 clinical stage/treatment metadata linked to Xtrain.xlsx and Xtest.xlsx sample IDs."
     },
     {
-      "evidence_id": "E_PROG_LEAKFREE_LASSO",
-      "claim_id": "C_PROG_28PM",
-      "domain": "ml",
-      "model_or_test_name": "Leak-free 20-split L1-penalized CoxPH (penalizer=0.1, l1_ratio=1.0)",
-      "metric_name": "c_index",
-      "metric_value": 0.619861,
-      "p_value": null,
-      "n": 181,
-      "estimand": "Mean out-of-sample C-index across 20 stratified 121/60 splits",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E_PROG_LEAKY_NOISE",
-      "claim_id": "C_PROG_28PM",
-      "domain": "ml",
-      "model_or_test_name": "Pure-noise 10-trial simulation of authors perm.fit(Xtest, ytest) top-28 pipeline",
-      "metric_name": "c_index",
-      "metric_value": 0.69234,
-      "p_value": null,
-      "n": 181,
-      "estimand": "Mean spurious test C-index on N(0,1) features with zero true signal",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E_DIAG_EXT2",
-      "claim_id": "C_DIAG_10DM",
-      "domain": "ml",
-      "model_or_test_name": "Author 10-DM model on external Cohort 2 (n=95)",
-      "metric_name": "auc",
-      "metric_value": 0.920139,
-      "p_value": 2.6007717477595887e-11,
-      "n": 95,
-      "estimand": "External validation AUROC for GC vs NGC",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E_DIAG_NOB1_EXT2",
-      "claim_id": "C_DIAG_10DM",
-      "domain": "ml",
-      "model_or_test_name": "Batch1-excluded RF trained on Cohort 1 batch2+3 only, tested on external Cohort 2",
-      "metric_name": "auc",
-      "metric_value": 0.912202,
-      "p_value": 6.137460383166878e-11,
-      "n": 95,
-      "estimand": "Batch1-free external validation AUROC",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E_DIAG_BATCH_CHI2",
-      "claim_id": "C_DIAG_10DM",
-      "domain": "biology",
-      "model_or_test_name": "Cohort 1 batch vs GC status chi-squared contingency test (batch1 has 118 NGC, 0 GC)",
-      "metric_name": "chi2",
-      "metric_value": 106.491264,
-      "p_value": 7.51131445014957e-24,
-      "n": 426,
-      "estimand": "Pearson chi-squared statistic for batch-case confounding",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E_C4_OOS_10DM",
-      "claim_id": "C_DIAG_VS_3BIO",
-      "domain": "ml",
-      "model_or_test_name": "Strictly held-out (Test1+Ext2) paired McNemar comparison of 10-DM vs 3-biomarker panel",
-      "metric_name": "sensitivity",
-      "metric_value": 0.881356,
-      "p_value": 0.0002771615982055664,
-      "n": 59,
-      "estimand": "Out-of-sample 10-DM GC sensitivity (vs 0.5000 for 3-biomarker panel)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E_C1_DIFF_COUNT",
-      "claim_id": "C_DIFF_META",
-      "domain": "biology",
-      "model_or_test_name": "Cohort 1 two-sided Wilcoxon rank-sum BH FDR<0.05 & FC>1.25 or <0.8",
-      "metric_name": "n",
-      "metric_value": 45,
-      "p_value": 0.05,
-      "n": 426,
-      "estimand": "Count of significantly dysregulated plasma metabolites",
-      "evidence_origin": "computed"
+      "item": "RSF_final.ipynb 147-feature pre-selection score (0.660458) and nonsequential cell execution history",
+      "status": "manual_source_check_required",
+      "impact_on_audit": "The 0.660458 all-feature score appears as an inline author comment in RSF_final.ipynb alongside nonsequential cell counters [1..11, 13, 15, 19, 20, 21] and a stale 12-feature comment; treated strictly as notebook-comment provenance rather than re-executed output.",
+      "manual_review_or_reopening_path": "Manual inspection of GC_prognosis_model/RSF_final.ipynb (zero-based cells 4\u201310 / one-based cells 5\u201311) and GC_diagnosis_model/run.ipynb."
     }
   ],
-  "findings": [
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0001,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic scalar match within 1e-6 on locked Python 3.11 arm64 environment; 1e-4 across CPU/BLAS platforms (and for 4-decimal summary scalars vs 6-decimal paired-trial means); 1e-3 for 3-decimal prose and KPI display."
+  },
+  "headline_claims": [
     {
-      "finding_id": "F_PROG_LF_RSF",
-      "claim_id": "C_PROG_28PM",
-      "evidence_ids": [
-        "E_PROG_LEAKFREE_RSF"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.571055,
-      "claimed_operator": "=",
-      "relationship": "refutes_claim",
-      "materiality": "material",
-      "scope": "headline"
+      "claim_id": "C1_DIAG_EXT2_DISCRIMINATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "External Cohort 2 10-DM diagnostic discrimination reproduces (saved AUROC 0.920139; sensitivity 56/63 at >0.5, 57/63 at >=0.5; specificity 24/32).",
+      "paper_claim": "The 10-DM diagnostic model discriminates gastric cancer from non-gastric-cancer controls in external Cohort 2 with AUROC 0.920 and sensitivity 0.905.",
+      "paper_or_code_location": "Results (Fig. 3g and Supplementary Fig. 3), GC_diagnosis_model/run.ipynb (zero-based cells 4, 8, 10 / one-based cells 5, 9, 11), and GC_diagnosis_model/Data/model_prediction_results_for_external_test.xlsx",
+      "input_version": {
+        "source_label": "Yangzi-Chen2023/GC_NC-Res",
+        "version_or_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+        "manifest_paths": [
+          "GC_NC-Res/GC_diagnosis_model/Data/model_prediction_results_for_external_test.xlsx",
+          "GC_NC-Res/GC_diagnosis_model/Data/Xexternal_test.xlsx",
+          "GC_NC-Res/GC_diagnosis_model/Data/yexternal_test.xlsx",
+          "GC_NC-Res/GC_diagnosis_model/run.ipynb"
+        ],
+        "file_checksums": {
+          "GC_NC-Res/GC_diagnosis_model/Data/model_prediction_results_for_external_test.xlsx": "da1fe3ee59c279d78e492bc771e8f6480fb5e535e0693597b932d5174d591af9",
+          "GC_NC-Res/GC_diagnosis_model/Data/Xexternal_test.xlsx": "25e10fa1da31476b2916a30e17ded72aaa575e90b8618226e1166aba761767eb",
+          "GC_NC-Res/GC_diagnosis_model/Data/yexternal_test.xlsx": "af47842af4a1640cdca6dfcfa64dc3f96f3d8f8e60b2cde511b374450af06d3e",
+          "GC_NC-Res/GC_diagnosis_model/run.ipynb": "80a43d2d50a97513d9750956b9f22417669d75e7411acb9aa6ac1f859dfbff68"
+        }
+      },
+      "analysis_type": "saved_prediction_rescoring",
+      "execution_mode": "saved_prediction_rescoring",
+      "analysis_function": "audit_diagnostic_cohorts_and_saved_predictions",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "diag_ext2_auc",
+        "value": 0.920139,
+        "direction": "higher_is_better",
+        "unit_or_scale": "AUROC [0, 1]",
+        "paper_reported_value": 0.92,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.85,
+          "rationale": "Reproduced external Cohort 2 AUROC must exceed 0.85 and align with reported 0.920."
+        }
+      },
+      "denominator": {
+        "cohort": "External validation Cohort 2 (63 GC, 32 NGC)",
+        "cohort_accounting_key": "diag_external_cohort2",
+        "eligible_n": 95,
+        "evaluated_n": 95,
+        "events": 63,
+        "exclusions_or_missing": "None (all 95 external validation participants evaluated; sensitivity is 56/63 = 0.8889 at strict >0.5 and 57/63 = 0.9048 at >=0.5)."
+      },
+      "uncertainty": {
+        "estimand": "External Cohort 2 saved-prediction AUROC (0.920139)",
+        "estimate_type": "saved_score_auroc_with_bootstrap_ci",
+        "interval_type": "audit_seed10_nominal_95pct_bootstrap_1000_draws",
+        "ci_lower_metric_key": "diag_ext2_ci95_lo",
+        "ci_upper_metric_key": "diag_ext2_ci95_hi",
+        "p_value": 2.6007717477595887e-11,
+        "p_value_metric_key": "diag_ext2_mwu_p",
+        "p_test": "Two-sided Mann-Whitney U test (GC vs NGC saved scores)",
+        "paired_split_summary": null,
+        "notes": "Independently recomputed with seed=10, 1000/1000 accepted draws: nominal 95% CI [0.862466, 0.973214], nominal 90% CI [0.872308, 0.964218]. Separately, author run.ipynb (zero-based cell 10) displays [0.868, 0.965] using 5th-95th percentile code labeled '95%CI'. Batch-1-excluded fixed-panel RF refit yields 0.912202 (nb order) / 0.924603 (mat order).",
+        "ci_lower": 0.862466,
+        "ci_upper": 0.973214
+      },
+      "limitations": "Internal Test 1 (AUROC 0.9672) is not an independent holdout because 142/142 Test 1 IDs appear in the union of the first 20 batch-stratified resamples of discovery_set.xlsx, and run.ipynb uses LASSO alpha=0.005 vs 0.01 in manuscript prose; Batch 1 removal addresses Cohort 1 batch1 control-only confounding but does not rule out all batch confounding; external case-control discrimination does not establish clinical utility.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "External Cohort 2 discrimination reproduces both on saved predictions (0.920139) and when refitting the 10 named metabolites from scratch without Batch 1 (0.912202\u20130.924603), subject to documented discovery-set provenance caveats.",
+      "brief_anchors": [
+        "AUROC = 0.920",
+        "0.9201",
+        "0.9122",
+        "0.9246",
+        "0.868",
+        "0.965",
+        "0.862",
+        "0.973",
+        "142/142"
+      ]
     },
     {
-      "finding_id": "F_PROG_LF_LASSO",
-      "claim_id": "C_PROG_28PM",
-      "evidence_ids": [
-        "E_PROG_LEAKFREE_LASSO"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.619861,
-      "claimed_operator": "=",
-      "relationship": "refutes_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
+      "claim_id": "C2_DIAG_COMPLETE_CASE_VS_3BIO",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "On external Cohort 2 complete-case clinical panels (N=59/63 GC), 10-DM detects 52/59 (88.1%) vs 34/59 (57.6%) for CA19-9/CA72-4/CEA (exact McNemar p=0.00028).",
+      "paper_claim": "The 10-DM diagnostic model achieves substantially higher gastric cancer detection sensitivity than conventional serum biomarkers CA19-9, CA72-4, and CEA.",
+      "paper_or_code_location": "Results (Supplementary Fig. 4b) and GC_diagnosis_model/Data/Biomarker_clinical.xlsx (Sheet1 & Sheet2)",
+      "input_version": {
+        "source_label": "Yangzi-Chen2023/GC_NC-Res",
+        "version_or_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+        "manifest_paths": [
+          "GC_NC-Res/GC_diagnosis_model/Data/Biomarker_clinical.xlsx",
+          "GC_NC-Res/GC_diagnosis_model/Data/Xexternal_test.xlsx",
+          "GC_NC-Res/GC_diagnosis_model/Data/model_prediction_results_for_external_test.xlsx"
+        ],
+        "file_checksums": {
+          "GC_NC-Res/GC_diagnosis_model/Data/Biomarker_clinical.xlsx": "91e3196e876a11299f4788518423082e939ca3e38f0053764d64ad6e52d77f25",
+          "GC_NC-Res/GC_diagnosis_model/Data/Xexternal_test.xlsx": "25e10fa1da31476b2916a30e17ded72aaa575e90b8618226e1166aba761767eb",
+          "GC_NC-Res/GC_diagnosis_model/Data/model_prediction_results_for_external_test.xlsx": "da1fe3ee59c279d78e492bc771e8f6480fb5e535e0693597b932d5174d591af9"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_diagnostic_cohorts_and_saved_predictions",
+      "metric": {
+        "name": "sensitivity",
+        "metric_key": "c4_oos_10dm_sens",
+        "value": 0.8814,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Sensitivity [0, 1]",
+        "paper_reported_value": 0.925,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "c4_oos_3bio_sens",
+          "rationale": "External complete-case 10-DM sensitivity (0.8814) must exceed 3-biomarker sensitivity (0.5763)."
+        }
+      },
+      "denominator": {
+        "cohort": "External Cohort 2 GC patients with complete CA19-9, CA72-4, and CEA measurements",
+        "cohort_accounting_key": "diag_external_3biomarker_complete_case",
+        "eligible_n": 63,
+        "evaluated_n": 59,
+        "events": 59,
+        "exclusions_or_missing": "97 Cohort 1 training patients and internal Test 1 rows in Biomarker_clinical.xlsx are excluded to restrict strictly to external Cohort 2 (id_ex, 63 GC, 63/63 score concordance); 4 external GC patients with missing conventional biomarker assays are excluded for complete-case paired comparison."
+      },
+      "uncertainty": {
+        "estimand": "Paired external complete-case GC sensitivity difference (10-DM vs 3-biomarker panel)",
+        "estimate_type": "paired_exact_mcnemar_test",
+        "interval_type": "exact_binomial_discordant_pairs",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.0002771615982055664,
+        "p_value_metric_key": "c4_mcnemar_p",
+        "p_test": "Two-sided exact binomial McNemar test on 24 discordant pairs (21 10-DM-only vs 3 3-Bio-only)",
+        "paired_split_summary": "2x2 complete-case counts (N=59): both+=31, 10-DM-only=21, 3-Bio-only=3, both-=4.",
+        "notes": "Paper's pooled Biomarker_clinical.xlsx table includes 97 training patients; restricting strictly to external complete-case GC patients still confirms a statistically significant sensitivity advantage."
+      },
+      "limitations": "Biomarker_clinical.xlsx external subset contains only GC cases (state == 1, N=63), so paired clinical-panel specificity on external NGC controls cannot be evaluated from this file.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Even after removing 97 pooled training patients and 4 incomplete rows, external Cohort 2 sensitivity of 10-DM (52/59 = 88.14%) clearly exceeds the 3-biomarker panel (34/59 = 57.63%, exact McNemar p=0.000277).",
+      "brief_anchors": [
+        "52/59",
+        "34/59",
+        "0.00028",
+        "88.1%"
+      ]
     },
     {
-      "finding_id": "F_PROG_NOISE",
-      "claim_id": "C_PROG_28PM",
-      "evidence_ids": [
-        "E_PROG_LEAKY_NOISE"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.69234,
-      "claimed_operator": "=",
-      "relationship": "refutes_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
+      "claim_id": "C3_PROG_28PM_SAVED_PERFORMANCE",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Saved risk_score.xlsx reproduces Harrell C=0.826087 (n=60, 10 deaths) and separate binary-status AUROC=0.832, but the held-out validation claim is invalidated by test-outcome selection in RSF_final.ipynb (C3A\u2013C3C).",
+      "paper_claim": "The 28-PM RSF prognostic model validates on an independent held-out Cohort 3 test set (n=60) with C-index 0.83 and AUROC 0.832.",
+      "paper_or_code_location": "Results (Fig. 4b) and GC_prognosis_model/Data/risk_score.xlsx",
+      "input_version": {
+        "source_label": "Yangzi-Chen2023/GC_NC-Res",
+        "version_or_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+        "manifest_paths": [
+          "GC_NC-Res/GC_prognosis_model/Data/risk_score.xlsx",
+          "GC_NC-Res/GC_prognosis_model/Data/prognosis_feature_importances.xlsx",
+          "GC_NC-Res/GC_prognosis_model/Data/ytest.xlsx"
+        ],
+        "file_checksums": {
+          "GC_NC-Res/GC_prognosis_model/Data/risk_score.xlsx": "337e5e66abe58c4ba676e20f189152ce2e4272828af646f743fddf147769baeb",
+          "GC_NC-Res/GC_prognosis_model/Data/prognosis_feature_importances.xlsx": "35d519fc387459de62d155bbc1c47e6a2c4af5c32d014051f8b16f221af5ea3f",
+          "GC_NC-Res/GC_prognosis_model/Data/ytest.xlsx": "d4815f72f270662f57e2bb8736c10553fab632d46dff58d4b73a90c063dc37dd"
+        }
+      },
+      "analysis_type": "saved_prediction_rescoring",
+      "execution_mode": "saved_prediction_rescoring",
+      "analysis_function": "rescore_saved_prognostic_predictions",
+      "metric": {
+        "name": "c_index",
+        "metric_key": "prog_repro_c",
+        "value": 0.826087,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Harrell C-index [0, 1]",
+        "paper_reported_value": 0.83,
+        "direction_check": {
+          "operator": ">=",
+          "threshold": 0.82,
+          "rationale": "Arithmetic rescoring of saved risk_score.xlsx reproduces the authors' reported ~0.83 score (exact 0.826087); invalidity is established by C3A static leakage inspection, not by this score."
+        }
+      },
+      "denominator": {
+        "cohort": "Original Cohort 3 test partition in risk_score.xlsx (n=60, 10 deaths, 50 censored)",
+        "cohort_accounting_key": "prog_author_original_partition",
+        "eligible_n": 60,
+        "evaluated_n": 60,
+        "events": 10,
+        "exclusions_or_missing": "None in risk_score.xlsx (60 test patients, 10 OS events, aligned 1:1 with ytest.xlsx; cutoff >2.1 yields TP=9, FN=1, FP=15, TN=35, matching test Youden optimum 2.102676)."
+      },
+      "uncertainty": {
+        "estimand": "Separate binary survival-status AUROC (0.832, ignoring censoring times) \u2014 NOT an interval for Harrell C-index (0.826087)",
+        "estimate_type": "saved_score_binary_auroc_bootstrap_separate_from_c_index",
+        "interval_type": "nominal_95pct_binary_auroc_bootstrap_1000_draws",
+        "ci_lower_metric_key": "prog_repro_auc_ci95_lo",
+        "ci_upper_metric_key": "prog_repro_auc_ci95_hi",
+        "p_value": 0.0002019732652419853,
+        "p_value_metric_key": "prog_repro_logrank_p",
+        "p_test": "Log-rank test at test-informed risk_score > 2.1 cutoff (separate estimand from Harrell C and binary AUROC)",
+        "paired_split_summary": "Distinct estimands on risk_score.xlsx (n=60, 10 deaths): (1) Harrell C=0.826087; (2) binary-status AUROC=0.832 (ignores censoring); (3) binary AUROC nominal 90% CI [0.697115, 0.950617] mislabeled as '95%CI'; (4) binary AUROC nominal 95% CI [0.657682, 0.962894]; (5) cutoff >2.1 log-rank p=0.000202.",
+        "notes": "Binary-status AUROC does not account for right-censoring times; furthermore, correcting percentile indices from 5th-95th to 2.5th-97.5th does not address test-outcome feature-selection bias.",
+        "ci_lower": 0.657682,
+        "ci_upper": 0.962894
+      },
+      "limitations": "Rescoring saved predictions verifies arithmetic only; original scikit-survival 0.17.1 (Python 3.7.4) runtime and Cohort 3 clinical covariates are unstaged.",
+      "verdict": "INVALIDATED",
+      "verdict_rationale": "Although saved risk_score.xlsx reproduces Harrell C=0.826087, the claim of independent held-out validation is invalidated by the verified test-outcome feature-selection chain in RSF_final.ipynb (C3A) and matched optimism checks (C3B, C3C).",
+      "brief_anchors": [
+        "0.826087",
+        "0.8261",
+        "0.832",
+        "2.1027",
+        "TP = 9, FN = 1, FP = 15, TN = 35",
+        "0.697, 0.951",
+        "0.658, 0.963"
+      ]
     },
     {
-      "finding_id": "F_DIAG_EXT2",
-      "claim_id": "C_DIAG_10DM",
-      "evidence_ids": [
-        "E_DIAG_EXT2"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.920139,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
+      "claim_id": "C3A_PROG_NOTEBOOK_LEAKAGE_INSPECTION",
+      "claim_role": "subordinate_audit_check",
+      "parent_claim_id": "C3_PROG_28PM_SAVED_PERFORMANCE",
+      "headline_statement": "Static inspection of RSF_final.ipynb (zero-based cells 5\u201310 / one-based cells 6\u201311) confirms all 6 steps of test-outcome feature selection on (Xtest, ytest).",
+      "paper_claim": "Prognostic 28-PM features were validated on an independent held-out Cohort 3 test set.",
+      "paper_or_code_location": "GC_prognosis_model/RSF_final.ipynb zero-based cells 5\u201310 (one-based cells 6\u201311): perm.fit(Xtest, ytest) -> sort -> feature-count sweep on Xtest_sel -> top-28 slice -> refit -> score(Xtest_sel, ytest)",
+      "input_version": {
+        "source_label": "Yangzi-Chen2023/GC_NC-Res",
+        "version_or_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+        "manifest_paths": [
+          "GC_NC-Res/GC_prognosis_model/RSF_final.ipynb"
+        ],
+        "file_checksums": {
+          "GC_NC-Res/GC_prognosis_model/RSF_final.ipynb": "08f2b31633ef2818e46f8083c2f9011bdcf474bbfb8b4b1cb759ebdf0d188f87"
+        }
+      },
+      "analysis_type": "static_code_inspection",
+      "execution_mode": "manual_source_check",
+      "analysis_function": "inspect_author_notebooks",
+      "metric": {
+        "name": "rsf_leakage_chain_confirmed",
+        "metric_key": "rsf_leakage_chain_confirmed",
+        "value": true,
+        "direction": "boolean_indicator",
+        "unit_or_scale": "boolean (True = all 6 test-outcome selection steps verified in source)",
+        "paper_reported_value": false
+      },
+      "denominator": {
+        "cohort": "Original Cohort 3 test partition targeted by RSF_final.ipynb (n=60, 10 deaths)",
+        "cohort_accounting_key": "prog_author_original_partition",
+        "eligible_n": 60,
+        "evaluated_n": 60,
+        "events": 10,
+        "exclusions_or_missing": "Static source inspection of all 16 cells of RSF_final.ipynb (zero-based cells 5\u201310 / one-based cells 6\u201311)."
+      },
+      "uncertainty": {
+        "estimand": "Presence of complete test-outcome feature-selection chain in published validation notebook",
+        "estimate_type": "deterministic_static_source_verification",
+        "interval_type": "none_applicable",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Not applicable (exact source-code check of zero-based cells 5\u201310)",
+        "paired_split_summary": "Verified chain: cell 5 perm.fit(Xtest, ytest), cell 6 sort_values, cell 7 feature-count sweep on Xtest_sel, cell 8 iloc[0:28], cell 9 rsf_sel.fit(Xtrain_sel, ytrain), cell 10 rsf_sel.score(Xtest_sel, ytest).",
+        "notes": "Requires manual review alongside nonsequential execution counters [1..11, 13, 15, 19, 20, 21], inline 147-feature comment 0.660458, and stale 12-feature comment."
+      },
+      "limitations": "Static inspection verifies the published notebook source code but does not re-execute scikit-survival 0.17.1 (Python 3.7.4); nonsequential cell counters mean prior interactive edits cannot be reconstructed from the saved notebook alone.",
+      "verdict": "INVALIDATED",
+      "verdict_rationale": "Direct evidence of fitting permutation importance, sweeping feature counts, and selecting top-28 features on held-out (Xtest, ytest) invalidates the held-out validation claim independently of the numeric C-index value.",
+      "brief_anchors": [
+        "perm.fit(Xtest, ytest)",
+        "zero-based cells 5\u201310",
+        "0.660458"
+      ]
     },
     {
-      "finding_id": "F_DIAG_NOB1",
-      "claim_id": "C_DIAG_10DM",
-      "evidence_ids": [
-        "E_DIAG_NOB1_EXT2"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.912202,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
+      "claim_id": "C3B_PROG_MATCHED_FASTRSF_OPTIMISM",
+      "claim_role": "subordinate_audit_check",
+      "parent_claim_id": "C3_PROG_28PM_SAVED_PERFORMANCE",
+      "headline_statement": "In matched paired FastRSF splits on Cohort 3 (N=181 unique patients, 34 deaths; 20 repeated 121/60 splits with 23/11 deaths each), test-informed top-28 selection inflates mean C-index over training-OOB top-28 selection by +0.1022 (0.6733 vs 0.5711; higher in 18/20 splits).",
+      "paper_claim": "Top-28 permutation feature selection yields an unbiased out-of-sample prognostic C-index on Cohort 3.",
+      "paper_or_code_location": "Cohort 3 (GC_prognosis_model/Data/Xtrain.xlsx, ytrain.xlsx, Xtest.xlsx, ytest.xlsx) matched against RSF_final.ipynb zero-based cells 5\u201310 selection design",
+      "input_version": {
+        "source_label": "Yangzi-Chen2023/GC_NC-Res",
+        "version_or_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+        "manifest_paths": [
+          "GC_NC-Res/GC_prognosis_model/Data/Xtrain.xlsx",
+          "GC_NC-Res/GC_prognosis_model/Data/ytrain.xlsx",
+          "GC_NC-Res/GC_prognosis_model/Data/Xtest.xlsx",
+          "GC_NC-Res/GC_prognosis_model/Data/ytest.xlsx"
+        ],
+        "file_checksums": {
+          "GC_NC-Res/GC_prognosis_model/Data/Xtrain.xlsx": "fdc116923eb948033c3884ccb8c814100db0cf7d5645de3b269d7e1edc62652b",
+          "GC_NC-Res/GC_prognosis_model/Data/ytrain.xlsx": "a89ff77526655159de7ef94a998dfcee2eb2d84e8fb059c7c62fdc4402370446",
+          "GC_NC-Res/GC_prognosis_model/Data/Xtest.xlsx": "5bd22ff8c6f79095cde01d2621597609817e25589905fd10a47ee8f1d397f9a2",
+          "GC_NC-Res/GC_prognosis_model/Data/ytest.xlsx": "d4815f72f270662f57e2bb8736c10553fab632d46dff58d4b73a90c063dc37dd"
+        }
+      },
+      "analysis_type": "approximate_reimplementation",
+      "execution_mode": "approximation",
+      "analysis_function": "run_matched_prognostic_experiments",
+      "metric": {
+        "name": "c_index_paired_inflation",
+        "metric_key": "prog_real_paired_mean_diff",
+        "value": 0.1022,
+        "direction": "positive_indicates_optimism",
+        "unit_or_scale": "Paired Delta Harrell C-index (Test-Informed Top-28 minus Training-OOB Top-28)",
+        "paper_reported_value": 0.0,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.05,
+          "rationale": "Test-informed top-28 selection produces substantial positive C-index optimism (> +0.05) relative to matched training-OOB selection."
+        }
+      },
+      "denominator": {
+        "cohort": "Pooled Cohort 3 unique patients (N=181, 34 deaths) evaluated across 20 repeated stratified splits (each 121 train / 23 deaths, 60 test / 11 deaths)",
+        "cohort_accounting_key": "prog_real_repeated_splits",
+        "eligible_n": 181,
+        "evaluated_n": 181,
+        "events": 34,
+        "exclusions_or_missing": "None (181 unique patients, 34 deaths; repeated evaluations are 20 stratified 121/60 splits with 23 train and 11 test deaths per split, distinct from the original 24/10 author split)."
+      },
+      "uncertainty": {
+        "estimand": "Paired within-FastRSF C-index difference (test-informed top-28 minus training-OOB top-28)",
+        "estimate_type": "paired_repeated_split_summary_no_overlapping_ttest",
+        "interval_type": "empirical_paired_split_distribution",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "No naive independent-split t-test applied across overlapping splits; summarized via paired mean (+0.1022), paired median (+0.099311), and split win rate (18/20 splits).",
+        "paired_split_summary": "20 paired splits (each 60 test / 11 deaths): Test-informed mean=0.6733, Training-OOB mean=0.5711, paired mean diff=+0.1022, median diff=+0.099311, test-informed > OOB in 18/20 splits.",
+        "notes": "All 20 paired split rows are exported in intermediate_results.json so reviewers can recover every mean, median, and win count directly."
+      },
+      "limitations": "FastRSF is a custom log-rank survival forest approximation (60 trees, min_leaf=15, fixed k=28) rather than scikit-survival 0.17.1; additionally, OOB vs test-informed ranking differs in ranking sample size (121 vs 60) and OOB vs full-forest predictions as well as outcome access.",
+      "verdict": "INVALIDATED",
+      "verdict_rationale": "Holding the survival forest implementation and k=28 fixed, test-informed permutation ranking inflates apparent C-index by +0.1022 on average (18/20 splits) over training-OOB ranking.",
+      "brief_anchors": [
+        "0.673 vs 0.571",
+        "+0.102",
+        "18/20"
+      ]
     },
     {
-      "finding_id": "F_DIAG_BATCH",
-      "claim_id": "C_DIAG_10DM",
-      "evidence_ids": [
-        "E_DIAG_BATCH_CHI2"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 106.491264,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "minor",
-      "scope": "auxiliary"
-    },
-    {
-      "finding_id": "F_C4_OOS",
-      "claim_id": "C_DIAG_VS_3BIO",
-      "evidence_ids": [
-        "E_C4_OOS_10DM"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.881356,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F_C1_DIFF",
-      "claim_id": "C_DIFF_META",
-      "evidence_ids": [
-        "E_C1_DIFF_COUNT"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 45,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "minor",
-      "scope": "headline"
+      "claim_id": "C3C_PROG_GAUSSIAN_NULL_CONTROL",
+      "claim_role": "subordinate_audit_check",
+      "parent_claim_id": "C3_PROG_28PM_SAVED_PERFORMANCE",
+      "headline_statement": "On pure Gaussian noise predictors (10 trials, n=181, p=147, original 121/60 partition with 24/10 deaths), test-informed top-28 selection yields mean C-index 0.6923 vs 0.486749 for training-OOB top-28 selection.",
+      "paper_claim": "Negative-control check on the RSF_final.ipynb top-28 test-permutation selection rule under zero true biological signal.",
+      "paper_or_code_location": "Simulation of RSF_final.ipynb zero-based cells 5\u201310 top-28 test-permutation selection on i.i.d. N(0,1) predictors with Cohort 3 survival times/events",
+      "input_version": {
+        "source_label": "Yangzi-Chen2023/GC_NC-Res",
+        "version_or_commit": "20b818cdc1d3d447ccb57e0ca018a305774cb877",
+        "manifest_paths": [
+          "GC_NC-Res/GC_prognosis_model/Data/ytrain.xlsx",
+          "GC_NC-Res/GC_prognosis_model/Data/ytest.xlsx",
+          "GC_NC-Res/GC_prognosis_model/RSF_final.ipynb"
+        ],
+        "file_checksums": {
+          "GC_NC-Res/GC_prognosis_model/Data/ytrain.xlsx": "a89ff77526655159de7ef94a998dfcee2eb2d84e8fb059c7c62fdc4402370446",
+          "GC_NC-Res/GC_prognosis_model/Data/ytest.xlsx": "d4815f72f270662f57e2bb8736c10553fab632d46dff58d4b73a90c063dc37dd",
+          "GC_NC-Res/GC_prognosis_model/RSF_final.ipynb": "08f2b31633ef2818e46f8083c2f9011bdcf474bbfb8b4b1cb759ebdf0d188f87"
+        }
+      },
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "run_matched_prognostic_experiments",
+      "metric": {
+        "name": "c_index",
+        "metric_key": "prog_noise_leaky28_c",
+        "value": 0.6923,
+        "direction": "positive_indicates_optimism",
+        "unit_or_scale": "Harrell C-index [0, 1] under zero-signal null (chance = 0.50)",
+        "paper_reported_value": 0.5,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "prog_noise_oob28_c",
+          "rationale": "Under pure Gaussian noise, test-informed top-28 C-index (0.6923) substantially exceeds matched training-OOB top-28 C-index (0.486749)."
+        }
+      },
+      "denominator": {
+        "cohort": "10 synthetic Gaussian N(0,1) trials (n=181, p=147; original 121 train / 24 deaths, 60 test / 10 deaths)",
+        "cohort_accounting_key": "prog_gaussian_null_trials",
+        "eligible_n": 181,
+        "evaluated_n": 181,
+        "events": 34,
+        "exclusions_or_missing": "Synthetic i.i.d. N(0,1) design matrix (seed=99) paired with exact Cohort 3 survival outcomes (24 train deaths, 10 test deaths per trial)."
+      },
+      "uncertainty": {
+        "estimand": "Pure-noise test-informed top-28 C-index across 10 synthetic trials",
+        "estimate_type": "paired_monte_carlo_null_trials",
+        "interval_type": "empirical_10_trial_range",
+        "ci_lower": 0.585921,
+        "ci_upper": 0.821946,
+        "ci_lower_metric_key": "prog_noise_leaky28_min",
+        "ci_upper_metric_key": "prog_noise_leaky28_max",
+        "empirical_range_source": {
+          "trial_block": "gaussian_null_10_trials",
+          "column": "rsf_test_informed_topk_c"
+        },
+        "p_value": null,
+        "p_test": "10/10 paired trials show test-informed top-28 > training-OOB top-28 (training-OOB mean 0.486749, all-147 mean 0.4994).",
+        "paired_split_summary": "10 paired Gaussian trials: Test-informed mean=0.6923 (min 0.585921, max 0.821946), Training-OOB mean=0.486749, All-147 mean=0.4994.",
+        "notes": "Illustrates substantial finite-sample null optimism from test-informed top-28 selection without claiming that 10 trials establish full asymptotic model calibration."
+      },
+      "limitations": "Evaluates fixed k=28 within FastRSF across 10 deterministic seeds; ten trials illustrate null inflation rather than proving global calibration, and unexecuted feature-count sweeps are not assumed to yield larger observed optimism.",
+      "verdict": "INVALIDATED",
+      "verdict_rationale": "A selection procedure that yields mean C=0.6923 on pure Gaussian random numbers (up to 0.8219 in single trials) while training-OOB selection stays at 0.4867 cannot support an independent prognostic validation claim.",
+      "brief_anchors": [
+        "0.692 vs 0.487",
+        "0.499"
+      ]
     }
   ],
-  "numeric_assertions": [
+  "challenges_and_negative_controls": [
     {
-      "assertion_id": "A_PROG_PAPER",
-      "metric_family": "c_index",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 0.83,
-      "referenced_field": "metric_value",
-      "source_reference": "Results: The metabolic prognostic model accurately predicts GC patient outcomes",
-      "entity_label": "28-PM reported test C-index"
+      "challenge_id": "CH1_GAUSSIAN_NULL_TOP28",
+      "title": "Matched Pure-Noise Gaussian Negative Control (p=147 random predictors)",
+      "kind": "negative_control",
+      "selection_rationale": "Selected to test whether RSF_final.ipynb's test-set permutation ranking can fabricate substantial survival C-indices when true biological signal is identically zero, alongside a matched training-OOB top-28 baseline.",
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "run_matched_prognostic_experiments",
+      "metric_key": "prog_noise_leaky28_c",
+      "observed_value": 0.6923,
+      "expected_benchmark": "Near 0.500 under valid out-of-sample evaluation (matched training-OOB scores 0.486749; all-147 scores 0.4994)",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Shows that test-outcome top-28 selection generates ~0.69 C-index (and single trials up to 0.822) from pure Gaussian noise.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_04'); import reproduce_audit as ra; print(ra.run_matched_prognostic_experiments()['prog_noise_leaky_c'])\""
     },
     {
-      "assertion_id": "A_PROG_REPRO",
-      "metric_family": "c_index",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.826087,
-      "referenced_field": "metric_value",
-      "evidence_id": "E_PROG_REPRO",
-      "source_reference": "verify_finding.py: risk_score.xlsx",
-      "entity_label": "28-PM reproduced leaked test C-index"
+      "challenge_id": "CH2_DIAG_NOBATCH1_NAMED_PANEL",
+      "title": "Batch-1-Excluded Named-Metabolite 10-DM Diagnostic Refit (Notebook & Matrix Column Orders)",
+      "kind": "counterevidence_check",
+      "selection_rationale": "Cohort 1 Batch 1 contains 118 NGC controls and 0 GC cases (chi2=106.49, p=7.5e-24). Removing Batch 1 and retraining RandomForest on Batch 2+3 (N=205) using the exact 10 named metabolites (verifying both column orders) tests sensitivity to Batch-1 control-only confounding.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_diagnostic_panel_refit",
+      "metric_key": "diag_nob1_ext2_auc_nb_order",
+      "observed_value": 0.912202,
+      "expected_benchmark": "Close to saved external AUROC 0.920139 if external discrimination does not depend solely on Batch 1 (matrix column order yields 0.924603)",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Supports the authors' external diagnostic pillar: removing Batch 1 leaves external Cohort 2 AUROC at 0.912202\u20130.924603 (though it does not by itself rule out all other sources of batch confounding).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_04'); import reproduce_audit as ra; print(ra.evaluate_diagnostic_panel_refit(exclude_batch1=True)['ext2_auc_notebook_order'])\""
     },
     {
-      "assertion_id": "A_PROG_LF_RSF",
-      "metric_family": "c_index",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.571055,
-      "referenced_field": "metric_value",
-      "evidence_id": "E_PROG_LEAKFREE_RSF",
-      "source_reference": "verify_finding.py: 20-split leak-free RSF-OOB28",
-      "entity_label": "Leak-free RSF-OOB28 mean C-index"
+      "challenge_id": "CH3_EXT_ONLY_COMPLETE_CASE_MCNEMAR",
+      "title": "Strictly External Complete-Case 10-DM vs. 3-Biomarker Clinical Panel Challenge",
+      "kind": "counterevidence_check",
+      "selection_rationale": "Biomarker_clinical.xlsx pools 97 training patients alongside test cohorts and contains 4 external rows with missing serum markers. Restricting strictly to external Cohort 2 complete cases (N=59/63 GC) tests whether the clinical sensitivity advantage survives clean holdout filtering.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_diagnostic_cohorts_and_saved_predictions",
+      "metric_key": "c4_mcnemar_p",
+      "observed_value": 0.0002771615982055664,
+      "expected_benchmark": "p < 0.05 with 10-DM sensitivity > 3-biomarker sensitivity on strictly external complete cases",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Supports the authors: 10-DM detects 52/59 (88.14%) vs 34/59 (57.63%) for CA19-9/CA72-4/CEA (discordant pairs 21 vs 3, exact McNemar p=0.000277).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_04'); import reproduce_audit as ra; print(ra.audit_diagnostic_cohorts_and_saved_predictions()['c4_mcnemar_p'])\""
     },
     {
-      "assertion_id": "A_PROG_LF_LASSO",
-      "metric_family": "c_index",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.619861,
-      "referenced_field": "metric_value",
-      "evidence_id": "E_PROG_LEAKFREE_LASSO",
-      "source_reference": "verify_finding.py: 20-split leak-free LassoCox",
-      "entity_label": "Leak-free LassoCox mean C-index"
+      "challenge_id": "CH4_DISCOVERY_RESAMPLE_OVERLAP",
+      "title": "Discovery-Set Resampling Overlap Audit on Internal Test 1",
+      "kind": "provenance_check",
+      "selection_rationale": "Selected to verify whether internal Test 1 (reported AUROC 0.967) was quarantined prior to the batch-stratified feature discovery stage on discovery_set.xlsx.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_diagnostic_cohorts_and_saved_predictions",
+      "metric_key": "diag_test1_in_first20_resamples_n",
+      "observed_value": 142,
+      "expected_benchmark": "0/142 Test 1 patients in discovery resamples if Test 1 were quarantined before feature selection",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Shows all 142/142 Test 1 IDs appear in discovery_set.xlsx and enter the union of the first 20 resampled training sets, qualifying internal Test 1 (0.967) as non-independent while shifting primary diagnostic weight onto external Cohort 2 (0.920).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_04'); import reproduce_audit as ra; print(ra.audit_diagnostic_cohorts_and_saved_predictions()['diag_test1_in_first20_resamples_n'])\""
     },
     {
-      "assertion_id": "A_PROG_NOISE",
-      "metric_family": "c_index",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.69234,
-      "referenced_field": "metric_value",
-      "evidence_id": "E_PROG_LEAKY_NOISE",
-      "source_reference": "verify_finding.py: 10-trial pure-noise leaky perm(Xtest)",
-      "entity_label": "Pure-noise leaky test-selection C-index"
+      "challenge_id": "CH5_LEAKFREE_L1_COX_ALTERNATIVE",
+      "title": "Leak-Free L1-Penalized CoxPH Benchmark Across 20 Cohort 3 Splits",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Selected to test whether a standard regularized linear survival model (L1 CoxPH, penalizer=0.1) recovers modest genuine prognostic signal on Cohort 3 when evaluated strictly without test-set leakage.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "run_matched_prognostic_experiments",
+      "metric_key": "prog_lf_lasso_c",
+      "observed_value": 0.6199,
+      "expected_benchmark": "Compare against chance (0.50), leak-free FastRSF-OOB28 (0.5711), and reported leaked 0.83",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Retains nuance: Cohort 3 metabolomics carries modest real survival signal (mean C=0.6199 > 0.50), tempering any claim of zero prognostic signal while confirming that the reported 0.83 figure is substantially overstated.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_04'); import reproduce_audit as ra; print(ra.run_matched_prognostic_experiments()['prog_lf_lasso_c'])\""
     },
     {
-      "assertion_id": "A_PROG_GAP",
-      "metric_family": "c_index",
-      "quantity_role": "derived_calculation",
-      "origin": "derived",
-      "value": 0.102203,
-      "referenced_field": "metric_value",
-      "source_evidence_ids": [
-        "E_PROG_REPRO",
-        "E_PROG_LEAKFREE_RSF"
-      ],
-      "derivation_formula": "difference",
-      "source_reference": "E_PROG_REPRO minus E_PROG_LEAKFREE_RSF",
-      "entity_label": "C-index inflation from test-set leakage"
-    },
-    {
-      "assertion_id": "A_DIAG_EXT2",
-      "metric_family": "auc",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.920139,
-      "referenced_field": "metric_value",
-      "evidence_id": "E_DIAG_EXT2",
-      "source_reference": "verify_finding.py: external Cohort 2",
-      "entity_label": "10-DM External Cohort 2 AUROC"
-    },
-    {
-      "assertion_id": "A_DIAG_NOB1",
-      "metric_family": "auc",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.912202,
-      "referenced_field": "metric_value",
-      "evidence_id": "E_DIAG_NOB1_EXT2",
-      "source_reference": "verify_finding.py: Batch1-excluded RF on Cohort 2",
-      "entity_label": "Batch1-free RF External Cohort 2 AUROC"
-    },
-    {
-      "assertion_id": "A_DIAG_BATCH",
-      "metric_family": "chi2",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 106.491264,
-      "referenced_field": "metric_value",
-      "evidence_id": "E_DIAG_BATCH_CHI2",
-      "source_reference": "verify_finding.py: Cohort 1 batch x type",
-      "entity_label": "Cohort 1 batch-case chi-squared"
-    },
-    {
-      "assertion_id": "A_C4_OOS",
-      "metric_family": "sensitivity",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.881356,
-      "referenced_field": "metric_value",
-      "evidence_id": "E_C4_OOS_10DM",
-      "source_reference": "verify_finding.py: held-out Biomarker_clinical.xlsx",
-      "entity_label": "Held-out 10-DM sensitivity vs 3-biomarker"
-    },
-    {
-      "assertion_id": "A_C1_DIFF",
-      "metric_family": "n",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 45,
-      "referenced_field": "metric_value",
-      "evidence_id": "E_C1_DIFF_COUNT",
-      "source_reference": "verify_finding.py: Cohort 1 Wilcoxon BH",
-      "entity_label": "Cohort 1 differential metabolite count"
+      "challenge_id": "CH6_DIAG_TRAINING_RANKED_ABLATION",
+      "title": "Training-Only Ranked Diagnostic Metabolite Ablation (Drop Top-1 & Top-3)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Selected to test whether external Cohort 2 diagnostic discrimination collapses when removing the highest training-importance metabolite (Succinate_neg-079) or top-3 training-ranked metabolites (Succinate_neg-079, Uridine_neg-088, S-Adenosyl-methionine_pos-139).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "run_diagnostic_ablation_sensitivity",
+      "metric_key": "diag_ablation_drop1_nb_auc",
+      "observed_value": 0.844246,
+      "expected_benchmark": "Baseline full 10-DM no-Batch1 is 0.912202 (nb) / 0.924603 (mat); dropping Succinate yields 0.844246 / 0.839534 and dropping top-3 yields 0.836062 / 0.854415",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Shows Succinate contributes meaningfully (~0.07 AUROC drop) while remaining metabolites still retain substantial external discrimination (0.836\u20130.854).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_04'); import reproduce_audit as ra; print(ra.run_diagnostic_ablation_sensitivity()['experiments'])\""
     }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_EXT2_NOBATCH1_NB_ORDER",
+      "summary": "Retraining the exact 10 named diagnostic metabolites exclusively on Batch 2+3 (N=205, dropping all 118 Batch-1 controls) still achieves AUROC 0.912202 on external Cohort 2 (notebook feature order).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_diagnostic_panel_refit",
+      "metric_key": "diag_nob1_ext2_auc_nb_order",
+      "observed_value": 0.912202,
+      "how_it_supports_authors_or_temp_criticism": "Demonstrates that external Cohort 2 diagnostic discrimination does not depend solely on Cohort 1 Batch-1 control-only confounding."
+    },
+    {
+      "counterevidence_id": "CE2_EXT2_NOBATCH1_MAT_ORDER",
+      "summary": "In matrix column order, the same Batch-1-excluded 10-metabolite RandomForest achieves AUROC 0.924603 on external Cohort 2 (slightly exceeding the saved 0.920139 score).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_diagnostic_panel_refit",
+      "metric_key": "diag_nob1_ext2_auc_mat_order",
+      "observed_value": 0.924603,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that column-order tie-breaking in RandomForest slightly favors the authors' external discrimination claim rather than weakening it."
+    },
+    {
+      "counterevidence_id": "CE3_EXT2_COMPLETE_CASE_SENSITIVITY",
+      "summary": "On strictly external complete-case GC patients (N=59/63), 10-DM sensitivity (88.14%, 52/59) remains significantly higher than CA19-9/CA72-4/CEA (57.63%, 34/59; exact McNemar p=0.000277).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_diagnostic_cohorts_and_saved_predictions",
+      "metric_key": "c4_oos_10dm_sens",
+      "observed_value": 0.8814,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that the authors' headline sensitivity advantage over conventional serum markers holds on external patients even after removing 97 pooled training rows."
+    },
+    {
+      "counterevidence_id": "CE4_MODEST_LEAKFREE_L1_COX_SIGNAL",
+      "summary": "Leak-free L1-penalized CoxPH across 20 Cohort 3 splits achieves mean C-index 0.6199 (above 0.50 chance and FastRSF OOB-28 0.5711).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "run_matched_prognostic_experiments",
+      "metric_key": "prog_lf_lasso_c",
+      "observed_value": 0.6199,
+      "how_it_supports_authors_or_temp_criticism": "Shows that Cohort 3 plasma metabolomics likely contains modest genuine prognostic information (~0.62), even though the reported 0.83 validation is invalidated by test-set feature selection."
+    }
+  ],
+  "allowed_metric_keys": [
+    "all_4_upstream_exclusions_verified",
+    "c1_batch_chi2",
+    "c1_batch_p",
+    "c1_diff_metabolites",
+    "c4_ext_bio_concordance_n",
+    "c4_ext_complete_10dm_n",
+    "c4_ext_complete_3bio_n",
+    "c4_ext_complete_n",
+    "c4_ext_discordant_10dm_only",
+    "c4_ext_discordant_3bio_only",
+    "c4_mcnemar_p",
+    "c4_oos_10dm_sens",
+    "c4_oos_3bio_sens",
+    "c4_train_pooled",
+    "ci90_as_95_diag",
+    "ci90_as_95_rsf",
+    "diag_ablation_drop1_mat_auc",
+    "diag_ablation_drop1_nb_auc",
+    "diag_ablation_drop3_mat_auc",
+    "diag_ablation_drop3_nb_auc",
+    "diag_ext2_auc",
+    "diag_ext2_author_displayed_ci_hi",
+    "diag_ext2_author_displayed_ci_lo",
+    "diag_ext2_boot_accepted_draws",
+    "diag_ext2_ci90_hi",
+    "diag_ext2_ci90_lo",
+    "diag_ext2_ci95_hi",
+    "diag_ext2_ci95_lo",
+    "diag_ext2_gc_ge05_n",
+    "diag_ext2_gc_gt05_n",
+    "diag_ext2_mwu_p",
+    "diag_ext2_ngc_le05_n",
+    "diag_ext2_sens_ge05",
+    "diag_ext2_sens_gt05",
+    "diag_ext2_spec",
+    "diag_lasso_alpha_005_in_notebook",
+    "diag_nob1_ext2_auc_mat_order",
+    "diag_nob1_ext2_auc_nb_order",
+    "diag_nob1_train_n",
+    "diag_test1_auc",
+    "diag_test1_in_first20_resamples_n",
+    "panel_10dm_matches_upstream_output",
+    "prog_90ci",
+    "prog_95ci",
+    "prog_cut21_fn",
+    "prog_cut21_fp",
+    "prog_cut21_tn",
+    "prog_cut21_tp",
+    "prog_lasso_penalties_used",
+    "prog_leaky_real_c",
+    "prog_lf_lasso_c",
+    "prog_lf_ridge_c",
+    "prog_lf_rsf147_c",
+    "prog_lf_rsf_oob28_c",
+    "prog_noise_leaky28_c",
+    "prog_noise_leaky28_max",
+    "prog_noise_leaky28_min",
+    "prog_noise_oob28_c",
+    "prog_noise_oob_trials",
+    "prog_noise_rsf147_c",
+    "prog_noise_test_beats_oob_n",
+    "prog_noise_test_trials",
+    "prog_real_oob_trials",
+    "prog_real_paired_mean_diff",
+    "prog_real_paired_median_diff",
+    "prog_real_test_beats_oob_n",
+    "prog_real_test_trials",
+    "prog_repro_auc",
+    "prog_repro_auc_boot_accepted_draws",
+    "prog_repro_auc_ci90_hi",
+    "prog_repro_auc_ci90_lo",
+    "prog_repro_auc_ci95_hi",
+    "prog_repro_auc_ci95_lo",
+    "prog_repro_c",
+    "prog_repro_events",
+    "prog_repro_logrank_p",
+    "prog_repro_n",
+    "prog_ridge_penalties_used",
+    "prog_youden_threshold",
+    "rsf_ipynb_exec_counters",
+    "rsf_leakage_chain_confirmed",
+    "rsf_test_perm_leak",
+    "run_ipynb_exec_counters"
   ]
 }

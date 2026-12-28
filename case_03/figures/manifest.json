@@ -4,13 +4,19 @@
     "filename": "fig1_layer1_plain_english.png",
     "title": "Figure 1 \u00b7 Plain-English Summary: Griffin Subtyping & Detection Hold Under Stress Tests",
     "caption": "Core Griffin claims replicate across leak-free MBC ER subtyping (0.901), balanced external validation without Bujak (0.917), DELFI GC-corrected detection (0.941), and LUCAS validation (0.856).",
-    "func": "plot_layer1_plain_english"
+    "func": "plot_layer1_plain_english",
+    "sha256": "13db0d7df6bb68d8af6b84d1e29288d241677006ff8caeab8d6f49a509db6553",
+    "width": 2434,
+    "height": 994
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_stress_tests.png",
     "title": "Figure 2 \u00b7 In-Fold Leakage Stability, GC Correction Gain & Cross-Cohort Batch Shift",
     "caption": "Left: Fixing global scaling and inner-CV bootstrap duplication changes MBC discovery AUC by <0.001 (0.9013). Right: GC correction boosts DELFI detection by +0.100 (0.841 \u2192 0.941), while DELFI\u2192LUCAS cross-cohort transfer drops to 0.693.",
-    "func": "plot_layer2_stress_tests"
+    "func": "plot_layer2_stress_tests",
+    "sha256": "053d54180595b03bddb9fdc3bea5dd79bd79ff7280b38bd86a3ac419e47771a2",
+    "width": 2854,
+    "height": 1174
   }
 ]

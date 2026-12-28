@@ -1,0 +1,955 @@
+{
+  "cluster_id": "clinical_ml_biomarkers_v1",
+  "expected_abstention_cases": {
+    "case_08": {
+      "required_files": [
+        "README.md",
+        "abstention.json"
+      ]
+    }
+  },
+  "expected_substantive_cases": {
+    "case_01": {
+      "expected_claim_bindings": {
+        "C1_KIM_NETBIO": {
+          "analysis_function": "evaluate_kim_netbio_pipeline",
+          "analysis_type": "original_model_reexecution",
+          "interval_type": "paired_bootstrap_and_empirical_null",
+          "metric_key": "kim_netbio_infold_auc",
+          "p_value_metric_key": "kim_netbio_infold_fisher_p"
+        },
+        "C2_MC_CV_SUPERIORITY": {
+          "analysis_function": "audit_saved_cv_tables",
+          "analysis_type": "published_summary_recalculation",
+          "interval_type": "multi_comparison_significance_counts",
+          "metric_key": "mc_nadeau_bengio_sig_better_of_72"
+        },
+        "C3_TEXHAUST_AND_LOOCV": {
+          "analysis_function": "simulate_1d_loocv_signflip",
+          "analysis_type": "simulation",
+          "interval_type": "30_trial_null_minimum",
+          "metric_key": "noise_sim_liu_min_loocv_auc"
+        }
+      },
+      "expected_figure_hashes": {
+        "fig1_layer1_plain_english.png": "835e6abe28d0e1174f470036d8c36ddafe5eb0f8a617d600ea38861a1ef2c037",
+        "fig2_layer2_kim_and_loocv_artifact.png": "cd8f13b63d12c74bc026d60ed6b4cd5bff148d63edc52c56011a9ec2e9cddb64"
+      },
+      "expected_figures": [
+        "fig1_layer1_plain_english.png",
+        "fig2_layer2_kim_and_loocv_artifact.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_01_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {
+        "S1_KIM_WHOLE_VS_INFOLD_SCALING": {
+          "expected_baseline_value": 0.820707,
+          "expected_delta": -0.015151,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 45,
+          "expected_p_value": 0.000491,
+          "expected_perturbed_value": 0.805556
+        },
+        "S2_MC_CV_NADEAU_BENGIO_CORRECTION": {
+          "expected_baseline_value": 55.0,
+          "expected_delta": -34.0,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 72,
+          "expected_perturbed_value": 21.0,
+          "p_value_must_be_null": true
+        },
+        "S3_KIM_NETBIO_VS_TEXHAUST_POS": {
+          "baseline_metric_key": "kim_texhaust_c01_auc",
+          "expected_baseline_value": 0.792929,
+          "expected_delta": 0.025253,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 45,
+          "expected_p_value": 0.7775,
+          "expected_perturbed_value": 0.818182,
+          "p_value_metric_key": "kim_dauc_vs_texhaust_boot_p",
+          "perturbed_metric_key": "kim_netbio_c01_auc"
+        },
+        "S4_KIM_PDL1_RAW_VS_1D_LOOCV": {
+          "expected_baseline_value": 0.469697,
+          "expected_delta": -0.409091,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 45,
+          "expected_p_value": 0.396093,
+          "expected_perturbed_value": 0.060606
+        }
+      },
+      "expected_sensitivity_check_ids": [
+        "S1_KIM_WHOLE_VS_INFOLD_SCALING",
+        "S2_MC_CV_NADEAU_BENGIO_CORRECTION",
+        "S3_KIM_NETBIO_VS_TEXHAUST_POS",
+        "S4_KIM_PDL1_RAW_VS_1D_LOOCV"
+      ],
+      "export_slug": "case_01",
+      "required_files": [
+        "README.md",
+        "case_01_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py",
+        "evidence.json",
+        "intermediate_results.json",
+        "claims_metadata.json",
+        "analysis.ipynb"
+      ],
+      "traceable": true
+    },
+    "case_02": {
+      "expected_claim_bindings": {
+        "C1_TCGA_SURVIVAL": {
+          "analysis_function": "audit_tcga_survival",
+          "analysis_type": "alternative_specification",
+          "interval_type": "wald_95pct_ci",
+          "metric_key": "tcga_cont10_adj_hr",
+          "p_value_metric_key": "tcga_cont10_adj_p"
+        },
+        "C2_TCGA_MUTATIONS_PROTEOMICS": {
+          "analysis_function": "audit_mutations_and_proteomics",
+          "analysis_type": "original_model_reexecution",
+          "interval_type": "fdr_adjusted_p_values",
+          "metric_key": "wgcna_meblue_q",
+          "p_value_metric_key": "wgcna_meblue_p"
+        },
+        "C3_NNLS_DECONVOLUTION": {
+          "analysis_function": "evaluate_deconvolution_and_dmp_overlap",
+          "analysis_type": "alternative_specification",
+          "interval_type": "single_profile_point_comparison",
+          "metric_key": "nnls_withGBM_neuron"
+        }
+      },
+      "expected_figure_hashes": {
+        "fig1_layer1_plain_english.png": "de48d824ad5b11940815c2101ea00e30079d420f5d96de5a4103af098a60a60b",
+        "fig2_layer2_confounding_and_deconv.png": "65e51c5340136b043ee6a43312c8ff8ed7a0105119772997d985fa288f45c0ed"
+      },
+      "expected_figures": [
+        "fig1_layer1_plain_english.png",
+        "fig2_layer2_confounding_and_deconv.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_02_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {
+        "S1_TCGA_BINARY_TO_CONTINUOUS": {
+          "expected_baseline_value": 1.8009,
+          "expected_delta": -0.8005,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 84,
+          "expected_p_value": 0.998188,
+          "expected_perturbed_value": 1.0004
+        },
+        "S2_TCGA_FULL_METH_SUBCLASS_ADJ": {
+          "expected_baseline_value": 1.8009,
+          "expected_delta": -0.2675,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 76,
+          "expected_p_value": 0.090201,
+          "expected_perturbed_value": 1.5334
+        },
+        "S3_WGCNA_MEBLUE_BH_FDR": {
+          "expected_baseline_value": 0.029419,
+          "expected_delta": 0.250061,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 27,
+          "expected_p_value": 0.029419,
+          "expected_perturbed_value": 0.27948
+        },
+        "S4_NNLS_MOSS_VS_BRAIN_GBM_REF": {
+          "expected_baseline_value": 0.2866,
+          "expected_delta": -0.2282,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 1,
+          "expected_perturbed_value": 0.0584,
+          "p_value_must_be_null": true
+        }
+      },
+      "expected_sensitivity_check_ids": [
+        "S1_TCGA_BINARY_TO_CONTINUOUS",
+        "S2_TCGA_FULL_METH_SUBCLASS_ADJ",
+        "S3_WGCNA_MEBLUE_BH_FDR",
+        "S4_NNLS_MOSS_VS_BRAIN_GBM_REF"
+      ],
+      "export_slug": "case_02",
+      "required_files": [
+        "README.md",
+        "case_02_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py",
+        "evidence.json",
+        "intermediate_results.json",
+        "claims_metadata.json",
+        "analysis.ipynb"
+      ],
+      "traceable": true
+    },
+    "case_03": {
+      "expected_claim_bindings": {
+        "C1_GC_CORRECTION": {
+          "analysis_function": "evaluate_gc_bias_correction",
+          "analysis_type": "original_model_reexecution",
+          "interval_type": "exact_two_sided_wilcoxon_pvalue",
+          "metric_key": "c1_rmse_imp_frac",
+          "p_value_metric_key": "c1_rmse_p"
+        },
+        "C2_MBC_ER_DISCOVERY_AND_VAL": {
+          "analysis_function": "evaluate_mbc_validation_and_erloss",
+          "analysis_type": "saved_prediction_rescoring",
+          "interval_type": "sensitivity_stratum_estimates",
+          "metric_key": "c3_val_nobuj_auc_n22"
+        },
+        "C3_DELFI_LUCAS_DETECTION": {
+          "analysis_function": "evaluate_delfi_lucas_detection",
+          "analysis_type": "original_model_reexecution",
+          "interval_type": "point_estimate_with_gc_and_batch_controls",
+          "metric_key": "c4_lucas_val_auc"
+        }
+      },
+      "expected_figure_hashes": {
+        "fig1_layer1_plain_english.png": "13db0d7df6bb68d8af6b84d1e29288d241677006ff8caeab8d6f49a509db6553",
+        "fig2_layer2_stress_tests.png": "053d54180595b03bddb9fdc3bea5dd79bd79ff7280b38bd86a3ac419e47771a2"
+      },
+      "expected_figures": [
+        "fig1_layer1_plain_english.png",
+        "fig2_layer2_stress_tests.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_03_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {
+        "delfi_gc_vs_uncorrected_cv": {
+          "expected_baseline_value": 0.9411,
+          "expected_delta": -0.1002,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 423,
+          "expected_perturbed_value": 0.8409,
+          "p_value_must_be_null": true
+        },
+        "delfi_to_lucas_cross_cohort_shift": {
+          "expected_baseline_value": 0.8558,
+          "expected_delta": -0.1627,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 287,
+          "expected_perturbed_value": 0.6931,
+          "p_value_must_be_null": true
+        },
+        "mbc_dup_vs_grouped_bootstrap": {
+          "expected_baseline_value": 0.8849,
+          "expected_delta": -0.0015,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 139,
+          "expected_perturbed_value": 0.8834,
+          "p_value_must_be_null": true
+        },
+        "mbc_gc_vs_uncorrected_cv": {
+          "expected_baseline_value": 0.9013,
+          "expected_delta": -0.0239,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 139,
+          "expected_perturbed_value": 0.8774,
+          "p_value_must_be_null": true
+        },
+        "mbc_global_vs_infold_scaling": {
+          "expected_baseline_value": 0.9016,
+          "expected_delta": -0.0003,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 139,
+          "expected_perturbed_value": 0.9013,
+          "p_value_must_be_null": true
+        },
+        "mbc_mean_vs_central_coverage": {
+          "expected_baseline_value": 0.9021,
+          "expected_delta": -0.0691,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 139,
+          "expected_perturbed_value": 0.833,
+          "p_value_must_be_null": true
+        },
+        "val_pooled_vs_nobujak": {
+          "expected_baseline_value": 0.9564,
+          "expected_delta": -0.039,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 22,
+          "expected_perturbed_value": 0.9174,
+          "p_value_must_be_null": true
+        }
+      },
+      "expected_sensitivity_check_ids": [
+        "mbc_global_vs_infold_scaling",
+        "mbc_dup_vs_grouped_bootstrap",
+        "mbc_gc_vs_uncorrected_cv",
+        "mbc_mean_vs_central_coverage",
+        "val_pooled_vs_nobujak",
+        "delfi_gc_vs_uncorrected_cv",
+        "delfi_to_lucas_cross_cohort_shift"
+      ],
+      "export_slug": "case_03",
+      "required_files": [
+        "README.md",
+        "case_03_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py",
+        "evidence.json",
+        "intermediate_results.json",
+        "claims_metadata.json",
+        "analysis.ipynb"
+      ],
+      "traceable": true
+    },
+    "case_04": {
+      "expected_claim_bindings": {
+        "C1_DIAG_EXT2_DISCRIMINATION": {
+          "analysis_function": "audit_diagnostic_cohorts_and_saved_predictions",
+          "analysis_type": "saved_prediction_rescoring",
+          "ci_lower_metric_key": "diag_ext2_ci95_lo",
+          "ci_upper_metric_key": "diag_ext2_ci95_hi",
+          "interval_type": "audit_seed10_nominal_95pct_bootstrap_1000_draws",
+          "metric_key": "diag_ext2_auc",
+          "p_value_metric_key": "diag_ext2_mwu_p"
+        },
+        "C2_DIAG_COMPLETE_CASE_VS_3BIO": {
+          "analysis_function": "audit_diagnostic_cohorts_and_saved_predictions",
+          "analysis_type": "alternative_specification",
+          "metric_key": "c4_oos_10dm_sens",
+          "p_value_metric_key": "c4_mcnemar_p"
+        },
+        "C3A_PROG_NOTEBOOK_LEAKAGE_INSPECTION": {
+          "analysis_function": "inspect_author_notebooks",
+          "analysis_type": "static_code_inspection",
+          "metric_key": "rsf_leakage_chain_confirmed"
+        },
+        "C3B_PROG_MATCHED_FASTRSF_OPTIMISM": {
+          "analysis_function": "run_matched_prognostic_experiments",
+          "analysis_type": "approximate_reimplementation",
+          "metric_key": "prog_real_paired_mean_diff"
+        },
+        "C3C_PROG_GAUSSIAN_NULL_CONTROL": {
+          "analysis_function": "run_matched_prognostic_experiments",
+          "analysis_type": "simulation",
+          "ci_lower_metric_key": "prog_noise_leaky28_min",
+          "ci_upper_metric_key": "prog_noise_leaky28_max",
+          "empirical_range_source": {
+            "column": "rsf_test_informed_topk_c",
+            "trial_block": "gaussian_null_10_trials"
+          },
+          "interval_type": "empirical_10_trial_range",
+          "metric_key": "prog_noise_leaky28_c"
+        },
+        "C3_PROG_28PM_SAVED_PERFORMANCE": {
+          "analysis_function": "rescore_saved_prognostic_predictions",
+          "analysis_type": "saved_prediction_rescoring",
+          "ci_lower_metric_key": "prog_repro_auc_ci95_lo",
+          "ci_upper_metric_key": "prog_repro_auc_ci95_hi",
+          "interval_type": "nominal_95pct_binary_auroc_bootstrap_1000_draws",
+          "metric_key": "prog_repro_c",
+          "p_value_metric_key": "prog_repro_logrank_p"
+        }
+      },
+      "expected_figure_hashes": {
+        "fig1_layer1_plain_english.png": "d4acc295d5fe6e9f5b79860cd4dd8d7aa8430802a60c7451eb2147cefbcc132c",
+        "fig2_layer2_dual_pillar_comparison.png": "745b497ec8cdbe446d7d60b250863ea00036e3ec4e97a4b873faab16edf9bf7f",
+        "fig3_layer3_paired_trials.png": "9bf223496560d4309e590e0f424853178b9824e5d60406697d0299e89cdd7cce"
+      },
+      "expected_figures": [
+        "fig1_layer1_plain_english.png",
+        "fig2_layer2_dual_pillar_comparison.png",
+        "fig3_layer3_paired_trials.png"
+      ],
+      "expected_paired_trial_blocks": {
+        "cohort3_real_20_splits": {
+          "expected_row_count": 20,
+          "required_row_keys": [
+            "split_index",
+            "model_seed",
+            "train_n",
+            "train_events",
+            "test_n",
+            "test_events",
+            "rsf_all147_c",
+            "rsf_oob_topk_c",
+            "rsf_test_informed_topk_c",
+            "paired_diff_test_minus_oob",
+            "ridge_cox_c",
+            "ridge_penalizer_used",
+            "ridge_l1_ratio_used",
+            "ridge_fit_status",
+            "ridge_fallback_used",
+            "ridge_convergence_failures",
+            "ridge_warning_count",
+            "l1_cox_c",
+            "l1_penalizer_used",
+            "l1_l1_ratio_used",
+            "l1_fit_status",
+            "l1_fallback_used",
+            "l1_convergence_failures",
+            "l1_warning_count"
+          ]
+        },
+        "gaussian_null_10_trials": {
+          "expected_row_count": 10,
+          "required_row_keys": [
+            "trial_index",
+            "model_seed",
+            "train_n",
+            "train_events",
+            "test_n",
+            "test_events",
+            "rsf_all147_c",
+            "rsf_oob_topk_c",
+            "rsf_test_informed_topk_c",
+            "paired_diff_test_minus_oob"
+          ]
+        }
+      },
+      "expected_pdf": "case_04_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {},
+      "expected_sensitivity_check_ids": [],
+      "export_slug": "case_04",
+      "required_files": [
+        "README.md",
+        "case_04_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py",
+        "evidence.json",
+        "intermediate_results.json",
+        "claims_metadata.json",
+        "analysis.ipynb"
+      ],
+      "traceable": true
+    },
+    "case_05": {
+      "expected_claim_bindings": {
+        "C1_TABLE1_MSI_AND_TABLE2": {
+          "analysis_function": "evaluate_table1_msi_and_table2_cox",
+          "analysis_type": "published_summary_recalculation",
+          "interval_type": "pearson_chi2_and_fisher_exact",
+          "metric_key": "table1_msi_p",
+          "p_value_metric_key": "table1_msi_p"
+        },
+        "C2_EXT_PROGNOSIS_AND_ACTA2": {
+          "analysis_function": "evaluate_external_prognosis_and_acta2",
+          "analysis_type": "original_model_reexecution",
+          "interval_type": "wald_pvalue_with_cohort_and_acta2_controls",
+          "metric_key": "ext_rs_strat_hr",
+          "p_value_metric_key": "ext_rs_strat_p"
+        },
+        "C3_GROUP3_CHEMO_INTERACTION": {
+          "analysis_function": "evaluate_adjuvant_chemo_interaction",
+          "analysis_type": "alternative_specification",
+          "interval_type": "wald_pvalue_and_sensitivity_lrt",
+          "metric_key": "g3_fup_full_hr",
+          "p_value_metric_key": "g3_fup_full_p"
+        }
+      },
+      "expected_figure_hashes": {
+        "fig1_layer1_plain_english.png": "332c44989cbb51ef36146de74ea553a554f6cefef57ee1553f44b93359830161",
+        "fig2_layer2_msi_and_chemo.png": "b45176d5810407bfab4a01dbe1f8518b5c44602e3d7003ecd4c9d1d6f9213bf6"
+      },
+      "expected_figures": [
+        "fig1_layer1_plain_english.png",
+        "fig2_layer2_msi_and_chemo.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_05_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {
+        "acrg_svm31_conditional_on_acta2": {
+          "expected_baseline_value": 1.5171,
+          "expected_delta": -0.5101,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 300,
+          "expected_p_value": 0.9415,
+          "expected_perturbed_value": 1.007
+        },
+        "adjuvant_fup_vs_omnibus_lrt": {
+          "expected_baseline_value": 0.014,
+          "expected_delta": 0.0544,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 458,
+          "expected_p_value": 0.0684,
+          "expected_perturbed_value": 0.0684
+        },
+        "ext_pooled_vs_cohort_stratified_cox": {
+          "expected_baseline_value": 1.0613,
+          "expected_delta": -0.0029,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 955,
+          "expected_p_value": 2.168e-07,
+          "expected_perturbed_value": 1.0584
+        },
+        "g3_fup_full_vs_stage23": {
+          "expected_baseline_value": 0.2748,
+          "expected_delta": 0.0788,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 118,
+          "expected_p_value": 0.0866,
+          "expected_perturbed_value": 0.3536
+        },
+        "g3_fup_full_vs_unadjusted": {
+          "expected_baseline_value": 0.2748,
+          "expected_delta": 0.1563,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 128,
+          "expected_p_value": 0.1421,
+          "expected_perturbed_value": 0.4311
+        },
+        "tcga_repo_vs_moesm8_divergence": {
+          "expected_baseline_value": 1.0283,
+          "expected_delta": 0.017,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 389,
+          "expected_p_value": 0.1139,
+          "expected_perturbed_value": 1.0453
+        }
+      },
+      "expected_sensitivity_check_ids": [
+        "ext_pooled_vs_cohort_stratified_cox",
+        "acrg_svm31_conditional_on_acta2",
+        "tcga_repo_vs_moesm8_divergence",
+        "g3_fup_full_vs_stage23",
+        "g3_fup_full_vs_unadjusted",
+        "adjuvant_fup_vs_omnibus_lrt"
+      ],
+      "export_slug": "case_05",
+      "required_files": [
+        "README.md",
+        "case_05_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py",
+        "evidence.json",
+        "intermediate_results.json",
+        "claims_metadata.json",
+        "analysis.ipynb"
+      ],
+      "traceable": true
+    },
+    "case_06": {
+      "expected_claim_bindings": {
+        "C1_G9_EXPLORATORY_AND_DDFS_FDR": {
+          "analysis_function": "audit_geparnuevo_summary_and_fdr",
+          "analysis_type": "published_summary_recalculation",
+          "interval_type": "none_applicable",
+          "metric_key": "g9_ddfs_durva_q25_n"
+        },
+        "C2_GEOMX_PROXY_AND_EXT_COHORTS": {
+          "analysis_function": "audit_geomx_and_external_cohorts",
+          "analysis_type": "alternative_specification",
+          "interval_type": "wald_z_test",
+          "metric_key": "medi_str_mv_or",
+          "p_value_metric_key": "medi_str_mv_p"
+        }
+      },
+      "expected_figure_hashes": {
+        "fig1_layer1_plain_english.png": "99173ed567f80ee8a871121390f779f638c21a758ae3dcfb7b5a61a970f06fb2",
+        "fig2_layer2_fdr_and_cohorts.png": "3b9b51612d8f30458162c1e15f4648051f1c6c945b19cfa738ce0a54b0abd1e3"
+      },
+      "expected_figures": [
+        "fig1_layer1_plain_english.png",
+        "fig2_layer2_fdr_and_cohorts.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_06_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {
+        "SC1_G9_DDFS_BH_FDR": {
+          "baseline_metric_key": "g9_ddfs_durva_n",
+          "expected_baseline_value": 181.0,
+          "expected_delta": -181.0,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 2543,
+          "expected_perturbed_value": 0.0,
+          "p_value_must_be_null": true,
+          "perturbed_metric_key": "g9_ddfs_durva_q25_n"
+        },
+        "SC2_PROLIF_VS_PANEL_MEDIAN_HR": {
+          "expected_baseline_value": 0.71,
+          "expected_delta": 0.09,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 275,
+          "expected_p_value": 0.02284,
+          "expected_perturbed_value": 0.8
+        },
+        "SC3_GEOMX_STROMAL_PROXY_RESID": {
+          "expected_baseline_value": 0.0513,
+          "expected_delta": -0.0681,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 110,
+          "expected_p_value": 0.4068,
+          "expected_perturbed_value": -0.0168
+        },
+        "SC4_MEDI_STROMAL_UNIV_VS_MV": {
+          "expected_baseline_value": 0.4721,
+          "expected_delta": 0.1454,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 55,
+          "expected_p_value": 0.1033,
+          "expected_perturbed_value": 0.6175
+        },
+        "SC5_POOLED_IO_STROMAL_INTERACTION": {
+          "expected_baseline_value": 0.3767,
+          "expected_delta": 0.3681,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 537,
+          "expected_p_value": 0.342,
+          "expected_perturbed_value": 0.7448
+        }
+      },
+      "expected_sensitivity_check_ids": [
+        "SC1_G9_DDFS_BH_FDR",
+        "SC2_PROLIF_VS_PANEL_MEDIAN_HR",
+        "SC3_GEOMX_STROMAL_PROXY_RESID",
+        "SC4_MEDI_STROMAL_UNIV_VS_MV",
+        "SC5_POOLED_IO_STROMAL_INTERACTION"
+      ],
+      "export_slug": "case_06",
+      "required_files": [
+        "README.md",
+        "case_06_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py",
+        "evidence.json",
+        "intermediate_results.json",
+        "claims_metadata.json",
+        "analysis.ipynb"
+      ],
+      "traceable": true
+    },
+    "case_07": {
+      "expected_claim_bindings": {
+        "C1_MESENCHYMAL_AND_PRC2": {
+          "analysis_function": "audit_mesenchymal_biology_and_prc2",
+          "analysis_type": "original_model_reexecution",
+          "interval_type": "none_applicable",
+          "metric_key": "prc2_hlab_mean_log2fc"
+        },
+        "C2_DEPMAP_PDTX_CPTAC_AND_BUGS": {
+          "analysis_function": "audit_screens_cptac_and_repo_defects",
+          "analysis_type": "alternative_specification",
+          "interval_type": "ols_t_test",
+          "metric_key": "cptac_cont_m_adj_min_p",
+          "p_value_metric_key": "cptac_cont_m_adj_min_p"
+        }
+      },
+      "expected_figure_hashes": {
+        "fig1_layer1_plain_english.png": "57cced50d4463182806f30e4522abcc32d0b030c52411fd23969b042177664d5",
+        "fig2_layer2_cptac_and_prc2.png": "a29ee6a9cc30c78c497590476b1976ac93b9535c6efcd5ef5ba7e47d8682cc46"
+      },
+      "expected_figures": [
+        "fig1_layer1_plain_english.png",
+        "fig2_layer2_cptac_and_prc2.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_07_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {
+        "SC1_DEPMAP_CRISPR_PERM_NULL_AND_FDR": {
+          "expected_baseline_value": 2245.0,
+          "expected_delta": -2245.0,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 14,
+          "expected_perturbed_value": 0.0,
+          "p_value_must_be_null": true
+        },
+        "SC2_CPTAC_HLAA_LEUKOCYTE_ADJ": {
+          "expected_baseline_value": -0.6597,
+          "expected_delta": 0.4416,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 27,
+          "expected_p_value": 0.5096,
+          "expected_perturbed_value": -0.2181
+        },
+        "SC3_COX_DEDUPLICATED_1VSREST": {
+          "expected_baseline_value": 1.866,
+          "expected_delta": 0.43,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 178,
+          "expected_p_value": 0.0522,
+          "expected_perturbed_value": 2.296
+        },
+        "SC4_DEPMAP_RNAI_AND_PDTX_FDR": {
+          "expected_baseline_value": 3346.0,
+          "expected_delta": -3346.0,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 32,
+          "expected_perturbed_value": 0.0,
+          "p_value_must_be_null": true
+        }
+      },
+      "expected_sensitivity_check_ids": [
+        "SC1_DEPMAP_CRISPR_PERM_NULL_AND_FDR",
+        "SC2_CPTAC_HLAA_LEUKOCYTE_ADJ",
+        "SC3_COX_DEDUPLICATED_1VSREST",
+        "SC4_DEPMAP_RNAI_AND_PDTX_FDR"
+      ],
+      "export_slug": "case_07",
+      "required_files": [
+        "README.md",
+        "case_07_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py",
+        "evidence.json",
+        "intermediate_results.json",
+        "claims_metadata.json",
+        "analysis.ipynb"
+      ],
+      "traceable": true
+    },
+    "case_09": {
+      "expected_claim_bindings": {
+        "C1_DNA_TMB_TCB_AND_LOCKED_OS": {
+          "analysis_function": "evaluate_dna_tmb_tcb_biomarker",
+          "analysis_type": "original_model_reexecution",
+          "interval_type": "none_applicable",
+          "metric_key": "dna_tmb_tcb_n187_hr",
+          "p_value_metric_key": "dna_tmb_tcb_n187_lr_p"
+        },
+        "C2_SECONDARY_RNA_RESPONSE_LOCK": {
+          "analysis_function": "evaluate_secondary_rna_validation",
+          "analysis_type": "alternative_specification",
+          "interval_type": "none_applicable",
+          "metric_key": "rna_sec_mt_locked_auc",
+          "p_value_metric_key": "rna_sec_mt_locked_resp_p"
+        }
+      },
+      "expected_figure_hashes": {
+        "fig1_layer1_plain_english.png": "0edf71d5aeb1cd7488d174bd6cd7dd7394569d0f399eb3409f283010aef9ea11",
+        "fig2_layer2_dna_and_survival.png": "ddde1379ce3244dc3ff36528a9175ca7f5326a36cb9222ea715b89aaf5bdb4ee"
+      },
+      "expected_figures": [
+        "fig1_layer1_plain_english.png",
+        "fig2_layer2_dna_and_survival.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_09_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {
+        "S1_DNA_DEPTH_COHORT_ADJ": {
+          "expected_baseline_value": 2.2806,
+          "expected_delta": -0.0752,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 187,
+          "expected_p_value": 0.001121,
+          "expected_perturbed_value": 2.2054
+        },
+        "S2_DNA_EXCLUDE_ZERO_TCR": {
+          "expected_baseline_value": 2.2806,
+          "expected_delta": -0.0209,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 170,
+          "expected_p_value": 0.000538,
+          "expected_perturbed_value": 2.2597
+        },
+        "S3_TCGA_NON_CPB_PROGNOSTIC": {
+          "expected_baseline_value": 2.2806,
+          "expected_delta": -0.5238,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 191,
+          "expected_p_value": 0.024903,
+          "expected_perturbed_value": 1.7568
+        },
+        "S4_RNA_LOCKED_VS_REFIT_OS": {
+          "expected_baseline_value": 0.6268,
+          "expected_delta": -0.004,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 180,
+          "expected_p_value": 2.1e-05,
+          "expected_perturbed_value": 0.6228
+        },
+        "S5_RNA_LOCKED_VS_REFIT_RESPONSE": {
+          "expected_baseline_value": 0.6085,
+          "expected_delta": -0.0319,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 180,
+          "expected_p_value": 0.07641,
+          "expected_perturbed_value": 0.5766
+        },
+        "S6_RNA_SINGLE_GENE_MAP4K1_ABLATION": {
+          "expected_baseline_value": 0.5766,
+          "expected_delta": 0.0288,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 180,
+          "expected_p_value": 0.488705,
+          "expected_perturbed_value": 0.6054
+        },
+        "S7_RNA_SECONDARY_AGER_ATTENUATION": {
+          "expected_baseline_value": 0.34,
+          "expected_delta": -0.2417,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 180,
+          "expected_p_value": 0.419972,
+          "expected_perturbed_value": 0.0983
+        }
+      },
+      "expected_sensitivity_check_ids": [
+        "S1_DNA_DEPTH_COHORT_ADJ",
+        "S2_DNA_EXCLUDE_ZERO_TCR",
+        "S3_TCGA_NON_CPB_PROGNOSTIC",
+        "S4_RNA_LOCKED_VS_REFIT_OS",
+        "S5_RNA_LOCKED_VS_REFIT_RESPONSE",
+        "S6_RNA_SINGLE_GENE_MAP4K1_ABLATION",
+        "S7_RNA_SECONDARY_AGER_ATTENUATION"
+      ],
+      "export_slug": "case_09",
+      "required_files": [
+        "README.md",
+        "case_09_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py",
+        "evidence.json",
+        "intermediate_results.json",
+        "claims_metadata.json",
+        "analysis.ipynb"
+      ],
+      "traceable": true
+    },
+    "case_10": {
+      "expected_claim_bindings": {
+        "C1_BINDEA_EXACT_REPRO": {
+          "analysis_function": "evaluate_bindea_primary_reproduction",
+          "analysis_type": "original_model_reexecution",
+          "interval_type": "none_applicable",
+          "metric_key": "bindea_ref_edge_overlap"
+        },
+        "C2_NULL_CONTROLS_AND_TABLES5": {
+          "analysis_function": "evaluate_null_controls_and_charoentong",
+          "analysis_type": "alternative_specification",
+          "interval_type": "none_applicable",
+          "metric_key": "table_s5_mdsc_diff"
+        }
+      },
+      "expected_figure_hashes": {
+        "fig1_layer1_plain_english.png": "c26987fd2421fbafa4ae832026f1a71abdf5b5e0d74cc92e929c0e013ede78ef",
+        "fig2_layer2_robustness_and_norm.png": "eb7b2cfe6758352ef8171e1249c9587a50c8b110c08c79482cb2281ca769af80"
+      },
+      "expected_figures": [
+        "fig1_layer1_plain_english.png",
+        "fig2_layer2_robustness_and_norm.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_10_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {
+        "S1_TSS_STRATIFIED_TOP50": {
+          "expected_baseline_value": 1.0,
+          "expected_delta": 0.0,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 50,
+          "expected_perturbed_value": 1.0,
+          "p_value_must_be_null": true
+        },
+        "S2_TOTAL_IMMUNE_ADJ_SPEARMAN": {
+          "expected_baseline_value": -0.8353,
+          "expected_delta": 0.063,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 22,
+          "expected_p_value": 2.539027158638803e-05,
+          "expected_perturbed_value": -0.7723
+        },
+        "S3_HOUSEKEEPING_NULL_CONTROL": {
+          "expected_baseline_value": 0.0,
+          "expected_delta": -3.5714,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 357,
+          "expected_perturbed_value": -3.5714,
+          "p_value_must_be_null": true,
+          "perturbed_metric_key": "hk_real_diff"
+        },
+        "S4_SURVIVAL_NULL30_CONTROL": {
+          "expected_baseline_value": 0.0,
+          "expected_delta": -3.5714,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 357,
+          "expected_perturbed_value": -3.5714,
+          "p_value_must_be_null": true,
+          "perturbed_metric_key": "null30_diff"
+        },
+        "S5_GMNORM_FALSE_SINGLE_SAMPLE": {
+          "baseline_metric_key": "bindea_sig_edges",
+          "expected_baseline_value": 54.0,
+          "expected_delta": -37.0,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 357,
+          "expected_p_value": 0.007635486068864265,
+          "expected_perturbed_value": 17.0,
+          "p_value_metric_key": "p_gmnorm_true_false_diff",
+          "perturbed_metric_key": "gmnorm_false_ref54_overlap"
+        },
+        "S6_PAIRWISE_XY_JOINT_COX": {
+          "expected_baseline_value": 1.0,
+          "expected_delta": -0.8913,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 46,
+          "expected_perturbed_value": 0.1087,
+          "p_value_must_be_null": true,
+          "perturbed_metric_key": "joint_cox_imm_prop"
+        },
+        "S7_CHAROENTONG_BRESLOW_VS_TABLES5": {
+          "baseline_metric_key": "table_s5_mdsc_diff",
+          "expected_baseline_value": 12.0567376,
+          "expected_delta": 0.6194,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 141,
+          "expected_perturbed_value": 12.6761,
+          "p_value_must_be_null": true,
+          "perturbed_metric_key": "charoentong_mdsc_diff"
+        },
+        "S8_HOUSEKEEPING_SOLO_CONTROL": {
+          "expected_baseline_value": 0.0,
+          "expected_delta": -5.3571,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 357,
+          "expected_perturbed_value": -5.3571,
+          "p_value_must_be_null": true,
+          "perturbed_metric_key": "hk_solo_diff"
+        },
+        "S9_SURVIVAL_NULL30_SOLO_CONTROL": {
+          "expected_baseline_value": 0.0,
+          "expected_delta": -3.6364,
+          "expected_direction_preserved": false,
+          "expected_n_evaluated": 357,
+          "expected_perturbed_value": -3.6364,
+          "p_value_must_be_null": true,
+          "perturbed_metric_key": "null30_solo_diff"
+        }
+      },
+      "expected_sensitivity_check_ids": [
+        "S1_TSS_STRATIFIED_TOP50",
+        "S2_TOTAL_IMMUNE_ADJ_SPEARMAN",
+        "S3_HOUSEKEEPING_NULL_CONTROL",
+        "S4_SURVIVAL_NULL30_CONTROL",
+        "S5_GMNORM_FALSE_SINGLE_SAMPLE",
+        "S6_PAIRWISE_XY_JOINT_COX",
+        "S7_CHAROENTONG_BRESLOW_VS_TABLES5",
+        "S8_HOUSEKEEPING_SOLO_CONTROL",
+        "S9_SURVIVAL_NULL30_SOLO_CONTROL"
+      ],
+      "export_slug": "case_10",
+      "required_files": [
+        "README.md",
+        "case_10_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py",
+        "evidence.json",
+        "intermediate_results.json",
+        "claims_metadata.json",
+        "analysis.ipynb"
+      ],
+      "traceable": true
+    }
+  },
+  "is_filtered_pilot": false,
+  "schema_version": "public_inventory_v1",
+  "total_registered_slate": 10
+}

@@ -1,551 +1,806 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "public_evidence_v1",
   "case_id": "case_09",
-  "execution_status": "ok",
-  "claims": [
+  "study": {
+    "title": "Combined tumor and immune signals from genomes or transcriptomes predict outcomes of checkpoint inhibition in melanoma",
+    "citation": "Freeman et al., Cell Reports Medicine (2022)",
+    "doi": "10.1016/j.xcrm.2021.100500",
+    "pmcid": "PMC8861826",
+    "journal": "Cell Reports Medicine",
+    "pub_year": 2022
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Multi-pillar study with WES DNA (TMBhigh+TCBhigh) and RNA-seq gene-pair (MAP4K1+TBX3) models: DNA survival/response (C1) and locked-weight RNA overall survival hold, while secondary RNA response validation (C2) relies on in-sample refitting in Figure4.Rmd and fails the Bonferroni threshold under locked discovery weights, yielding an overall verdict of FRAGILE.",
+    "rationale": "On the primary WES cohort (n=187), DNA TMBhigh+TCBhigh cleanly reproduces OS (HR=2.2806, p=0.000364) and CPB response (OR=2.1852, p=0.028354) and survives depth/cohort adjustment (HR=2.2054, p=0.001121), and locked MAP4K1+TBX3 weights predict secondary OS (C=0.6228, p=2.1e-5). However, Figure4.Rmd refits glm weights in-sample on the n=180 secondary cohort (AUC=0.6085, p=0.012058); freezing primary discovery weights drops response AUC to 0.5766 (2-sided MW p=0.07641; derived 1-sided Bonferroni p_adj=0.1146), numerically below single-gene MAP4K1 (AUC=0.6054, DeLong p=0.488705)."
+  },
+  "inputs": [
     {
-      "claim_id": "C1",
-      "text": "WES-derived TMBhigh and TCBDNAhigh subgroup predicts longer OS (HR=2.28, p=3.6e-4) and higher CPB response (OR=2.18, p=0.028) in melanoma (n=187).",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "CPB_melanoma_code-master/Figure1_2.Rmd",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "73962007a9c9a591feba5bc64b1b67f0c953779e80a7ca88724a8ce9d1fe5c99",
+      "size_bytes": 110692,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
     },
     {
-      "claim_id": "C2",
-      "text": "RNA gene-pair model MAP4K1+TBX3 predicts OS and CPB response and validates in the independent secondary cohort (n=180, Bonferroni p<0.0167 for both OS and response).",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "CPB_melanoma_code-master/Figure1_2.md",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "e2f1ec2d4e8383ad3a2b39e9501561d20fa008ab668c44162d15ff310d49cc28",
+      "size_bytes": 167478,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
     },
     {
-      "claim_id": "C3",
-      "text": "RNA gene-pair model MAP4K1+AGER validates in the independent secondary cohort (n=180) combining immune (MAP4K1) and tumor (AGER) expression.",
-      "evidence_origin": "reported",
-      "claim_importance": "secondary"
+      "relative_path": "CPB_melanoma_code-master/Figure3.Rmd",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "bb022915c853e4d782a29dd57d7e9a7b5ee8d3e7e0744b2d5cf4ee8f5c37f751",
+      "size_bytes": 33874,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
     },
     {
-      "claim_id": "C4",
-      "text": "RNA-seq Immune melanoma subtype is associated with longer post-immunotherapy OS in primary (n=154) and secondary (n=180) cohorts.",
-      "evidence_origin": "reported",
-      "claim_importance": "secondary"
+      "relative_path": "CPB_melanoma_code-master/Figure3.md",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "508dd46e3764adbcc3af22ae074b9b7c6b00fa65f6ce7a7e003eb2a01b444ee5",
+      "size_bytes": 43574,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/Figure4.Rmd",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "05f268aa83783b1338602c2322ed82fb705a4c5e4bd4e9e0ea185f4b7bbc8de7",
+      "size_bytes": 215203,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/Figure4.md",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "cddba849beb56ab7bd3a33a7ae425c79308632e35b585891f498f9d0a94b5942",
+      "size_bytes": 256220,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/LICENSE",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size_bytes": 35149,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/README.md",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "9dbee3f2fcd4e80c083b9848eb0f3c9e796d8b232d5bdec2f4a54a29c11974d0",
+      "size_bytes": 180,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_inputs/.gitkeep",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size_bytes": 1,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_inputs/comb_tcr_tab.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "45f414b1ef3322c4df9745b9e7394dbfd4f91321e59f8e7689a409ea22f65dba",
+      "size_bytes": 17559,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_inputs/dna_clin.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "5e366fe8c700b2dc9910140253ee2293341597857ed4477e3500751f41c8e2b5",
+      "size_bytes": 9778,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_inputs/dna_tcb.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "a2779ae43431409628642a570fe4c9d1c48e9d8bf42cb4278e7d7d55f52064e1",
+      "size_bytes": 4388,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_inputs/dna_tcb_prepost.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "b35a3146f1f49038c6516e4e5a4d7c7e4966f4a0064e68449577880ccde0a747",
+      "size_bytes": 3140,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_inputs/meta2_cpb_singlesample_189.validated_mc3filtered_dnpfix.aggregated.maf.lite.gz",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "f5520ffcb55b9412a2631496f2c096928f1cac1e8ec2a5d297b0156b55224ee5",
+      "size_bytes": 4483771,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_inputs/rna_clin.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "f200a6d29dbedf30fc10c9a22b54a52e14754e6e1afc4cd0454dc3913878a4a4",
+      "size_bytes": 24429,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_inputs/rna_tab_outcomes.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "ab0ea33810203e38c8615084d40870056362626a175bf853ff04c7f8450e0b6d",
+      "size_bytes": 1989,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_inputs/tab_prepost_AB.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "afdb62f49ce2f3126468dc489d78e6dd7d387999657729af20bdf2c7f790696c",
+      "size_bytes": 1900,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_inputs/tcga_clin.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "10436a546d68ba9b2f7c9e4275a83f9dcd5cdb10ede40e23f60bdcd553a6e123",
+      "size_bytes": 24446,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_outputs/DNA_prepost_tcr_table.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "3430337e87e74a78ee7361cfa345129b3c707cb3e32e9d62d5a52f4296d3b1c4",
+      "size_bytes": 18072,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_outputs/RNA_prepost_tcr_table.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "2f8274450f8e9587aafd940411e3a31b86d1a2aa7bb7e618b458f8b52427ff51",
+      "size_bytes": 13461,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_outputs/lof_table.txt.gz",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "55df33bc4b5ec5b10ec55b9109ff285b8c96948ea3dfe7e8f957769e3c614149",
+      "size_bytes": 40997,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_outputs/ns_table.txt.gz",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "babf7b1e3e1cfd1490504d22bf186e75fb07823b62b97d255c275025fc5b814b",
+      "size_bytes": 453215,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure12_outputs/skcm_clin_34_table.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "845b87e8c0e9ce0ce051300546946abfedbc055392c183cda99ad0ed4b3e67b7",
+      "size_bytes": 80848,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/.gitkeep",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size_bytes": 1,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/SKCM.1.markers.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "d275ad621fac15043b3c2e3ed4ef26d82afe91e79c2e491fff73e621f96d0a6f",
+      "size_bytes": 1389,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/SKCM.2.markers.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "0b0d120dfb1ec41dfdca19aa4f05bd497632f86ff8e5a2f0fb685940accb39f1",
+      "size_bytes": 1386,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/SKCM.3.markers.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "a4bcb82916a86de4c6c3a1d0720e1928f5708f4abe6deac8bc4e40e40f4d460b",
+      "size_bytes": 1380,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/SKCM.4.markers.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "d43ce27cf25f5940bcfd3a2d3e51c76e09633ab1dc4b6613e587ce00fbf8bd3a",
+      "size_bytes": 1374,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/SKCM.5.markers.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "554ab070408e0df789e42ddb8a24966c80f361fe6870206e0a747c5fde43e6f5",
+      "size_bytes": 1378,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/cpb_primary_154_combat_corrected_log2TPM.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "9d5807edb0aa7494b714490249bc3ae4f0c45d27971aa08ffcffdeed53a91938",
+      "size_bytes": 21755990,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/fcmeta.H.Bayes.RData",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "829c9cae3c20860c7f662d5b2f84d527f3505e134f4dd756632217b04f236c26",
+      "size_bytes": 7300,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/gencode.v19.genes.v7.patched_contigs.bed",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "dc3f5c029540b5f5edffe7fca6b9c2c18a4d991221dd9c55ca3f8d4118a20f71",
+      "size_bytes": 3815926,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/res.L1EU.Bayes.2.RData",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "d077699555a7ed865faf6689860b6633186bb7bb732ce5ba263e45070c04f901",
+      "size_bytes": 208975,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/rna_clin.3.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "b771292f10728d25c79c4f6613a3db81c48cfa7abe61c81fe54e71ffce2444c8",
+      "size_bytes": 5749,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/skcm_clin.3.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "70f67645594c7fcdca1968a94d899b1a269466d45f7c1adcefa7ad5e778f49e5",
+      "size_bytes": 69032,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/tcga.gencode_v19.coding.tpm.txt.RData",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "6cb8c68eee5d20f83e07522838b2c8261bee2fc808924c2f2bbb9d6f640931fc",
+      "size_bytes": 35692213,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure3_inputs/txi.rsem.coding.RData",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "5a2b29d67c1820654b598889d431e063f208ad4d4eb8f4b7bce064dfa618c93f",
+      "size_bytes": 25741135,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/.gitkeep",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size_bytes": 1,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/c5.all.v6.2.entrez.gmt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "33acba92d327c7f65e9c47b033f9c18c01bf9b6176bff3bf188db4f28080aca2",
+      "size_bytes": 4482463,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/ccle_melanoma_tab.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "0e9d14fcc292502d89fee410657ef9c515e4fbb0aa5f87d756c7d59e1957a508",
+      "size_bytes": 3727636,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/comb_clin.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "bfdf9d712c44313656cc6c2e2913c639c9d7eed1a16ef15b293c8f0ee5b5860f",
+      "size_bytes": 36453,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/crossvalidation.RData",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "340d987630dd2973f04788809e85aa958ace54c7310a8167d511c905eb9a7431",
+      "size_bytes": 24789376,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/gencode_coding_withentrez.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "a519eca690adf4f4674c14af4cd71bc1e97604081ab3b20a797a84c34a055272",
+      "size_bytes": 1822811,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/jerby_normal_tsne.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "ddb4403623a37b1772e9ebca60f8a8b2050b259377151c763c6239526529f30f",
+      "size_bytes": 377011,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/jerby_tpm_mini.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "85dc832eb20cd41ce556068eb3b90adb40891a14213424c497637d436fefc284",
+      "size_bytes": 46147,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/jerby_tumor_tsne.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "85d61f93eb3bb28a38428a021f7d9919a5931b1432fee2fb4cd32cc55f749b9c",
+      "size_bytes": 95791,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/primary_clin.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "6a71ad0a99368bce5458e35910e5d241698af28358ac2e84991f18775bdeebf8",
+      "size_bytes": 10680,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/secondary_clin.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "fced53666581a51717f96bb4f5c5caad64901c2e9b6f071616b9fcc9a26f86f1",
+      "size_bytes": 11629,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/small_ccle_tab.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "2c2650af6415dec0ba37c7b584328a7786b3528ee5e6dc8f972d5be045ad4fea",
+      "size_bytes": 31320,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/small_fcmeta_tab.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "90db9bb3e45b1b6020acbab5f3f303370dca6ffad8c39dbf3890b4266321831f",
+      "size_bytes": 180006,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/small_hpa_tab.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "a6cf01a04fc2c4ff69ae1d00c3204621298a8a21dbea57a445b5e4904feee6f6",
+      "size_bytes": 86860,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/small_skcm_tab.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "f96f07b5bcd9c40d707fcadf9ec19a4e2b18804d22e50f69ac538762e5e5e465",
+      "size_bytes": 209800,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/val.H.Bayes.RData",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "599a57744b6f9636a69f3fab8ecb1a4c568c49ba92d6f23031db8015a7324e85",
+      "size_bytes": 7843,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/val_df_res_os_sig.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "041cb1bd3f311993b0cb6231070753704d81e33faa36e23f8124a5d4b5c2647e",
+      "size_bytes": 4400,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/val_df_res_sig.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "9de5a1bdaa477e23c9bf20ead19ddab6beb44731cac0eb1bb430244d4bdf0142",
+      "size_bytes": 5276,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_inputs/val_secondary_180_combat_corrected_log2TPM.rds",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "b0083ecfe96f9ff236df9223fba82be177eaec408217a258ecf2b37a08e651cd",
+      "size_bytes": 25660095,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_outputs/CPBVal_bytreatment_performance.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "eed7fb9ed69600662646aa75bb9c85d8e5d77473e1dcffd29c1f40f0d5ade83a",
+      "size_bytes": 7547,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_outputs/CPBVal_withincohort_performance.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "2073814358f4aee0ec00cd0c14a7f58370727a3bd283b977803e38bc8daba9c2",
+      "size_bytes": 8781,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_outputs/CPB_model_comparison.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "f56325a07907cb1003518d97f20c33d49aaacb52138bad6e74c1dc8016600372",
+      "size_bytes": 1165,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "CPB_melanoma_code-master/figure4_outputs/Val_model_comparison.txt",
+      "source_url": "https://zenodo.org/records/5528497/files/CPB_melanoma_code-master.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "33b6ecfc89c2acb06a1678e82d8532c2155b275d10786516e0c8de3b7b641b6d",
+      "size_bytes": 1174,
+      "release": "Zenodo 5528497 (CPB_melanoma_code-master.zip)"
+    },
+    {
+      "relative_path": "Supplementary_Table_1.xlsx",
+      "source_url": "https://zenodo.org/records/5528497/files/Supplementary_Table_1.xlsx?download=1",
+      "fetch_mode": "http",
+      "sha256": "b5f5dde7405e26e9fe516aa942f06178544a8db0dfbcb9da1519906384ad88fd",
+      "size_bytes": 131604,
+      "release": "Zenodo 5528497 (Supplementary_Table_1.xlsx)"
+    },
+    {
+      "relative_path": "Supplementary_Table_3.xlsx",
+      "source_url": "https://zenodo.org/records/5528497/files/Supplementary_Table_3.xlsx?download=1",
+      "fetch_mode": "http",
+      "sha256": "4d291b757241fcdb5f16b0e2ccb3d687d28781f2ed8d8b8c3851f77ddcd7b463",
+      "size_bytes": 217170,
+      "release": "Zenodo 5528497 (Supplementary_Table_3.xlsx)"
+    },
+    {
+      "relative_path": "supplements/PMC8861826/1_mmc1.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8861826/list",
+      "fetch_mode": "bioc",
+      "sha256": "58b1d5336866222837d770e7e885a0f69c9dca96b0b2cc7d884ac5bbcfe4f848",
+      "size_bytes": 29682,
+      "release": "PMC8861826 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC8861826/2_mmc2.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8861826/list",
+      "fetch_mode": "bioc",
+      "sha256": "10d59b57852a26989e850781d455d3e413b1c410b861c8b51de548e8d77f1f73",
+      "size_bytes": 238983,
+      "release": "PMC8861826 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC8861826/4_mmc8.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8861826/list",
+      "fetch_mode": "bioc",
+      "sha256": "4b9b7f44cbdb350da541b4ad0372b453a673ae256fb13b6fdda9d5e333619084",
+      "size_bytes": 159678,
+      "release": "PMC8861826 NCBI BioC supplementary material"
     }
   ],
-  "evidence_items": [
+  "unavailable_inputs_and_manual_review": [
     {
-      "evidence_id": "E1",
-      "claim_id": "C1",
-      "domain": "biology",
-      "model_or_test_name": "DNA_TMBhigh_TCBhigh_OS_Cox_LogRank",
-      "metric_name": "hr",
-      "metric_value": 2.280643,
-      "p_value": 0.00036386,
-      "n": 187,
-      "estimand": "OS HR (other vs TMBhigh+TCBhigh)",
-      "evidence_origin": "computed"
+      "item": "Original R runtime (`verification::roc.area` one-sided test in Figure4.Rmd)",
+      "status": "reimplemented_in_python",
+      "impact_on_audit": "Python reproduces exact ROC AUROC and two-sided Mann-Whitney U p-values; the one-sided p-value (0.0382, Bonferroni p_adj=0.1146) is derived as p_two_sided / 2 rather than invoking R's verification::roc.area.",
+      "manual_review_or_reopening_path": "Re-execute CPB_melanoma_code-master/Figure4.Rmd (defs L1208/1319, calls L1418/1424) in R with the verification package to verify exact one-sided p-values."
     },
     {
-      "evidence_id": "E2",
-      "claim_id": "C1",
-      "domain": "biology",
-      "model_or_test_name": "DNA_TMBhigh_TCBhigh_Response_Fisher",
-      "metric_name": "or",
-      "metric_value": 2.185224,
-      "p_value": 0.02835433,
-      "n": 187,
-      "estimand": "Response OR (TMBhigh+TCBhigh vs other)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E3",
-      "claim_id": "C1",
-      "domain": "biology",
-      "model_or_test_name": "DNA_TMBhigh_TCBhigh_Depth_Cohort_Stratified_Cox",
-      "metric_name": "hr",
-      "metric_value": 2.205403,
-      "p_value": 0.0011214,
-      "n": 187,
-      "estimand": "OS HR adjusted for aligned read depth and stratified by cohort",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E4",
-      "claim_id": "C1",
-      "domain": "biology",
-      "model_or_test_name": "DNA_TMBhigh_TCBhigh_Exclude_ZeroTCR_OS",
-      "metric_name": "hr",
-      "metric_value": 2.25966,
-      "p_value": 0.00053835,
-      "n": 170,
-      "estimand": "OS HR excluding zero-TCR pseudocount samples",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E5",
-      "claim_id": "C1",
-      "domain": "biology",
-      "model_or_test_name": "TCGA_Stage34_NonCPB_TMBhigh_TCBhigh_OS",
-      "metric_name": "hr",
-      "metric_value": 1.756807,
-      "p_value": 0.02490342,
-      "n": 191,
-      "estimand": "Non-CPB melanoma OS HR in TCGA Stage III/IV",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E6",
-      "claim_id": "C2",
-      "domain": "ml",
-      "model_or_test_name": "Secondary_MAP4K1_TBX3_Refit_Cox_OS",
-      "metric_name": "c_index",
-      "metric_value": 0.626795,
-      "p_value": 6.202e-05,
-      "n": 180,
-      "estimand": "Secondary cohort refit Cox C-index (author Figure4.Rmd)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E7",
-      "claim_id": "C2",
-      "domain": "ml",
-      "model_or_test_name": "Secondary_MAP4K1_TBX3_Refit_Logit_Response",
-      "metric_name": "auc",
-      "metric_value": 0.608454,
-      "p_value": 0.01205808,
-      "n": 180,
-      "estimand": "Secondary cohort refit logistic ROC AUC (author Figure4.Rmd)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E8",
-      "claim_id": "C2",
-      "domain": "ml",
-      "model_or_test_name": "Secondary_MAP4K1_TBX3_LockedPrimary_Cox_OS",
-      "metric_name": "c_index",
-      "metric_value": 0.622801,
-      "p_value": 2.083e-05,
-      "n": 180,
-      "estimand": "Secondary cohort out-of-sample C-index using frozen primary Cox weights",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E9",
-      "claim_id": "C2",
-      "domain": "ml",
-      "model_or_test_name": "Secondary_MAP4K1_TBX3_LockedPrimary_Logit_Response",
-      "metric_name": "auc",
-      "metric_value": 0.576567,
-      "p_value": 0.07641002,
-      "n": 180,
-      "estimand": "Secondary cohort out-of-sample ROC AUC using frozen primary logistic weights",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E10",
-      "claim_id": "C2",
-      "domain": "ml",
-      "model_or_test_name": "Secondary_TBX3_Univariate_Response",
-      "metric_name": "auc",
-      "metric_value": 0.508837,
-      "p_value": 0.83894726,
-      "n": 180,
-      "estimand": "Univariate TBX3 response ROC AUC in secondary cohort",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E11",
-      "claim_id": "C2",
-      "domain": "ml",
-      "model_or_test_name": "Secondary_DeLong_Locked_MAP4K1_TBX3_vs_MAP4K1_Only",
-      "metric_name": "auc",
-      "metric_value": 0.605426,
-      "p_value": 0.48870527,
-      "n": 180,
-      "estimand": "Single-gene MAP4K1 response ROC AUC and DeLong p vs locked MAP4K1+TBX3",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E12",
-      "claim_id": "C3",
-      "domain": "biology",
-      "model_or_test_name": "Secondary_MAP4K1_AGER_Refit_Cox_AGER_Coef",
-      "metric_name": "beta",
-      "metric_value": 0.098274,
-      "p_value": 0.41997248,
-      "n": 180,
-      "estimand": "Secondary refit Cox log-HR for AGER (attenuated from primary +0.34, p=0.4200)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E13",
-      "claim_id": "C4",
-      "domain": "biology",
-      "model_or_test_name": "Secondary_Immune_Subtype_CohortStratified_Cox",
-      "metric_name": "hr",
-      "metric_value": 0.558536,
-      "p_value": 0.04961009,
-      "n": 180,
-      "estimand": "Cohort-stratified OS HR for Immune subtype vs other subtypes",
-      "evidence_origin": "computed"
+      "item": "Figure4.Rmd in-sample refitting helper functions (defs L1208/1319, calls L1418/1424)",
+      "status": "manual_source_check_required",
+      "impact_on_audit": "Confirms that secondary-cohort validation in the published Rmd re-estimates coxph and glm coefficients directly on the n=180 secondary cohort.",
+      "manual_review_or_reopening_path": "Inspect CPB_melanoma_code-master/Figure4.Rmd lines 1208, 1319, 1418, and 1424."
     }
   ],
-  "findings": [
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0001,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic scalar match within 1e-6 on locked Python 3.11 arm64 environment; 1e-4 across CPU/BLAS platforms; 1e-3 for 3-decimal prose and KPI display."
+  },
+  "headline_claims": [
     {
-      "finding_id": "F1",
-      "claim_id": "C1",
-      "evidence_ids": [
-        "E1"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 2.280643,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
+      "claim_id": "C1_DNA_TMB_TCB_AND_LOCKED_OS",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Primary WES DNA TMBhigh+TCBhigh cleanly reproduces OS (HR=2.2806, p=0.000364) and CPB response (OR=2.1852, p=0.0284), survives depth/cohort adjustment (HR=2.2054), and locked MAP4K1+TBX3 weights predict secondary OS (C=0.6228, p=2.1e-5).",
+      "paper_claim": "WES-derived TMBhigh and TCBDNAhigh subgroup predicts longer OS (HR=2.28, p=3.6e-4) and higher CPB response (OR=2.18, p=0.028) in melanoma (n=187), and MAP4K1+TBX3 predicts overall survival in the secondary cohort (n=180).",
+      "paper_or_code_location": "Results (Fig. 2L-N & Fig. 4), CPB_melanoma_code-master/figure12_inputs/dna_clin.rds, and Supplementary_Table_3.xlsx",
+      "input_version": {
+        "source_label": "getzlab/CPB_melanoma_code + Zenodo 5528497",
+        "version_or_commit": "zenodo-5528497",
+        "manifest_paths": [
+          "CPB_melanoma_code-master/figure12_inputs/dna_clin.rds",
+          "Supplementary_Table_3.xlsx"
+        ],
+        "file_checksums": {
+          "CPB_melanoma_code-master/figure12_inputs/dna_clin.rds": "5e366fe8c700b2dc9910140253ee2293341597857ed4477e3500751f41c8e2b5",
+          "Supplementary_Table_3.xlsx": "4d291b757241fcdb5f16b0e2ccb3d687d28781f2ed8d8b8c3851f77ddcd7b463"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "evaluate_dna_tmb_tcb_biomarker",
+      "metric": {
+        "name": "hr",
+        "metric_key": "dna_tmb_tcb_n187_hr",
+        "value": 2.2806,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Hazard Ratio (other vs TMBhigh+TCBhigh)",
+        "paper_reported_value": 2.28,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.5,
+          "rationale": "Reproduced OS HR (other vs TMBhigh+TCBhigh) must substantially exceed 1.5 and match reported 2.28."
+        }
+      },
+      "denominator": {
+        "cohort": "Primary melanoma WES cohort excluding 2 cell lines (n=187, 118 deaths)",
+        "cohort_accounting_key": "primary_wes_non_cell_line",
+        "eligible_n": 187,
+        "evaluated_n": 187,
+        "events": 118,
+        "exclusions_or_missing": "2 cell-line samples excluded from n=189 primary WES cohort per authors' not_cell_line filter (n=187 evaluated)."
+      },
+      "uncertainty": {
+        "estimand": "Overall survival hazard ratio (other vs TMBhigh+TCBhigh) in primary WES melanoma cohort (n=187)",
+        "estimate_type": "cox_ph_hr_and_logrank_test",
+        "interval_type": "none_applicable",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.000364,
+        "p_value_metric_key": "dna_tmb_tcb_n187_lr_p",
+        "p_test": "Two-sided log-rank test (TMBhigh+TCBhigh vs other)",
+        "paired_split_summary": null,
+        "notes": "Response OR=2.1852 (Fisher p=0.028354); depth+cohort stratified Cox HR=2.2054 (p=0.001121); non-zero TCR subset (n=170) HR=2.2597; TCGA Stage III/IV non-CPB (n=191) HR=1.7568 (p=0.024903); locked secondary RNA MAP4K1+TBX3 OS C=0.6228 (p=2.1e-5)."
+      },
+      "limitations": "Secondary RNA cohort pools heterogeneous melanoma studies; TMBhigh+TCBhigh also shows prognostic signal in non-CPB TCGA Stage III/IV melanoma (HR=1.7568, p=0.0249).",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Primary WES DNA TMBhigh+TCBhigh OS and response associations and locked-weight secondary RNA overall survival replicate cleanly and survive depth/cohort and zero-TCR sensitivity checks.",
+      "brief_anchors": [
+        "2.28",
+        "2.2806",
+        "2.1852",
+        "2.2054",
+        "0.6228",
+        "1.7568"
+      ]
     },
     {
-      "finding_id": "F2",
-      "claim_id": "C1",
-      "evidence_ids": [
-        "E2"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 2.185224,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F3",
-      "claim_id": "C1",
-      "evidence_ids": [
-        "E3"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 2.205403,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F4",
-      "claim_id": "C1",
-      "evidence_ids": [
-        "E4"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 2.25966,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "minor",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F5",
-      "claim_id": "C1",
-      "evidence_ids": [
-        "E5"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 1.756807,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "minor",
-      "scope": "auxiliary"
-    },
-    {
-      "finding_id": "F6",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E6"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.626795,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F7",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E7"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.608454,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F8",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E8"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.622801,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F9",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E9"
-      ],
-      "referenced_field": "p_value",
-      "claimed_value": 0.07641002,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F10",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E10"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.508837,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F11",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E11"
-      ],
-      "referenced_field": "p_value",
-      "claimed_value": 0.48870527,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F12",
-      "claim_id": "C3",
-      "evidence_ids": [
-        "E12"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.098274,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F13",
-      "claim_id": "C4",
-      "evidence_ids": [
-        "E13"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.558536,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "minor",
-      "scope": "headline"
+      "claim_id": "C2_SECONDARY_RNA_RESPONSE_LOCK",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Figure4.Rmd refits glm weights in-sample on the n=180 secondary cohort (AUC=0.6085, p=0.0121); applying locked discovery weights drops response AUC to 0.5766 (2-sided MW p=0.0764; derived 1-sided Bonferroni p_adj=0.1146), below single-gene MAP4K1 (0.6054).",
+      "paper_claim": "RNA gene-pair model MAP4K1+TBX3 validates CPB response in the independent secondary melanoma cohort (n=180, Bonferroni p < 0.0167).",
+      "paper_or_code_location": "Results (Fig. 4) & CPB_melanoma_code-master/Figure4.Rmd (defs L1208/1319, calls L1418/1424)",
+      "input_version": {
+        "source_label": "getzlab/CPB_melanoma_code + Zenodo 5528497",
+        "version_or_commit": "zenodo-5528497",
+        "manifest_paths": [
+          "CPB_melanoma_code-master/Figure4.Rmd",
+          "CPB_melanoma_code-master/figure4_inputs/primary_clin.rds",
+          "CPB_melanoma_code-master/figure4_inputs/secondary_clin.rds",
+          "CPB_melanoma_code-master/figure3_inputs/cpb_primary_154_combat_corrected_log2TPM.rds",
+          "CPB_melanoma_code-master/figure4_inputs/val_secondary_180_combat_corrected_log2TPM.rds",
+          "CPB_melanoma_code-master/figure4_inputs/gencode_coding_withentrez.txt"
+        ],
+        "file_checksums": {
+          "CPB_melanoma_code-master/Figure4.Rmd": "05f268aa83783b1338602c2322ed82fb705a4c5e4bd4e9e0ea185f4b7bbc8de7",
+          "CPB_melanoma_code-master/figure4_inputs/primary_clin.rds": "6a71ad0a99368bce5458e35910e5d241698af28358ac2e84991f18775bdeebf8",
+          "CPB_melanoma_code-master/figure4_inputs/secondary_clin.rds": "fced53666581a51717f96bb4f5c5caad64901c2e9b6f071616b9fcc9a26f86f1",
+          "CPB_melanoma_code-master/figure3_inputs/cpb_primary_154_combat_corrected_log2TPM.rds": "9d5807edb0aa7494b714490249bc3ae4f0c45d27971aa08ffcffdeed53a91938",
+          "CPB_melanoma_code-master/figure4_inputs/val_secondary_180_combat_corrected_log2TPM.rds": "b0083ecfe96f9ff236df9223fba82be177eaec408217a258ecf2b37a08e651cd",
+          "CPB_melanoma_code-master/figure4_inputs/gencode_coding_withentrez.txt": "a519eca690adf4f4674c14af4cd71bc1e97604081ab3b20a797a84c34a055272"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_secondary_rna_validation",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "rna_sec_mt_locked_auc",
+        "value": 0.5766,
+        "direction": "higher_is_better",
+        "unit_or_scale": "ROC AUROC [0, 1]",
+        "paper_reported_value": 0.6085,
+        "direction_check": {
+          "operator": "<",
+          "comparator_metric_key": "rna_sec_mt_refit_auc",
+          "rationale": "Locked discovery-weight response AUROC (0.5766) drops below the in-sample refit AUROC (0.6085)."
+        }
+      },
+      "denominator": {
+        "cohort": "Independent secondary melanoma RNA-seq cohort (n=180, 87 responders, 93 non-responders)",
+        "cohort_accounting_key": "secondary_rna_response",
+        "eligible_n": 180,
+        "evaluated_n": 180,
+        "events": 87,
+        "exclusions_or_missing": "None (all 180 secondary RNA-seq patients have non-missing CPB response labels)."
+      },
+      "uncertainty": {
+        "estimand": "Out-of-sample secondary-cohort CPB response AUROC using frozen primary-cohort logistic regression weights",
+        "estimate_type": "locked_weight_auroc_and_mannwhitney_test",
+        "interval_type": "none_applicable",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.07641,
+        "p_value_metric_key": "rna_sec_mt_locked_resp_p",
+        "p_test": "Two-sided Mann-Whitney U test (responders vs non-responders on locked primary-weight predictions)",
+        "paired_split_summary": null,
+        "notes": "Derived 1-sided p = 0.07641 / 2 = 0.0382 (3-model Bonferroni p_adj = 0.1146 > 0.05). Single-gene MAP4K1 achieves AUC=0.6054 (DeLong vs locked pair p=0.488705, NS); TBX3 alone is null (AUC=0.5088, p=0.838947); secondary AGER refit beta=+0.0983 (p=0.419972)."
+      },
+      "limitations": "One-sided p=0.0382 is derived as p_two_sided/2 rather than re-running R verification::roc.area; DeLong p=0.4887 does not establish statistically significant inferiority vs single-gene MAP4K1.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Published Figure4.Rmd refits weights in-sample on the validation cohort; applying frozen discovery weights drops CPB response AUROC from 0.6085 to 0.5766 and fails the paper's 0.0167 Bonferroni threshold.",
+      "brief_anchors": [
+        "Figure4.Rmd",
+        "0.5766",
+        "0.6085",
+        "0.6054",
+        "0.5088",
+        "0.0764"
+      ]
     }
   ],
-  "numeric_assertions": [
+  "challenges_and_negative_controls": [
     {
-      "assertion_id": "A1",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 2.280643,
-      "referenced_field": "metric_value",
-      "evidence_id": "E1",
-      "source_reference": "verify_finding.py",
-      "entity_label": "DNA_TMBhigh_TCBhigh_OS_Cox_LogRank"
+      "challenge_id": "CH1_DNA_DEPTH_COHORT_ADJUSTMENT",
+      "title": "Sequencing-Depth & Cohort-Stratified Cox Robustness Check on DNA TMBhigh+TCBhigh",
+      "kind": "counterevidence_check",
+      "selection_rationale": "WES-derived TCR read counts depend on sequencing depth and cohort batch; adjusting for log10(aligned reads) and stratifying by cohort tests whether the DNA OS signal is a coverage artifact.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_dna_tmb_tcb_biomarker",
+      "metric_key": "dna_tmb_tcb_depth_cohort_hr",
+      "observed_value": 2.2054,
+      "expected_benchmark": "Close to unadjusted HR 2.2806 with p < 0.05 if signal is not a sequencing-depth artifact",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Supports the authors' DNA pillar: HR=2.2054 (p=0.001121) confirms the TMBhigh+TCBhigh survival signal is robust to read depth and cohort stratification.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_09'); import reproduce_audit as ra; print(round(ra.evaluate_dna_tmb_tcb_biomarker()['depth_cohort_hr'], 4))\""
     },
     {
-      "assertion_id": "A2",
-      "metric_family": "or",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 2.185224,
-      "referenced_field": "metric_value",
-      "evidence_id": "E2",
-      "source_reference": "verify_finding.py",
-      "entity_label": "DNA_TMBhigh_TCBhigh_Response_Fisher"
+      "challenge_id": "CH2_RNA_LOCKED_WEIGHT_TRANSFER",
+      "title": "Locked Discovery-Weight Transfer vs In-Sample Secondary Refit for MAP4K1+TBX3 Response",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Figure4.Rmd refits glm weights directly on the n=180 secondary cohort; freezing primary-cohort weights tests true out-of-sample predictive validation.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_secondary_rna_validation",
+      "metric_key": "rna_sec_mt_locked_auc",
+      "observed_value": 0.5766,
+      "expected_benchmark": "Significant AUC matching refit 0.6085 and passing Bonferroni p < 0.0167 under frozen discovery weights",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Drops response AUC from 0.6085 to 0.5766 (2-sided p=0.07641; derived 1-sided Bonferroni p_adj=0.1146), making the secondary RNA response validation claim fragile.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_09'); import reproduce_audit as ra; print(round(ra.evaluate_secondary_rna_validation()['rna_sec_mt_locked_auc'], 4))\""
     },
     {
-      "assertion_id": "A3",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 2.205403,
-      "referenced_field": "metric_value",
-      "evidence_id": "E3",
-      "source_reference": "verify_finding.py",
-      "entity_label": "DNA_TMBhigh_TCBhigh_Depth_Cohort_Stratified_Cox"
-    },
-    {
-      "assertion_id": "A4",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 2.25966,
-      "referenced_field": "metric_value",
-      "evidence_id": "E4",
-      "source_reference": "verify_finding.py",
-      "entity_label": "DNA_TMBhigh_TCBhigh_Exclude_ZeroTCR_OS"
-    },
-    {
-      "assertion_id": "A5",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 1.756807,
-      "referenced_field": "metric_value",
-      "evidence_id": "E5",
-      "source_reference": "verify_finding.py",
-      "entity_label": "TCGA_Stage34_NonCPB_TMBhigh_TCBhigh_OS"
-    },
-    {
-      "assertion_id": "A6",
-      "metric_family": "c_index",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.626795,
-      "referenced_field": "metric_value",
-      "evidence_id": "E6",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Secondary_MAP4K1_TBX3_Refit_Cox_OS"
-    },
-    {
-      "assertion_id": "A7",
-      "metric_family": "auc",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.608454,
-      "referenced_field": "metric_value",
-      "evidence_id": "E7",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Secondary_MAP4K1_TBX3_Refit_Logit_Response"
-    },
-    {
-      "assertion_id": "A8",
-      "metric_family": "c_index",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.622801,
-      "referenced_field": "metric_value",
-      "evidence_id": "E8",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Secondary_MAP4K1_TBX3_LockedPrimary_Cox_OS"
-    },
-    {
-      "assertion_id": "A9",
-      "metric_family": "p_value",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.07641002,
-      "referenced_field": "p_value",
-      "evidence_id": "E9",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Secondary_MAP4K1_TBX3_LockedPrimary_Logit_Response"
-    },
-    {
-      "assertion_id": "A10",
-      "metric_family": "auc",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.508837,
-      "referenced_field": "metric_value",
-      "evidence_id": "E10",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Secondary_TBX3_Univariate_Response"
-    },
-    {
-      "assertion_id": "A11",
-      "metric_family": "p_value",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.48870527,
-      "referenced_field": "p_value",
-      "evidence_id": "E11",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Secondary_DeLong_Locked_MAP4K1_TBX3_vs_MAP4K1_Only"
-    },
-    {
-      "assertion_id": "A12",
-      "metric_family": "beta",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.098274,
-      "referenced_field": "metric_value",
-      "evidence_id": "E12",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Secondary_MAP4K1_AGER_Refit_Cox_AGER_Coef"
-    },
-    {
-      "assertion_id": "A13",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.558536,
-      "referenced_field": "metric_value",
-      "evidence_id": "E13",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Secondary_Immune_Subtype_CohortStratified_Cox"
-    },
-    {
-      "assertion_id": "A14",
-      "metric_family": "auc",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.576567,
-      "referenced_field": "metric_value",
-      "evidence_id": "E9",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Secondary_MAP4K1_TBX3_LockedPrimary_AUC"
-    },
-    {
-      "assertion_id": "A15",
-      "metric_family": "auc",
-      "quantity_role": "derived_calculation",
-      "origin": "derived",
-      "value": 0.031887,
-      "referenced_field": "metric_value",
-      "source_evidence_ids": [
-        "E7",
-        "E9"
-      ],
-      "derivation_formula": "difference",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Secondary_MAP4K1_TBX3_Refit_Minus_Locked_AUC"
-    },
-    {
-      "assertion_id": "A16",
-      "metric_family": "hr",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 2.28,
-      "referenced_field": "metric_value",
-      "source_reference": "Freeman et al. 2022 Results Fig 2L-M",
-      "entity_label": "Paper_DNA_TMBhigh_TCBhigh_OS_HR"
-    },
-    {
-      "assertion_id": "A17",
-      "metric_family": "or",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 2.18,
-      "referenced_field": "metric_value",
-      "source_reference": "Freeman et al. 2022 Results Fig 2N",
-      "entity_label": "Paper_DNA_TMBhigh_TCBhigh_Response_OR"
+      "challenge_id": "CH3_RNA_SINGLE_GENE_ABLATION",
+      "title": "Single-Gene MAP4K1 & TBX3 Ablations on Secondary CPB Response",
+      "kind": "negative_control",
+      "selection_rationale": "Tests whether the tumor-intrinsic partner TBX3 adds out-of-sample response discrimination beyond the single immune gene MAP4K1.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_secondary_rna_validation",
+      "metric_key": "rna_sec_tbx3_only_resp_auc",
+      "observed_value": 0.5088,
+      "expected_benchmark": "Both genes contribute meaningfully above chance (0.50) and the locked pair outperforms single-gene MAP4K1 (0.6054)",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "TBX3 alone is null for response (AUC=0.5088, p=0.838947), and single-gene MAP4K1 (AUC=0.6054) numerically exceeds the locked two-gene pair (0.5766, DeLong p=0.488705).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_09'); import reproduce_audit as ra; print(round(ra.evaluate_secondary_rna_validation()['rna_sec_tbx3_only_resp_auc'], 4))\""
     }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_DNA_TMB_TCB_ROBUST",
+      "summary": "Primary WES DNA TMBhigh+TCBhigh OS (HR=2.2806, p=0.000364) and response (OR=2.1852, p=0.028354) survive depth+cohort adjustment (HR=2.2054, p=0.001121) and exclusion of 17 zero-TCR samples (HR=2.2597).",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "evaluate_dna_tmb_tcb_biomarker",
+      "metric_key": "dna_tmb_tcb_depth_cohort_hr",
+      "observed_value": 2.2054,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that the authors' WES DNA biomarker pillar is robust and not driven by sequencing depth or zero-TCR pseudocounts."
+    },
+    {
+      "counterevidence_id": "CE2_RNA_LOCKED_OS_HOLDS",
+      "summary": "Applying frozen primary-cohort Cox weights for MAP4K1+TBX3 to the n=180 secondary cohort cleanly reproduces overall survival discrimination (C=0.6228, p=2.1e-5 vs refit C=0.6268).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_secondary_rna_validation",
+      "metric_key": "rna_sec_mt_locked_c",
+      "observed_value": 0.6228,
+      "how_it_supports_authors_or_temp_criticism": "Shows that in-sample refitting in Figure4.Rmd materially affects CPB response rather than overall survival, justifying a 'Fragile' rather than 'Invalidated' study verdict."
+    }
+  ],
+  "allowed_metric_keys": [
+    "dna_nonzero_tcr_hr",
+    "dna_nonzero_tcr_n",
+    "dna_tmb_n189_hr",
+    "dna_tmb_n189_lr_p",
+    "dna_tmb_tcb_depth_cohort_hr",
+    "dna_tmb_tcb_depth_cohort_p",
+    "dna_tmb_tcb_n187_fisher_p",
+    "dna_tmb_tcb_n187_hr",
+    "dna_tmb_tcb_n187_lr_p",
+    "dna_tmb_tcb_n187_or",
+    "dna_zero_tcr_n",
+    "rna_sec_ager_refit_beta",
+    "rna_sec_ager_refit_p",
+    "rna_sec_delong_mt_vs_map4k1_p",
+    "rna_sec_immune_hr",
+    "rna_sec_immune_p",
+    "rna_sec_map4k1_only_resp_auc",
+    "rna_sec_mt_locked_auc",
+    "rna_sec_mt_locked_c",
+    "rna_sec_mt_locked_os_p",
+    "rna_sec_mt_locked_resp_p",
+    "rna_sec_mt_refit_auc",
+    "rna_sec_mt_refit_c",
+    "rna_sec_mt_refit_os_p",
+    "rna_sec_mt_refit_resp_p",
+    "rna_sec_tbx3_only_resp_auc",
+    "rna_sec_tbx3_only_resp_p",
+    "tcga_stg34_tmb_tcb_hr",
+    "tcga_stg34_tmb_tcb_lr_p",
+    "tcga_stg34_tmb_tcb_n"
   ]
 }

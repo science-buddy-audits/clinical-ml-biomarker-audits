@@ -1,24 +1,43 @@
 # Original Pre-Execution Registration Record (`clinical_ml_biomarkers_v1`)
 
-This document preserves the **immutable pre-execution registration record** for the 10-study prospective clinical oncology ML biomarker sweep, separated from subsequent execution logs and post-review revisions (see [`REVISION_HISTORY.md`](./REVISION_HISTORY.md)).
+This document preserves the **original registration slate and pre-flight screening criteria** as recorded in the private `science-buddy` source repository prior to dossier generation. Post-execution deviations, Rev. 2 scope/decision-rule clarifications, and Issue #32 amendments are recorded separately in [`REVISION_HISTORY.md`](./REVISION_HISTORY.md) and are **not** retroactively folded into this registration record.
 
-## 1. Registration Provenance
+## 1. Registration Chronology & Commit Provenance
 - **Cluster ID:** `clinical_ml_biomarkers_v1`
-- **Pre-Execution Freeze Cutoff (UTC):** `2026-12-27T09:00:00Z`
-- **Pre-Execution Source Commit (`science-buddy`):** `e52d5f1` (prior to dossier generation; initial publication commit `6fa781b`, post-P0/P1 sync `84d237c`, post-independent-adversarial-review revision tracked separately in `REVISION_HISTORY.md`)
+- **Recorded Curation Cutoff (UTC):** `2026-12-27T09:00:00Z` (value recorded in `preregistration.cutoff_utc`)
+- **Original Registration Lock Commit (private `science-buddy` repo):** `02b7c3c` (committed `2026-12-27T09:58:44Z`, `"Lock clinical_ml_biomarkers_v1 preregistration, add prospective_sweep mode, and add Stage 0 pack builder"`)
+- **Later Pre-Dossier Snapshot Commit (private `science-buddy` repo):** `e52d5f1` (committed `2026-12-27T20:22:06Z`, retaining the unchanged `configs/clusters/clinical_ml_biomarkers_v1.json` slate prior to dossier generation)
+- **Chronology & Accessibility Disclosure:** The commits `02b7c3c` and `e52d5f1` reside in the private `science-buddy` development repository and are not publicly accessible as remote links. The recorded cutoff (`09:00:00Z`), lock commit (`09:58:44Z`), and later snapshot (`20:22:06Z`) are distinct events; commit timestamps alone do not independently prove the exact wall-clock start time of downstream audit execution.
+
+## 2. Search Frame & Ranking Order
 - **Database & Query String (Europe PMC):**
   ```text
   (JOURNAL:"Nature Medicine" OR JOURNAL:"Nature Communications" OR JOURNAL:"Nature Cancer" OR JOURNAL:"Genome Medicine" OR JOURNAL:"NPJ precision oncology" OR JOURNAL:"Cell Reports Medicine") AND ("cancer" OR "tumor" OR "tumour" OR "oncology" OR "carcinoma" OR "melanoma" OR "leukemia" OR "glioblastoma") AND ("machine learning" OR "random forest" OR "LASSO" OR "XGBoost" OR "logistic regression" OR "Cox") AND ("biomarker" OR "signature" OR "prognostic" OR "immunotherapy" OR "liquid biopsy" OR "cfDNA" OR "proteomic") AND ("github.com") AND ("zenodo.org" OR "figshare.com") AND OPEN_ACCESS:Y AND FIRST_PDATE:[2021-01-01 TO 2025-12-31]
   ```
-- **Ranking Order:** `CITED desc` (citation-ranked at curation cutoff; because 2025 publications had fewer accumulated citations at the query cutoff, all 10 top-ranked eligible studies that passed pre-flight checks were published in **2021–2024**, which explains why the query window extends through `2025-12-31` while the selected slate spans `2021–2024`).
+- **Ranking Order:** `CITED desc` (citation-ranked at curation cutoff; because 2025 publications had fewer accumulated citations at the query cutoff, all 10 top-ranked eligible studies selected were published in 2021–2024).
 
-## 2. Pre-Flight Screening Criteria & Scope Boundaries
-1. Unretracted open-access studies only, with zero prior analytical errata or published critiques (`PMC8379179` excluded due to prior 2022 *Matters Arising* `PMID:35803904`), and zero overlap with `poore_2020` or `negative_controls_v1`.
-2. Public code and analysis artifacts accessible for CPU execution without GPU-only imaging dependencies (`.dcm`), `torch`/`shap`, or Git LFS pointer stubs.
-3. **Important Scope Clarification (added in Rev. 2):** Pre-flight checks verified CPU loadability of *staged public artifacts*, **not** universal availability of all patient-level raw discovery/validation matrices referenced in each paper. Several studies rely on controlled-access or legally restricted primary cohorts (e.g., `case_02` GSE240704/full TCGA censoring, `case_03` dbGaP/EGA BAMs, `case_05` EGA ICI cohort, `case_06` GBG GeparNuevo patient-level data, `case_08` Springer-gated CTCL trial supplements). Each case dossier and `claims_metadata.json` explicitly tags every executed check by `analysis_type` (`saved_prediction_rescoring`, `published_summary_recalculation`, `original_model_reexecution`, `approximate_reimplementation`, `alternative_specification`, `simulation`, or `static_code_inspection`).
-4. **Decision Rules Clarification (added in Rev. 2):** The automated pipeline applies standardized verification gates (`evidence.json` + narrative consistency checks), but individual paper-level `HOLDS` / `FRAGILE` / `INVALIDATED` labels are **not** derived from a single universal pre-specified numeric threshold across heterogeneous domains; they reflect claim-specific evidence synthesis documented per claim in each case's `claims_metadata.json`.
+## 3. Original Pre-Flight Screening Rules (Verbatim from `02b7c3c`)
+1. Unretracted only, zero analytical errata, zero overlap with `poore_2020` or `negative_controls_v1`.
+2. Primary analysis matrices and clinical outcome labels verified present and CPU-loadable before Cloud Run execution.
+3. Zero Git LFS pointer files, zero `.h5`/`.h5ad`/`.dcm` files, and `run_runtime_env_preflight() == True` across all 10 cases.
 
-## 3. Pre-Flight Exclusion Log (Before Execution)
+*(Note: Subsequent audit execution revealed that several registered studies lacked universal public access to all patient-level discovery/validation cohorts or clinical outcome labels referenced in the paper — e.g., `case_08` abstained due to Springer WAF / PMC JS-gated trial supplements, and other cases relied partially on saved predictions or controlled-access cohorts. Those post-execution findings and scope clarifications are documented separately in [`REVISION_HISTORY.md`](./REVISION_HISTORY.md) rather than altering the original rules above.)*
+
+## 4. Original Registered 10-Study Slate (Locked at `02b7c3c`)
+| Case | Citation | Journal | DOI | PMCID |
+| --- | --- | --- | --- | --- |
+| `case_01` | Kong et al., *Nature Communications* (2022) | Nature Communications | `10.1038/s41467-022-31535-6` | `PMC9240063` |
+| `case_02` | Drexler et al., *Nature Medicine* (2024) | Nature Medicine | `10.1038/s41591-024-02969-w` | `PMC11186787` |
+| `case_03` | Doebley et al., *Nature Communications* (2022) | Nature Communications | `10.1038/s41467-022-35076-w` | `PMC9719521` |
+| `case_04` | Chen et al., *Nature Communications* (2024) | Nature Communications | `10.1038/s41467-024-46043-y` | `PMC10891053` |
+| `case_05` | Cheong et al., *Nature Communications* (2022) | Nature Communications | `10.1038/s41467-022-28437-y` | `PMC8828873` |
+| `case_06` | Denkert et al., *Cell Reports Medicine* (2024) | Cell Reports Medicine | `10.1016/j.xcrm.2024.101825` | `PMC11604547` |
+| `case_07` | Lehmann et al., *Nature Communications* (2021) | Nature Communications | `10.1038/s41467-021-26502-6` | `PMC8560912` |
+| `case_08` | Phillips et al., *Nature Communications* (2021) | Nature Communications | `10.1038/s41467-021-26974-6` | `PMC8602403` |
+| `case_09` | Freeman et al., *Cell Reports Medicine* (2022) | Cell Reports Medicine | `10.1016/j.xcrm.2021.100500` | `PMC8861826` |
+| `case_10` | Li et al., *Cell Reports Medicine* (2023) | Cell Reports Medicine | `10.1016/j.xcrm.2023.101121` | `PMC10394258` |
+
+## 5. Pre-Flight Exclusion Log (Recorded at `02b7c3c`)
 | PMCID | Exclusion Reason Code | Pre-Flight Finding |
 | --- | --- | --- |
 | `PMC7994645` | `dead_repo_404` | `CutillasLab/DRUML-publication-datasets` returned HTTP 404. |

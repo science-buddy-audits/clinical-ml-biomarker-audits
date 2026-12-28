@@ -1,0 +1,119 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_06",
+  "regeneration_command": "uv run --frozen python case_06/reproduce_audit.py",
+  "redistribution_policy": "Contains only aggregate gene-level summary counts, cohort denominators, model settings/seeds, and sensitivity check summaries derived from public tkarn/G9-HTG tables and external validation cohorts. No patient-level identifiers or raw expression matrices are redistributed.",
+  "cohort_accounting": {
+    "geparnuevo_summary_table": {
+      "description": "GeparNuevo HTG 2,549-gene summary workbook (durvalumab DDFS non-missing p-values)",
+      "eligible_n": 2549,
+      "evaluated_n": 2543,
+      "note": "Patient-level GeparNuevo records (n=148) are unstaged due to GBG legal restrictions; 2,543/2,549 genes have valid durvalumab DDFS p-values and 2,535/2,549 have valid durvalumab HR estimates."
+    },
+    "geparnuevo_ddfs_interaction": {
+      "description": "GeparNuevo summary-data Wald arm-by-gene DDFS interaction approximation",
+      "eligible_n": 2549,
+      "evaluated_n": 2523,
+      "note": "Genes with finite log-HR and CI-derived SE in both durvalumab and placebo arms."
+    },
+    "geomx_compartment_proxy": {
+      "description": "Genes with non-missing GeoMx PanCK-/PanCK+ mean log2 difference and A->B durvalumab/placebo changes",
+      "eligible_n": 2549,
+      "evaluated_n": 943,
+      "note": "Gene-level compartment-expression proxy regression (not patient-level cellularity adjustment)."
+    },
+    "medi4736_io_validation": {
+      "description": "MEDI4736 external neoadjuvant immunotherapy TNBC RNA-seq cohort (pCR endpoint)",
+      "eligible_n": 55,
+      "evaluated_n": 55,
+      "events": 25,
+      "non_events": 30
+    },
+    "brightness_non_io_validation": {
+      "description": "BrighTNess external non-IO chemotherapy TNBC RNA-seq cohort (pCR endpoint)",
+      "eligible_n": 482,
+      "evaluated_n": 482,
+      "events": 236,
+      "non_events": 246
+    },
+    "scanb_non_io_os": {
+      "description": "SCAN-B external non-IO TNBC RNA-seq cohort (overall survival endpoint)",
+      "eligible_n": 326,
+      "evaluated_n": 326,
+      "events": 91,
+      "non_events": 235
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "n_bootstrap": 1000,
+    "alpha": 0.05,
+    "estimator": "BH-FDR (statsmodels), OLS (scipy.stats.linregress), Logit (statsmodels), CoxPHFitter (lifelines)",
+    "notes": "MEDI4736 stromal inverse-AUC 95% bootstrap CI uses np.random.default_rng(42) with 1,000 draws; CoxPH uses penalizer fallback schedule (0.0, 0.01, 0.1)."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "SC1_G9_DDFS_BH_FDR",
+      "label": "GeparNuevo Durvalumab DDFS: Nominal p<0.05 vs BH-FDR q<0.25",
+      "assumption_changed": "Apply Benjamini-Hochberg FDR multiplicity control (q<0.25) across 2,543 tested genes",
+      "baseline_value": 181.0,
+      "perturbed_value": 0.0,
+      "delta": -181.0,
+      "baseline_metric_key": "g9_ddfs_durva_n",
+      "perturbed_metric_key": "g9_ddfs_durva_q25_n",
+      "n_evaluated": 2543,
+      "p_value": null,
+      "direction_preserved": false,
+      "note": "All 181 nominal (p<0.05) durvalumab DDFS hits collapse to 0 at Benjamini-Hochberg FDR q<0.25 across 2,543 genes (minimum BH-adjusted q=0.4745, not a raw p-value); arm-by-gene interaction likewise yields 0/2,523 at q<0.25 (minimum BH-adjusted q=0.2972)."
+    },
+    {
+      "check_id": "SC2_PROLIF_VS_PANEL_MEDIAN_HR",
+      "label": "Proliferation GSG Median Durvalumab HR vs Panel-Wide Baseline",
+      "assumption_changed": "Compare proliferation genes against the durvalumab panel-wide median HR (0.71) rather than HR=1.0",
+      "baseline_value": 0.71,
+      "perturbed_value": 0.8,
+      "delta": 0.09,
+      "n_evaluated": 275,
+      "p_value": 0.02284,
+      "direction_preserved": false,
+      "note": "76.2% (1,932/2,535) of durvalumab genes have HR<1 (panel median 0.71 vs placebo 1.13); proliferation median HR (0.80) is weaker than the panel median."
+    },
+    {
+      "check_id": "SC3_GEOMX_STROMAL_PROXY_RESID",
+      "label": "Stromal Non-Immune A->B D-P Shift After GeoMx Compartment Proxy Residualization",
+      "assumption_changed": "Residualize A->B (Durva - Plac) log2 expression changes against GeoMx PanCK-/PanCK+ compartment proxy (R2=0.315)",
+      "baseline_value": 0.0513,
+      "perturbed_value": -0.0168,
+      "delta": -0.0681,
+      "n_evaluated": 110,
+      "p_value": 0.4068,
+      "direction_preserved": false,
+      "note": "Gene-level proxy residualization attenuates the Stromal Non-Immune shift to -0.0168 (p=0.4068), while Immune (+0.0452) and Proliferation (-0.0471) retain direction."
+    },
+    {
+      "check_id": "SC4_MEDI_STROMAL_UNIV_VS_MV",
+      "label": "MEDI4736 Stromal Signature pCR OR: Univariate vs Multivariable (+Immune, +Prolif)",
+      "assumption_changed": "Evaluate stromal signature pCR association without adjusting for Immune and Proliferation signatures",
+      "baseline_value": 0.4721,
+      "perturbed_value": 0.6175,
+      "delta": 0.1454,
+      "n_evaluated": 55,
+      "p_value": 0.1033,
+      "direction_preserved": true,
+      "note": "Direction (OR<1) is preserved, but significance depends on multivariable adjustment (MV p=0.0295 vs univariate p=0.1033)."
+    },
+    {
+      "check_id": "SC5_POOLED_IO_STROMAL_INTERACTION",
+      "label": "Pooled MEDI4736 + BrighTNess Study-by-Stromal Interaction: Multivariable vs Univariate",
+      "assumption_changed": "Evaluate pooled IO*Stromal interaction without multivariable Immune/Proliferation terms",
+      "baseline_value": 0.3767,
+      "perturbed_value": 0.7448,
+      "delta": 0.3681,
+      "n_evaluated": 537,
+      "p_value": 0.342,
+      "direction_preserved": true,
+      "note": "Univariate study-by-stromal interaction is non-significant (OR=0.7448, p=0.342), whereas multivariable interaction (p=0.0074) is sensitive to cross-cohort Prolif-Stromal collinearity shift (r=-0.045 MEDI vs -0.581 BrighTNess)."
+    }
+  ],
+  "paired_trials": {}
+}

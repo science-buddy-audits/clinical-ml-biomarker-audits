@@ -1,581 +1,690 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "public_evidence_v1",
   "case_id": "case_05",
-  "execution_status": "ok",
-  "claims": [
+  "study": {
+    "title": "Development and validation of a prognostic and predictive 32-gene signature for gastric cancer",
+    "citation": "Cheong et al., Nature Communications (2022)",
+    "doi": "10.1038/s41467-022-28437-y",
+    "pmcid": "PMC8828873",
+    "journal": "Nature Communications",
+    "pub_year": 2022
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "The cohort-stratified 32-gene prognostic gradient reproduces across N=955 external patients (HR=1.0584, p=2.17e-7) and the full-covariate Group 3 5-FU+Pt model reproduces (HR=0.2748, p=0.0433), but five verified fragilities\u2014Table 1 MSI p-value discrepancy (0.00135 vs printed 0.36), ACRG conditional SVM31 null (p=0.9415), within-TCGA non-significance and MOESM8 divergence (r=0.2317), Table 2 G2/G3 HR swap, and Group 3 sensitivity to unadjusted/Stage II-III/LOO specifications\u2014yield an overall FRAGILE verdict.",
+    "rationale": "Multi-cohort prognostic risk score validates under cohort-stratified Cox (N=955, HR=1.0584, p=2.17e-7), yet Table 1 misreports MSI enrichment across subtypes (Pearson chi2=15.63, p=0.001351 vs printed 0.36; G1 vs G4 OR=14.6), ACRG survival is dominated by single-gene ACTA2 (joint SVM31 p=0.9415), TCGA is non-significant with MOESM8 correlation r=0.2317, and Group 3 5-FU+Pt benefit fails unadjusted (p=0.1421), Stage II-III (p=0.0866), and 17/17 treated LOO checks."
+  },
+  "inputs": [
     {
-      "claim_id": "C1",
-      "text": "Yonsei 32-gene molecular subtypes are independently prognostic of OS and show no difference in MSI-H proportion (Table 1 P=0.36; Table 2 G2 HR=1.97, G3 HR=1.73, G4 HR=2.18).",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "Yonsei_gastric_cancer_32genes/README.md",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "0725cf89ad1ef47521a1e15b7e2dade8f9c0f63d7115c8e7d1793fffef552e1b",
+      "size_bytes": 2815,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
     },
     {
-      "claim_id": "C2",
-      "text": "Linear SVM 32-gene risk score validates prognostic utility for overall survival across ACRG, Sohn, and TCGA cohorts (Table 3 HR=1.06, P<0.001).",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "Yonsei_gastric_cancer_32genes/codes/script_5Fu_comparison.R",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "f7492a6b3468f047ae21db8f81678eedd566bd74cc0652511f0b7116a76cded3",
+      "size_bytes": 6668,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
     },
     {
-      "claim_id": "C3",
-      "text": "Molecular subtypes predict survival benefit from adjuvant 5-FU+platinum in Group 3 (HR=0.28, P=0.043) and harm in Group 1 (HR=6.80, P=0.015).",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "Yonsei_gastric_cancer_32genes/codes/script_consensus_clustering.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "8827c2c7d4701cc03c89d6f6914e260c38c91758bfae16135f6d536815f6a35c",
+      "size_bytes": 5300,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
     },
     {
-      "claim_id": "C4",
-      "text": "Molecular subtypes predict response to immune checkpoint blockade in metastatic/recurrent gastric cancer (Fig 4 P=0.001).",
-      "evidence_origin": "reported",
-      "claim_importance": "secondary"
+      "relative_path": "Yonsei_gastric_cancer_32genes/codes/script_multiclasspred_trnYonsei_tst_ACRG_Shon.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "32f44d9bee6b1ee1daee31c1f68fa1af4d195a3fa5f9cea3738e66f037942619",
+      "size_bytes": 2892,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/codes/script_riskscore_prediction.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "13f58198687566d9663755f4923c819105e162400937bf9f641655739d542617",
+      "size_bytes": 2402,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/Combat_data_All.mat",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "98d716a29622c0b950b845c92836bf0c149cfd4f1d6c517dd9bb89c5b71e207e",
+      "size_bytes": 297102,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/Combat_data_Yonsei_ACRG.mat",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "7b49528a26546cfe6edd6c68e388672646bff22647ea9514c464fa63aa79d288",
+      "size_bytes": 207431,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/Combat_data_Yonsei_Shon.mat",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "34b0a5bd0ee3b5492283d50b93e84b17632fe75a120d854d9e17a5d8f88e25ea",
+      "size_bytes": 159071,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/ConsensusClustering/Asian_4_groupInfo.txt",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "bee360fbadb9eeccd584c421296a6c764b764b6eb65135cb2847514e4340d3b4",
+      "size_bytes": 2728,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/ConsensusClustering/KSKORYON_4_groupInfo.txt",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "4c0506c8144f6c58fd57da2aeb778f33fa18e01b036766b8fffd2a97cbe22cbc",
+      "size_bytes": 3454,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/ConsensusClustering/Yonsei_4_groupInfo.txt",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "26a2cd3f4299a383250d4fb0e6a23d7da3a7466d6651f61b1ef74ef747cb8ff8",
+      "size_bytes": 6246,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/RiskPrediction/RiskScore_trn_Yonsei_tstALL_RiskScores.txt",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "31b25130d1f95e949128159b3340615a971fd1cdc3eef22a34c0c9375a53c134",
+      "size_bytes": 32520,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/RiskPrediction/RiskscoreSVMPred_trn_Yonsei_tst_ALL_thres_25_75__predSVMres.mat",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "99224cb73719a0d9eeb91a5a2a9131ae2b3cc1e1cefb1810b4b7c9d4c5083bf3",
+      "size_bytes": 25444,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/Yonsei_gastric_cancer_32genes.txt",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "62b612fd0767faa8b806c1b496aefa15c37e566aa39a8bf804711ef163e59d61",
+      "size_bytes": 252,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/Yonsei_gastric_cancer_32genes_data_norm.txt",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "9a6aa5325b9054de3ea4f4b866189e7a1d3b0eca744fba1645c1176136a896d3",
+      "size_bytes": 638536,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/data_ACRG.mat",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "ecda72f013f48969bc723d24c5ed23fbe5ea9a71110456c44d7b688d3acfae12",
+      "size_bytes": 8777698,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/data_STMary_tpm_log2.txt",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "b6b2ca9edb04f4b0438fb82832f7e218a2ef1181eb4156cbdaec44b6a645cdc2",
+      "size_bytes": 8550,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/data_Shon_etal.mat",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "594861dbde34a85f6d321a2db2a7850a90e05ab2850f3d612d6c7ddabaeae830",
+      "size_bytes": 7903736,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/data_Yonsei.mat",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "32975b78638c865bc819804556eb2397ecc8cdca60d81b5423b0c9977876bf8f",
+      "size_bytes": 15727145,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/data/data_Yonsei_5Fu_comparison.R",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "5ce395a134a66d6cc3ee92816e0a84e49488043952188b250e6786b3aa1948f0",
+      "size_bytes": 3318,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/MatSurv.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "b4cda62f65118e18778695bf2316cd36b8f059f6222de369b4786d0bc0dd2ccf",
+      "size_bytes": 50698,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/bestMap.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "ae374d3e729177d0e1ba5032c92d6a155e2c25b5d9980fe160f9c7905eb4ec63",
+      "size_bytes": 825,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/hungarian.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "c7f42d4196429430c61174bc6f49183704daea67ece321a4b99be58b1030da76",
+      "size_bytes": 11783,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/myfunc_ConstCode.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "e673c253395fe01eb1e581c35104c029b915471ef20124ab8f40752b02030f87",
+      "size_bytes": 657,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/myfunc_Prediction_W.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "04aadf5cb9cff3c00832b0c84fade74bb7fcf68441d60b8f844d0d9b910a23d8",
+      "size_bytes": 1213,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/myfunc_geneTable_MGA.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "4b47ed98ad945bb64b95f340e9f6ae8ffb63605c5fbe6cecab0bb506301de5ec",
+      "size_bytes": 1005,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/nmf_bpas/README.txt",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "77b9be59faf13f5fd2b50cdb3d0670bbd57708a9f8950deadd5003e9cb3e2e2e",
+      "size_bytes": 436,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/nmf_bpas/example_1.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "419322edf2123037ef7348860e4200d68020b886ec0e5ad02e1b3f36de0b49df",
+      "size_bytes": 742,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/nmf_bpas/example_2.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "6b1d6731c637018bb51c9d5538ba5db90e0e8039e1e31924831b8275703fc365",
+      "size_bytes": 1194,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/nmf_bpas/nmf.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "175e270dd7e6528d6e52c7784412826967a354bb6f1c1d33269c130dd7e4abf2",
+      "size_bytes": 15438,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/nmf_bpas/nnlsm_activeset.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "552272cd5efcd18a8ebd21d2d4162379545c0c14a896e76dbb5d6df2b6d8692c",
+      "size_bytes": 4908,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/nmf_bpas/nnlsm_blockpivot.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "89d362b2814c70268fca71fd1fff15f68dcc31c13c333626e9c317115396ccbd",
+      "size_bytes": 4413,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/nmf_bpas/solveNormalEqComb.m",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "e18977b4cd3340e09cf5586df9d78f47e593ee5f50212c1b6953677f2929b892",
+      "size_bytes": 1611,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/svmpredict.mexw64",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "826657f09e46d65d85fc02114038a4e95ba61211f6f8d0d62741a26847e4f544",
+      "size_bytes": 25600,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "Yonsei_gastric_cancer_32genes/utils/svmtrain.mexw64",
+      "source_url": "https://github.com/hwanglab/Yonsei_gastric_cancer_32genes.git",
+      "fetch_mode": "git",
+      "sha256": "c1b8e1a22b675d73592356df7c12394580322ea5f0d07723c040529b4df5e3ca",
+      "size_bytes": 64512,
+      "git_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+      "release": "GitHub Yonsei_gastric_cancer_32genes@d6b0ea7fcfc7"
+    },
+    {
+      "relative_path": "supplements/PMC8828873/1_41467_2022_28437_MOESM10_ESM.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8828873/list",
+      "fetch_mode": "bioc",
+      "sha256": "acfc99cb89419c497490df8b3b405e399df8095ca917ebae086b1928bbf9afdb",
+      "size_bytes": 118516,
+      "release": "PMC8828873 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC8828873/3_41467_2022_28437_MOESM2_ESM.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8828873/list",
+      "fetch_mode": "bioc",
+      "sha256": "67f9624be058e442ff0e2550183383475a6d39e5dc9fe25f26152f81fba610c4",
+      "size_bytes": 52683,
+      "release": "PMC8828873 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC8828873/7_41467_2022_28437_MOESM6_ESM.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8828873/list",
+      "fetch_mode": "bioc",
+      "sha256": "5ce318729ebbad5e868b2f9ee37ce822e08f91f3e55aaff8f4126ba48e09f13f",
+      "size_bytes": 23908,
+      "release": "PMC8828873 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC8828873/9_41467_2022_28437_MOESM8_ESM.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8828873/list",
+      "fetch_mode": "bioc",
+      "sha256": "0ad6077eab294dea82916184154c5e95e8b2339f954cef0c6069b5ceffec3923",
+      "size_bytes": 36029,
+      "release": "PMC8828873 NCBI BioC supplementary material"
     }
   ],
-  "evidence_items": [
+  "unavailable_inputs_and_manual_review": [
     {
-      "evidence_id": "E1",
-      "claim_id": "C1",
-      "domain": "descriptive",
-      "model_or_test_name": "Table 1 MSI 2x4 Chi-square test",
-      "metric_name": "p_value",
-      "metric_value": 0.001351,
-      "p_value": 0.001351,
-      "n": 177,
-      "estimand": "Chi-square p-value for MSI-H across Groups 1-4",
-      "evidence_origin": "computed"
+      "item": "Yonsei patient-level MSI, EBV, tumor location, and lymphovascular invasion (LVI) covariates",
+      "status": "not_deposited_in_public_repo",
+      "impact_on_audit": "Prevents patient-level MSI adjustment in adjuvant chemotherapy Cox models; MSI enrichment is audited from printed Table 1 2x4 counts (N=177/567).",
+      "manual_review_or_reopening_path": "Deposit de-identified patient-level MSI/EBV/LVI covariates linked to data_Yonsei_5Fu_comparison.R and re-fit MSI-adjusted chemotherapy interaction models."
     },
     {
-      "evidence_id": "E2",
-      "claim_id": "C1",
-      "domain": "epidemiology",
-      "model_or_test_name": "Yonsei Table 2 Multivariable Cox (Group 4 vs 1)",
-      "metric_name": "hr",
-      "metric_value": 2.1818,
-      "p_value": 0.000247,
-      "n": 559,
-      "estimand": "Adjusted HR Group 4 vs Group 1",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E3",
-      "claim_id": "C1",
-      "domain": "epidemiology",
-      "model_or_test_name": "Yonsei Table 2 Multivariable Cox (Group 2 vs 1 swap check)",
-      "metric_name": "hr",
-      "metric_value": 1.7257,
-      "p_value": 0.012948,
-      "n": 559,
-      "estimand": "Adjusted HR Group 2 vs Group 1 (swapped with G3 in printed Table 2)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E4",
-      "claim_id": "C2",
-      "domain": "epidemiology",
-      "model_or_test_name": "External Risk Score Cohort-Stratified Cox (ACRG+Sohn+TCGA)",
-      "metric_name": "hr",
-      "metric_value": 1.0584,
-      "p_value": 2.168e-07,
-      "n": 955,
-      "estimand": "Cohort-stratified HR per unit risk score",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E5",
-      "claim_id": "C2",
-      "domain": "epidemiology",
-      "model_or_test_name": "Within-TCGA Repo Risk Score Cox",
-      "metric_name": "hr",
-      "metric_value": 1.0283,
-      "p_value": 0.1139,
-      "n": 389,
-      "estimand": "TCGA unadjusted HR per unit risk score (non-significant)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E6",
-      "claim_id": "C2",
-      "domain": "ml",
-      "model_or_test_name": "Combat_data_All Saved LIBSVM vs PredVal Distribution Check",
-      "metric_name": "r",
-      "metric_value": 1.0,
-      "p_value": null,
-      "n": 976,
-      "estimand": "Sorted Pearson r between saved LIBSVM on Combat_data_All.Xtst and published PredVal (order-independent)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E7",
-      "claim_id": "C2",
-      "domain": "ml",
-      "model_or_test_name": "ACRG Joint Cox: 31-gene Non-ACTA2 SVM Adjusted for ACTA2",
-      "metric_name": "hr",
-      "metric_value": 1.007,
-      "p_value": 0.9415,
-      "n": 300,
-      "estimand": "HR per SD of 31-gene non-ACTA2 SVM adjusted for single-gene ACTA2 in ACRG",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E8",
-      "claim_id": "C2",
-      "domain": "descriptive",
-      "model_or_test_name": "Yonsei-Sohn Non-Overlap 32-Gene Z-Score Benchmark",
-      "metric_name": "r",
-      "metric_value": 0.6825,
-      "p_value": null,
-      "n": 267,
-      "estimand": "Median max sample correlation Yonsei-Sohn vs within-Yonsei (0.725)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E9",
-      "claim_id": "C3",
-      "domain": "epidemiology",
-      "model_or_test_name": "Pooled Cox LRT: Group x 5-FU+Platinum Interaction (df=3)",
-      "metric_name": "p_value",
-      "metric_value": 0.014,
-      "p_value": 0.014,
-      "n": 458,
-      "estimand": "LRT p-value for Group x 5-FU+Pt interaction across all regimens",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E10",
-      "claim_id": "C3",
-      "domain": "epidemiology",
-      "model_or_test_name": "Pooled Cox LRT: Omnibus Group x 4-Regimen Interaction (df=9)",
-      "metric_name": "p_value",
-      "metric_value": 0.0684,
-      "p_value": 0.0684,
-      "n": 458,
-      "estimand": "Omnibus LRT p-value for Group x Regimen interaction",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E11",
-      "claim_id": "C3",
-      "domain": "epidemiology",
-      "model_or_test_name": "Group 3 Author Full-Covariate Cox (5-FU+Pt vs None)",
-      "metric_name": "hr",
-      "metric_value": 0.2748,
-      "p_value": 0.0433,
-      "n": 128,
-      "estimand": "Adjusted HR 5-FU+Pt vs None in Group 3",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E12",
-      "claim_id": "C3",
-      "domain": "epidemiology",
-      "model_or_test_name": "Group 3 Stage 2-3 Sensitivity Cox (5-FU+Pt vs None)",
-      "metric_name": "hr",
-      "metric_value": 0.3536,
-      "p_value": 0.0866,
-      "n": 118,
-      "estimand": "Stage 2-3 adjusted HR 5-FU+Pt vs None in Group 3 (17/17 LOO p>=0.05)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E13",
-      "claim_id": "C3",
-      "domain": "epidemiology",
-      "model_or_test_name": "Group 1 Stage 2-3 Sensitivity Cox (5-FU+Pt vs None)",
-      "metric_name": "hr",
-      "metric_value": 5.4449,
-      "p_value": 0.0305,
-      "n": 85,
-      "estimand": "Stage 2-3 adjusted HR 5-FU+Pt vs None in Group 1 (unadjusted for 28.6% MSI-H)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E14",
-      "claim_id": "C4",
-      "domain": "epidemiology",
-      "model_or_test_name": "Fig 4 ICI Response 2x4 Chi-Square & G1+3 vs G2+4 Fisher OR",
-      "metric_name": "or",
-      "metric_value": 7.713,
-      "p_value": 0.0001245,
-      "n": 90,
-      "estimand": "Odds ratio of RECIST CR/PR in Groups 1+3 vs Groups 2+4",
-      "evidence_origin": "computed"
+      "item": "Controlled-access EGA immunotherapy cohort (EGAD00001008091, n=90)",
+      "status": "controlled_access_not_redistributed",
+      "impact_on_audit": "Fig. 4 ICI response association (chi2 p=0.001071, Fisher OR=7.713) is audited from published 2x4 responder counts rather than raw RNA-seq.",
+      "manual_review_or_reopening_path": "Obtain EGA access to EGAD00001008091 and re-execute 32-gene subtype assignment and response modeling."
     }
   ],
-  "findings": [
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0001,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic scalar match within 1e-6 on locked Python 3.11 environment; 1e-4 across CPU/BLAS platforms; 1e-3 for 3-decimal prose and KPI display."
+  },
+  "headline_claims": [
     {
-      "finding_id": "F1",
-      "claim_id": "C1",
-      "evidence_ids": [
-        "E1"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.001351,
-      "claimed_operator": "=",
-      "relationship": "refutes_claim",
-      "materiality": "material",
-      "scope": "headline"
+      "claim_id": "C1_TABLE1_MSI_AND_TABLE2",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Printed Table 1 MSI counts (N=177/567 tested, 21 MSI-H) yield Pearson chi2=15.63, p=0.001351 (G1 vs G4 OR=14.6), conflicting with printed P=0.36; Yonsei Table 2 G4 HR=2.18 reproduces while G2/G3 HRs (1.73/1.97) are swapped.",
+      "paper_claim": "Yonsei 32-gene molecular subtypes are independently prognostic of OS (Table 2) and show no significant difference in MSI-H proportion across groups (Table 1 P=0.36).",
+      "paper_or_code_location": "Results / Tables 1\u20132 and Yonsei_gastric_cancer_32genes/data/data_Yonsei_5Fu_comparison.R",
+      "input_version": {
+        "source_label": "hwanglab/Yonsei_gastric_cancer_32genes",
+        "version_or_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+        "manifest_paths": [
+          "Yonsei_gastric_cancer_32genes/data/data_Yonsei_5Fu_comparison.R"
+        ],
+        "file_checksums": {
+          "Yonsei_gastric_cancer_32genes/data/data_Yonsei_5Fu_comparison.R": "5ce395a134a66d6cc3ee92816e0a84e49488043952188b250e6786b3aa1948f0"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "evaluate_table1_msi_and_table2_cox",
+      "metric": {
+        "name": "p_value",
+        "metric_key": "table1_msi_p",
+        "value": 0.001351,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Pearson chi-square p-value [0, 1]",
+        "paper_reported_value": 0.36,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 0.01,
+          "rationale": "Exact Pearson chi-square p-value on printed Table 1 counts is strongly significant (<0.01), refuting printed P=0.36."
+        }
+      },
+      "denominator": {
+        "cohort": "Yonsei Table 1 MSI-tested subset (N=177 of 567 patients; 21 MSI-H, 156 MSS/MSI-L)",
+        "cohort_accounting_key": "table1_msi_tested",
+        "eligible_n": 177,
+        "evaluated_n": 177,
+        "events": 21,
+        "exclusions_or_missing": "390 of 567 Yonsei patients lacked MSI testing in Table 1; Yonsei Table 2 multivariable Cox evaluates N=559 complete-case patients (264 deaths)."
+      },
+      "uncertainty": {
+        "estimand": "2x4 Pearson chi-square p-value for MSI-H enrichment across Groups 1\u20134",
+        "estimate_type": "exact_contingency_recalculation",
+        "interval_type": "pearson_chi2_and_fisher_exact",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.001351,
+        "p_value_metric_key": "table1_msi_p",
+        "p_test": "2x4 Pearson chi-square test (chi2=15.6286, df=3)",
+        "paired_split_summary": "Group 1: 10/35 (28.6%) vs Group 4: 2/75 (2.7%) MSI-H (Fisher OR=14.6); Table 2 Cox (N=559): G2 HR=1.7257, G3 HR=1.9683, G4 HR=2.1818.",
+        "notes": "Patient-level MSI status is unstaged; recalculation uses exact printed Table 1 cell counts."
+      },
+      "limitations": "Patient-level MSI/EBV/LVI covariates are unstaged; Table 2 G2/G3 HR reversal requires confirmation of original group-label mapping.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Printed Table 1 MSI P=0.36 is refuted by Pearson chi-square p=0.001351 on the printed counts, leaving strong Group 1 MSI-H enrichment unadjusted in chemotherapy models.",
+      "brief_anchors": [
+        "15.63",
+        "0.00135",
+        "14.6",
+        "2.18"
+      ]
     },
     {
-      "finding_id": "F2",
-      "claim_id": "C1",
-      "evidence_ids": [
-        "E2"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 2.1818,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
+      "claim_id": "C2_EXT_PROGNOSIS_AND_ACTA2",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Cohort-stratified external validation (N=955) reproduces overall survival HR=1.0584 (p=2.17e-7), but within-TCGA is non-significant (repo p=0.114, MOESM8 p=0.084, r=0.2317) and ACRG conditional SVM31 adjusted for ACTA2 is null (HR=1.007, p=0.942).",
+      "paper_claim": "The 32-gene linear SVM risk score validates prognostic utility for overall survival across ACRG, Sohn, and TCGA cohorts (Table 3 HR=1.06, P<0.001).",
+      "paper_or_code_location": "Results / Table 3 and Yonsei_gastric_cancer_32genes/data/RiskPrediction/RiskScore_trn_Yonsei_tstALL_RiskScores.txt",
+      "input_version": {
+        "source_label": "hwanglab/Yonsei_gastric_cancer_32genes + PMC8828873 MOESM8",
+        "version_or_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+        "manifest_paths": [
+          "Yonsei_gastric_cancer_32genes/data/RiskPrediction/RiskScore_trn_Yonsei_tstALL_RiskScores.txt",
+          "Yonsei_gastric_cancer_32genes/data/RiskPrediction/RiskscoreSVMPred_trn_Yonsei_tst_ALL_thres_25_75__predSVMres.mat",
+          "Yonsei_gastric_cancer_32genes/data/Combat_data_All.mat",
+          "Yonsei_gastric_cancer_32genes/data/data_Yonsei.mat",
+          "Yonsei_gastric_cancer_32genes/data/data_ACRG.mat",
+          "Yonsei_gastric_cancer_32genes/data/data_Shon_etal.mat",
+          "Yonsei_gastric_cancer_32genes/data/ConsensusClustering/Yonsei_4_groupInfo.txt",
+          "supplements/PMC8828873/9_41467_2022_28437_MOESM8_ESM.xlsx.bioc.json"
+        ],
+        "file_checksums": {
+          "Yonsei_gastric_cancer_32genes/data/RiskPrediction/RiskScore_trn_Yonsei_tstALL_RiskScores.txt": "31b25130d1f95e949128159b3340615a971fd1cdc3eef22a34c0c9375a53c134",
+          "Yonsei_gastric_cancer_32genes/data/RiskPrediction/RiskscoreSVMPred_trn_Yonsei_tst_ALL_thres_25_75__predSVMres.mat": "99224cb73719a0d9eeb91a5a2a9131ae2b3cc1e1cefb1810b4b7c9d4c5083bf3",
+          "Yonsei_gastric_cancer_32genes/data/Combat_data_All.mat": "98d716a29622c0b950b845c92836bf0c149cfd4f1d6c517dd9bb89c5b71e207e",
+          "Yonsei_gastric_cancer_32genes/data/data_Yonsei.mat": "32975b78638c865bc819804556eb2397ecc8cdca60d81b5423b0c9977876bf8f",
+          "Yonsei_gastric_cancer_32genes/data/data_ACRG.mat": "ecda72f013f48969bc723d24c5ed23fbe5ea9a71110456c44d7b688d3acfae12",
+          "Yonsei_gastric_cancer_32genes/data/data_Shon_etal.mat": "594861dbde34a85f6d321a2db2a7850a90e05ab2850f3d612d6c7ddabaeae830",
+          "Yonsei_gastric_cancer_32genes/data/ConsensusClustering/Yonsei_4_groupInfo.txt": "26a2cd3f4299a383250d4fb0e6a23d7da3a7466d6651f61b1ef74ef747cb8ff8",
+          "supplements/PMC8828873/9_41467_2022_28437_MOESM8_ESM.xlsx.bioc.json": "0ad6077eab294dea82916184154c5e95e8b2339f954cef0c6069b5ceffec3923"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "evaluate_external_prognosis_and_acta2",
+      "metric": {
+        "name": "hazard_ratio",
+        "metric_key": "ext_rs_strat_hr",
+        "value": 1.0584,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Hazard ratio per unit risk score",
+        "paper_reported_value": 1.06,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.0,
+          "rationale": "Cohort-stratified external validation HR per unit risk score must exceed 1.0."
+        }
+      },
+      "denominator": {
+        "cohort": "Pooled external validation cohorts (ACRG 300, Sohn 266, TCGA 389; N=955, 425 deaths)",
+        "cohort_accounting_key": "external_validation_pooled",
+        "eligible_n": 955,
+        "evaluated_n": 955,
+        "events": 425,
+        "exclusions_or_missing": "Restricted to positive OS time and non-missing risk score (all 955 external patients with valid OS)."
+      },
+      "uncertainty": {
+        "estimand": "Cohort-stratified Cox PH hazard ratio per unit risk score across ACRG, Sohn, and TCGA",
+        "estimate_type": "cohort_stratified_cox_ph",
+        "interval_type": "wald_pvalue_with_cohort_and_acta2_controls",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 2.168e-07,
+        "p_value_metric_key": "ext_rs_strat_p",
+        "p_test": "Cohort-stratified Cox PH Wald test (N=955, 425 deaths)",
+        "paired_split_summary": "Pooled HR=1.0613; Stratified HR=1.0584 (p=2.17e-7); TCGA repo HR=1.0283 (p=0.1139), MOESM8 HR=1.0453 (p=0.0837), r=0.2317; ACRG ACTA2 HR/SD=1.5171 vs conditional SVM31 HR=1.0070 (p=0.9415).",
+        "notes": "Saved LIBSVM weights applied to Combat_data_All.Xtst match published PredVal to 3.39e-12 once sorted."
+      },
+      "limitations": "ACTA2 joint Cox is conditional incremental evidence in ACRG; barcode-matched TCGA score divergence (r=0.2317) indicates upstream version discrepancy between GitHub and MOESM8.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Pooled prognostic gradient holds under cohort stratification, but TCGA alone is non-significant with MOESM8 divergence (r=0.2317) and ACRG incremental signal conditional on ACTA2 is null (p=0.9415).",
+      "brief_anchors": [
+        "1.0584",
+        "0.942",
+        "0.2317",
+        "1.517"
+      ]
     },
     {
-      "finding_id": "F3",
-      "claim_id": "C1",
-      "evidence_ids": [
-        "E3"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 1.7257,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "minor",
-      "scope": "auxiliary"
-    },
-    {
-      "finding_id": "F4",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E4"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 1.0584,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F5",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E5"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 1.0283,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "subgroup"
-    },
-    {
-      "finding_id": "F6",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E6"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 1.0,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "minor",
-      "scope": "auxiliary"
-    },
-    {
-      "finding_id": "F7",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E7"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 1.007,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F8",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E8"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.6825,
-      "claimed_operator": "=",
-      "relationship": "neutral",
-      "materiality": "non_material",
-      "scope": "auxiliary"
-    },
-    {
-      "finding_id": "F9",
-      "claim_id": "C3",
-      "evidence_ids": [
-        "E9"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.014,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F10",
-      "claim_id": "C3",
-      "evidence_ids": [
-        "E10"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.0684,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F11",
-      "claim_id": "C3",
-      "evidence_ids": [
-        "E11"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.2748,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F12",
-      "claim_id": "C3",
-      "evidence_ids": [
-        "E12"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.3536,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F13",
-      "claim_id": "C3",
-      "evidence_ids": [
-        "E13"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 5.4449,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "subgroup"
-    },
-    {
-      "finding_id": "F14",
-      "claim_id": "C4",
-      "evidence_ids": [
-        "E14"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 7.713,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
+      "claim_id": "C3_GROUP3_CHEMO_INTERACTION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Group 3 full-covariate 5-FU+Pt benefit (HR=0.2748, p=0.0433) and targeted interaction (df=3, p=0.0140) reproduce, but omnibus interaction (df=9, p=0.0684), unadjusted Group 3 (p=0.1421), and Stage II-III restricted (HR=0.3536, p=0.0866; 17/17 LOO NS) are non-significant.",
+      "paper_claim": "Molecular subtype Group 3 derives survival benefit from adjuvant 5-FU+platinum chemotherapy (HR=0.28, P=0.043).",
+      "paper_or_code_location": "Results / Fig. 3 and Yonsei_gastric_cancer_32genes/data/data_Yonsei_5Fu_comparison.R",
+      "input_version": {
+        "source_label": "hwanglab/Yonsei_gastric_cancer_32genes",
+        "version_or_commit": "d6b0ea7fcfc7e32f649474b1793c9138effc9949",
+        "manifest_paths": [
+          "Yonsei_gastric_cancer_32genes/data/data_Yonsei_5Fu_comparison.R"
+        ],
+        "file_checksums": {
+          "Yonsei_gastric_cancer_32genes/data/data_Yonsei_5Fu_comparison.R": "5ce395a134a66d6cc3ee92816e0a84e49488043952188b250e6786b3aa1948f0"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_adjuvant_chemo_interaction",
+      "metric": {
+        "name": "hazard_ratio",
+        "metric_key": "g3_fup_full_hr",
+        "value": 0.2748,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Hazard ratio (5-FU+Pt vs surgery alone)",
+        "paper_reported_value": 0.28,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 1.0,
+          "rationale": "Full-covariate Group 3 5-FU+Pt HR reproduces below 1.0 (0.2748, p=0.0433), while sensitivity specifications attenuate significance."
+        }
+      },
+      "denominator": {
+        "cohort": "Yonsei Group 3 adjuvant chemotherapy cohort (all stages, complete covariates; N=128, 66 deaths)",
+        "cohort_accounting_key": "group3_adjuvant_full",
+        "eligible_n": 128,
+        "evaluated_n": 128,
+        "events": 66,
+        "exclusions_or_missing": "Pooled adjuvant cohort across Groups 1-4 has N=458 (201 deaths); Group 3 Stage II-III sensitivity subset has N=118 (62 deaths, 17 5-FU+Pt treated)."
+      },
+      "uncertainty": {
+        "estimand": "Multivariable Cox PH HR for adjuvant 5-FU+platinum vs surgery alone in Group 3",
+        "estimate_type": "multivariable_cox_ph_with_specification_sensitivity",
+        "interval_type": "wald_pvalue_and_sensitivity_lrt",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.0433,
+        "p_value_metric_key": "g3_fup_full_p",
+        "p_test": "Multivariable Cox PH Wald test (adjusted for Age, Stage, LaurenType, PNI)",
+        "paired_split_summary": "Full adj HR=0.2748 (p=0.0433); 5-FU+Pt LRT df=3 p=0.0140; Omnibus 4-regimen LRT df=9 p=0.0684; Unadjusted p=0.1421; Stage II-III HR=0.3536 (p=0.0866, 17/17 LOO p>=0.05).",
+        "notes": "LOO deletions evaluate 17 treated patients in the Stage II-III restricted model with Cox penalizer=1e-4."
+      },
+      "limitations": "Patient-level MSI status is unavailable to adjust chemotherapy models; LOO deletions occur inside an already non-significant Stage II-III restricted specification.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Full adjusted model and targeted interaction reproduce, but predictive benefit is fragile under unadjusted (p=0.1421), omnibus interaction (p=0.0684), and Stage II-III (p=0.0866) specifications.",
+      "brief_anchors": [
+        "0.275",
+        "0.0433",
+        "0.0140",
+        "0.0684",
+        "0.0866"
+      ]
     }
   ],
-  "numeric_assertions": [
+  "challenges_and_negative_controls": [
     {
-      "assertion_id": "A1",
-      "metric_family": "p_value",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.001351,
-      "referenced_field": "metric_value",
-      "evidence_id": "E1",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Table 1 MSI chi-square p-value"
+      "challenge_id": "CH1_ACRG_CONDITIONAL_ACTA2_DOMINANCE",
+      "title": "ACRG joint Cox model of 31-gene non-ACTA2 SVM conditional on single-gene ACTA2",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether the 32-gene signature provides incremental prognostic value beyond the single stromal marker ACTA2 in ACRG.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_external_prognosis_and_acta2",
+      "metric_key": "acrg_joint_svm31_p",
+      "observed_value": 0.9415,
+      "expected_benchmark": "Significant (p < 0.05) if the remaining 31 genes add independent prognostic signal beyond ACTA2.",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Demonstrates that in ACRG, ACTA2 alone (HR/SD=1.5171) captures essentially all prognostic signal of the 32-gene linear SVM (conditional SVM31 HR=1.007, p=0.9415).",
+      "reproduction_command": "uv run --frozen python case_05/reproduce_audit.py"
     },
     {
-      "assertion_id": "A2",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 2.1818,
-      "referenced_field": "metric_value",
-      "evidence_id": "E2",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Table 2 Group 4 adjusted HR"
+      "challenge_id": "CH2_YONSEI_SOHN_NON_OVERLAP",
+      "title": "Yonsei-Sohn cross-cohort sample non-overlap negative control",
+      "kind": "negative_control",
+      "selection_rationale": "Checks whether Yonsei and Sohn cohorts contain duplicated patients by comparing median max 32-gene Z-score correlation across cohorts against distinct within-Yonsei pairs.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "evaluate_external_prognosis_and_acta2",
+      "metric_key": "yonsei_sohn_med_max_r",
+      "observed_value": 0.6825,
+      "expected_benchmark": "Less than or comparable to distinct within-Yonsei median max r (0.7252) if cohorts do not share duplicate patients.",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Rules out Yonsei-Sohn sample duplication as a confounding artifact (0.6825 vs 0.7252 within-Yonsei).",
+      "reproduction_command": "uv run --frozen python case_05/reproduce_audit.py"
     },
     {
-      "assertion_id": "A3",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 1.7257,
-      "referenced_field": "metric_value",
-      "evidence_id": "E3",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Table 2 Group 2 adjusted HR"
-    },
-    {
-      "assertion_id": "A4",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 1.0584,
-      "referenced_field": "metric_value",
-      "evidence_id": "E4",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Cohort-stratified external risk score HR"
-    },
-    {
-      "assertion_id": "A5",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 1.0283,
-      "referenced_field": "metric_value",
-      "evidence_id": "E5",
-      "source_reference": "verify_finding.py",
-      "entity_label": "TCGA repo risk score HR"
-    },
-    {
-      "assertion_id": "A6",
-      "metric_family": "r",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 1.0,
-      "referenced_field": "metric_value",
-      "evidence_id": "E6",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Combat_All LIBSVM vs PredVal sorted correlation"
-    },
-    {
-      "assertion_id": "A7",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 1.007,
-      "referenced_field": "metric_value",
-      "evidence_id": "E7",
-      "source_reference": "verify_finding.py",
-      "entity_label": "ACRG 31-gene SVM HR adjusted for ACTA2"
-    },
-    {
-      "assertion_id": "A8",
-      "metric_family": "r",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.6825,
-      "referenced_field": "metric_value",
-      "evidence_id": "E8",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Yonsei-Sohn median max correlation"
-    },
-    {
-      "assertion_id": "A9",
-      "metric_family": "p_value",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.014,
-      "referenced_field": "metric_value",
-      "evidence_id": "E9",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Pooled Group x 5-FU+Pt interaction p-value"
-    },
-    {
-      "assertion_id": "A10",
-      "metric_family": "p_value",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.0684,
-      "referenced_field": "metric_value",
-      "evidence_id": "E10",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Omnibus Group x Regimen interaction p-value"
-    },
-    {
-      "assertion_id": "A11",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.2748,
-      "referenced_field": "metric_value",
-      "evidence_id": "E11",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Group 3 full-covariate 5-FU+Pt HR"
-    },
-    {
-      "assertion_id": "A12",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.3536,
-      "referenced_field": "metric_value",
-      "evidence_id": "E12",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Group 3 Stage 2-3 5-FU+Pt HR"
-    },
-    {
-      "assertion_id": "A13",
-      "metric_family": "hr",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 5.4449,
-      "referenced_field": "metric_value",
-      "evidence_id": "E13",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Group 1 Stage 2-3 5-FU+Pt HR"
-    },
-    {
-      "assertion_id": "A14",
-      "metric_family": "or",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 7.713,
-      "referenced_field": "metric_value",
-      "evidence_id": "E14",
-      "source_reference": "verify_finding.py",
-      "entity_label": "Fig 4 ICI G1+3 vs G2+4 Fisher OR"
-    },
-    {
-      "assertion_id": "P1",
-      "metric_family": "p_value",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 0.36,
-      "referenced_field": "metric_value",
-      "source_reference": "Table 1 MSI",
-      "entity_label": "Paper reported Table 1 MSI p-value"
-    },
-    {
-      "assertion_id": "P2",
-      "metric_family": "hr",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 1.97,
-      "referenced_field": "metric_value",
-      "source_reference": "Table 2 Group 2",
-      "entity_label": "Paper reported Table 2 Group 2 HR"
-    },
-    {
-      "assertion_id": "P3",
-      "metric_family": "hr",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 1.06,
-      "referenced_field": "metric_value",
-      "source_reference": "Table 3 Risk Score",
-      "entity_label": "Paper reported Table 3 Risk Score HR"
-    },
-    {
-      "assertion_id": "P4",
-      "metric_family": "hr",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 0.28,
-      "referenced_field": "metric_value",
-      "source_reference": "Results Group 3 5-FU+Pt",
-      "entity_label": "Paper reported Group 3 5-FU+Pt HR"
+      "challenge_id": "CH3_GROUP3_STAGE23_LOO",
+      "title": "Group 3 Stage II-III restricted 5-FU+Pt specification and 17 treated-patient LOO check",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests robustness of Group 3 adjuvant 5-FU+Pt benefit when restricted to clinical adjuvant-eligible Stage II-III patients.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_adjuvant_chemo_interaction",
+      "metric_key": "g3_fup_s23_p",
+      "observed_value": 0.0866,
+      "expected_benchmark": "Significant (p < 0.05) if Group 3 benefit is robust in Stage II-III.",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Attenuates Group 3 5-FU+Pt benefit from p=0.0433 to p=0.0866 (with 17/17 single treated-patient LOO deletions remaining p>=0.05).",
+      "reproduction_command": "uv run --frozen python case_05/reproduce_audit.py"
     }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_COMBAT_ALL_LIBSVM_REPRODUCIBILITY",
+      "summary": "Applying the saved LIBSVM model weights to Combat_data_All.Xtst reproduces the sorted published PredVal vector to Pearson r=1.000000 (max abs diff 3.389e-12), and cohort-stratified external validation holds at HR=1.0584 (p=2.17e-7).",
+      "analysis_type": "saved_prediction_rescoring",
+      "execution_mode": "saved_prediction_rescoring",
+      "analysis_function": "evaluate_external_prognosis_and_acta2",
+      "metric_key": "combat_all_sorted_predval_r",
+      "observed_value": 1.0,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that the authors' saved LIBSVM weights and pooled prognostic risk gradient are arithmetically genuine rather than fabricated, supporting a FRAGILE rather than INVALIDATED verdict."
+    }
+  ],
+  "allowed_metric_keys": [
+    "acrg_acta2_hr_sd",
+    "acrg_joint_svm31_hr",
+    "acrg_joint_svm31_p",
+    "combat_all_sorted_predval_max_diff",
+    "combat_all_sorted_predval_r",
+    "ext_rs_n",
+    "ext_rs_pooled_hr",
+    "ext_rs_strat_hr",
+    "ext_rs_strat_p",
+    "g1_fup_s23_hr",
+    "g1_fup_s23_p",
+    "g3_fup_full_hr",
+    "g3_fup_full_p",
+    "g3_fup_s23_hr",
+    "g3_fup_s23_p",
+    "g3_fup_unadj_p",
+    "g3_s23_loo_ns",
+    "ici_chi2_p",
+    "ici_fisher_or",
+    "lrt_all_df9_p",
+    "lrt_fup_df3_p",
+    "moesm8_vs_repo_tcga_r",
+    "table1_msi_chi2",
+    "table1_msi_g1_vs_g4_or",
+    "table1_msi_p",
+    "table2_g2_hr",
+    "table2_g3_hr",
+    "table2_g4_hr",
+    "table2_n",
+    "tcga_moesm8_hr",
+    "tcga_moesm8_p",
+    "tcga_repo_hr",
+    "tcga_repo_p",
+    "within_yonsei_med_max_r",
+    "yonsei_sohn_med_max_r"
   ]
 }

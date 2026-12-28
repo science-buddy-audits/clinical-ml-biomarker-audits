@@ -24,11 +24,9 @@
   "gistic_b2m_p": 3.5560977741835443e-06,
   "heatmap_hlab_eq_hlac": 1.0,
   "pdtx_fdr05": 0,
-  "prc2_de_up_pct": {
-    "BT549": 0.9385,
-    "CAL120": 0.9007,
-    "CAL51": 0.9673
-  },
+  "prc2_de_up_pct_bt549": 0.9385,
+  "prc2_de_up_pct_cal120": 0.9007,
+  "prc2_de_up_pct_cal51": 0.9673,
   "prc2_hlab_mean_log2fc": 3.5703,
   "prc2_hlab_sig_9": 9,
   "tcga_xcell_p": 2.573806745735059e-22,
@@ -38,9 +36,7 @@
   "tmb_all_p": 0.008321,
   "tmb_bl1_p": 0.021123,
   "tmb_over10y_events": 0,
-  "viab_min_20uM_pct": {
-    "CPI": 53.9,
-    "MAK": 55.5,
-    "TAZ": 65.3
-  }
+  "viab_min_20uM_pct_cpi": 53.9,
+  "viab_min_20uM_pct_mak": 55.5,
+  "viab_min_20uM_pct_taz": 65.3
 }

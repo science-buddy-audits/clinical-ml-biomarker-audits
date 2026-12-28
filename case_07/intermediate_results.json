@@ -1,0 +1,116 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_07",
+  "regeneration_command": "uv run --frozen python case_07/reproduce_audit.py",
+  "redistribution_policy": "Contains only aggregate cohort counts, model settings/seeds, and sensitivity check summaries derived from public TransBioInfoLab/TNBC_analysis matrices. No patient-level identifiers or raw expression tables are redistributed.",
+  "cohort_accounting": {
+    "tcga_tnbc_time_class": {
+      "description": "TCGA TNBC tumors with non-missing TIME_CLASS (M subtype vs non-M)",
+      "eligible_n": 183,
+      "evaluated_n": 183,
+      "events": 104,
+      "non_events": 79,
+      "note": "M subtype immune-cold (ID+MR): 49/54 vs non-M 55/129."
+    },
+    "tcga_tnbc_pfi_survival": {
+      "description": "TCGA TNBC tumors with complete PFI, Age, and Stage for Cox PH survival modeling",
+      "eligible_n": 178,
+      "evaluated_n": 178,
+      "events": 31,
+      "non_events": 147,
+      "note": "Author survival script rbinds this cohort twice (356 rows) against an overlapping 'TNBC all' reference."
+    },
+    "cptac_bulk_rnaseq": {
+      "description": "CPTAC prospective TNBC bulk RNA-seq cohort for MHC-I leukocyte-adjustment regressions",
+      "eligible_n": 27,
+      "evaluated_n": 27,
+      "events": 9,
+      "non_events": 18,
+      "note": "Events denote M-subtype tumors; leukocyte adjustment uses mean expression of 9 canonical leukocyte markers."
+    },
+    "depmap_crispr_screen": {
+      "description": "DepMap CRISPR TNBC cell-line dependency screen (4-subtype union BH-FDR and 50-permutation null)",
+      "eligible_n": 14,
+      "evaluated_n": 14,
+      "note": "17634 genes evaluated across 14 TNBC cell lines."
+    },
+    "depmap_rnai_screen": {
+      "description": "DepMap RNAi TNBC cell-line dependency screen (4-subtype union BH-FDR)",
+      "eligible_n": 32,
+      "evaluated_n": 32,
+      "note": "17212 genes evaluated across 32 TNBC cell lines."
+    },
+    "pdtx_drug_screen": {
+      "description": "PDTX TNBC drug-response AUC screen (logit-AUC linear regression across 4 subtypes)",
+      "eligible_n": 9,
+      "evaluated_n": 9,
+      "note": "0 drug-subtype pairs survive BH-FDR < 0.05."
+    },
+    "prc2_cell_line_contrasts": {
+      "description": "Cell-intrinsic PRC2-inhibitor HLA-B induction contrasts (3 M-subtype lines x 3 inhibitors)",
+      "eligible_n": 9,
+      "evaluated_n": 9,
+      "events": 9,
+      "non_events": 0,
+      "note": "Lines: BT549, CAL120, CAL51; inhibitors: tazemetostat (TAZ), CPI-1205, MAK-683."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "n_permutations": 50,
+    "alpha": 0.05,
+    "estimator": "Fisher exact, Pearson r, OLS (statsmodels), CoxPHFitter (lifelines), BH-FDR",
+    "notes": "DepMap CRISPR 50-permutation null uses np.random.default_rng(42); CoxPH uses penalizer fallback schedule (0.0, 0.01, 0.1)."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "SC1_DEPMAP_CRISPR_PERM_NULL_AND_FDR",
+      "label": "DepMap CRISPR Subtype Hits vs 50-Permutation Null & BH-FDR",
+      "assumption_changed": "Compare 2,245 nominal p<0.05 CRISPR hits against 50-permutation null and BH-FDR < 0.10",
+      "baseline_value": 2245.0,
+      "perturbed_value": 0.0,
+      "delta": -2245.0,
+      "n_evaluated": 14,
+      "p_value": null,
+      "direction_preserved": false,
+      "note": "Observed nominal hits (2245) fall below the 50-permutation random null mean (3235.7) and yield 0 hits at BH-FDR < 0.10."
+    },
+    {
+      "check_id": "SC2_CPTAC_HLAA_LEUKOCYTE_ADJ",
+      "label": "CPTAC Bulk RNA-seq HLA-A Binary-M Slope: Unadjusted vs Leukocyte-Adjusted",
+      "assumption_changed": "Add 9-gene leukocyte infiltration score to CPTAC bulk RNA-seq OLS regression",
+      "baseline_value": -0.6597,
+      "perturbed_value": -0.2181,
+      "delta": 0.4416,
+      "n_evaluated": 27,
+      "p_value": 0.5096,
+      "direction_preserved": true,
+      "note": "Adjusting for leukocyte infiltration attenuates HLA-A binary-M slope from -0.6597 to -0.2181 (p=0.5096) and TAP1 to p=0.0765; continuous-M regressions collapse HLA-A/B2M/TAP2/NLRC5 to p>=0.1533."
+    },
+    {
+      "check_id": "SC3_COX_DEDUPLICATED_1VSREST",
+      "label": "TCGA BL2 PFI Cox HR: Duplicated 356-Row Aggregate-Ref vs Deduplicated 178-Row 1-vs-Rest",
+      "assumption_changed": "Remove cohort row duplication and fit proper 1-vs-rest BL2 Cox PH model adjusted for Age and Stage",
+      "baseline_value": 1.866,
+      "perturbed_value": 2.296,
+      "delta": 0.43,
+      "n_evaluated": 178,
+      "p_value": 0.0522,
+      "direction_preserved": true,
+      "note": "Duplicated 356-row model gives BL2 HR=1.866 (p=0.1102) vs deduplicated 178-row 1-vs-rest HR=2.296 (p=0.0522)."
+    },
+    {
+      "check_id": "SC4_DEPMAP_RNAI_AND_PDTX_FDR",
+      "label": "DepMap RNAi & PDTX Screens Under BH-FDR < 0.05",
+      "assumption_changed": "Apply BH-FDR < 0.05 multiplicity control to DepMap RNAi (3,346 nominal) and PDTX drug screens",
+      "baseline_value": 3346.0,
+      "perturbed_value": 0.0,
+      "delta": -3346.0,
+      "n_evaluated": 32,
+      "p_value": null,
+      "direction_preserved": false,
+      "note": "DepMap RNAi yields 3 hits at FDR<0.10 and 0 at FDR<0.05; PDTX yields 0 hits at FDR<0.05."
+    }
+  ],
+  "paired_trials": {}
+}
