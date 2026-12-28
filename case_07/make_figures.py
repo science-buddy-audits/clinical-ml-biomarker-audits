@@ -93,7 +93,7 @@ def plot_layer2_cptac_and_prc2(metrics: dict[str, Any]) -> plt.Figure:
 
     # Panel B: Cell-line PRC2-inhibitor DE upregulation holds cleanly
     lines = ["BT549", "CAL120", "CAL51"]
-    up_pct = [metrics["prc2_de_up_pct"][k] * 100.0 for k in lines]
+    up_pct = [metrics[f"prc2_de_up_pct_{k.lower()}"] * 100.0 for k in lines]
     x2 = np.arange(3)
     b2 = ax2.bar(x2, up_pct, color=["#0f766e", "#0d9488", "#2563eb"], width=0.50)
     for r, v in zip(b2, up_pct):

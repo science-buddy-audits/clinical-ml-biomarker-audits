@@ -2,15 +2,32 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: Matched Test-Set vs. Training-Only Feature Selection",
-    "caption": "In matched custom FastRSF comparisons (fixed k=28), test-informed selection raises C-index over training-OOB selection by +0.102 on Cohort 3 (0.673 vs 0.571; higher in 18/20 splits) and by +0.206 on Gaussian noise (0.692 vs 0.487). Saved risk_score.xlsx (n=60, 10 deaths) reproduces C=0.826.",
-    "func": "plot_layer1_plain_english"
+    "title": "Figure 1 \u00b7 Plain-English Summary: Saved Author Predictions vs. Matched Feature-Selection Contrasts",
+    "caption": "Top (above dashed divider): Rescored saved risk_score.xlsx predictions from the authors' test-selected 28-PM RSF (n=60, 10 deaths; C=0.826). Bottom: Matched custom FastRSF dot-plot comparisons anchored at 0.50 (fixed k=28), where test-informed selection raises mean C-index over training-OOB selection by +0.102 on Cohort 3 (0.673 vs 0.571; higher in 18/20 splits) and by +0.206 on pure Gaussian noise (0.692 vs 0.487).",
+    "func": "plot_layer1_plain_english",
+    "table_func": "table_layer1_summary",
+    "sha256": "d4acc295d5fe6e9f5b79860cd4dd8d7aa8430802a60c7451eb2147cefbcc132c",
+    "width": 2494,
+    "height": 1084
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_dual_pillar_comparison.png",
-    "title": "Figure 2 \u00b7 Mixed-Evidence Breakdown: External Diagnostic Signal vs. Prognostic Leakage",
-    "caption": "Left: External Cohort 2 saved 10-DM scores (AUROC 0.920), fixed-panel no-Batch1 retraining (AUROC 0.912 notebook order / 0.925 matrix order), and complete-case external sensitivity (52/59 vs 34/59, McNemar p=0.00028). Right: Saved 28-PM (0.826) vs matched FastRSF and alternative leak-free survival models (0.521\u20130.620).",
-    "func": "plot_layer2_dual_pillar_comparison"
+    "title": "Figure 2 \u00b7 Mixed-Evidence Breakdown: External Diagnostic Signal vs. Prognostic Models",
+    "caption": "Left (zero-based scale, AUROC separated from sensitivity): External Cohort 2 saved 10-DM AUROC (0.920), Batch-1-excluded fixed-panel refits (0.912 notebook order, 0.925 matrix order), and external complete-case sensitivity (52/59 = 0.881 vs 34/59 = 0.576, exact McNemar p=0.00028). Right (dot plot anchored at 0.50): Saved 28-PM score (0.826, above dashed divider) vs matched FastRSF and alternative leak-free models (0.520\u20130.620).",
+    "func": "plot_layer2_dual_pillar_comparison",
+    "sha256": "745b497ec8cdbe446d7d60b250863ea00036e3ec4e97a4b873faab16edf9bf7f",
+    "width": 2884,
+    "height": 1189
+  },
+  {
+    "layer": 3,
+    "filename": "fig3_layer3_paired_trials.png",
+    "title": "Figure 3 \u00b7 Paired Split-by-Split & Trial-by-Trial Concordance Recovery",
+    "caption": "Left: Paired Cohort 3 stratified 121/60 splits (20 splits; 23 train / 11 test deaths each; training-OOB mean 0.571 vs test-informed mean 0.673, median paired gain +0.099, higher in 18/20 splits). Right: Paired pure-noise Gaussian N(0,1) trials (10 trials; 24 train / 10 test deaths each; training-OOB mean 0.487 vs test-informed mean 0.692, higher in 10/10 trials). Legends placed above plot areas to avoid occluding data markers.",
+    "func": "plot_layer3_paired_trials",
+    "sha256": "9bf223496560d4309e590e0f424853178b9824e5d60406697d0299e89cdd7cce",
+    "width": 2884,
+    "height": 1249
   }
 ]

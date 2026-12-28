@@ -1,0 +1,146 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_03",
+  "regeneration_command": "uv run --frozen python case_03/reproduce_audit.py",
+  "redistribution_policy": "Public safe aggregates only (cohort counts, model settings, and sensitivity deltas). No patient identifiers, raw cfDNA BAMs, or individual feature rows are redistributed.",
+  "cohort_accounting": {
+    "gc_correction_377_tfs": {
+      "description": "377 transcription factors evaluated for fragment-length GC correction (S3 MBC RMSE and S5 healthy MAD).",
+      "eligible_n": 377,
+      "evaluated_n": 377
+    },
+    "mbc_discovery_first_passing": {
+      "description": "MBC ER subtyping discovery cohort (first passing sample per unique patient, TF >= 0.05).",
+      "eligible_n": 139,
+      "evaluated_n": 139,
+      "events": 74,
+      "non_events": 65
+    },
+    "mbc_external_val_tf_ge005_nobujak": {
+      "description": "S14 external MBC validation cohort (TF >= 0.05) after excluding single-class Bujak cohort (14 ER+, 0 ER-).",
+      "eligible_n": 36,
+      "evaluated_n": 22,
+      "events": 11,
+      "non_events": 11
+    },
+    "mbc_external_val_tf_lt005": {
+      "description": "S14 sub-threshold external MBC validation subset (TF < 0.05) confirming authors' 5% ctDNA floor.",
+      "eligible_n": 35,
+      "evaluated_n": 35,
+      "events": 24,
+      "non_events": 11
+    },
+    "delfi_cancer_detection": {
+      "description": "DELFI 1-2x WGS cancer detection cohort (GC-corrected vs uncorrected 30,000-site TFBS profiles).",
+      "eligible_n": 423,
+      "evaluated_n": 423,
+      "events": 208,
+      "non_events": 215
+    },
+    "lucas_validation_transfer": {
+      "description": "LUCAS-trained PCA(80%)+L2 model evaluated on LUCAS Validation cohort (30,000-site TFBS profiles).",
+      "eligible_n": 431,
+      "evaluated_n": 431,
+      "events": 46,
+      "non_events": 385
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "cv_folds": 5,
+    "n_splits": 50,
+    "n_bootstrap": 40,
+    "estimator": "LogisticRegression(class_weight='balanced', max_iter=500) + StandardScaler (+ PCA 80% for DELFI/LUCAS)",
+    "random_state": 42,
+    "regularization": "L2 (C=0.1 MBC CV; C=0.01 DELFI/LUCAS; C grid [1e-4..1e2] in bootstrap audit)",
+    "metric_scale": "AUROC [0, 1] and fraction of 377 TFs improved",
+    "notes": "Patient-grouped 10x5-fold CV for MBC discovery; 5x5-fold CV for DELFI; 40 paired patient bootstraps."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "mbc_global_vs_infold_scaling",
+      "label": "MBC Discovery: In-fold vs Global StandardScaler",
+      "assumption_changed": "Move feature standardization strictly inside each patient-grouped CV fold",
+      "baseline_value": 0.9016,
+      "perturbed_value": 0.9013,
+      "delta": -0.0003,
+      "n_evaluated": 139,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "Scaling leakage shifts MBC discovery CV AUROC by <0.001."
+    },
+    {
+      "check_id": "mbc_dup_vs_grouped_bootstrap",
+      "label": "MBC Discovery: Patient-Grouped vs Duplicate Inner-CV Bootstrap",
+      "assumption_changed": "Replace stratified inner CV on duplicated bootstrap rows with GroupKFold(5) + sample weights",
+      "baseline_value": 0.8849,
+      "perturbed_value": 0.8834,
+      "delta": -0.0015,
+      "n_evaluated": 139,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "40 paired patient bootstraps confirm negligible inner-CV duplication optimism (-0.0015)."
+    },
+    {
+      "check_id": "mbc_gc_vs_uncorrected_cv",
+      "label": "MBC Discovery: Uncorrected vs GC-Corrected Nucleosome Features",
+      "assumption_changed": "Disable fragment-length GC correction on MBC ATAC nucleosome profiles",
+      "baseline_value": 0.9013,
+      "perturbed_value": 0.8774,
+      "delta": -0.0239,
+      "n_evaluated": 139,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "GC correction adds +0.0239 AUROC on MBC discovery CV."
+    },
+    {
+      "check_id": "mbc_mean_vs_central_coverage",
+      "label": "MBC Discovery: Central-Dip Only vs +-1 kb Mean Coverage Only",
+      "assumption_changed": "Restrict 12-feature model to 4 central_coverage (+-30 bp) vs 4 mean_coverage (+-1 kb) features",
+      "baseline_value": 0.9021,
+      "perturbed_value": 0.833,
+      "delta": -0.0691,
+      "n_evaluated": 139,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "+-1 kb mean_coverage alone (0.9021) matches full 12-feature AUROC, exceeding central_coverage alone (0.8330)."
+    },
+    {
+      "check_id": "val_pooled_vs_nobujak",
+      "label": "External Validation (TF >= 0.05): Strip Single-Class Bujak Cohort",
+      "assumption_changed": "Exclude single-class Bujak cohort (14 ER+, 0 ER-) from S14 TF >= 0.05 external validation",
+      "baseline_value": 0.9564,
+      "perturbed_value": 0.9174,
+      "delta": -0.039,
+      "n_evaluated": 22,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "Removing single-class Bujak lowers AUROC from 0.9564 to 0.9174 (n=22 balanced); independent subset n=15 is 0.8214."
+    },
+    {
+      "check_id": "delfi_gc_vs_uncorrected_cv",
+      "label": "DELFI Cancer Detection: Uncorrected vs GC-Corrected TFBS Profiles",
+      "assumption_changed": "Disable fragment-length GC correction on DELFI 30,000-site TFBS profiles",
+      "baseline_value": 0.9411,
+      "perturbed_value": 0.8409,
+      "delta": -0.1002,
+      "n_evaluated": 423,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "GC correction provides a +0.1002 AUROC improvement in clean 5x5-fold DELFI CV."
+    },
+    {
+      "check_id": "delfi_to_lucas_cross_cohort_shift",
+      "label": "Cancer Detection: Cross-Cohort DELFI -> LUCAS Batch Shift",
+      "assumption_changed": "Train on DELFI and evaluate on LUCAS instead of training on LUCAS for LUCAS Validation",
+      "baseline_value": 0.8558,
+      "perturbed_value": 0.6931,
+      "delta": -0.1627,
+      "n_evaluated": 287,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "Cross-cohort batch shift drops transfer AUROC to 0.6931 vs within-study LUCAS->Validation 0.8558."
+    }
+  ],
+  "paired_trials": {}
+}

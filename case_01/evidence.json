@@ -1,420 +1,2453 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "public_evidence_v1",
   "case_id": "case_01",
-  "execution_status": "ok",
-  "claims": [
+  "study": {
+    "title": "Network-based machine learning approach to predict immunotherapy response in cancer patients",
+    "citation": "Kong et al., Nature Communications (2022)",
+    "doi": "10.1038/s41467-022-31535-6",
+    "pmcid": "PMC9240063",
+    "journal": "Nature Communications",
+    "pub_year": 2022
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict is FRAGILE because Kim et al. PD1-NetBio prediction genuinely reproduces with in-fold scaling (C1: HOLDS), whereas broader comparative superiority claims collapse under Nadeau-Bengio CV overlap correction (C2: FRAGILE) and 1D balanced-LOOCV inverse-target claims reflect a class-mean sign-flip artifact alongside non-significant gain over T_exhaust_Pos (C3: FRAGILE).",
+    "rationale": "Re-executing Kim PD1-NetBio (N=45, K=292 pathways) with strictly in-fold StandardScaler reproduces strong discrimination (AUROC 0.805556, Acc 84.4%, Fisher p=0.000491) and beats size-matched random pathways (empirical p=0.012346). However, Nadeau-Bengio variance correction reduces 4-cohort Monte Carlo CV significant wins from 55/72 (76.4%) to 21/72 (29.2%) nominally and 10/72 (13.9%) after BH-FDR; Kim NetBio does not significantly beat T_exhaust_Pos (+0.025253, bootstrap p=0.7775, McNemar p=1.000); and 1D balanced LOOCV induces sign-flip near-zero AUROCs on null predictors (pure noise min 0.003103)."
+  },
+  "inputs": [
     {
-      "claim_id": "claim_primary_overall",
-      "text": "NetBio-based ML consistently and significantly outperforms conventional ICI biomarkers (drug targets and TME markers) across 4 cohorts in within-study LOOCV (71/72 comparisons) and Monte-Carlo CV (70/72 better or equal; 55/72 significantly better).",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "NetBio/LICENSE",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "1feabbfdc9fca88db13b92e902390a8d943a302ccb976ad099ad477f35c4e6e2",
+      "size_bytes": 1063,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
     },
     {
-      "claim_id": "claim_secondary_kim_repro",
-      "text": "In Kim et al. (N=45), PD1-seeded NetBio selects 292 Reactome pathways and achieves accurate LOOCV prediction superior to unguided/data-driven pathway baselines.",
-      "evidence_origin": "reported",
-      "claim_importance": "secondary"
+      "relative_path": "NetBio/README.md",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "bff1362bd5b9f2e6d7c7d3f1ac7befeb3f10cd5e5c3f7065df7b49b1c6674b55",
+      "size_bytes": 1220,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
     },
     {
-      "claim_id": "claim_secondary_inverse_target",
-      "text": "Single-gene drug target expression (PD1 in Liu et al., PD-L1 in Kim et al.) is inversely predictive of ICI response in LOOCV.",
-      "evidence_origin": "reported",
-      "claim_importance": "secondary"
+      "relative_path": "NetBio/code/0_data_collection_and_preprocessing/README.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "39d14dd174748a644d3f9b1461c7623fd5b259697014d143657e530f54d28064",
+      "size_bytes": 424,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/0_data_collection_and_preprocessing/TMM.R",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "d8d67f4b5fee1e17db23713fbd1c95b633633a42420437806a09cbae19d2ab08",
+      "size_bytes": 2625,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/0_data_collection_and_preprocessing/download_new.R",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "abf846ada567a3064e221f2c312fdebf9962cd7b161fb489ca441c16d80bd100",
+      "size_bytes": 2910,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/0_data_collection_and_preprocessing/network_propagate_immune_biomarkers.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "d067dfdcf053ceac433d0f98ae55a03a834f1902cb0ed960877dcb3fb31bc7d1",
+      "size_bytes": 3782,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/1_within_study_prediction/compute_LOOCV.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "529bd3f645a45f1dc0aca17c2e3247abf0f7f8a583c84c08c420cb6b5edcf443",
+      "size_bytes": 10372,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/1_within_study_prediction/compute_monte_carlo_cv.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "7acf48741f0a7edfdb28490876c909f105952b20af7954a664076105b4c38da0",
+      "size_bytes": 6616,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/2_cross_study_prediction/across_study_prediction.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "b6e6d1df5e78a46b94efab63785a935ecd3ed290013d4f46c66c75c6a125c7ae",
+      "size_bytes": 10647,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/2_cross_study_prediction/visualize_results.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "6a1232e7ac814babc4e96facf5cb926c7e96e7950f64d0f01d377259bd2725a2",
+      "size_bytes": 8835,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/3_NetBio_plus_TMB/TMB_distribution.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "1cfd940f5b91cc875bc6346c1e82ec480f5746f03b1b79bdfcea6edb5ec3f663",
+      "size_bytes": 3649,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/3_NetBio_plus_TMB/performance_TMB.plus.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "c323af39af664011050c23e397346c28f9e25d6ccde0b8069139bf207963a0de",
+      "size_bytes": 8436,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/3_NetBio_plus_TMB/visualize_LOOCV_overall_survival.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "9a31ef326e45c55d80a6086db3c00f53d2efef07779818cf9b272ca0bde050e2",
+      "size_bytes": 7730,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/utilities/DNN.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "c4d22814dda3339eb55568ef84c3c2297db62714fbb8da75b3083e40d2d32fcf",
+      "size_bytes": 11948,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/utilities/ML.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "7fce05e590f30786223f276e73ee35d898aef70985666a9cf4db7ccbc74fec03",
+      "size_bytes": 5596,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/utilities/network_utilities_ver4.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "d195cdb521e73d2159b75814ca5f2a7cd369897e9bd5da20900a8aaa47ec8d35",
+      "size_bytes": 1113,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/utilities/parse_TCGA_data.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "2b54ffc8ac35f90708e1be1e32626c4fd0406cb744d4748bdd0ce1965688badf",
+      "size_bytes": 5161,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/utilities/parse_patient_data.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "1edaf1c00abf2c347da82cb8ea8609e24bb24a5d0c06cf2c0b24f4908af806f8",
+      "size_bytes": 10889,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/utilities/useful_utilities.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "ae77b5f3c4ab06651e986ae3a21c17b07554a7b5074cdfc9fe0f60cf0310279f",
+      "size_bytes": 767,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/code/utilities/utilities_for_network_based_ML.py",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "c7f2ec3c3e38bb13219c22c4afdc0e84e76bf79dc406b3c7e820aeaba1dc0d03",
+      "size_bytes": 1810,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/data/ImmunoTherapy/Kim_et_al/README.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "fe1a654f9b274806539aa6daa0fb57f7d899bf57efb91b9115d1ae3b816599fb",
+      "size_bytes": 399,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/data/ImmunoTherapy/Kim_et_al/clinical.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "21daed679a2a46106874a5a02d36d7647af591f16644d70708e33ed212070901",
+      "size_bytes": 1475,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/data/ImmunoTherapy/Kim_et_al/clinical_original.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "d5ec1eb69b9575e3f1c9893c4ad9df1eb791a0f96ea8af0403b3fe908582bccc",
+      "size_bytes": 603,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/data/ImmunoTherapy/Kim_et_al/expression_mRNA.norm3.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "844c91ea3cc2f4b52d6e21920ad7e045d80e0e99dad81a30c4b70b7469f33dc4",
+      "size_bytes": 14851700,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/data/ImmunoTherapy/Kim_et_al/patient_df.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "4ba0b92316f82b966c5b01400fdc57518f113e7b04356e5e7cd3c7ee4a7121c9",
+      "size_bytes": 1467,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/data/ImmunoTherapy/ssgsea/Kim/msigdb_c2/ssgsea.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "4e90894db0632953e8ef045997d2c9e0f360cfbe02fae93d36ea5c97f901a138",
+      "size_bytes": 5518893,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/data/Marker_summary.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "43248d98e26d87d4575411c0ea0158dd42023cb07ac5e8ef76a350d5f1331a86",
+      "size_bytes": 1663,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/data/README.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "d6466f5f60b9c21b4b5d2e2e891709a849e288abbe292085e3eb9b269840a248",
+      "size_bytes": 334,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/data/c2.all.v7.2.symbols.gmt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "ab89d4aa94f48408919864a90cabf3726e0062f52ac567f93e393efc01a36b96",
+      "size_bytes": 3931793,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/result/0_data_collection_and_preprocessing/CTLA4.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "7e4922f61e31b6793ada1c58f7ca41e6215d1f146d4490770600e8e66ac106c0",
+      "size_bytes": 842708,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/result/0_data_collection_and_preprocessing/PD-L1.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "30a65418422013b60ef35c6dd14a334e4ec22cae1803eebbad758874dc1318ea",
+      "size_bytes": 843336,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/result/0_data_collection_and_preprocessing/PD1.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "5952878d9c7a57574c9d1fec5d902eb8bffba10d4ff138c35f8e85e483e5823f",
+      "size_bytes": 843131,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/result/0_data_collection_and_preprocessing/PD1_CTLA4.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "d2f154ab1362132fcb92cb4ce64e8fcefab4492e808c13d8e6285281a186fe98",
+      "size_bytes": 843210,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/result/0_data_collection_and_preprocessing/PD1_PD-L1_CTLA4.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "58453a1c4b4edf0e664b7d44ceb34c60890b989e5828fa3f1c488c79293fd0fb",
+      "size_bytes": 843267,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/result/0_data_collection_and_preprocessing/README.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "b9cbc09a9a2c9567f28fc0244bf682674ec6784de539fa5847e30049b5c21815",
+      "size_bytes": 103,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/result/1_within_study_prediction/LOOCV_LogisticRegression_predictProba_False.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "ffdf0beabd6fb37c9413d81cfc31d6e4bc4df4c17d9b72f88160e10efdf7fc30",
+      "size_bytes": 6963,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/result/1_within_study_prediction/LOOCV_LogisticRegression_predictProba_False_PredictedResponse.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "b36a98687f7694bdefee136ac0c07d5bd59e6e5730907b1a2295517569f74cf7",
+      "size_bytes": 485347,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/result/1_within_study_prediction/monteCarlo_testsize_0.2_LogisticRegression.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "3e8c065018d8e802d02c1063a998557238a24400298f06559beed94b8c2aac68",
+      "size_bytes": 468027,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "NetBio/result/1_within_study_prediction/summary_results_LogisticRegression_test_size_0.2.txt",
+      "source_url": "https://github.com/SBIlab/NetBio.git",
+      "fetch_mode": "git",
+      "sha256": "76134c8c6abca17d1f194003390b4292e39a2629a87c9df7aa2c4eddf85f9a3d",
+      "size_bytes": 6681,
+      "git_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+      "release": "GitHub NetBio@7abd24b8989c"
+    },
+    {
+      "relative_path": "bms038_analysis/README.md",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "557faaf782588a645c3c7472ae81921d377b4eec32b5a1da684971ede258f115",
+      "size_bytes": 1122,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/clonality_pre_post/README.md",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "054626a142d4b39993b98c0bfb8b9297efe7beadd744bff92effef102f783a7d",
+      "size_bytes": 750,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/clonality_pre_post/clonality.analysis.R",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "295de5e3b3560f48584ce193e060664459317235b2c6573fa2f4ec76656796f2",
+      "size_bytes": 5493,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/clonality_pre_post/clonality.surv.R",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "9522ea2ba092b52a6486bc2bc8e348a65fd5ea00cb2c003215e6bf13cb3b0678",
+      "size_bytes": 3051,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/clonality_pre_post/clonality.utils.R",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "3960413d9663d88c176880d4360fafebad67b46340d64017b3d59b42dd44714d",
+      "size_bytes": 2203,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/CountData.BMS038.txt",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a61fe108572cae5b56f4291fb560b19dd14b477c7d7b273f746bb316451f1cb3",
+      "size_bytes": 9895554,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/README.md",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "1ef2fea1f46f0708b0d7f9f19f3ef5506d53404b7d48f94d7cef0856a2177090",
+      "size_bytes": 1800,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/SampleTableCorrected.9.19.16.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "775106fc1d43684bbd22414d179c4af08036de32cc2edacb1f50ed38768a4496",
+      "size_bytes": 11689,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/TableS6B_GeneExcluded.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "58de0b0d5e3cb841dd808bc4466fb85e0fd6b58533e02e2937a09e6c8786283a",
+      "size_bytes": 9987,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/bms038_clinical_data.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a70ae5a0b1156b6d85ec89f0d58f3f67538bfb969d53ec5d98232411d19869ab",
+      "size_bytes": 8112,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/clonality.data.table.pyclone.95.ci.txt",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "868bae3e68acc7a910ba7f9fe181827c246711fc6f3713b11cfd4ff1a44bbfa2",
+      "size_bytes": 3233631,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/genomic_data_per_case.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5f5359618e8c37faf617aeb6c09999f122b7a5c2f94e671421b21339dab56881",
+      "size_bytes": 1493,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pre_therapy_nonsynonmous_mutations.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e68569fd55caf93c730e690ae99948254fca382d024f24eb9c73e94cf6e0d3ed",
+      "size_bytes": 2555798,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt102_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "b10e07dbb05aa8825a79fd2ef265b48df3d69ff8602842190dd300162749217c",
+      "size_bytes": 41402,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt103_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "2d0dfef9c8276e8635bc07e8b5b6c4bf5a0caffb985db585a9bc3ebc513339a9",
+      "size_bytes": 2474,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt106_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e63f50a5518c46f15a53ca85bfd2508e983b06cde8aa19228e348b2a3afde56e",
+      "size_bytes": 75991,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt108_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "4221549c192d426a24c67ced2ff77a688b9609d9ed021c81d4af5f388ee4ce5e",
+      "size_bytes": 2204,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt10_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e6d43c230a572bd1431cb755d89204a3574e0438617ce6b688952bf4902908f8",
+      "size_bytes": 8046,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt11_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "19b520c475fe0ffe3b0430ecdd04c53d3e816016265a7b3d78df022eb1b4dbf7",
+      "size_bytes": 10553,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt13_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7b65b1930a40cca8f062eb3d8e60d1b0898dbaacb6ce5503920281272b02a21b",
+      "size_bytes": 18436,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt17_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "fb4f7e92a868ac9b5799eb9b218aede7df1391b83f8d93b8e47a129c6f004d89",
+      "size_bytes": 2215,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt18_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a4c43653a887b2b2ea13945638251ebecb99d2f3f9a4a3f22ec8faebabb99983",
+      "size_bytes": 23710,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt23_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "aef2900f837fc70c9c7b576222b25938c1333b8df42cc05c2d2ba1bc8c47b865",
+      "size_bytes": 69214,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt25_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "6ed040dfecb02a6938c3d879476feacbc3ac169f24f4951b97a1fcbbef0dc30f",
+      "size_bytes": 10290,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt26_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "007d9d270d97700408157e5bdfbfc2ba97be4dd4175672feb6263d470abbe574",
+      "size_bytes": 13642,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt27_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "fd384d561de030276d23793f58dfd420c771aa2c08d57b3c343f912573b5f61e",
+      "size_bytes": 19828,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt28_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "3a1c57f167eca20b2c3d9321ab6441afacf186ddb6f27cd58e82048c82e518be",
+      "size_bytes": 4738,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt29_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "ccc5aa6289c6e5bbaf0eab6d66f64f15dc3b5749a6fbf34c72595b8bed5d7cb7",
+      "size_bytes": 44847,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt30_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7e7d2a97b49fb922b6208277fdc2a7ecc1611ec9a009c979ffa77ddb5526ce39",
+      "size_bytes": 7205,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt31_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "121d74c03104edf8854c0b44ac042a7aa0eda185d74dcea6f5dcc63f5f472327",
+      "size_bytes": 46783,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt32_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "6c964c6e1284567033b9eb03dc1aa65c25595269acca495f269a7104d59f282e",
+      "size_bytes": 12042,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt34_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "48187e323190590040c7ffacd1899d38539af888b9bd8b56775352b7e13e78de",
+      "size_bytes": 22943,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt37_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "f4726cb70eebd8ed471b1207b88ca334003cd5acf138073593300e47c866ff6d",
+      "size_bytes": 2308,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt38_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "3000a536fe25043f13ce86e27414bde9e84020715f32ecf823b1f20b02e012af",
+      "size_bytes": 48544,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt3_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "23b00de62264f182edefc7a05b5aa91dd5e85e6c024ecb0cc90bc5ad0d91af55",
+      "size_bytes": 19170,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt44_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "63b4d78babdd9373ae58af9597a14e5116700cc7bfb2047cf7fa788265cb746d",
+      "size_bytes": 39879,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt46_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "13a7c7a86249b706563a54b572b49ee3bb66984ae97b3631923294a11cb574fb",
+      "size_bytes": 18698,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt47_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "f128b5341d8bb4cee05ba5769ab7213e99c03b6271949fc9bdc0ef587d63c5c0",
+      "size_bytes": 109512,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt48_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "784161bde02105d951d80e642145364d05b8d2399c19a1b6cfc3121a2f1671cc",
+      "size_bytes": 10506,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt49_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "aa60770a1aab4b1844d29c49052cd88ad0ebaddb51cdeb919c715da4ae73ea3b",
+      "size_bytes": 88308,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt4_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "28203ce7bffe424d4215f685cb5436ad3ac782e17c05019b926f0d38d627bc7e",
+      "size_bytes": 28547,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt51_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "829d8aa30490d2f63a98c93f839237c168fe62a2fe9ec8d091f888a2071a7a08",
+      "size_bytes": 21003,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt52_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a41acd2f5b4f1bb80efd7040d5a96b55719191c113101d2b8d6baf0cd49e45bb",
+      "size_bytes": 37706,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt53_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "84cfcc302f45f6f94ad8b2a2e72bbcc0ed60d3f5b7bb91947fd77a36ab23679d",
+      "size_bytes": 8673,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt58_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "698f90e1136d0042c0d8adb7fab85464553738f8a13224346c6fdfafcaeabe56",
+      "size_bytes": 89827,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt59_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "11c3683ceb9ea69b45254a79b38e5702bc0d87c5772293d22d106723b1704be9",
+      "size_bytes": 45924,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt5_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "0ecc64e59928cd82138caab04534182c51010f51dbcf4d290899f073b87f997e",
+      "size_bytes": 5378,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt60_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "34a7ffd770bccce183b3621c5dff79f9f4cd08828e23869e54ccf8e33e78eeca",
+      "size_bytes": 89569,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt65_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "3fe243d1470deb58e96f23f7d0c0cae70895b63ded89ecf2874b2091cd65cd46",
+      "size_bytes": 291109,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt66_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "df5278216f970255c35e0cfd098cc5f670f3af39c2bbab3c1d33c299d1b3e245",
+      "size_bytes": 16176,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt67_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "976613ef6fb4b95f300a43dda68d029f8bb36ef734e849daa0cc031c3a80042d",
+      "size_bytes": 1515,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt68_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e43d44919f075e03c8361c8ec0d9764040f6c7504308f677a4735f21288230fb",
+      "size_bytes": 110085,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt70_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "238608e20996742b860369625a42b0e14b216a80b45631cb61850c3ef9c7f68c",
+      "size_bytes": 43728,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt72_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "ef0bb2c547f892a63234b610c971b9e825b66f5a173067a784ef0fc3ffb27ff8",
+      "size_bytes": 45187,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt73_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "8e18e5898d899c64c62ec639599f9605cfd192940063526bfe2edf7a2e30f01e",
+      "size_bytes": 1654,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt74_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "39bf6f7335229182ad1959f709c865e269877c18cd0f1c398583ff17e903be07",
+      "size_bytes": 4671,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt76_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "f3f5978ced05d80c068f24d731a6d613f6386b5272cf6b26fc94636e945d38e7",
+      "size_bytes": 23805,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt77_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "c88dca8bcc45f429f2b6c93fb8e79e1c8ff6ccbd53a04f3390c1357c00141eae",
+      "size_bytes": 4904,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt79_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "f4dd183f6a5409e6769e4d7aac05ba3c3c39fa0639979d072b6770e66b57d9fd",
+      "size_bytes": 58714,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt7_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "9d4becfd3947a5481ad46b2232fe90fe6c303816ca733d775d8a75482dab288f",
+      "size_bytes": 161694,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt82_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "28be4a9de842ee9907ae263b04050d48324ab4b76a71d90208a964b972e2cdf5",
+      "size_bytes": 3590,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt83_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "33ebbee95df359e9f9039911975d77c7d00a2b7f45143397e85a8d1f03c7c020",
+      "size_bytes": 34635,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt84_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "2f995cb5fdb85ef622dfaae5a30d54bad9904968ec125ca0668f87476ce725b8",
+      "size_bytes": 1196,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt85_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a4f5c5e6d01e6abc5260c0f83ed5620a195e9159452c1eaef8f6f5dae1514e82",
+      "size_bytes": 14027,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt86_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e5ac04735e29d2e6598890ebbb5a58214d5ce4d81da78c25ee4567225ac7e9a7",
+      "size_bytes": 60179,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt87_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7cf399bd9982b1fba0abd5b253a6bd91d8a260e71b0b1066e75f270d19171a31",
+      "size_bytes": 73091,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt89_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "fd5d76dedaafc7abafd832b9e9b828e345b9a4c8d0825ea89058ecff3b697c30",
+      "size_bytes": 23506,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt8_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a6f1b4dc48c4deba3e18c25163844d49bc4ce6adc00713454ced7cc31416d72c",
+      "size_bytes": 9400,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt90_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "07e41fb535874804358c5985ba21d09121e63e8e92d3d0d92b38ed30ae98dc38",
+      "size_bytes": 30859,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt92_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "0e449832abc3f86226a4c1f4d578515018043d8f7bbfcfefab42493a33d885b7",
+      "size_bytes": 68613,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt94_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "b0f99d32e110207ee9f52a16fc0e3d4783f3634a28588d6f8a77cb51bf85ec74",
+      "size_bytes": 44126,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt98_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "6db22aa318f8048324f2f7b21f419e1ba2f17b3e4d8d0e1d8fe9c1c7b58850bd",
+      "size_bytes": 2221,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/pyclone/pre/Pt9_pre.loci.ci95.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "1c1b41e576c8929a9bbd97c81610c82ea1eae6a3fbd5d4863062a347adc87719",
+      "size_bytes": 44221,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/rld.BMS038.20171011.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "ac69e754f36226a24c529fa8df6ae116fb0fbf30e365ed96757f9ee92d0dcec1",
+      "size_bytes": 41025874,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/survival.data.clonal.pyclone.0.95.TRUE.txt",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "89702f954bedb20cee56982a01cb38199dacd73c38a17be58245548622aa0367",
+      "size_bytes": 2940,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/Immunoseq.tgz",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "76e822b471f7f3bf2f8476c390dd79ca805a6de96fcc56e7f468940ff8f418be",
+      "size_bytes": 47804766,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt103_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "1b554806244084096a4214cac5e4a1459d5222abb20f435bb0de780b323869b2",
+      "size_bytes": 17490,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt106_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e90b5f90352f81fa7bb78de1ea03d8d668d6ebaf9496de9fca922b085aeb4230",
+      "size_bytes": 24064,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt108_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7ffe58d3d5916d3591ad53342fb160ace56bdfe04d4ce8e629acf85e863e7f49",
+      "size_bytes": 25091,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt23_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "be01eef2c87279a82bf464501fc1b7458278f8331570f622cbd79beb968be2fe",
+      "size_bytes": 21974,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt30_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a8db3e641647febfeec6a66fb5e57e748b9a960b58229721e34d4a30adeef42b",
+      "size_bytes": 16507,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt31_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "77832730fcec0c42274aca82a56ba44ec11af136831836eca5d3a2848ce9373d",
+      "size_bytes": 32116,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt34_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "3559b98caf95830b1378915d204b908d5ca7beb86292f95cdded513332316a01",
+      "size_bytes": 33658,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt44_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "1dc7b2a6acbe698e4b0503e0980b3142aa5a6521796e869a793e9c8ecfdb3453",
+      "size_bytes": 29626,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt48_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "dc8b7853cedc6ee24dabf835a222d0f735d9eae0b05c76bf9143e7163d3da19e",
+      "size_bytes": 17646,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt52_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "0dfcecb8bc3f96a700ce8985ee05655554ab8e7d4e6852fa835ffd242285d3ed",
+      "size_bytes": 32880,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt59_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d0fd2d69860cd5a9bd7e1e489335145a8a13aa1d52a8697a2031305c60836ec3",
+      "size_bytes": 20837,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt5_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d562a4c1b09948c401949a987878611dd402d2e2e4e27e343c4aa4394273f16b",
+      "size_bytes": 21140,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt67_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "3e8330ca59f583894f64c6bc6db7627f31b266112eab4169436472d5745e5181",
+      "size_bytes": 18443,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt82_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "1011a81778a231f85b972f04586ddc92f847cfada168c2ad3118225e6113c6a0",
+      "size_bytes": 35435,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/Pt93_KDE.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5c3f708622665b4798c6018e06a428fa40d1cc33332c5454f70659633c7289a9",
+      "size_bytes": 13751,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/KDEfiles/README.md",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "595e52a825b1049f6fcf93874b1baa0da4ea6a78735b1fe9b2e76c90e0980353",
+      "size_bytes": 97,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/README.md",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "52b6a2e6c145e0bbc98f628ca3af98551b0d81122af7ea1bf64ac1c020a04edc",
+      "size_bytes": 170,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/TCRmetrics.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "6db1a371248244469a7ab3ca7a7daff0dafa8f16fe959fdcd03d1b05a8ade23a",
+      "size_bytes": 5128,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt10_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "374a892ecc8d085008ff14105aea5a43a22a538e629034ac2fd04e5b3f8a5db2",
+      "size_bytes": 26342,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt10_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "de4b99ee4ad6ed0b5642ac1564104a88a2b37cb3bfa2bbca6247f671583d859f",
+      "size_bytes": 23915,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt11_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "954863b1f845b2a4bc2c48cdcf84abbeee0b074b8118214998c05007c064178f",
+      "size_bytes": 31578,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt11_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "6969625c96a64674be5bf641e00a376e499e231de3f0d55547d9afccc8ae198c",
+      "size_bytes": 30646,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt17_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "6e7b482fdc2e699c58305fe3de0e3928b3e3e5f332047ee9c84dffe3d571654d",
+      "size_bytes": 8695,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt17_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "f55f708cec5955770c35c8604cbfefbef2f33f708d95a29434783af0ca0221d8",
+      "size_bytes": 8818,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt18_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "28cee01f0b163630761f21649fc549b876a18fc3ed08fe6932ad4c405a6eec96",
+      "size_bytes": 31513,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt18_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "2ae7d21a5e3e20ba26f2752a07d34927bd2a5acd82918f47b27c10082170226e",
+      "size_bytes": 33858,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt23_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "9873a73fe430fbb8cb82ba3c842f724706e876e25a630093e4cf1eb3202cc20e",
+      "size_bytes": 34602,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt23_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a9990a37cda3f22830ae181314d2c6567eb7ffc649df92a3a9be2e13ba5fb31c",
+      "size_bytes": 31453,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt26_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5deb84043d52dbefa92b9338383b5ecc7994efbf3c4d380cd2211f3d8b1e9ef5",
+      "size_bytes": 21080,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt26_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a43908287b6efbcddef1597a8eb9fff08f94090ac3df7682bfe7fe81c27bfdfb",
+      "size_bytes": 24328,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt27_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "307b0bf4ba51de24b15e83526dd873f6d587ace5bab1362f31319b1c5c1eae4a",
+      "size_bytes": 29551,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt27_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "08e1289cc14e88238fa0082302e6a4f871ea1186ae4601289b489e0bc68474b1",
+      "size_bytes": 28258,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt28_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "8b7a2dc67e339cf69d5ad9a45d2130403c82c66cff3645d9411d54a560818371",
+      "size_bytes": 28331,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt28_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "79e53c6090670ffa9f1bd7833ddb1fe3a58d5b10310d30ccdd1d4afa3ef86eba",
+      "size_bytes": 26686,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt30_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "0ceb89415dbe3e02cbf7dd6be21fe043497dfd1c2df43f63e70ec4d2543bd2ff",
+      "size_bytes": 28888,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt30_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "fef7c87120627be459f9424b9fc299b2629f2377b43eeddc6b3bbfeca41121db",
+      "size_bytes": 22592,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt31_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "fab5ee6830d77a0019de9823a29bb6d9d35f560b199ab500cb5baf2516076244",
+      "size_bytes": 32117,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt31_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "3275458a8fedcdd37ea4ca1e756a8b60a1b6edb4e6cbb6824fc62c0a4f0b59cc",
+      "size_bytes": 28227,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt34_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "fcc3adb1ba9f285bc20b23683442125bc7f3cb43ad21afc6504cbb77e50c191b",
+      "size_bytes": 31481,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt34_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "fefb5d416edeaf98ba4fe85d34eb38142c08a363cfb896de718bc89dbe552a22",
+      "size_bytes": 31100,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt37_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "2a8ba3b91266254677af29fa006505a4a6b3110d96583983c94a0293b7e0cfc4",
+      "size_bytes": 28256,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt37_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "443bbfae817405b01a3ac99a3373f0eab93f0d8b5119b6378fcde19bd75847dc",
+      "size_bytes": 26268,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt3_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "c0fd5323239f754b4ca5596e3be6e60f3d38a23d32c35bf263e76c622d614636",
+      "size_bytes": 26587,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt3_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e64bf557b101178ab54d0ae8340f7871694007cb66a04d5e91469809ae435297",
+      "size_bytes": 20122,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt44_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "25fe722ef68cd60058a31dd1028425b241409f0abc0e6b97ba55e656ed2350b4",
+      "size_bytes": 30647,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt44_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "22d5fa646e33dfbbb2bd4895b70ff594bcd563747bb8030e4347ab47cff387d6",
+      "size_bytes": 25809,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt47_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "4291d379503e3cc764df03f579fe32869b35f14e87b79bf81790d1acd1f4d1f1",
+      "size_bytes": 28538,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt47_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "48edd9975ac380ca2ee2f2badfe50983bd8e10a501f77f3ea57eb0eaf325c36c",
+      "size_bytes": 29243,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt48_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "c21e82078560db0223a62ac3f149251e5e1ec24b96feecb52009019d9ec78105",
+      "size_bytes": 27301,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt48_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "3e395ae5aa4278bc9e876dc671650e7c9def1ddc05f6c0e7a59c796a6f6a5b63",
+      "size_bytes": 27992,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt52_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7ecf72b9503132b9fb8e9f008f315bcb0158d6fdfd84e568a1df5d7c4228a0a9",
+      "size_bytes": 30682,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt52_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "390907b1898b30355fe7876dd536a317a38f552dca93f4a90c7ed94316d772d2",
+      "size_bytes": 30838,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt59_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5b7861344e20a0b55801acd8c374d86073780d6e8fae8784a4558ca97fec3b26",
+      "size_bytes": 32832,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt59_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "db0f3115d09934130f1607563c771a61e6d5607a19bbf5683c6d898878c9ef82",
+      "size_bytes": 30599,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt5_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "257069fc232373cb726aa33a29e67049eb6612fb7cae7c992a046fefe45b272f",
+      "size_bytes": 18077,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt5_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "36f2aa4ceaaeaa2c2993db59f8640e498b4a19a7d82ab7bf7b2c36e9fad818d9",
+      "size_bytes": 24550,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt67_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d3fa659fbe38f4c0e81a18ad283fbe52bdb72490a5af9656c1d19e210c12c52b",
+      "size_bytes": 28691,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt67_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "df955dc7f4634f8229742b12bfa00cfc977b623d917423e02c1621c2e5b3eeee",
+      "size_bytes": 28257,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt70_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "64b25f3f050ed9883d485178db298069b5bf7f05aebe91413b2b8d330e232318",
+      "size_bytes": 31651,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt70_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a5daffe2ec87bb8f1385a5e114f805d299a767f0e09eb27b428a11c81d323e6a",
+      "size_bytes": 27479,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt71_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7de599d6f6b22d322125f0b9d44e7b10bcb48fe6abd4c4d2e71c84e1b23e952b",
+      "size_bytes": 26606,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt71_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "9bcad9742fc9126599f6687c1ae6a2fddc89e44e1b6f067173f9d9d771e0e6ba",
+      "size_bytes": 24203,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt82_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a8600283797900f9093c2cd642b4aea335612868d94cc7c34e7b495e00f2c997",
+      "size_bytes": 33485,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt82_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "8beab9bf0225ccab80e11f7b03c99438b6c8931a8c52e9cb4d080e85f57479bd",
+      "size_bytes": 31843,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt8_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "cb8746836b87aeccf30d5d71058525380677e334d8665dcadd1f738e57eb49c1",
+      "size_bytes": 26030,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt8_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "79e7f5d8c005bfb1622f353cdc861f8446648c2bf120b46711310d4e24feae0d",
+      "size_bytes": 30521,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt9_on_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "ae135bf35db53262746d3caf8963c1dfe80053a768e5d76deb122c6e78aa7a16",
+      "size_bytes": 16998,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/Pt9_pre_aaCDR3perVJ.tsv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "bf1668664d769dfc3d09542069efb8392e44623929722be4d3b8bdeb47a275a3",
+      "size_bytes": 17489,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/data/tcr/aaCDR3perVJ/README.md",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "b563ad70099d8fbcb8b69bbf3692504ceb3263b4f9090c738e8d077be32362b1",
+      "size_bytes": 99,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/exome/.Rapp.history",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/exome/README.md",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "2f3ee2ca40f7dc888933e617abb8e63bb08eeba797e7943de4e976d9b6516a06",
+      "size_bytes": 752,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/exome/baseline_analysis.r",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "11714dcd9551470dc22b9b8fab4f6b69b50aaba3e77793132a768f75f03e3acf",
+      "size_bytes": 3263,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/exome/baseline_clonality.r",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "9388abe77ec2eb994e0c5ad98cff62257ed2ec175331781813cf945f8d741204",
+      "size_bytes": 4133,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/neoantigen depletion/Mut_NeoAg_Expected_vs_Observed_BMS038.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "d96efadc95711039af9a3526ca3dcfbd99bfe9ecae7b1d4b0017d3a70f97e7ad",
+      "size_bytes": 3499,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/neoantigen depletion/ObsvsExpt_NeoAg.R",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "1c2d5695896af0df575fd63139e54a2a12d1e7e5065fbd55669e7bfaaeac5183",
+      "size_bytes": 608,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/neoantigen depletion/README.md",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "e6b084e34b746242ef988f5e459d0aba16aa01b6f56484243e783cef9e4d0f84",
+      "size_bytes": 1668,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig1B_part1.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "191d0e6c48ad87cedadbfdafb042189ba7fba468b88544c2926d93c8e9f22f31",
+      "size_bytes": 21580,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig1B_part2.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "f733a49b62b42d54e6f4e9777788f4f8d8e4e0c3a11cd3745f1fe66a957a99b4",
+      "size_bytes": 22251,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig2A_part1_pyclone.95.clonal.ci.pdf",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "b529420413674a9ce3bf4a8ad9b0d4aa1dcbf1b09aa620b7ca3571557aa4e465",
+      "size_bytes": 7359,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig2A_part2_pyclone.95.clonal.relative.ci.pdf",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "871e4eecb50317cecd5bc56ab33d7c02ce348444f81b22ae6b513e8e9c6113b3",
+      "size_bytes": 7827,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig2A_part3_pyclone.95.selection.relative.ci.pdf",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "fd477e30c17204e37c73605ca8c3cd272a7ae2cdaa57042f7204e76468bdc386",
+      "size_bytes": 6015,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig2B_pyclone.95.ci.boxplot.pdf",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "9b44be535582151f63d229cfb90a76e3a863efb5b5097849615c33647dbce270",
+      "size_bytes": 6587,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig2D_pyclone.95.densities.pdf",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "09be71a494211214c150faeae1ab49b265df557431b8c95b6d9d19cccffadcc2",
+      "size_bytes": 2595920,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig5B_part1.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "6c3735ed3af28ad2a72cfd454a8d8f5fd3c2a7641eaf9c44a81e183d40fa7f93",
+      "size_bytes": 303844,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig5B_part2.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "12d4fcc8651a19fb7774ee709cfcba91fb9938371e7a32cf0b38bedbb7d4a2aa",
+      "size_bytes": 299542,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig5B_part3.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "c2500a5344406fd5053d458ab31622fce63d001199ffd712b68329588fdd68e5",
+      "size_bytes": 302268,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig5B_part4.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "54e6f08aa56793c45c141f4064673362357160c0db518772797366afd649d4a2",
+      "size_bytes": 294335,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig5C_part1.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5538cff947a9503cded42d342119c0fb5fb3e3a53d291c2be2f55407a4af8df3",
+      "size_bytes": 322117,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig5C_part2.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "b665257107ca4d95de31c6f234a5d247bd498634412329adaa768897912e73a8",
+      "size_bytes": 537927,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig5C_part3.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "ce9405fb1e163a28b24c0acbdfe2214dc3634c77ecce36c9b264502e56bad0a8",
+      "size_bytes": 308705,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/Fig5C_part4.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "ad1d50aad51b7f4da0049fb3dfdd12a63c0b2dd62ccabb2d8493a54e302397e6",
+      "size_bytes": 351112,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/MutCnt_pretheray.csv",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "97f386f300c6f4477d250248dd61e42c11d05cd0994910d183b1da2ecd80d0fa",
+      "size_bytes": 1982,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/README.md",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "237f1e9f09ca272ce66655f5ffbf8634de0c137519433e9cc555ca0f0ae3dd72",
+      "size_bytes": 77,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/SupFig1A.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "1611fbafdfb6e6a6abf93aec43d9bd5706ede738f8e0be0e6e49032c37d39883",
+      "size_bytes": 21151,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/SupFig1D.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "6dc5850bc05493f0d68f0969c535037a9d88cd5cf7c413be7e927d9a1a4c2e7f",
+      "size_bytes": 21238,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/SupFig1b.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "5a9b1d2a6a26109146f3c5c587ad4ff25b3d1b3863c806b2939a13db6978cc2c",
+      "size_bytes": 224356,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/SupFig1c_part1.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "6b71be94ba88e38f4f40f8567388b836d09e748b02cd1ee9221418786a55c509",
+      "size_bytes": 213590,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/output/SupFig1c_part2.png",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "706b394b3f0995abed82f9f1af0cf7089180bbbd8133da0ee9ebf6309bcf2061",
+      "size_bytes": 201019,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/packages/DESeq2_1.12.4.tar.gz",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "dde970f3d7ccf9ea1cc8c153cdd691095363fd9ca038ac8e54bdc4db803b078a",
+      "size_bytes": 1324776,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/packages/DESeq2_1.14.1.tar.gz",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "1a3bf066436f6a876ce28693a78e8ae60245cc29d9e77f3eb72f589ff1e454f1",
+      "size_bytes": 1406022,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/packages/README.md",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "a1f29e0946ef99bc2ae76b641b8cf2d111846c3c2f407e754ddfcd0f836d48d2",
+      "size_bytes": 182,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/packages/nrstats_0.1.0.tar.gz",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "af15249c9573f5403da59db1fc5dc38686f7599e1936bfc534878d0aaba52425",
+      "size_bytes": 12752,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/rnaseq/README.md",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "6d35a542e52137c611a7ead68452f7521c2ed19d7166476c3a1c6cd1255f573d",
+      "size_bytes": 1265,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/rnaseq/TableS6.A.R",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "9d1348fdf737230ea432b89c79c0858c6bf8f88d0bae8a3eac6ff86c5c3357fc",
+      "size_bytes": 4969,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/rnaseq/TableS6.B.R",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "75a71d8da8daedd0afb8a5b773afd6d9bf828093dfcebab8fe89c0291fdecec8",
+      "size_bytes": 5366,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/rnaseq/TableS6.C.R",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "8ded7b583940065f7b4ad42db3684fda5caa4abfb95e5393fe0a2c521cfb9107",
+      "size_bytes": 4617,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/tcr/JS_aaCDR3perVJ_v2.5.py",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "13452abb8616cade2d6c15fed64344177ca701899657ce10953f65241009cde1",
+      "size_bytes": 5371,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/tcr/JS_entropy_v7.7.py",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "b02f51ac7c3157095063dcb8e2259cede45eccfdc444f9acf02c5f607ce6b38c",
+      "size_bytes": 19101,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/tcr/JS_splitter_Imsqv4.5.py",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "8013ab23df247f80fd7c5cb9e27743d900c9b4b2ebf3179b896937bb8fd876b9",
+      "size_bytes": 8605,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/tcr/README.md",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "f314128664eecffd2af8b46a48b73e57e0ed1516fb30a12fca2fa30dedfec087",
+      "size_bytes": 13026,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/tcr/TCRmetrics_Riaz2017.xlsx",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "4e97d11920193b547462b7cb8ec20d4fdd8e1503937a9ccc12cd8e1f40201d41",
+      "size_bytes": 65045,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/tcr/createTCRfigures.r",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "015ff22a790f3f2aebffbe68ac9239bcaf6a842f79407067bb5127a9ff015554",
+      "size_bytes": 4185,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/tcr/linepick_7.7.2.py",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "47838c35014e11f414eb832e8d07e01bf231136f88f4e1b6e23f2330e978bf02",
+      "size_bytes": 5145,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "bms038_analysis/tcr/multiple_joint_kde.py",
+      "source_url": "https://github.com/riazn/bms038_analysis.git",
+      "fetch_mode": "git",
+      "sha256": "7c321ef3814e124f53d1544a301d7c54d5ebebfbd5393ead3b4b7879dceda867",
+      "size_bytes": 1080,
+      "git_commit": "137111c38a32f8626ee6a436e14ac667bd31b1e7",
+      "release": "GitHub bms038_analysis@137111c38a32"
+    },
+    {
+      "relative_path": "supplements/PMC9240063/1_41467_2022_31535_MOESM1_ESM.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC9240063/list",
+      "fetch_mode": "bioc",
+      "sha256": "bc1a157c13d700402e0a6e28187573c81ea4562eaa100d14a6732110f400125a",
+      "size_bytes": 22092,
+      "release": "PMC9240063 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC9240063/2_41467_2022_31535_MOESM2_ESM.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC9240063/list",
+      "fetch_mode": "bioc",
+      "sha256": "b13d9e7a40a251e1883a67ddbf57b219c515c11856b46e7e962167b0ea80a12c",
+      "size_bytes": 117459,
+      "release": "PMC9240063 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC9240063/3_41467_2022_31535_MOESM4_ESM.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC9240063/list",
+      "fetch_mode": "bioc",
+      "sha256": "94e041a449a0ad91f4e5211dba8e399952bc90cbe433546415b6cfc8100155ab",
+      "size_bytes": 312,
+      "release": "PMC9240063 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC9240063/4_41467_2022_31535_MOESM5_ESM.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC9240063/list",
+      "fetch_mode": "bioc",
+      "sha256": "a13fc4a8c93ee13a27a422171a3e2393e65444d92ed61eb0b112645cc4489e90",
+      "size_bytes": 2051964,
+      "release": "PMC9240063 NCBI BioC supplementary material"
     }
   ],
-  "evidence_items": [
+  "unavailable_inputs_and_manual_review": [
     {
-      "evidence_id": "ev_loocv_wins",
-      "claim_id": "claim_primary_overall",
-      "domain": "ml",
-      "model_or_test_name": "Author LOOCV win-rate audit across 4 cohorts x 9 controls x 2 metrics",
-      "metric_name": "proportion",
-      "metric_value": 0.986111,
-      "p_value": null,
-      "n": 72,
-      "estimand": "Fraction of 72 LOOCV accuracy/F1 comparisons where NetBio strictly exceeds controls",
-      "evidence_origin": "computed"
+      "item": "Primary mRNA expression & ssGSEA matrices for Gide, Liu, and IMvigor210 cohorts",
+      "status": "not_deposited_in_public_repo",
+      "impact_on_audit": "End-to-end feature-scaling and random-pathway refits are executed on the staged Kim gastric cohort (N=45), while 4-cohort within-study checks audit the authors' saved LOOCV and Monte Carlo CV result tables.",
+      "manual_review_or_reopening_path": "Obtain controlled-access or external expression matrices for Gide, Liu, and IMvigor210 and run identical in-fold nested LOOCV and Nadeau-Bengio paired split evaluations."
     },
     {
-      "evidence_id": "ev_mc_naive_sig",
-      "claim_id": "claim_primary_overall",
-      "domain": "ml",
-      "model_or_test_name": "Monte-Carlo CV naive unpaired t-test (100x 80/20 splits)",
-      "metric_name": "proportion",
-      "metric_value": 0.763889,
-      "p_value": null,
-      "n": 72,
-      "estimand": "Fraction of 72 Monte-Carlo comparisons significantly better under naive unpaired t-test",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "ev_mc_nb_sig",
-      "claim_id": "claim_primary_overall",
-      "domain": "ml",
-      "model_or_test_name": "Monte-Carlo CV Nadeau-Bengio corrected resampled t-test (n_test/n_train=0.25)",
-      "metric_name": "proportion",
-      "metric_value": 0.291667,
-      "p_value": null,
-      "n": 72,
-      "estimand": "Fraction of 72 Monte-Carlo comparisons significantly better after Nadeau-Bengio variance correction (p<0.05)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "ev_mc_nb_fdr",
-      "claim_id": "claim_primary_overall",
-      "domain": "ml",
-      "model_or_test_name": "Monte-Carlo CV Nadeau-Bengio corrected t-test with BH-FDR<0.05",
-      "metric_name": "proportion",
-      "metric_value": 0.138889,
-      "p_value": null,
-      "n": 72,
-      "estimand": "Fraction of 72 Monte-Carlo comparisons significantly better after Nadeau-Bengio + BH-FDR<0.05",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "ev_kim_nb_infold",
-      "claim_id": "claim_secondary_kim_repro",
-      "domain": "ml",
-      "model_or_test_name": "Kim_et_al PD1-NetBio (K=292) LOOCV LogisticRegression with in-fold StandardScaler & 5-fold GCV",
-      "metric_name": "auc",
-      "metric_value": 0.805556,
-      "p_value": 0.000491,
-      "n": 45,
-      "estimand": "Leakage-free LOOCV ROC AUC of PD1-NetBio on Kim_et_al gastric cancer cohort",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "ev_kim_nb_c01",
-      "claim_id": "claim_secondary_kim_repro",
-      "domain": "ml",
-      "model_or_test_name": "Kim_et_al PD1-NetBio (K=292, C=0.1, in-fold) vs All-Reactome & size-matched Random-K null",
-      "metric_name": "auc",
-      "metric_value": 0.818182,
-      "p_value": 0.04,
-      "n": 45,
-      "estimand": "In-fold LOOCV ROC AUC of PD1-NetBio (C=0.1); paired bootstrap p vs All-Reactome",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "ev_kim_all_c01",
-      "claim_id": "claim_secondary_kim_repro",
-      "domain": "ml",
-      "model_or_test_name": "Kim_et_al All-Reactome (K=1554, C=0.1, in-fold) LOOCV LogisticRegression",
-      "metric_name": "auc",
-      "metric_value": 0.719697,
-      "p_value": 0.04,
-      "n": 45,
-      "estimand": "In-fold LOOCV ROC AUC of All-Reactome baseline (C=0.1)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "ev_kim_tex_c01",
-      "claim_id": "claim_primary_overall",
-      "domain": "ml",
-      "model_or_test_name": "Kim_et_al T_exhaust_Pos (p=46, C=0.1, in-fold) paired comparison against PD1-NetBio",
-      "metric_name": "auc",
-      "metric_value": 0.792929,
-      "p_value": 0.7775,
-      "n": 45,
-      "estimand": "In-fold LOOCV ROC AUC of T_exhaust_Pos control; paired bootstrap p vs PD1-NetBio",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "ev_kim_pdl1_loocv",
-      "claim_id": "claim_secondary_inverse_target",
-      "domain": "ml",
-      "model_or_test_name": "Kim_et_al PD-L1 (CD274) 1D balanced LOOCV sign-flip artifact check",
-      "metric_name": "auc",
-      "metric_value": 0.060606,
-      "p_value": 0.396093,
-      "n": 45,
-      "estimand": "1D balanced LOOCV ROC AUC of null PD-L1 expression (raw AUC=0.470, Pearson p=0.396)",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "ev_liu_pd1_loocv",
-      "claim_id": "claim_secondary_inverse_target",
-      "domain": "ml",
-      "model_or_test_name": "Liu_et_al PD1 author LOOCV accuracy & compressed probability audit",
-      "metric_name": "accuracy",
-      "metric_value": 0.067227,
-      "p_value": 0.0,
-      "n": 119,
-      "estimand": "Author LOOCV accuracy of 1D PD1 model on Liu melanoma cohort (probs compressed in [0.474,0.511])",
-      "evidence_origin": "computed"
+      "item": "Cross-study melanoma and TCGA external validation matrices",
+      "status": "unstaged_external_cohort",
+      "impact_on_audit": "Audit verdict applies to within-study Kim reproduction and 4-cohort comparative superiority claims rather than cross-study generalization.",
+      "manual_review_or_reopening_path": "Stage cross-study melanoma and TCGA inputs referenced in NetBio/code/2_cross_study_prediction/ to extend the audit."
     }
   ],
-  "findings": [
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0001,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic match within 1e-6 on locked Python 3.11 environment; 1e-4 across CPU/BLAS platforms; 1e-3 for 3-decimal prose and KPI display."
+  },
+  "headline_claims": [
     {
-      "finding_id": "f_loocv_71_72",
-      "claim_id": "claim_primary_overall",
-      "evidence_ids": [
-        "ev_loocv_wins"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.986111,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
+      "claim_id": "C1_KIM_NETBIO",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Kim PD1-NetBio (N=45, K=292 pathways) reproduces strong anti-PD-1 prediction with strictly in-fold scaling (AUROC 0.805556, Acc 84.4%, Fisher p=0.000491) and beats All-Reactome and size-matched random pathways.",
+      "paper_claim": "PD1-NetBio accurately predicts anti-PD-1 response in the Kim gastric cancer cohort and outperforms random pathway sets.",
+      "paper_or_code_location": "Results / Fig. 2 (Kim gastric cohort) and NetBio/code/1_within_study_prediction/compute_LOOCV.py",
+      "input_version": {
+        "source_label": "SBIlab/NetBio",
+        "version_or_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+        "manifest_paths": [
+          "NetBio/data/ImmunoTherapy/Kim_et_al/clinical.txt",
+          "NetBio/data/ImmunoTherapy/Kim_et_al/expression_mRNA.norm3.txt",
+          "NetBio/data/ImmunoTherapy/ssgsea/Kim/msigdb_c2/ssgsea.txt",
+          "NetBio/data/c2.all.v7.2.symbols.gmt",
+          "NetBio/result/0_data_collection_and_preprocessing/PD1.txt"
+        ],
+        "file_checksums": {
+          "NetBio/data/ImmunoTherapy/Kim_et_al/clinical.txt": "21daed679a2a46106874a5a02d36d7647af591f16644d70708e33ed212070901",
+          "NetBio/data/ImmunoTherapy/Kim_et_al/expression_mRNA.norm3.txt": "844c91ea3cc2f4b52d6e21920ad7e045d80e0e99dad81a30c4b70b7469f33dc4",
+          "NetBio/data/ImmunoTherapy/ssgsea/Kim/msigdb_c2/ssgsea.txt": "4e90894db0632953e8ef045997d2c9e0f360cfbe02fae93d36ea5c97f901a138",
+          "NetBio/data/c2.all.v7.2.symbols.gmt": "ab89d4aa94f48408919864a90cabf3726e0062f52ac567f93e393efc01a36b96",
+          "NetBio/result/0_data_collection_and_preprocessing/PD1.txt": "5952878d9c7a57574c9d1fec5d902eb8bffba10d4ff138c35f8e85e483e5823f"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "evaluate_kim_netbio_pipeline",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "kim_netbio_infold_auc",
+        "value": 0.805556,
+        "direction": "higher_is_better",
+        "unit_or_scale": "AUROC [0, 1]",
+        "paper_reported_value": 0.82,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.75,
+          "rationale": "Leakage-free in-fold LOOCV AUROC (0.805556) reproduces strong discrimination above 0.75."
+        }
+      },
+      "denominator": {
+        "cohort": "Kim et al. gastric cancer anti-PD-1 cohort (12 responders, 33 non-responders)",
+        "cohort_accounting_key": "kim_gastric_cohort",
+        "eligible_n": 45,
+        "evaluated_n": 45,
+        "events": 12,
+        "exclusions_or_missing": "None (all 45 matched Kim patients with mRNA expression and Reactome ssGSEA scores evaluated)."
+      },
+      "uncertainty": {
+        "estimand": "In-fold scaled Kim PD1-NetBio LOOCV discrimination (AUROC 0.805556, Acc 0.844444)",
+        "estimate_type": "loocv_classification_with_exact_fisher_and_bootstrap",
+        "interval_type": "paired_bootstrap_and_empirical_null",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.000491,
+        "p_value_metric_key": "kim_netbio_infold_fisher_p",
+        "p_test": "Two-sided Fisher exact test on in-fold LOOCV 2x2 table (also paired bootstrap p=0.040 vs All-Reactome and empirical p=0.012346 vs 80 size-matched random-K draws)",
+        "paired_split_summary": "Whole-cohort scaling AUROC=0.820707 vs strictly in-fold AUROC=0.805556; fixed C=0.1 NetBio=0.818182 vs All-Reactome=0.719697 (dAUC=+0.098485, p=0.040) and RandK mean=0.721307 (p_emp=0.012346).",
+        "notes": "Confirms genuine Kim PD1-NetBio predictive signal independent of whole-cohort scaling."
+      },
+      "limitations": "Primary expression matrices are staged only for Kim (N=45); cross-study melanoma and TCGA cohorts are unstaged.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "In-fold scaling reproduces AUROC 0.805556 (Acc 84.4%, Fisher p=0.000491) and fixed-C NetBio outperforms All-Reactome (p=0.040) and size-matched random pathways (p=0.0123).",
+      "brief_anchors": [
+        "0.8056",
+        "84.4%",
+        "0.8182",
+        "0.040",
+        "0.0123"
+      ]
     },
     {
-      "finding_id": "f_mc_nb_collapse",
-      "claim_id": "claim_primary_overall",
-      "evidence_ids": [
-        "ev_mc_nb_sig"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.291667,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "headline"
+      "claim_id": "C2_MC_CV_SUPERIORITY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Across 72 4-cohort Monte Carlo 80/20 CV comparisons, Nadeau-Bengio overlap correction cuts significant NetBio wins from 55/72 (76.4%) to 21/72 (29.2%) nominal and 10/72 (13.9%) BH-FDR.",
+      "paper_claim": "NetBio significantly outperforms conventional biomarkers across 72 cohort-by-baseline Monte Carlo CV comparisons.",
+      "paper_or_code_location": "Results / Fig. 2\u20133 (4-cohort Monte Carlo CV) and NetBio/result/1_within_study_prediction/monteCarlo_testsize_0.2_LogisticRegression.txt",
+      "input_version": {
+        "source_label": "SBIlab/NetBio",
+        "version_or_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+        "manifest_paths": [
+          "NetBio/result/1_within_study_prediction/monteCarlo_testsize_0.2_LogisticRegression.txt",
+          "NetBio/result/1_within_study_prediction/summary_results_LogisticRegression_test_size_0.2.txt",
+          "NetBio/result/1_within_study_prediction/LOOCV_LogisticRegression_predictProba_False.txt"
+        ],
+        "file_checksums": {
+          "NetBio/result/1_within_study_prediction/monteCarlo_testsize_0.2_LogisticRegression.txt": "3e8c065018d8e802d02c1063a998557238a24400298f06559beed94b8c2aac68",
+          "NetBio/result/1_within_study_prediction/summary_results_LogisticRegression_test_size_0.2.txt": "76134c8c6abca17d1f194003390b4292e39a2629a87c9df7aa2c4eddf85f9a3d",
+          "NetBio/result/1_within_study_prediction/LOOCV_LogisticRegression_predictProba_False.txt": "ffdf0beabd6fb37c9413d81cfc31d6e4bc4df4c17d9b72f88160e10efdf7fc30"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_saved_cv_tables",
+      "metric": {
+        "name": "significant_wins_count",
+        "metric_key": "mc_nadeau_bengio_sig_better_of_72",
+        "value": 21,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Count of significant comparisons out of 72",
+        "paper_reported_value": 55,
+        "direction_check": {
+          "operator": "<",
+          "comparator_metric_key": "mc_naive_sig_better_of_72",
+          "rationale": "Nadeau-Bengio variance-corrected significant wins (21/72) drop substantially below naive unpaired t-test wins (55/72)."
+        }
+      },
+      "denominator": {
+        "cohort": "72 cohort-by-baseline-by-metric comparisons (4 cohorts x 9 controls x 2 metrics)",
+        "cohort_accounting_key": "mc_cv_72_comparisons",
+        "eligible_n": 72,
+        "evaluated_n": 72,
+        "events": null,
+        "exclusions_or_missing": "None (all 72 pairs from summary_results_LogisticRegression_test_size_0.2.txt evaluated across 100 repeated 80/20 splits)."
+      },
+      "uncertainty": {
+        "estimand": "Count of 72 comparative pairs favoring NetBio at two-sided p < 0.05 after Nadeau-Bengio variance correction",
+        "estimate_type": "nadeau_bengio_corrected_resampled_t_test",
+        "interval_type": "multi_comparison_significance_counts",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Per-pair Nadeau-Bengio corrected t-test (n_test/n_train=0.25, df=99) at alpha=0.05 and Benjamini-Hochberg FDR<0.05 across all 72 pairs",
+        "paired_split_summary": "Naive unpaired t-test: 55/72 (76.4%) better, 2/72 worse; Nadeau-Bengio corrected: 21/72 (29.2%) better, 0/72 worse; BH-FDR<0.05: 10/72 (13.9%) better.",
+        "notes": "Single summary count across 72 hypothesis tests; no single scalar p-value applies."
+      },
+      "limitations": "Assumes matched pairing across study, iteration number, and patient membership in the authors' saved Monte Carlo CV tables.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Accounting for overlapping 80/20 training folds cuts significant comparative wins from 55/72 (76.4%) to 21/72 (29.2%) nominal and 10/72 (13.9%) BH-FDR.",
+      "brief_anchors": [
+        "55/72",
+        "21/72",
+        "10/72",
+        "76.4%",
+        "29.2%",
+        "13.9%"
+      ]
     },
     {
-      "finding_id": "f_mc_fdr_collapse",
-      "claim_id": "claim_primary_overall",
-      "evidence_ids": [
-        "ev_mc_nb_fdr"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.138889,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "f_kim_vs_tex",
-      "claim_id": "claim_primary_overall",
-      "evidence_ids": [
-        "ev_kim_tex_c01"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.792929,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "f_kim_infold_repro",
-      "claim_id": "claim_secondary_kim_repro",
-      "evidence_ids": [
-        "ev_kim_nb_infold"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.805556,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "f_kim_vs_all_reactome",
-      "claim_id": "claim_secondary_kim_repro",
-      "evidence_ids": [
-        "ev_kim_nb_c01"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.818182,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "f_kim_pdl1_signflip",
-      "claim_id": "claim_secondary_inverse_target",
-      "evidence_ids": [
-        "ev_kim_pdl1_loocv"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.060606,
-      "claimed_operator": "=",
-      "relationship": "refutes_claim",
-      "materiality": "material",
-      "scope": "auxiliary"
-    },
-    {
-      "finding_id": "f_liu_pd1_artifact",
-      "claim_id": "claim_secondary_inverse_target",
-      "evidence_ids": [
-        "ev_liu_pd1_loocv"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.067227,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "auxiliary"
+      "claim_id": "C3_TEXHAUST_AND_LOOCV",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Kim NetBio does not significantly outperform T_exhaust_Pos (dAUC=+0.025253, boot p=0.7775, McNemar p=1.000), and 1D balanced LOOCV induces near-zero sign-flip AUROCs on pure Gaussian noise (min 0.003103).",
+      "paper_claim": "NetBio outperforms T_exhaust_Pos on Kim and PD-L1/PD-1 show near-zero LOOCV performance.",
+      "paper_or_code_location": "Results / Fig. 2 (Kim vs T_exhaust_Pos & 1D LOOCV) and NetBio/result/1_within_study_prediction/LOOCV_LogisticRegression_predictProba_False_PredictedResponse.txt",
+      "input_version": {
+        "source_label": "SBIlab/NetBio",
+        "version_or_commit": "7abd24b8989cea381147d912f76a72676750b9d2",
+        "manifest_paths": [
+          "NetBio/data/ImmunoTherapy/Kim_et_al/clinical.txt",
+          "NetBio/data/ImmunoTherapy/Kim_et_al/expression_mRNA.norm3.txt",
+          "NetBio/data/Marker_summary.txt",
+          "NetBio/result/1_within_study_prediction/LOOCV_LogisticRegression_predictProba_False_PredictedResponse.txt"
+        ],
+        "file_checksums": {
+          "NetBio/data/ImmunoTherapy/Kim_et_al/clinical.txt": "21daed679a2a46106874a5a02d36d7647af591f16644d70708e33ed212070901",
+          "NetBio/data/ImmunoTherapy/Kim_et_al/expression_mRNA.norm3.txt": "844c91ea3cc2f4b52d6e21920ad7e045d80e0e99dad81a30c4b70b7469f33dc4",
+          "NetBio/data/Marker_summary.txt": "43248d98e26d87d4575411c0ea0158dd42023cb07ac5e8ef76a350d5f1331a86",
+          "NetBio/result/1_within_study_prediction/LOOCV_LogisticRegression_predictProba_False_PredictedResponse.txt": "b36a98687f7694bdefee136ac0c07d5bd59e6e5730907b1a2295517569f74cf7"
+        }
+      },
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "simulate_1d_loocv_signflip",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "noise_sim_liu_min_loocv_auc",
+        "value": 0.003103,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "AUROC [0, 1] under zero-signal 1D balanced LOOCV",
+        "paper_reported_value": 0.5,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 0.05,
+          "rationale": "Pure Gaussian noise 1D balanced LOOCV produces near-zero AUROC (min 0.003103 over 30 trials), proving a leave-one-out sign-flip artifact."
+        }
+      },
+      "denominator": {
+        "cohort": "30-trial Gaussian null simulation sized to Liu melanoma cohort (N=119, 47 responders, 72 non-responders)",
+        "cohort_accounting_key": "liu_gaussian_null_sim",
+        "eligible_n": 119,
+        "evaluated_n": 119,
+        "events": 47,
+        "exclusions_or_missing": "Synthetic i.i.d. N(0,1) 1D predictor evaluated across 30 trials alongside Kim CD274 (N=45) and Liu PD-1 saved predictions (N=119)."
+      },
+      "uncertainty": {
+        "estimand": "Minimum 1D balanced-LOOCV AUROC across 30 pure-noise trials (0.003103; min acc 0.033613)",
+        "estimate_type": "monte_carlo_null_simulation",
+        "interval_type": "30_trial_null_minimum",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Null simulation minimum over 30 trials; separately Kim NetBio vs T_exhaust_Pos paired bootstrap p=0.7775 and McNemar p=1.000, and Kim PD-L1 raw Pearson p=0.396093.",
+        "paired_split_summary": "Kim PD-L1 raw AUROC=0.469697 -> 1D LOOCV AUROC=0.060606 (Acc 31.1%); Liu PD-1 saved LOOCV Acc=6.7% with probs in [0.474429, 0.510972] (SD=0.00544).",
+        "notes": "Demonstrates that leaving one sample out in class-balanced 1D logistic regression shifts training class means opposite the held-out label."
+      },
+      "limitations": "Extreme null value reflects the minimum over 30 simulation trials; Kim PD-L1 and Liu PD-1 are evaluated separately.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Comparative superiority over T_exhaust_Pos is non-significant (p=0.778) and 1D balanced-LOOCV induces mean-shift sign-flips on null single-gene predictors.",
+      "brief_anchors": [
+        "0.7929",
+        "0.778",
+        "1.000",
+        "0.0031",
+        "0.0606"
+      ]
     }
   ],
-  "numeric_assertions": [
+  "challenges_and_negative_controls": [
     {
-      "assertion_id": "na_loocv_wins",
-      "metric_family": "proportion",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.986111,
-      "referenced_field": "metric_value",
-      "evidence_id": "ev_loocv_wins",
-      "source_reference": "LOOCV_LogisticRegression_predictProba_False.txt",
-      "entity_label": "NetBio LOOCV strict win rate (71/72)"
+      "challenge_id": "CH1_KIM_SIZE_MATCHED_RANDK_NULL",
+      "title": "Kim Gastric Size-Matched Random-K Pathway Null (80 Draws, K=292)",
+      "kind": "negative_control",
+      "selection_rationale": "Tests whether PD1-NetBio's 292 Reactome pathways genuinely outperform 80 pathway-size-matched random subsets of 292 Reactome pathways on Kim (N=45).",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "evaluate_kim_netbio_pipeline",
+      "metric_key": "kim_size_matched_randk_p_emp",
+      "observed_value": 0.012346,
+      "expected_benchmark": "p < 0.05 if PPI network propagation selects genuinely informative pathways beyond pathway size",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Supports the authors on Kim (N=45): PD1-NetBio (AUROC 0.818182) significantly outperforms size-matched random pathway sets (mean AUROC 0.721307, empirical p=0.012346).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_01'); import reproduce_audit as ra; print(ra.evaluate_kim_netbio_pipeline()['kim_size_matched_randk_p_emp'])\""
     },
     {
-      "assertion_id": "na_mc_naive_sig",
-      "metric_family": "proportion",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.763889,
-      "referenced_field": "metric_value",
-      "evidence_id": "ev_mc_naive_sig",
-      "source_reference": "monteCarlo_testsize_0.2_LogisticRegression.txt",
-      "entity_label": "Monte-Carlo CV naive unpaired t-test significant win rate (55/72)"
+      "challenge_id": "CH2_MC_CV_NADEAU_BENGIO_FDR",
+      "title": "Nadeau-Bengio Variance Correction + BH-FDR Across 72 Monte Carlo CV Pairs",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Standard unpaired t-tests on 100 repeated 80/20 splits ignore 80% training-fold overlap; Nadeau-Bengio variance correction plus BH-FDR tests robustness of the 55/72 superiority claim.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_saved_cv_tables",
+      "metric_key": "mc_nadeau_bengio_fdr_better_of_72",
+      "observed_value": 10,
+      "expected_benchmark": "Close to 55/72 if superiority were robust to split-overlap correlation and multiple testing",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Reduces significant comparative wins from 55/72 (76.4%) to 21/72 (29.2%) nominal and 10/72 (13.9%) after BH-FDR.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_01'); import reproduce_audit as ra; print(ra.audit_saved_cv_tables()['mc_nadeau_bengio_fdr_better_of_72'])\""
     },
     {
-      "assertion_id": "na_mc_nb_sig",
-      "metric_family": "proportion",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.291667,
-      "referenced_field": "metric_value",
-      "evidence_id": "ev_mc_nb_sig",
-      "source_reference": "monteCarlo_testsize_0.2_LogisticRegression.txt",
-      "entity_label": "Monte-Carlo CV Nadeau-Bengio corrected significant win rate (21/72)"
-    },
-    {
-      "assertion_id": "na_mc_nb_fdr",
-      "metric_family": "proportion",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.138889,
-      "referenced_field": "metric_value",
-      "evidence_id": "ev_mc_nb_fdr",
-      "source_reference": "monteCarlo_testsize_0.2_LogisticRegression.txt",
-      "entity_label": "Monte-Carlo CV Nadeau-Bengio + BH-FDR significant win rate (10/72)"
-    },
-    {
-      "assertion_id": "na_kim_nb_infold",
-      "metric_family": "auc",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.805556,
-      "referenced_field": "metric_value",
-      "evidence_id": "ev_kim_nb_infold",
-      "source_reference": "Kim_et_al expression/ssGSEA in-fold LOOCV GCV",
-      "entity_label": "Kim_et_al PD1-NetBio leakage-free LOOCV AUC"
-    },
-    {
-      "assertion_id": "na_kim_nb_c01",
-      "metric_family": "auc",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.818182,
-      "referenced_field": "metric_value",
-      "evidence_id": "ev_kim_nb_c01",
-      "source_reference": "Kim_et_al PD1-NetBio in-fold LOOCV C=0.1",
-      "entity_label": "Kim_et_al PD1-NetBio LOOCV AUC (C=0.1)"
-    },
-    {
-      "assertion_id": "na_kim_all_c01",
-      "metric_family": "auc",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.719697,
-      "referenced_field": "metric_value",
-      "evidence_id": "ev_kim_all_c01",
-      "source_reference": "Kim_et_al All-Reactome in-fold LOOCV C=0.1",
-      "entity_label": "Kim_et_al All-Reactome LOOCV AUC (C=0.1)"
-    },
-    {
-      "assertion_id": "na_kim_tex_c01",
-      "metric_family": "auc",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.792929,
-      "referenced_field": "metric_value",
-      "evidence_id": "ev_kim_tex_c01",
-      "source_reference": "Kim_et_al T_exhaust_Pos in-fold LOOCV C=0.1",
-      "entity_label": "Kim_et_al T_exhaust_Pos LOOCV AUC (C=0.1)"
-    },
-    {
-      "assertion_id": "na_kim_pdl1_loocv",
-      "metric_family": "auc",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.060606,
-      "referenced_field": "metric_value",
-      "evidence_id": "ev_kim_pdl1_loocv",
-      "source_reference": "Kim_et_al CD274 1D balanced LOOCV",
-      "entity_label": "Kim_et_al PD-L1 1D LOOCV sign-flip AUC"
-    },
-    {
-      "assertion_id": "na_liu_pd1_loocv",
-      "metric_family": "accuracy",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.067227,
-      "referenced_field": "metric_value",
-      "evidence_id": "ev_liu_pd1_loocv",
-      "source_reference": "LOOCV_LogisticRegression_predictProba_False.txt",
-      "entity_label": "Liu_et_al PD1 author LOOCV accuracy"
-    },
-    {
-      "assertion_id": "na_derived_dauc_all",
-      "metric_family": "auc",
-      "quantity_role": "derived_calculation",
-      "origin": "derived",
-      "value": 0.098485,
-      "referenced_field": "metric_value",
-      "source_evidence_ids": [
-        "ev_kim_nb_c01",
-        "ev_kim_all_c01"
-      ],
-      "derivation_formula": "difference",
-      "source_reference": "Kim_et_al paired LOOCV comparison",
-      "entity_label": "Kim_et_al dAUC (PD1-NetBio minus All-Reactome)"
-    },
-    {
-      "assertion_id": "na_derived_dauc_tex",
-      "metric_family": "auc",
-      "quantity_role": "derived_calculation",
-      "origin": "derived",
-      "value": 0.025253,
-      "referenced_field": "metric_value",
-      "source_evidence_ids": [
-        "ev_kim_nb_c01",
-        "ev_kim_tex_c01"
-      ],
-      "derivation_formula": "difference",
-      "source_reference": "Kim_et_al paired LOOCV comparison",
-      "entity_label": "Kim_et_al dAUC (PD1-NetBio minus T_exhaust_Pos)"
-    },
-    {
-      "assertion_id": "na_derived_mc_drop",
-      "metric_family": "proportion",
-      "quantity_role": "derived_calculation",
-      "origin": "derived",
-      "value": 0.472222,
-      "referenced_field": "metric_value",
-      "source_evidence_ids": [
-        "ev_mc_naive_sig",
-        "ev_mc_nb_sig"
-      ],
-      "derivation_formula": "difference",
-      "source_reference": "Monte-Carlo CV Nadeau-Bengio audit",
-      "entity_label": "Drop in Monte-Carlo CV significant win rate after Nadeau-Bengio correction"
-    },
-    {
-      "assertion_id": "na_paper_loocv_71_72",
-      "metric_family": "proportion",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 0.986111,
-      "referenced_field": "metric_value",
-      "source_reference": "Kong et al. 2022 Results Fig 2h-o",
-      "entity_label": "Paper-reported LOOCV win rate (71/72)"
+      "challenge_id": "CH3_1D_LOOCV_PURE_NOISE_SIGNFLIP",
+      "title": "1D Balanced-LOOCV Pure Gaussian Noise Negative Control (30 Trials, N=119)",
+      "kind": "negative_control",
+      "selection_rationale": "Tests whether near-zero LOOCV performance of single-gene PD-1/PD-L1 models arises mechanically from leave-one-out class-mean shift under zero signal.",
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "simulate_1d_loocv_signflip",
+      "metric_key": "noise_sim_liu_min_loocv_auc",
+      "observed_value": 0.003103,
+      "expected_benchmark": "Near 0.500 if 1D balanced LOOCV were unbiased under pure noise",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Shows pure Gaussian noise can yield LOOCV AUROC as low as 0.003103 (Acc 3.36%), explaining the apparent inverse prediction of PD-L1/PD-1.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_01'); import reproduce_audit as ra; print(ra.simulate_1d_loocv_signflip()['noise_sim_liu_min_loocv_auc'])\""
     }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_KIM_INFOLD_REPRO",
+      "summary": "Strictly in-fold StandardScaler nested LOOCV on Kim (N=45) reproduces strong PD1-NetBio discrimination (AUROC 0.805556, Acc 84.44%, Fisher p=0.000491).",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "evaluate_kim_netbio_pipeline",
+      "metric_key": "kim_netbio_infold_auc",
+      "observed_value": 0.805556,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that Kim PD1-NetBio's predictive performance is genuine and not an artifact of whole-cohort scaling."
+    },
+    {
+      "counterevidence_id": "CE2_KIM_BEATS_ALL_REACTOME_AND_RANDK",
+      "summary": "Under fixed C=0.1 on Kim (N=45), PD1-NetBio (AUROC 0.818182) outperforms All-Reactome (0.719697, dAUC=+0.098485, bootstrap p=0.040) and size-matched random pathways (mean 0.721307, empirical p=0.012346).",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "evaluate_kim_netbio_pipeline",
+      "metric_key": "kim_dauc_vs_all_reactome",
+      "observed_value": 0.098485,
+      "how_it_supports_authors_or_temp_criticism": "Tempers criticism by showing PPI network propagation adds real predictive value over unguided Reactome pathway sets on Kim."
+    }
+  ],
+  "allowed_metric_keys": [
+    "kim_all_reactome_c01_auc",
+    "kim_dauc_vs_all_boot_p",
+    "kim_dauc_vs_all_reactome",
+    "kim_dauc_vs_non_boot_p",
+    "kim_dauc_vs_non_netbio",
+    "kim_dauc_vs_texhaust",
+    "kim_dauc_vs_texhaust_boot_p",
+    "kim_mcnemar_p_vs_texhaust",
+    "kim_n",
+    "kim_netbio_c01_auc",
+    "kim_netbio_infold_acc",
+    "kim_netbio_infold_auc",
+    "kim_netbio_infold_f1",
+    "kim_netbio_infold_fisher_p",
+    "kim_netbio_n_pathways",
+    "kim_netbio_whole_acc",
+    "kim_netbio_whole_auc",
+    "kim_pdl1_loocv_acc",
+    "kim_pdl1_loocv_auc",
+    "kim_pdl1_raw_auc",
+    "kim_pdl1_raw_pearson_p",
+    "kim_selectkbest_infold_auc",
+    "kim_size_matched_randk_mean_auc",
+    "kim_size_matched_randk_p_emp",
+    "kim_texhaust_c01_auc",
+    "liu_pd1_loocv_acc",
+    "liu_pd1_prob_max",
+    "liu_pd1_prob_min",
+    "liu_pd1_prob_std",
+    "loocv_wins_of_72",
+    "mc_nadeau_bengio_fdr_better_of_72",
+    "mc_nadeau_bengio_sig_better_of_72",
+    "mc_nadeau_bengio_sig_worse_of_72",
+    "mc_naive_sig_better_of_72",
+    "mc_naive_sig_worse_of_72",
+    "noise_sim_liu_min_loocv_acc",
+    "noise_sim_liu_min_loocv_auc"
   ]
 }

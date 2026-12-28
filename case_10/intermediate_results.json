@@ -1,0 +1,163 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_10",
+  "regeneration_command": "uv run --frozen python case_10/reproduce_audit.py",
+  "redistribution_policy": "Contains only safe aggregate cohort/event counts, deterministic model settings, and sensitivity summaries. No patient-level identifiers or raw expression matrices are redistributed here.",
+  "cohort_accounting": {
+    "tcga_skcm06_discovery": {
+      "description": "Staged TCGA_SKCM06 metastatic melanoma discovery cohort (time > 0, non-missing event/time).",
+      "eligible_n": 357,
+      "evaluated_n": 357,
+      "events": 144,
+      "non_events": 213
+    },
+    "bindea2013_top50_tss_subset": {
+      "description": "Top-50 Bindea2013 marker pairs tested under TCGA Tissue Source Site stratification.",
+      "eligible_n": 50,
+      "evaluated_n": 50,
+      "events": 50,
+      "non_events": 0
+    },
+    "bindea2013_immune_immune_edges": {
+      "description": "46 significant immune-immune edges tested in pairwise X+Y multivariable Cox models (adverse significant Y: HR_Y>1, p<0.05).",
+      "eligible_n": 46,
+      "evaluated_n": 46,
+      "events": 5,
+      "non_events": 41
+    },
+    "charoentong_table_s5_edges": {
+      "description": "Published Table S5 (6_mmc6.xlsx) Charoentong2017 significant cell-cell interaction network (141 edges across 28 cell types).",
+      "eligible_n": 141,
+      "evaluated_n": 141
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "estimator": "Vectorized exact-Wald Cox PH (Breslow ties) & lifelines.CoxPHFitter",
+    "alpha": 0.05,
+    "regularization": "CoxPHFitter penalizer fallback [0.0, 0.01, 0.1]; Benjamini-Hochberg FDR < 0.05",
+    "metric_scale": "Significant edge counts, favorability Diff (%), Spearman r [-1, 1]",
+    "notes": "Deterministic offline execution; RNG seed=42 samples 500 non-Bindea expressed genes from TCGA_SKCM06 to select the 30 minimal-|z| survival-null control genes."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_TSS_STRATIFIED_TOP50",
+      "label": "TCGA Tissue Source Site stratification across top-50 Bindea2013 pairs",
+      "assumption_changed": "Stratify Cox PH by TCGA Tissue Source Site (>=15 samples per stratum)",
+      "baseline_value": 1.0,
+      "perturbed_value": 1.0,
+      "delta": 0.0,
+      "n_evaluated": 50,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "All 50/50 top marker pairs retain p < 0.001 after TSS stratification."
+    },
+    {
+      "check_id": "S2_TOTAL_IMMUNE_ADJ_SPEARMAN",
+      "label": "Total-immune-adjusted cell Cox z-score vs Bindea2013 favorability Diff",
+      "assumption_changed": "Adjust each cell-type Cox model for total immune infiltration",
+      "baseline_value": -0.8353,
+      "perturbed_value": -0.7723,
+      "delta": 0.063,
+      "n_evaluated": 22,
+      "p_value": 2.539027158638803e-05,
+      "direction_preserved": true,
+      "note": "Relative favorability rank retains strong negative correlation with total-immune-adjusted hazard z (r=-0.7723)."
+    },
+    {
+      "check_id": "S3_HOUSEKEEPING_NULL_CONTROL",
+      "label": "30 real housekeeping genes added jointly with Null_RealGenes_30 (56 edges)",
+      "assumption_changed": "Inject 30 non-Bindea housekeeping genes jointly with Null_RealGenes_30 into Bindea2013",
+      "baseline_value": 0.0,
+      "perturbed_value": -3.5714,
+      "delta": -3.5714,
+      "perturbed_metric_key": "hk_real_diff",
+      "n_evaluated": 357,
+      "p_value": null,
+      "direction_preserved": false,
+      "note": "In the joint 2-control fit (56 edges), inert housekeeping genes receive Out=0, In=2 (Diff=-3.5714%); injected alone (S8), they receive Out=0, In=3 (Diff=-5.3571%)."
+    },
+    {
+      "check_id": "S4_SURVIVAL_NULL30_CONTROL",
+      "label": "30 minimal-|z| survival-null genes added jointly with Housekeeping_Real (56 edges)",
+      "assumption_changed": "Inject 30 survival-null genes (seed=42) jointly with Housekeeping_Real into Bindea2013",
+      "baseline_value": 0.0,
+      "perturbed_value": -3.5714,
+      "delta": -3.5714,
+      "perturbed_metric_key": "null30_diff",
+      "n_evaluated": 357,
+      "p_value": null,
+      "direction_preserved": false,
+      "note": "In the joint 2-control fit (56 edges), survival-null genes receive Out=0, In=2 (Diff=-3.5714%); injected alone (S9, 55 edges), they receive Out=0, In=2 (Diff=-3.6364%)."
+    },
+    {
+      "check_id": "S5_GMNORM_FALSE_SINGLE_SAMPLE",
+      "label": "Disable cohort gene-median normalization (GMNorm=FALSE)",
+      "assumption_changed": "Compare raw log10(TPM+1) pairs without cohort median centering",
+      "baseline_value": 54.0,
+      "perturbed_value": 17.0,
+      "delta": -37.0,
+      "baseline_metric_key": "bindea_sig_edges",
+      "perturbed_metric_key": "gmnorm_false_ref54_overlap",
+      "p_value_metric_key": "p_gmnorm_true_false_diff",
+      "n_evaluated": 357,
+      "p_value": 0.007635486068864265,
+      "direction_preserved": false,
+      "note": "Eligible pairs drop 110,215 -> 51,420 and only 17/54 (31.5%) reference edges are recovered (Spearman r=0.5527)."
+    },
+    {
+      "check_id": "S6_PAIRWISE_XY_JOINT_COX",
+      "label": "Pairwise X+Y multivariable Cox check across 46 immune-immune edges",
+      "assumption_changed": "Test whether target cell Y has adverse HR_Y > 1 (p < 0.05) conditional on X",
+      "baseline_value": 1.0,
+      "perturbed_value": 0.1087,
+      "delta": -0.8913,
+      "perturbed_metric_key": "joint_cox_imm_prop",
+      "n_evaluated": 46,
+      "p_value": null,
+      "direction_preserved": false,
+      "note": "Only 5/46 (10.87%) immune-immune edges retain a conditionally adverse Y coefficient."
+    },
+    {
+      "check_id": "S7_CHAROENTONG_BRESLOW_VS_TABLES5",
+      "label": "Charoentong2017 MDSC favorability: published Table S5 (141 edges) vs Breslow (142 edges)",
+      "assumption_changed": "Compare executable Table S5 parser (141 edges) against independent Breslow Cox re-execution (142 edges)",
+      "baseline_value": 12.0567376,
+      "perturbed_value": 12.6761,
+      "delta": 0.6194,
+      "baseline_metric_key": "table_s5_mdsc_diff",
+      "perturbed_metric_key": "charoentong_mdsc_diff",
+      "n_evaluated": 141,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "Evaluated on the 141 published Table S5 edges (MDSC #3/28 +12.06%) vs 142 Breslow edges (+12.68%); CD56dim NK ranks #28/28 in both."
+    },
+    {
+      "check_id": "S8_HOUSEKEEPING_SOLO_CONTROL",
+      "label": "30 real housekeeping genes injected alone into Bindea2013 (56 edges)",
+      "assumption_changed": "Inject Housekeeping_Real alone (omitting Null_RealGenes_30) into Bindea2013",
+      "baseline_value": 0.0,
+      "perturbed_value": -5.3571,
+      "delta": -5.3571,
+      "perturbed_metric_key": "hk_solo_diff",
+      "n_evaluated": 357,
+      "p_value": null,
+      "direction_preserved": false,
+      "note": "Injected alone on TCGA_SKCM06 (N=357), Housekeeping_Real receives Out=0, In=3 across 56 significant edges (Diff=-5.3571%)."
+    },
+    {
+      "check_id": "S9_SURVIVAL_NULL30_SOLO_CONTROL",
+      "label": "30 survival-null genes injected alone into Bindea2013 (55 edges)",
+      "assumption_changed": "Inject Null_RealGenes_30 alone (omitting Housekeeping_Real) into Bindea2013",
+      "baseline_value": 0.0,
+      "perturbed_value": -3.6364,
+      "delta": -3.6364,
+      "perturbed_metric_key": "null30_solo_diff",
+      "n_evaluated": 357,
+      "p_value": null,
+      "direction_preserved": false,
+      "note": "Injected alone on TCGA_SKCM06 (N=357), Null_RealGenes_30 receives Out=0, In=2 across 55 significant edges (Diff=-3.6364%)."
+    }
+  ],
+  "paired_trials": {}
+}

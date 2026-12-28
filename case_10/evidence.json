@@ -1,462 +1,1206 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "public_evidence_v1",
   "case_id": "case_10",
-  "execution_status": "ok",
-  "claims": [
+  "study": {
+    "title": "TimiGP: Inferring cell-cell interactions and prognostic associations in the tumor immune microenvironment through gene pairs",
+    "citation": "Li et al., Cell Reports Medicine (2023)",
+    "doi": "10.1016/j.xcrm.2023.101121",
+    "pmcid": "PMC10394258",
+    "journal": "Cell Reports Medicine",
+    "pub_year": 2023
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Primary TCGA_SKCM06 Bindea2013 Cox pipeline reproduces identically (2,773/2,773 pairs, 54/54 edges; C1 HOLDS), but negative-control housekeeping and survival-null genes are placed into the 'unfavorable' layer, published Charoentong Table S5 ranks MDSC #3 and Treg #5 favorable over CD56dim NK #28, and GMNorm=FALSE drops reference edge recovery to 17/54 (C2 FRAGILE), yielding an overall study verdict of FRAGILE.",
+    "rationale": "Exact-Wald Cox PH on staged TCGA_SKCM06 (N=357, 144 deaths) reproduces 2,773/2,773 significant marker pairs and 54/54 cell-cell edges with 50/50 top-pair TSS stability and r=-0.7723 total-immune-adjusted correlation. However, injecting 30 real housekeeping or 30 survival-null genes places both into the bottom unfavorable layer (Out=0, In=2, Diff=-3.5714%), published Table S5 (141 edges) ranks MDSC #3 (+12.06%) and Treg #5 (+6.38%) favorable while CD56dim NK is #28/28 (-11.35%), and disabling cohort median normalization (GMNorm=FALSE) reduces eligible pairs from 110,215 to 51,420 and recovers only 17/54 (31.5%) reference edges."
+  },
+  "inputs": [
     {
-      "claim_id": "C1",
-      "text": "On TCGA_SKCM06 (N=357), TimiGP with Bindea2013 identifies 54/462 significant interactions with Cytotoxic most favorable and Tumor most unfavorable, retaining relative signal across TSS batches and total immune infiltration.",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "MSofTimiGP/Fig1/infiltration_estimation_for_tcga.csv",
+      "source_url": "https://raw.githubusercontent.com/CSkylarL/MSofTimiGP/fff687dbf6cafa438941335b36ee649aeecc7e97/Fig1/infiltration_estimation_for_tcga.csv",
+      "fetch_mode": "http",
+      "sha256": "83cb439f50f3a44c4ee52f0e86df899edfbc2f70d1535f33b6757e6f9bc90686",
+      "size_bytes": 19507567,
+      "git_commit": "fff687dbf6cafa438941335b36ee649aeecc7e97",
+      "release": "GitHub CSkylarL/MSofTimiGP@fff687dbf6ca"
     },
     {
-      "claim_id": "C2",
-      "text": "TimiGP overcomes co-infiltration prognostic bias so top-layer favorable and bottom-layer unfavorable cells reflect true anti-tumor and pro-tumor roles.",
-      "evidence_origin": "reported",
-      "claim_importance": "primary"
+      "relative_path": "MSofTimiGP/README.md",
+      "source_url": "https://raw.githubusercontent.com/CSkylarL/MSofTimiGP/fff687dbf6cafa438941335b36ee649aeecc7e97/README.md",
+      "fetch_mode": "http",
+      "sha256": "f5ca2de94a05291029db54ca21f2e9f4a5f2f02a792267df61ebf4cffd1a18af",
+      "size_bytes": 1201,
+      "git_commit": "fff687dbf6cafa438941335b36ee649aeecc7e97",
+      "release": "GitHub CSkylarL/MSofTimiGP@fff687dbf6ca"
     },
     {
-      "claim_id": "C3",
-      "text": "TimiGP compares paired gene expressions within individual tumor samples without requiring cohort-level normalization.",
-      "evidence_origin": "reported",
-      "claim_importance": "secondary"
+      "relative_path": "TimiGP/.Rbuildignore",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "bbbbccc484d8fd3ff36cf9d9c90e56daf462143bfe87112c8dbd806296105037",
+      "size_bytes": 46,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/.gitattributes",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b",
+      "size_bytes": 66,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/.gitignore",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "956df8b2aaf7333fc26e749533c11640d5d5e4dd8602ed3a32e7595aa7a9381d",
+      "size_bytes": 38,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/DESCRIPTION",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "1fcfebd643b83d47ead0df07f377a646f331f525cba57a2bd65765cbd96bd9b2",
+      "size_bytes": 345,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/LICENSE",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size_bytes": 35149,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/NAMESPACE",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "4870592098302a933bb564fd3b0bb28efbf02c40a7a5dcdbaba0f61a0ba76b61",
+      "size_bytes": 515,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/R/ChordDiagram.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "af1bbade864268f368f9acf33338ef125d2f8818552746a58798b6d5168cdd2a",
+      "size_bytes": 21694,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/R/Cox.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "2758056083a606974280ef090994e09b216434098e1b9f0a92b9e129e75b7311",
+      "size_bytes": 6412,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/R/Dotplot.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "84ba801c4b6cccd23e2fc24dcb159ea8cca6852986642af2493f909d7a38a87a",
+      "size_bytes": 4742,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/R/Enrich.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "ec88be639c80b9355854e20575741dc98c6a99cfc16b05bbafa0e59312933dca",
+      "size_bytes": 5980,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/R/Favorability.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "0860fcbbdf178c73783a6cbbaa19934494bc4ed3da84be206a9dfeafba4bdadb",
+      "size_bytes": 7052,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/R/Fisher.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "71bf6705bc2a039d4116d921a631c3ce961233d4cce26abf7ff7a8a99329ff32",
+      "size_bytes": 6749,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/R/Network.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "20d8bfefb484dbf0e6b3eaffc631455a78b3834ffac7e8c3a794ec905f3ea530",
+      "size_bytes": 22809,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/R/Pairwise.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "ef85362868946ef8329f18e563c92a9a94440d942ec40e18ddae325dd47e0499",
+      "size_bytes": 7151,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/R/Permutation.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "a78f5f24580dc0416f6a409e92f5fb08eebd3bc4f884f69961eedbb2743375af",
+      "size_bytes": 3716,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/R/Preprocess.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "c1071e980f888aeb96ba2c9628bbad3a79fb03f9afe83ee3ab54e0aea76e36c2",
+      "size_bytes": 4319,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/R/data.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "38add565c191373207087a86e3927d3b4557776938e150b01db3925bbcd33d78",
+      "size_bytes": 11604,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/R/sysdata.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "b6041339bd5512090cde593b6956dad59b2a0657bb78c991f3b2d42c585df958",
+      "size_bytes": 204037,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/README.md",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "b23a4fbc20f7dbbef9993d3f54a123600211215abd8387f7f0daf2e81408ff81",
+      "size_bytes": 20535,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/TimiGP.Rproj",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "a1a7660973835d4a7de7bc083877bf44efd453ddccbb1bb70d2f0bff07dac076",
+      "size_bytes": 303,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/assets/images/Fig1A.png",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "29854d77c7e4c74bc8c558099e8de0d2a9669f914acee0ec5a610157383e4a54",
+      "size_bytes": 453147,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/assets/images/Fig3A.png",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "d543af7a6cadc97f73e711a348ba7d805e3ea2f74c61adc6a1c559ec29e68180",
+      "size_bytes": 163679,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/assets/images/Fig3B.png",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "1aeb5713834738ddefa6e0917ef9d1295a0e0a9b366f6070454ecb1ac503d484",
+      "size_bytes": 397481,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/assets/images/Fig3C.png",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "d9bd759c82d746592fce201cefe6cc65bc2bf1dfe7c212c6b041073a58e6f3a0",
+      "size_bytes": 560308,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/assets/images/Fig3D.png",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "14f988effbdd8a1771783a0e44fc4692df5be35d3abd690f2a46562bbcc169ab",
+      "size_bytes": 113212,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/assets/images/Fig3x.png",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "656f0e4b576c2d0a53c0c3c32a30767d0c8ad7eaa55e38f0afa17e506ced12ac",
+      "size_bytes": 278861,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/assets/images/application.png",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "c7d05e4361b3e7df56b58ea5bddeab030c2afc82fafa9490acf71e5dff0df553",
+      "size_bytes": 864045,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/assets/images/framework.png",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "9043cb5b174c0c880e5341ca2d27f334fe5573e375fe97ab4d739ff5ff71a6ab",
+      "size_bytes": 1917603,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/assets/images/rationale.png",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "127f3c2d34ed38d670186dd227270c1afeb8ae818f3aef6b83ffa47b98045e42",
+      "size_bytes": 940468,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/Bindea2013c_COX_MP_SKCM06.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "83d2c3d1d31134b60846fc8ae73c8a8e42aee81a542368c446d95a0e9b8a6b32",
+      "size_bytes": 2452169,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/Bindea2013c_enrich.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "bc9799a12b9de198a19ded12584ba1e7957e7da99a9847348eaa8414a1e76cb6",
+      "size_bytes": 2656008,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/CellType_Bindea2013_cancer.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "f09c4e9bd5045dabb6ce5e251e8a418b0e32a86c02f0876cef073d4037256c85",
+      "size_bytes": 24264,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/CellType_Charoentong2017_Bindea2013_Xu2018_Immune.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "10d55816c52dac27281a9d8e67758ded1d922a0a10d42a7d42a17e48e430d1e0",
+      "size_bytes": 64519,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/CellType_Newman2015_LM22.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "019792d844bb68326bab3568487e6ab1a79463109d9d04c4a805f12726e20fba",
+      "size_bytes": 49992,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/CellType_TNBC_aPDL1.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "b0bec71cb7af98c6635f9dd876df52af6bfc9f18956780c7ba921b50e7016daa",
+      "size_bytes": 22531,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/CellType_Tirosh2016_melanoma_TME.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "beebf3634f86196a10ed9bff40eabeb212bd472fc6cc2ce5f1ac812ef786d47e",
+      "size_bytes": 17534,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/CellType_Zheng2021_Tcell.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "d331964818b37ae6c2d51b301b8b58708facecd5fe00ff3d6feb49b8cc668ed0",
+      "size_bytes": 48119,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/Immune_Marker_n1293.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "5a7caa2df954de08d6c9c1f2ffb5df5cf15808b1f040c89be7b66a6c58ca7143",
+      "size_bytes": 17105,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/SKCM06info.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "a13208016f72c84a84aadde94f749762c5c501c4f682c653b27acd159330dfaf",
+      "size_bytes": 13468,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/SKCM06rna.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "6f0bcf064c98e3c19b4c00c6d8bdb800ce73442b0caab879046b1a712a1aebbf",
+      "size_bytes": 60646949,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/TNBCaPD1info.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "03d50c15fac9e2d57c28824cb487e51e2719a4916ebfce6e8061ca719f08a6bf",
+      "size_bytes": 699,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/data/TNBCaPD1rna.rda",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "bda7719f6579239fad46361f67255d4c64d7c138a7842bfe497b1b4eca9031a4",
+      "size_bytes": 4241495,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/example/example01_Bindea2013_Cancer.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "c84419a55419db0de32c85035eeb7ebe43ae7fa9794ac01a163f8cbe8e50e591",
+      "size_bytes": 5046,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/example/example02_Charoentong2017_Bindea2013_Xu2018_Immune.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "efb6ab769626c5bbe08a3dea2122b628c47aa480c13e50f3a86d1ba680d47ac1",
+      "size_bytes": 5011,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/example/example03_Newman2015_LM22.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "fd68846dcff4fc684f688cf1cdb9d679e3add53ebe043082a7d82fa2cdc38bf6",
+      "size_bytes": 4067,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/example/example04_Tirosh2016_melanoma_TME.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "9fbe52d027a1347c3451f19166df051a3d6e2faf6910f9b1d4750cca5cb2bee5",
+      "size_bytes": 3807,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/example/example05_Zheng2021_Tcell.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "0b6f0a012bebd961ebbf72a8c24310d0758eb910fcfe69b4afeaadd9f99b4425",
+      "size_bytes": 3662,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/example/example06_Bindea2013_Cancer_continuous_pair.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "1f36edfafd2a5320fdb2f9350ef3d996dd16e9ff35ee63636ab113a98dc575e6",
+      "size_bytes": 3934,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/example/example07_customized_TNBC_Response.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "929cf3109de1355d61377f8d9158a9f2c31a41d138f4c5ec63dac2ff518e8b8a",
+      "size_bytes": 6721,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/Bindea2013_tableS1_immune.txt",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "411940e6be8f1fd28ce0f547a2d8cedac7517f5cb5f9d22928a83895719012b0",
+      "size_bytes": 18803,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/CellType_summary.csv",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "c7d2f10b5c4ead1e7d089555d4ce35fffd6439f18b0876f9ac2d22c45ba42c95",
+      "size_bytes": 8427,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/Charoentong2017_tableS6_Immune.txt",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "4dc98ef98d204edc837e377dd0644c46fe6faf36f2af99c8052b05a71a54e223",
+      "size_bytes": 27439,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/Newman2015_TableS1.txt",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "8d208cdf2fcc235569f25d7d5b60ba42f87bed139e6047c06836041aaaa22721",
+      "size_bytes": 27840,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/Tirosh2016_tableS3_melanoma.txt",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "2041e6b2a23e5062e36e0850193ecd1496a80e6afe1226741244023c4dbdb7ef",
+      "size_bytes": 6589,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/Xu2018_Signature.txt",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "6b57d97701d3cb46595f458e5798f2401cba26647cf63ff7731cb9e5ce79e9bf",
+      "size_bytes": 7179,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/Zheng2021_tableS2_Tcell.txt",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "e1f468b2d52b44681d72abd8b29fb1bafef09d4b1c9c52418a1098ea9d79913a",
+      "size_bytes": 7971,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/build_CellType_Bindea2013_cancer.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "26225fd15d0873ef1b3ae83caf00850fc3ad0e1a74ba652c3debcbd4773fde7e",
+      "size_bytes": 2925,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/build_CellType_Charoentong2017_Bindea2013_Xu2018_Immune.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "8e9ec933575e54107efdf5dac6c0ac2ba57700ab8fcdeabc36fbc1579ad289c5",
+      "size_bytes": 5526,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/build_CellType_Newman2015_LM22.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "393f20a8782307908414f93dda09bfb3350c486534049c6dfb5e3485c5a50cf1",
+      "size_bytes": 1802,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/build_CellType_Tirosh2016_melanoma_TME.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "343f4e7eb45c170ec02374e3bdb087ad15ee292866f51592263bbf65f64c8004",
+      "size_bytes": 1570,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/build_CellType_Zheng2021_Tcell.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "328a1806e1d344b96c451bfe9c4fd108e5d30a6be4bf2b4c4e8e86d80204cf41",
+      "size_bytes": 1822,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/build_Immune_Marker_n1293.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "d952f4209a59877e625d5640943fa56f8c8930cb99b8f165f3e4ed592d37d1c9",
+      "size_bytes": 2612,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/build_SKCM06_RNA_info.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "489d6334170a4a20a038eb559ae7026ad7b56a0f11cf980488ce1c09df924217",
+      "size_bytes": 1652,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/build_TNBCaPD1_RNA_info.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "cad5a95a8aecaeaee2986c75f7b3b999418e20308cd025690ade6ab4ffe5d47b",
+      "size_bytes": 3180,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/inst/extdata/build_sysdata.R",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "370993120bc234986629a84e16b10f0cc29e68049254e06d4ec5ff8e00dd6247",
+      "size_bytes": 781,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/Bindea2013c_COX_MP_SKCM06.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "7b4a8901b3b1c55a66c47d52ebde098c6fb5aaf3e9a7b992a1370455021e7e17",
+      "size_bytes": 746,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/Bindea2013c_enrich.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "1655efbc19533984e00085e9d382c768cd8a9e0fbe90d3d2fb81d87bcde51b84",
+      "size_bytes": 1524,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/CellType_Bindea2013_cancer.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "63aa18dc14318ae9f61bbbb011bda583a6aca9c1df39deaa46438f75e53de04c",
+      "size_bytes": 933,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/CellType_Charoentong2017_Bindea2013_Xu2018_Immune.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "b60ac159046f235d49bb5db0159cca7d5a4d443c91751e1b437c24a1e408d855",
+      "size_bytes": 1500,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/CellType_Newman2015_LM22.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "fbc4d87be75b7074bd4293583bc0b38d8f7a43d22bee1662ce9ef544e6ae0d08",
+      "size_bytes": 917,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/CellType_TNBC_aPDL1.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "05ac5c9f13698da696e00af4b51e7a45038ec09c07a7bd9a5ed7826ddcd1bb33",
+      "size_bytes": 1157,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/CellType_Tirosh2016_melanoma_TME.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "6cabdf5391d6725f1b2b0dcaf05e57223586b6dc996297aa31278d13ea8f4684",
+      "size_bytes": 1015,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/CellType_Zheng2021_Tcell.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "574038968d14955e5a984d7750e0b3586ac8eb963eb69282763779f353325b21",
+      "size_bytes": 828,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/Immune_Marker_n1293.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "52ae3132547ba438e02021530e732deb773a1cacc94507f05e796ca5bf3baf98",
+      "size_bytes": 1310,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/SKCM06info.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "2cb8aaba286d001ef0e6f9f7aa0d2a8c3bfb12a5cd90a4d0db96016182ce55c2",
+      "size_bytes": 628,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/SKCM06rna.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "bef5225e6a839f46cfc41647ce9fd7acdf2209ea27b224a038cdf8dbd5d2c034",
+      "size_bytes": 585,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TNBCaPD1info.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "bf8fd71b718a894ec5a60040f1f5155ae46d077fc66c7beb552a888b42be631b",
+      "size_bytes": 753,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TNBCaPD1rna.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "cb558f6cca7026be5a295003a0acc7d501023fb0a393a495888a0d1d5769eac8",
+      "size_bytes": 718,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiBG.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "587b731a1dcc6570e4dc7bb9e10fdd0254f81df0f29be42e222b772c474f987a",
+      "size_bytes": 593,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiCOX.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "4f915578a9b979a255780298abcafdf6ccf3fa839424fa178f4fb06bfc8b50b7",
+      "size_bytes": 1569,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiCellChord.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "37a9c072e60c35d9103c8ad56d7e0ec743057c890708e30582e6e344c8aef0ff",
+      "size_bytes": 2075,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiCellNetwork.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "d0aec2de702ced725439ad78334ce66102800d603bbb9e1fe8df2e80bce2c027",
+      "size_bytes": 2258,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiCellPair.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "3f7ed59c9d6146f26679f0b6d2b8f7ab3a23a2fcd72f34f40bbb80d0e058fa5e",
+      "size_bytes": 1189,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiCheckEvent.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "3330bfc8e3ed05d10e4996cbf6244fec66a42352d13dd0a7bf9dec0078b19a23",
+      "size_bytes": 568,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiDotplot.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "990ca0d1e6972f26e6874b897006d8b3fd783b0b424fd1666e15ba073c428c1c",
+      "size_bytes": 1448,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiEnrich.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "dde328aa6da2404e3d31328bfab5c6827df58117e120f128730c67a370d863d6",
+      "size_bytes": 1749,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiFS.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "02f1d9599a89386f66ac15ef68ed96bcdd2e370cc5a6699634ac1f8a107c1df4",
+      "size_bytes": 1403,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiFSBar.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "867341b5c3566c68c8b5a196b31439d61b7af1b54e376c713e58bd2af0da7733",
+      "size_bytes": 821,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiFisher.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "562a6124353f5e10770f4170c5124975104debe835d948753127418a04a9f2e4",
+      "size_bytes": 1679,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiGeneChord.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "10838d95545ede63a7bc5990030e7bbdca78a2b962e3b79cde6f901c07ee3d3d",
+      "size_bytes": 1190,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiGeneNetwork.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "e73162dfeb51f60c4a265e96d245451bbe6e27b78dc51814fc61d61c2ae4b539",
+      "size_bytes": 2077,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiGenePair.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "6a61b995d6fcd8471134a404bb4365d8a82bd5ef5da6ebc04060efdbb094ecd1",
+      "size_bytes": 1361,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiPermFDR.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "d89c6fa09c1ec9a960e8a6d0fafbf7434098927ad4d715b9a2235b4b531977c5",
+      "size_bytes": 1727,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "TimiGP/man/TimiPrePropress.Rd",
+      "source_url": "https://github.com/CSkylarL/TimiGP.git",
+      "fetch_mode": "git",
+      "sha256": "1cd43897a1a6006a201cca79a1c91cc4a7669aba9e73afd2e5fb6603e9dddc52",
+      "size_bytes": 1296,
+      "git_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+      "release": "GitHub TimiGP@a614cdfc9f18"
+    },
+    {
+      "relative_path": "supplements/PMC10394258/1_mmc1.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10394258/list",
+      "fetch_mode": "bioc",
+      "sha256": "141b1458017e0de1b700fe7171d5eefb135552b3f558165418f6421218a18965",
+      "size_bytes": 9059,
+      "release": "PMC10394258 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC10394258/3_mmc3.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10394258/list",
+      "fetch_mode": "bioc",
+      "sha256": "a21bec8b69838f50e3e727d82454de0d50aa89f67ba890dde82f70bfe8f43b7c",
+      "size_bytes": 126507,
+      "release": "PMC10394258 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC10394258/6_mmc6.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10394258/list",
+      "fetch_mode": "bioc",
+      "sha256": "4ae812ac1451c108aedc4727add46f4e969b09c8dd1d0568fd711d13445add54",
+      "size_bytes": 252441,
+      "release": "PMC10394258 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/PMC10394258/9_mmc9.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10394258/list",
+      "fetch_mode": "bioc",
+      "sha256": "ebeac07e52f14f2cd151048700c5ff64bd2b11f0057c05de575ce1589ffbb8d6",
+      "size_bytes": 109497,
+      "release": "PMC10394258 NCBI BioC supplementary material"
     }
   ],
-  "evidence_items": [
+  "unavailable_inputs_and_manual_review": [
     {
-      "evidence_id": "E1",
-      "claim_id": "C1",
-      "domain": "biology",
-      "model_or_test_name": "TimiGP exact Wald Bindea2013 (GMNorm=TRUE)",
-      "metric_name": "n",
-      "metric_value": 54,
-      "p_value": null,
-      "n": 462,
-      "estimand": "significant_cell_interactions_fdr05",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E2",
-      "claim_id": "C1",
-      "domain": "epidemiology",
-      "model_or_test_name": "TimiGP exact Wald Cox PH Bindea2013 marker pairs",
-      "metric_name": "n",
-      "metric_value": 2773,
-      "p_value": null,
-      "n": 110215,
-      "estimand": "significant_marker_pairs_qv05",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E3",
-      "claim_id": "C1",
-      "domain": "epidemiology",
-      "model_or_test_name": "TSS-stratified Cox PH on top-50 Bindea2013 pairs",
-      "metric_name": "proportion",
-      "metric_value": 1.0,
-      "p_value": null,
-      "n": 50,
-      "estimand": "prop_top50_pairs_p_lt_001_tss_stratified",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E4",
-      "claim_id": "C1",
-      "domain": "epidemiology",
-      "model_or_test_name": "Spearman correlation: total-immune-adjusted Cox z vs 54-edge Diff",
-      "metric_name": "correlation",
-      "metric_value": -0.772301,
-      "p_value": 2.539027158638803e-05,
-      "n": 22,
-      "estimand": "spearman_r_total_immune_adj_z_vs_diff",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E5",
-      "claim_id": "C2",
-      "domain": "biology",
-      "model_or_test_name": "TimiGP exact Wald Charoentong2017 MDSC favorability",
-      "metric_name": "score",
-      "metric_value": 12.676056,
-      "p_value": null,
-      "n": 142,
-      "estimand": "mdsc_favorability_diff_pct",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E6",
-      "claim_id": "C2",
-      "domain": "biology",
-      "model_or_test_name": "TimiGP exact Wald Bindea2013 + real housekeeping/null controls",
-      "metric_name": "score",
-      "metric_value": -3.571429,
-      "p_value": null,
-      "n": 56,
-      "estimand": "housekeeping_real_favorability_diff_pct",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E7",
-      "claim_id": "C2",
-      "domain": "epidemiology",
-      "model_or_test_name": "Joint multivariable Cox PH (X+Y) on 46 immune-immune edges",
-      "metric_name": "proportion",
-      "metric_value": 0.108696,
-      "p_value": null,
-      "n": 46,
-      "estimand": "prop_immune_edges_conditional_hr_y_gt1_p05",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E8",
-      "claim_id": "C2",
-      "domain": "epidemiology",
-      "model_or_test_name": "Spearman correlation: mean univariate gene Cox z vs 54-edge Diff",
-      "metric_name": "correlation",
-      "metric_value": -0.835334,
-      "p_value": 1.3155962336928712e-06,
-      "n": 22,
-      "estimand": "spearman_r_univariate_gene_z_vs_diff",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E9",
-      "claim_id": "C2",
-      "domain": "biology",
-      "model_or_test_name": "Spearman correlation: marker count vs 54-edge In-degree",
-      "metric_name": "correlation",
-      "metric_value": 0.585165,
-      "p_value": 0.0042259260135648815,
-      "n": 22,
-      "estimand": "spearman_r_marker_count_vs_indegree",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E10",
-      "claim_id": "C3",
-      "domain": "biology",
-      "model_or_test_name": "TimiGP exact Wald Bindea2013 GMNorm=FALSE overlap with ref 54",
-      "metric_name": "n",
-      "metric_value": 17,
-      "p_value": null,
-      "n": 54,
-      "estimand": "single_sample_edge_overlap_with_gmnorm_true",
-      "evidence_origin": "computed"
-    },
-    {
-      "evidence_id": "E11",
-      "claim_id": "C3",
-      "domain": "biology",
-      "model_or_test_name": "Spearman correlation: GMNorm=TRUE vs GMNorm=FALSE Diff",
-      "metric_name": "correlation",
-      "metric_value": 0.552727,
-      "p_value": 0.007635486068864265,
-      "n": 22,
-      "estimand": "spearman_r_gmnorm_true_vs_false_diff",
-      "evidence_origin": "computed"
+      "item": "External validation expression matrices (5 GEO melanoma cohorts, 2 Zenodo ICI cohorts, and 22 pan-cancer TCGA cohorts)",
+      "status": "not_staged_in_public_package",
+      "impact_on_audit": "Audit execution covers staged discovery cohort TCGA_SKCM06 (N=357, 144 deaths), all package marker sets, and published Table S5 (6_mmc6.xlsx); external GEO/ICI/pan-cancer cohorts are not re-executed.",
+      "manual_review_or_reopening_path": "Stage raw expression and survival matrices for the 5 GEO, 2 Zenodo ICI, and 22 TCGA cohorts to extend the null-control and GMNorm=FALSE tests beyond TCGA_SKCM06."
     }
   ],
-  "findings": [
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0001,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic scalar match within 1e-6 on locked Python 3.11 arm64 environment (seed=42 for survival-null candidate sampling); 1e-4 across CPU/BLAS platforms; 1e-3 for 3-decimal prose and KPI display."
+  },
+  "headline_claims": [
     {
-      "finding_id": "F1",
-      "claim_id": "C1",
-      "evidence_ids": [
-        "E1"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 54,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
+      "claim_id": "C1_BINDEA_EXACT_REPRO",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Primary TCGA_SKCM06 Bindea2013 TimiGP pipeline reproduces identically (110,215 pairs, 2,773/2,773 significant marker pairs, 54/54 cell-cell edges) with 50/50 top-pair TSS stability and r=-0.7723 total-immune-adjusted correlation.",
+      "paper_claim": "On TCGA_SKCM06 (N=357), TimiGP with Bindea2013 identifies 2,773 significant marker pairs and 54/462 significant cell-cell interactions.",
+      "paper_or_code_location": "Results (Fig. 3), TimiGP/data/SKCM06info.rda, SKCM06rna.rda, CellType_Bindea2013_cancer.rda, Bindea2013c_COX_MP_SKCM06.rda, and Bindea2013c_enrich.rda",
+      "input_version": {
+        "source_label": "CSkylarL/TimiGP",
+        "version_or_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+        "manifest_paths": [
+          "TimiGP/data/SKCM06info.rda",
+          "TimiGP/data/SKCM06rna.rda",
+          "TimiGP/data/CellType_Bindea2013_cancer.rda",
+          "TimiGP/data/Bindea2013c_COX_MP_SKCM06.rda",
+          "TimiGP/data/Bindea2013c_enrich.rda"
+        ],
+        "file_checksums": {
+          "TimiGP/data/SKCM06info.rda": "a13208016f72c84a84aadde94f749762c5c501c4f682c653b27acd159330dfaf",
+          "TimiGP/data/SKCM06rna.rda": "6f0bcf064c98e3c19b4c00c6d8bdb800ce73442b0caab879046b1a712a1aebbf",
+          "TimiGP/data/CellType_Bindea2013_cancer.rda": "f09c4e9bd5045dabb6ce5e251e8a418b0e32a86c02f0876cef073d4037256c85",
+          "TimiGP/data/Bindea2013c_COX_MP_SKCM06.rda": "83d2c3d1d31134b60846fc8ae73c8a8e42aee81a542368c446d95a0e9b8a6b32",
+          "TimiGP/data/Bindea2013c_enrich.rda": "bc9799a12b9de198a19ded12584ba1e7957e7da99a9847348eaa8414a1e76cb6"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "evaluate_bindea_primary_reproduction",
+      "metric": {
+        "name": "bindea_ref_edge_overlap",
+        "metric_key": "bindea_ref_edge_overlap",
+        "value": 54,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Matched significant cell-cell edges (out of 54 published)",
+        "paper_reported_value": 54,
+        "direction_check": {
+          "operator": "==",
+          "threshold": 54,
+          "rationale": "Exact reproduction must recover all 54/54 published Bindea2013 cell-cell edges."
+        }
+      },
+      "denominator": {
+        "cohort": "TCGA_SKCM06 metastatic melanoma discovery cohort (N=357, 144 deaths)",
+        "cohort_accounting_key": "tcga_skcm06_discovery",
+        "eligible_n": 357,
+        "evaluated_n": 357,
+        "events": 144,
+        "exclusions_or_missing": "Patients with missing survival time/event or time <= 0 are excluded per TimiGP preprocessing, leaving N=357 (144 deaths)."
+      },
+      "uncertainty": {
+        "estimand": "Exact count of published Bindea2013 cell-cell edges reproduced by vectorized exact-Wald Cox PH + hypergeometric enrichment",
+        "estimate_type": "deterministic_exact_reproduction",
+        "interval_type": "none_applicable",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Not applicable to exact edge count; separate Spearman correlations yield r=-0.8353 (p=1.32e-6) univariate and r=-0.7723 (p=2.54e-5) total-immune-adjusted.",
+        "paired_split_summary": null,
+        "notes": "2,773/2,773 significant marker pairs and 54/54 significant edges match published .rda reference objects; 50/50 top pairs remain p<0.001 under TSS stratification."
+      },
+      "limitations": "5 external GEO, 2 Zenodo ICI, and 22 pan-cancer TCGA cohorts are unstaged; TSS stratification is tested on the top-50 marker pairs.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "The primary TCGA_SKCM06 Bindea2013 Cox + enrichment pipeline reproduces identically (2,773/2,773 marker pairs, 54/54 edges).",
+      "brief_anchors": [
+        "110,215",
+        "2,773",
+        "54",
+        "0.7723",
+        "0.8353"
+      ]
     },
     {
-      "finding_id": "F2",
-      "claim_id": "C1",
-      "evidence_ids": [
-        "E2"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 2773,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F3",
-      "claim_id": "C1",
-      "evidence_ids": [
-        "E3"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 1.0,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "minor",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F4",
-      "claim_id": "C1",
-      "evidence_ids": [
-        "E4"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": -0.772301,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F5",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E5"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 12.676056,
-      "claimed_operator": "=",
-      "relationship": "refutes_claim",
-      "materiality": "material",
-      "scope": "headline"
-    },
-    {
-      "finding_id": "F6",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E6"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": -3.571429,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F7",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E7"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.108696,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F8",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E8"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": -0.835334,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F9",
-      "claim_id": "C2",
-      "evidence_ids": [
-        "E9"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.585165,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "minor",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F10",
-      "claim_id": "C3",
-      "evidence_ids": [
-        "E10"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 17,
-      "claimed_operator": "=",
-      "relationship": "weakens_claim",
-      "materiality": "material",
-      "scope": "sensitivity"
-    },
-    {
-      "finding_id": "F11",
-      "claim_id": "C3",
-      "evidence_ids": [
-        "E11"
-      ],
-      "referenced_field": "metric_value",
-      "claimed_value": 0.552727,
-      "claimed_operator": "=",
-      "relationship": "supports_claim",
-      "materiality": "minor",
-      "scope": "sensitivity"
+      "claim_id": "C2_NULL_CONTROLS_AND_TABLES5",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "In a joint 2-control fit (56 edges), inert housekeeping and survival-selected null genes are misclassified into the unfavorable layer (Out=0, In=2, Diff=-3.5714% each; separate solo fits yield -5.3571% [56 edges] and -3.6364% [55 edges]), published Table S5 (141 edges) ranks MDSC #3 (+12.06%) and Treg #5 (+6.38%) favorable over CD56dim NK #28 (-11.35%), and GMNorm=FALSE recovers only 17/54 edges.",
+      "paper_claim": "TimiGP's favorable vs unfavorable network layers overcome co-infiltration bias to reflect true anti-tumor vs pro-tumor biological roles without requiring cohort-level normalization.",
+      "paper_or_code_location": "Results (Fig. 3-4) & published Table S5 (supplements/PMC10394258/6_mmc6.xlsx.bioc.json)",
+      "input_version": {
+        "source_label": "CSkylarL/TimiGP + PMC10394258 Table S5",
+        "version_or_commit": "a614cdfc9f1873604e5ba4a24a06a2391e081b45",
+        "manifest_paths": [
+          "TimiGP/data/SKCM06info.rda",
+          "TimiGP/data/SKCM06rna.rda",
+          "TimiGP/data/CellType_Bindea2013_cancer.rda",
+          "TimiGP/data/CellType_Charoentong2017_Bindea2013_Xu2018_Immune.rda",
+          "supplements/PMC10394258/6_mmc6.xlsx.bioc.json"
+        ],
+        "file_checksums": {
+          "TimiGP/data/SKCM06info.rda": "a13208016f72c84a84aadde94f749762c5c501c4f682c653b27acd159330dfaf",
+          "TimiGP/data/SKCM06rna.rda": "6f0bcf064c98e3c19b4c00c6d8bdb800ce73442b0caab879046b1a712a1aebbf",
+          "TimiGP/data/CellType_Bindea2013_cancer.rda": "f09c4e9bd5045dabb6ce5e251e8a418b0e32a86c02f0876cef073d4037256c85",
+          "TimiGP/data/CellType_Charoentong2017_Bindea2013_Xu2018_Immune.rda": "10d55816c52dac27281a9d8e67758ded1d922a0a10d42a7d42a17e48e430d1e0",
+          "supplements/PMC10394258/6_mmc6.xlsx.bioc.json": "4ae812ac1451c108aedc4727add46f4e969b09c8dd1d0568fd711d13445add54"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_null_controls_and_charoentong",
+      "metric": {
+        "name": "table_s5_mdsc_diff",
+        "metric_key": "table_s5_mdsc_diff",
+        "value": 12.0567376,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Relative favorability Diff (%) in published Table S5 (141 edges)",
+        "paper_reported_value": 12.0567376,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.0,
+          "rationale": "Published Table S5 assigns immunosuppressive MDSC a strongly positive favorability Diff (+12.06%, rank #3/28)."
+        }
+      },
+      "denominator": {
+        "cohort": "Published Table S5 Charoentong2017 network (141 significant edges across 28 cell types); TCGA_SKCM06 survival cohort (N=357, 144 deaths) tracked separately for null-control perturbations",
+        "cohort_accounting_key": "charoentong_table_s5_edges",
+        "eligible_n": 141,
+        "evaluated_n": 141,
+        "events": null,
+        "exclusions_or_missing": "Table S5 score uses the 141 published edges in 6_mmc6.xlsx.bioc.json. Separately on TCGA_SKCM06 (N=357, 144 deaths), inserting 30 housekeeping and 30 survival-null genes (seed=42) jointly yields Diff=-3.5714% each (56 edges), while inserting each control alone yields Diff=-5.3571% (Out=0, In=3, 56 edges) for housekeeping and Diff=-3.6364% (Out=0, In=2, 55 edges) for survival-null genes."
+      },
+      "uncertainty": {
+        "estimand": "Published Table S5 MDSC favorability Diff (%) over 141 edges, alongside separately traced joint and solo null-control Diffs and GMNorm=FALSE recovery on TCGA_SKCM06 (N=357)",
+        "estimate_type": "deterministic_network_perturbation_and_table_parse",
+        "interval_type": "none_applicable",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Not applicable to deterministic favorability diff; marker-count vs in-degree Spearman r=0.5852 (p=0.004226); GMNorm TRUE vs FALSE Diff Spearman r=0.5527 (p=0.007635).",
+        "paired_split_summary": null,
+        "notes": "Joint 2-control fit yields Out=0, In=2 (Diff=-3.5714%) for both controls; separate solo fits preserve the unfavorable direction with Diff=-5.3571% (Housekeeping_Real, 56 edges) and Diff=-3.6364% (Null_RealGenes_30, 55 edges). Breslow Charoentong (142 edges) closely matches Table S5 (MDSC #3 +12.68%, Treg #5 +6.34%, CD56dim NK #28 -11.27%)."
+      },
+      "limitations": "The 30 survival-null control genes were selected using observed minimal |z| survival associations in TCGA_SKCM06; TimiGP scores reflect relative favorability against protective immune genes rather than absolute pro-tumor biology.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Inert controls are placed into the unfavorable layer in both the joint 2-control fit (Out=0, In=2, Diff=-3.5714% each) and separate solo fits (Housekeeping_Real -5.3571%, Null_RealGenes_30 -3.6364%), published Table S5 (141 edges) ranks MDSC #3 and Treg #5 favorable over CD56dim NK #28, and disabling cohort normalization (GMNorm=FALSE) drops reference edge recovery to 17/54 (31.5%).",
+      "brief_anchors": [
+        "141",
+        "12.06",
+        "3.57",
+        "51,420",
+        "0.5852"
+      ]
     }
   ],
-  "numeric_assertions": [
+  "challenges_and_negative_controls": [
     {
-      "assertion_id": "A1",
-      "metric_family": "n",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 54,
-      "referenced_field": "metric_value",
-      "evidence_id": "E1",
-      "source_reference": "verify_finding.py",
-      "entity_label": "significant_cell_interactions_fdr05"
+      "challenge_id": "CH1_HOUSEKEEPING_NULL_CONTROL",
+      "title": "Real Housekeeping Gene Negative Control Injected into TimiGP",
+      "kind": "negative_control",
+      "selection_rationale": "Tests whether biologically inert housekeeping genes remain neutral (Diff ~ 0) or are misclassified as 'unfavorable' pro-tumor cells due to relative ratio comparison against protective immune genes.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_null_controls_and_charoentong",
+      "metric_key": "hk_real_diff",
+      "observed_value": -3.5714,
+      "expected_benchmark": "Near 0.0% (Out=0, In=0) if unfavorable placement reflects true pro-tumor biology",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "30 real housekeeping genes receive Out=0, In=2 (Diff=-3.5714%), proving that bottom-layer 'unfavorable' placement reflects relative lack of protective signal rather than pro-tumor activity.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(round(ra.evaluate_null_controls_and_charoentong()['hk_real_diff'], 4))\""
     },
     {
-      "assertion_id": "A2",
-      "metric_family": "n",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 2773,
-      "referenced_field": "metric_value",
-      "evidence_id": "E2",
-      "source_reference": "verify_finding.py",
-      "entity_label": "significant_marker_pairs_qv05"
+      "challenge_id": "CH2_SURVIVAL_NULL30_CONTROL",
+      "title": "Survival-Selected Null Gene Negative Control (30 Minimal-|z| Genes)",
+      "kind": "negative_control",
+      "selection_rationale": "Complements housekeeping genes by injecting 30 expressed non-Bindea genes with near-zero univariate Cox z-scores (seed=42) to test whether survival-neutral genes enter the unfavorable layer.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_null_controls_and_charoentong",
+      "metric_key": "null30_diff",
+      "observed_value": -3.5714,
+      "expected_benchmark": "Near 0.0% (Out=0, In=0) under absolute biological interpretation",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Replicates the exact same Out=0, In=2 (Diff=-3.5714%) unfavorable-layer artifact as housekeeping genes.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(round(ra.evaluate_null_controls_and_charoentong()['null30_diff'], 4))\""
     },
     {
-      "assertion_id": "A3",
-      "metric_family": "proportion",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 1.0,
-      "referenced_field": "metric_value",
-      "evidence_id": "E3",
-      "source_reference": "verify_finding.py",
-      "entity_label": "prop_top50_pairs_p_lt_001_tss_stratified"
+      "challenge_id": "CH3_GMNORM_FALSE_SINGLE_SAMPLE",
+      "title": "Single-Sample Normalization Sensitivity (GMNorm=FALSE)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests the paper's claim that gene-pair comparisons operate within single tumor samples without cohort-level normalization by running Bindea2013 with GMNorm=FALSE.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_null_controls_and_charoentong",
+      "metric_key": "gmnorm_false_ref54_overlap",
+      "observed_value": 17,
+      "expected_benchmark": "Close to 54/54 reference edges if cohort median normalization is unnecessary",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Disabling cohort median centering shrinks eligible pairs from 110,215 to 51,420 and drops reference edge recovery to 17/54 (31.5%).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(ra.evaluate_null_controls_and_charoentong()['gmnorm_false_ref54_overlap'])\""
     },
     {
-      "assertion_id": "A4",
-      "metric_family": "correlation",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": -0.772301,
-      "referenced_field": "metric_value",
-      "evidence_id": "E4",
-      "source_reference": "verify_finding.py",
-      "entity_label": "spearman_r_total_immune_adj_z_vs_diff"
-    },
-    {
-      "assertion_id": "A5",
-      "metric_family": "score",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 12.676056,
-      "referenced_field": "metric_value",
-      "evidence_id": "E5",
-      "source_reference": "verify_finding.py",
-      "entity_label": "mdsc_favorability_diff_pct"
-    },
-    {
-      "assertion_id": "A6",
-      "metric_family": "score",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": -3.571429,
-      "referenced_field": "metric_value",
-      "evidence_id": "E6",
-      "source_reference": "verify_finding.py",
-      "entity_label": "housekeeping_real_favorability_diff_pct"
-    },
-    {
-      "assertion_id": "A7",
-      "metric_family": "proportion",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.108696,
-      "referenced_field": "metric_value",
-      "evidence_id": "E7",
-      "source_reference": "verify_finding.py",
-      "entity_label": "prop_immune_edges_conditional_hr_y_gt1_p05"
-    },
-    {
-      "assertion_id": "A8",
-      "metric_family": "correlation",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": -0.835334,
-      "referenced_field": "metric_value",
-      "evidence_id": "E8",
-      "source_reference": "verify_finding.py",
-      "entity_label": "spearman_r_univariate_gene_z_vs_diff"
-    },
-    {
-      "assertion_id": "A9",
-      "metric_family": "correlation",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.585165,
-      "referenced_field": "metric_value",
-      "evidence_id": "E9",
-      "source_reference": "verify_finding.py",
-      "entity_label": "spearman_r_marker_count_vs_indegree"
-    },
-    {
-      "assertion_id": "A10",
-      "metric_family": "n",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 17,
-      "referenced_field": "metric_value",
-      "evidence_id": "E10",
-      "source_reference": "verify_finding.py",
-      "entity_label": "single_sample_edge_overlap_with_gmnorm_true"
-    },
-    {
-      "assertion_id": "A11",
-      "metric_family": "correlation",
-      "quantity_role": "executed_empirical_result",
-      "origin": "computed",
-      "value": 0.552727,
-      "referenced_field": "metric_value",
-      "evidence_id": "E11",
-      "source_reference": "verify_finding.py",
-      "entity_label": "spearman_r_gmnorm_true_vs_false_diff"
-    },
-    {
-      "assertion_id": "A12",
-      "metric_family": "n",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 54,
-      "referenced_field": "metric_value",
-      "source_reference": "Paper Results Fig 3",
-      "entity_label": "reported_bindea_sig_edges"
-    },
-    {
-      "assertion_id": "A13",
-      "metric_family": "n",
-      "quantity_role": "paper_reported_result",
-      "origin": "reported",
-      "value": 141,
-      "referenced_field": "metric_value",
-      "source_reference": "Paper STAR Methods TimiRS",
-      "entity_label": "reported_charoentong_sig_edges"
-    },
-    {
-      "assertion_id": "A14",
-      "metric_family": "ratio",
-      "quantity_role": "derived_calculation",
-      "origin": "derived",
-      "value": 0.314815,
-      "referenced_field": "metric_value",
-      "source_evidence_ids": [
-        "E10",
-        "E1"
-      ],
-      "derivation_formula": "ratio",
-      "source_reference": "verify_finding.py",
-      "entity_label": "gmnorm_false_edge_retention_ratio"
+      "challenge_id": "CH4_PAIRWISE_XY_JOINT_COX",
+      "title": "Pairwise Two-Cell Multivariable Cox (X+Y) Check on Immune-Immune Edges",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether the target cell Y in each of the 46 significant immune-immune edges independently confers adverse survival risk (HR_Y > 1, p < 0.05) when modeled jointly with X.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "evaluate_bindea_primary_reproduction",
+      "metric_key": "joint_cox_imm_prop",
+      "observed_value": 0.1087,
+      "expected_benchmark": "High proportion if directed X->Y edges reflect opposing anti-tumor vs pro-tumor effects",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Only 5/46 (10.87%) immune-immune edges show a conditionally adverse Y coefficient (HR_Y > 1, p < 0.05).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(round(ra.evaluate_bindea_primary_reproduction()['joint_cox_imm_prop'], 4))\""
     }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_EXACT_54_EDGE_REPRODUCTION",
+      "summary": "Independent exact-Wald Cox PH + hypergeometric enrichment reproduces 2,773/2,773 significant marker pairs and 54/54 cell-cell edges in TCGA_SKCM06, with 50/50 top pairs remaining p<0.001 under TSS stratification.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "evaluate_bindea_primary_reproduction",
+      "metric_key": "bindea_ref_edge_overlap",
+      "observed_value": 54,
+      "how_it_supports_authors_or_temp_criticism": "Confirms complete computational reproducibility of the primary TCGA_SKCM06 pipeline and robustness of top marker pairs to Tissue Source Site batch effects."
+    },
+    {
+      "counterevidence_id": "CE2_TOTAL_IMMUNE_ADJ_SPEARMAN_SIGNAL",
+      "summary": "Across the 22 Bindea2013 cell types, TimiGP favorability Diff retains a strong negative Spearman correlation with total-immune-adjusted Cox hazard z-scores (r=-0.7723, p=2.54e-5).",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "evaluate_bindea_primary_reproduction",
+      "metric_key": "r_total_imm_adj_z_diff",
+      "observed_value": -0.7723,
+      "how_it_supports_authors_or_temp_criticism": "Demonstrates that TimiGP's relative favorability ranking captures genuine relative prognostic ordering even after adjusting for total immune infiltration, justifying a 'Fragile' rather than 'Invalidated' verdict."
+    }
+  ],
+  "allowed_metric_keys": [
+    "bindea_pairs",
+    "bindea_ref_edge_overlap",
+    "bindea_ref_mp_overlap",
+    "bindea_sig_edges",
+    "bindea_sig_mp",
+    "charoentong_cd56dim_nk_diff",
+    "charoentong_mdsc_diff",
+    "charoentong_mdsc_rank",
+    "charoentong_sig_edges",
+    "charoentong_treg_diff",
+    "gmnorm_false_edges",
+    "gmnorm_false_pairs",
+    "gmnorm_false_ref54_overlap",
+    "gmnorm_false_sig_mp",
+    "hk_real_diff",
+    "hk_real_in",
+    "hk_solo_diff",
+    "hk_solo_edges",
+    "hk_solo_in",
+    "joint_cox_imm_prop",
+    "joint_cox_imm_sig",
+    "joint_cox_imm_total",
+    "n_events",
+    "n_samples",
+    "null30_diff",
+    "null30_in",
+    "null30_solo_diff",
+    "null30_solo_edges",
+    "null30_solo_in",
+    "p_gmnorm_true_false_diff",
+    "p_marker_count_indegree",
+    "p_total_imm_adj_z_diff",
+    "p_univariate_gene_z_diff",
+    "r_gmnorm_true_false_diff",
+    "r_marker_count_indegree",
+    "r_total_imm_adj_z_diff",
+    "r_univariate_gene_z_diff",
+    "table_s5_cd56dim_nk_diff",
+    "table_s5_cd56dim_nk_rank",
+    "table_s5_edges",
+    "table_s5_mdsc_diff",
+    "table_s5_mdsc_rank",
+    "table_s5_treg_diff",
+    "table_s5_treg_rank",
+    "tss_prop_p_lt_001"
   ]
 }

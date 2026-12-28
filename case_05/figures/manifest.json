@@ -4,13 +4,19 @@
     "filename": "fig1_layer1_plain_english.png",
     "title": "Figure 1 \u00b7 Plain-English Summary: Prognostic Gradient Holds, Yet ACTA2 Alone Drives ACRG",
     "caption": "Stratified validation (N=955) and Yonsei Group 4 reproduce cleanly, but in ACRG single-gene ACTA2 drives survival (HR 1.517) while the remaining 31 genes collapse to HR=1.007 (p=0.942).",
-    "func": "plot_layer1_plain_english"
+    "func": "plot_layer1_plain_english",
+    "sha256": "332c44989cbb51ef36146de74ea553a554f6cefef57ee1553f44b93359830161",
+    "width": 2434,
+    "height": 994
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_msi_and_chemo.png",
     "title": "Figure 2 \u00b7 MSI Misreporting, Group 3 Chemo Fragility & Barcode-Matched TCGA Divergence",
     "caption": "Left: Exact Table 1 MSI p=0.0014 contradicts printed P=0.36, while Group 3 5-FU+Pt fails unadjusted (p=0.142) and Stage II\u2013III (p=0.087; 17/17 LOO NS). Right: Barcode-matched MOESM8 vs repo TCGA risk scores correlate at only r=0.232.",
-    "func": "plot_layer2_msi_and_chemo"
+    "func": "plot_layer2_msi_and_chemo",
+    "sha256": "b45176d5810407bfab4a01dbe1f8518b5c44602e3d7003ecd4c9d1d6f9213bf6",
+    "width": 2854,
+    "height": 1174
   }
 ]

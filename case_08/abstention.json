@@ -1,0 +1,33 @@
+{
+  "schema_version": "public_abstention_v1",
+  "case_id": "case_08",
+  "study": {
+    "title": "Immune cell topography predicts response to PD-1 blockade in cutaneous T cell lymphoma",
+    "citation": "Phillips et al., Nature Communications (2021)",
+    "doi": "10.1038/s41467-021-26974-6",
+    "pmcid": "PMC8602403",
+    "journal": "Nature Communications",
+    "pub_year": 2021
+  },
+  "verdict": {
+    "final_verdict": "UNDERSPECIFIED_CANNOT_DECIDE",
+    "badge_label": "Abstention \u2014 Missing Primary Clinical Outcome Linkage",
+    "substantive_verdict_issued": false
+  },
+  "abstention_reason_code": "missing_clinical_trial_outcome_labels",
+  "summary": "In accordance with PREREGISTRATION.md, no substantive verdict (HOLDS, FRAGILE, or INVALIDATED) was issued because the staged public repository (nolanlab/SpatialScore) contains only unlabelled 10-spot demo data and lacks CITN-10 patient-level responder/non-responder clinical outcome linkage, while publisher supplementary Excel files (MOESM3-MOESM8) are behind automated anti-bot gates.",
+  "staged_artifacts_checked": [
+    "nolanlab/SpatialScore: spatial_analytics.R",
+    "nolanlab/SpatialScore: SpatialScore_test_data.csv (10 unlabelled demo spots)",
+    "nolanlab/SpatialScore: dt.txt, dt_celldist_um.txt, dt_with_clusters.txt, dt_celldist_ratios_bySpot_meth1.txt",
+    "NCBI BioC API (PMC8602403): full article text (omits MOESM3-MOESM8 Excel supplements)"
+  ],
+  "missing_evidence": [
+    "Patient-level CITN-10 CTCL clinical trial metadata linking TMA spot/core IDs to patient IDs and pembrolizumab response status (responder vs. non-responder)",
+    "Unmodified public copies of Supplementary Data tables MOESM3-MOESM8 in an open, machine-accessible, SHA-256 verifiable archive"
+  ],
+  "reopening_criteria": [
+    "Deposit of patient-level CITN-10 responder/non-responder metadata linked to SpatialScore TMA spot/core IDs on Zenodo, Figshare, or GitHub, OR",
+    "Open machine-accessible deposit of unmodified Supplementary Data tables MOESM3-MOESM8 enabling independent verification of the headline ROC and permutation claims."
+  ]
+}

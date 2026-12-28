@@ -1,0 +1,2458 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_04",
+  "regeneration_command": "uv run --frozen python download_data.py --case case_04 && uv run --frozen python case_04/reproduce_audit.py",
+  "redistribution_policy": "Contains only safe aggregate cohort/event counts, named metabolite feature-selection frequencies, model hyperparameters, seeds, convergence/fallback diagnostics, and paired per-split/per-trial summary metrics. Raw patient-level matrices are never redistributed here and are fetched deterministically from upstream public sources via download_data.py.",
+  "cohort_accounting": {
+    "cohort1_discovery_pool": {
+      "eligible_n": 426,
+      "evaluated_n": 426,
+      "events": 145,
+      "non_events": 281,
+      "batch_breakdown": {
+        "batch1": {
+          "NGC": 118,
+          "GC": 0
+        },
+        "batch2": {
+          "NGC": 110,
+          "GC": 61
+        },
+        "batch3": {
+          "NGC": 53,
+          "GC": 84
+        }
+      }
+    },
+    "diag_train_nobatch1": {
+      "eligible_n": 284,
+      "evaluated_n": 205,
+      "events": 97,
+      "non_events": 108,
+      "excluded_batch1_ngc_n": 79
+    },
+    "diag_external_cohort2": {
+      "eligible_n": 95,
+      "evaluated_n": 95,
+      "events": 63,
+      "non_events": 32,
+      "stage_ia_gc_n": 11
+    },
+    "diag_external_3biomarker_complete_case": {
+      "eligible_n": 63,
+      "evaluated_n": 59,
+      "events": 59,
+      "non_events": 0,
+      "excluded_missing_biomarker_n": 4,
+      "mcnemar_2x2": {
+        "both_positive": 31,
+        "only_10dm_positive": 21,
+        "only_3bio_positive": 3,
+        "both_negative": 4
+      }
+    },
+    "prog_cohort3_pool": {
+      "eligible_n": 181,
+      "evaluated_n": 181,
+      "events": 34,
+      "non_events": 147
+    },
+    "prog_author_original_partition": {
+      "eligible_n": 60,
+      "evaluated_n": 60,
+      "events": 10,
+      "non_events": 50,
+      "train_n": 121,
+      "train_events": 24,
+      "train_non_events": 97,
+      "test_n": 60,
+      "test_events": 10,
+      "test_non_events": 50,
+      "cutoff_2p1_confusion": {
+        "tp": 9,
+        "fn": 1,
+        "fp": 15,
+        "tn": 35
+      }
+    },
+    "prog_real_repeated_splits": {
+      "eligible_n": 181,
+      "evaluated_n": 181,
+      "events": 34,
+      "non_events": 147,
+      "n_repeated_evaluations": 20,
+      "per_split_train_n": 121,
+      "per_split_train_events": 23,
+      "per_split_train_non_events": 98,
+      "per_split_test_n": 60,
+      "per_split_test_events": 11,
+      "per_split_test_non_events": 49
+    },
+    "prog_gaussian_null_trials": {
+      "eligible_n": 181,
+      "evaluated_n": 181,
+      "events": 34,
+      "non_events": 147,
+      "n_repeated_evaluations": 10,
+      "per_trial_train_n": 121,
+      "per_trial_train_events": 24,
+      "per_trial_train_non_events": 97,
+      "per_trial_test_n": 60,
+      "per_trial_test_events": 10,
+      "per_trial_test_non_events": 50
+    }
+  },
+  "model_settings_and_seeds": {
+    "diagnostic_fixed_panel_rf": {
+      "estimator": "sklearn.ensemble.RandomForestClassifier",
+      "n_estimators": 200,
+      "random_state": 0,
+      "exclude_batch1": true,
+      "feature_count": 10
+    },
+    "prognostic_matched_fastrsf": {
+      "estimator": "FastRSF (custom log-rank survival forest; approximate reimplementation)",
+      "n_estimators": 60,
+      "min_split": 10,
+      "min_leaf": 15,
+      "top_k_selected": 28,
+      "permutation_importance_iters": 2,
+      "real_split_generator": "StratifiedShuffleSplit(n_splits=20, test_size=60, random_state=42)",
+      "per_split_model_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "gaussian_null_generator": "RandomState(99) standard normal N(0,1), 10 trials, n=181, p=147, train=0..120 (24 deaths), test=121..180 (10 deaths)",
+      "per_trial_model_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "prognostic_penalized_cox_alternatives": {
+      "estimator": "lifelines.CoxPHFitter (StandardScaler fit on training fold only)",
+      "ridge_primary_penalizer": 10.0,
+      "ridge_primary_l1_ratio": 0.0,
+      "l1_primary_penalizer": 0.1,
+      "l1_primary_l1_ratio": 1.0,
+      "fallback_schedule": "Deduplicated order-preserving list from [(pen, l1), (max(pen, 0.01), l1), (0.1, l1), (1.0, 0.0)]"
+    },
+    "bootstrap_provenance": {
+      "diag_external_cohort2": {
+        "estimator": "sklearn.metrics.roc_auc_score",
+        "resampling_unit": "participant_prediction_row_with_replacement",
+        "quantile_convention": "sorted_index_floor_alpha_times_accepted_draws",
+        "seed": 10,
+        "n_boot_requested": 1000,
+        "accepted_draws": 1000,
+        "ci_90": [
+          0.8723076923076923,
+          0.9642184557438795
+        ],
+        "ci_95": [
+          0.8624661246612466,
+          0.9732142857142858
+        ]
+      },
+      "prog_saved_binary_auroc": {
+        "estimator": "sklearn.metrics.roc_auc_score",
+        "resampling_unit": "participant_prediction_row_with_replacement",
+        "quantile_convention": "sorted_index_floor_alpha_times_accepted_draws",
+        "seed": 10,
+        "n_boot_requested": 1000,
+        "accepted_draws": 1000,
+        "ci_90": [
+          0.6971153846153846,
+          0.9506172839506173
+        ],
+        "ci_95": [
+          0.6576819407008087,
+          0.9628942486085343
+        ]
+      },
+      "author_run_ipynb_displayed_ext2_ci": [
+        0.868,
+        0.965
+      ]
+    }
+  },
+  "diagnostic_panel_verification": {
+    "panel_10dm_notebook_order": [
+      "Succinate_neg-079",
+      "Uridine_neg-088",
+      "S-Adenosyl-methionine_pos-139",
+      "N-Acetyl-D-glucosamine 6-phosphate_neg-061",
+      "Serotonin_pos-142",
+      "Pyroglutamic acid_neg-072",
+      "Neopterin_pos-117",
+      "Lactic acid_neg-055",
+      "2-Aminooctanoic acid_pos-006",
+      "NMN_pos-162"
+    ],
+    "panel_10dm_matrix_order": [
+      "2-Aminooctanoic acid_pos-006",
+      "Neopterin_pos-117",
+      "S-Adenosyl-methionine_pos-139",
+      "Serotonin_pos-142",
+      "NMN_pos-162",
+      "Lactic acid_neg-055",
+      "N-Acetyl-D-glucosamine 6-phosphate_neg-061",
+      "Pyroglutamic acid_neg-072",
+      "Succinate_neg-079",
+      "Uridine_neg-088"
+    ],
+    "panel_matches_upstream_run_ipynb_output": true,
+    "excluded_candidates_verified_absent": [
+      "Glycerate-2P_Glycerate-3P_neg-006",
+      "Citraconic acid_neg-025",
+      "Pyridoxine_pos-137",
+      "Argininosuccinic acid_pos-039"
+    ],
+    "upstream_all_4_exclusions_verified": true,
+    "rf_importances_notebook_order": [
+      {
+        "metabolite": "Succinate_neg-079",
+        "matrix_column_index": 137,
+        "rf_importance": 0.235382
+      },
+      {
+        "metabolite": "Uridine_neg-088",
+        "matrix_column_index": 140,
+        "rf_importance": 0.159642
+      },
+      {
+        "metabolite": "S-Adenosyl-methionine_pos-139",
+        "matrix_column_index": 78,
+        "rf_importance": 0.121742
+      },
+      {
+        "metabolite": "N-Acetyl-D-glucosamine 6-phosphate_neg-061",
+        "matrix_column_index": 127,
+        "rf_importance": 0.066476
+      },
+      {
+        "metabolite": "Serotonin_pos-142",
+        "matrix_column_index": 80,
+        "rf_importance": 0.061474
+      },
+      {
+        "metabolite": "Pyroglutamic acid_neg-072",
+        "matrix_column_index": 132,
+        "rf_importance": 0.053702
+      },
+      {
+        "metabolite": "Neopterin_pos-117",
+        "matrix_column_index": 66,
+        "rf_importance": 0.075241
+      },
+      {
+        "metabolite": "Lactic acid_neg-055",
+        "matrix_column_index": 125,
+        "rf_importance": 0.084945
+      },
+      {
+        "metabolite": "2-Aminooctanoic acid_pos-006",
+        "matrix_column_index": 4,
+        "rf_importance": 0.087346
+      },
+      {
+        "metabolite": "NMN_pos-162",
+        "matrix_column_index": 92,
+        "rf_importance": 0.054052
+      }
+    ],
+    "rf_importances_matrix_order": [
+      {
+        "metabolite": "2-Aminooctanoic acid_pos-006",
+        "matrix_column_index": 4,
+        "rf_importance": 0.085036
+      },
+      {
+        "metabolite": "Neopterin_pos-117",
+        "matrix_column_index": 66,
+        "rf_importance": 0.076622
+      },
+      {
+        "metabolite": "S-Adenosyl-methionine_pos-139",
+        "matrix_column_index": 78,
+        "rf_importance": 0.112108
+      },
+      {
+        "metabolite": "Serotonin_pos-142",
+        "matrix_column_index": 80,
+        "rf_importance": 0.059305
+      },
+      {
+        "metabolite": "NMN_pos-162",
+        "matrix_column_index": 92,
+        "rf_importance": 0.049101
+      },
+      {
+        "metabolite": "Lactic acid_neg-055",
+        "matrix_column_index": 125,
+        "rf_importance": 0.088716
+      },
+      {
+        "metabolite": "N-Acetyl-D-glucosamine 6-phosphate_neg-061",
+        "matrix_column_index": 127,
+        "rf_importance": 0.075937
+      },
+      {
+        "metabolite": "Pyroglutamic acid_neg-072",
+        "matrix_column_index": 132,
+        "rf_importance": 0.050953
+      },
+      {
+        "metabolite": "Succinate_neg-079",
+        "matrix_column_index": 137,
+        "rf_importance": 0.238591
+      },
+      {
+        "metabolite": "Uridine_neg-088",
+        "matrix_column_index": 140,
+        "rf_importance": 0.163632
+      }
+    ],
+    "diagnostic_ablation_sensitivity": {
+      "ranking_basis": "training_only_batch23_notebook_order_rf_gini_importance",
+      "training_ranked_metabolites": [
+        "Succinate_neg-079",
+        "Uridine_neg-088",
+        "S-Adenosyl-methionine_pos-139",
+        "2-Aminooctanoic acid_pos-006",
+        "Lactic acid_neg-055",
+        "Neopterin_pos-117",
+        "N-Acetyl-D-glucosamine 6-phosphate_neg-061",
+        "Serotonin_pos-142",
+        "NMN_pos-162",
+        "Pyroglutamic acid_neg-072"
+      ],
+      "experiments": [
+        {
+          "experiment_id": "full_10dm",
+          "label": "Full 10-DM panel (Batch 1 excluded)",
+          "removed_metabolites": [],
+          "retained_metabolites": [
+            "Succinate_neg-079",
+            "Uridine_neg-088",
+            "S-Adenosyl-methionine_pos-139",
+            "N-Acetyl-D-glucosamine 6-phosphate_neg-061",
+            "Serotonin_pos-142",
+            "Pyroglutamic acid_neg-072",
+            "Neopterin_pos-117",
+            "Lactic acid_neg-055",
+            "2-Aminooctanoic acid_pos-006",
+            "NMN_pos-162"
+          ],
+          "num_features": 10,
+          "train_n": 205,
+          "ext2_auc_notebook_order": 0.912202,
+          "ext2_auc_matrix_order": 0.924603
+        },
+        {
+          "experiment_id": "drop_top1_training_ranked",
+          "label": "Drop top-1 training-ranked metabolite",
+          "removed_metabolites": [
+            "Succinate_neg-079"
+          ],
+          "retained_metabolites": [
+            "Uridine_neg-088",
+            "S-Adenosyl-methionine_pos-139",
+            "N-Acetyl-D-glucosamine 6-phosphate_neg-061",
+            "Serotonin_pos-142",
+            "Pyroglutamic acid_neg-072",
+            "Neopterin_pos-117",
+            "Lactic acid_neg-055",
+            "2-Aminooctanoic acid_pos-006",
+            "NMN_pos-162"
+          ],
+          "num_features": 9,
+          "train_n": 205,
+          "ext2_auc_notebook_order": 0.844246,
+          "ext2_auc_matrix_order": 0.839534
+        },
+        {
+          "experiment_id": "drop_top3_training_ranked",
+          "label": "Drop top-3 training-ranked metabolites",
+          "removed_metabolites": [
+            "Succinate_neg-079",
+            "Uridine_neg-088",
+            "S-Adenosyl-methionine_pos-139"
+          ],
+          "retained_metabolites": [
+            "N-Acetyl-D-glucosamine 6-phosphate_neg-061",
+            "Serotonin_pos-142",
+            "Pyroglutamic acid_neg-072",
+            "Neopterin_pos-117",
+            "Lactic acid_neg-055",
+            "2-Aminooctanoic acid_pos-006",
+            "NMN_pos-162"
+          ],
+          "num_features": 7,
+          "train_n": 205,
+          "ext2_auc_notebook_order": 0.836062,
+          "ext2_auc_matrix_order": 0.854415
+        }
+      ]
+    }
+  },
+  "paired_trials": {
+    "cohort3_real_20_splits": {
+      "description": "20 stratified 121/60 splits of Cohort 3 (unique pool N=181, 34 deaths; each split has 121 train / 23 deaths and 60 test / 11 deaths). Compares training-OOB top-28 vs test-informed top-28 within FastRSF.",
+      "expected_row_count": 20,
+      "expected_total_n_per_row": 181,
+      "expected_total_events_per_row": 34,
+      "expected_test_n_per_row": 60,
+      "expected_test_events_per_row": 11,
+      "summary_metric_bindings": {
+        "rsf_all147_c": {
+          "metric_key": "prog_lf_rsf147_c",
+          "precision": 4
+        },
+        "rsf_oob_topk_c": {
+          "metric_key": "prog_lf_rsf_oob28_c",
+          "precision": 4
+        },
+        "rsf_test_informed_topk_c": {
+          "metric_key": "prog_leaky_real_c",
+          "precision": 4
+        },
+        "paired_diff_test_minus_oob": {
+          "metric_key": "prog_real_paired_mean_diff",
+          "precision": 4
+        },
+        "ridge_cox_c": {
+          "metric_key": "prog_lf_ridge_c",
+          "precision": 4
+        },
+        "l1_cox_c": {
+          "metric_key": "prog_lf_lasso_c",
+          "precision": 4
+        }
+      },
+      "median_metric_bindings": {
+        "paired_diff_test_minus_oob": {
+          "metric_key": "prog_real_paired_median_diff",
+          "precision": 6
+        }
+      },
+      "win_count_bindings": {
+        "paired_diff_test_minus_oob": "prog_real_test_beats_oob_n"
+      },
+      "trial_array_bindings": {
+        "rsf_oob_topk_c": "prog_real_oob_trials",
+        "rsf_test_informed_topk_c": "prog_real_test_trials"
+      },
+      "rows": [
+        {
+          "split_index": 0,
+          "model_seed": 0,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.707231,
+          "rsf_oob_topk_c": 0.749559,
+          "rsf_test_informed_topk_c": 0.772487,
+          "paired_diff_test_minus_oob": 0.022928,
+          "ridge_cox_c": 0.566138,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.784832,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 1,
+          "model_seed": 1,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.589255,
+          "rsf_oob_topk_c": 0.620451,
+          "rsf_test_informed_topk_c": 0.764298,
+          "paired_diff_test_minus_oob": 0.143847,
+          "ridge_cox_c": 0.599653,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.620451,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 2,
+          "model_seed": 2,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.67325,
+          "rsf_oob_topk_c": 0.669659,
+          "rsf_test_informed_topk_c": 0.840215,
+          "paired_diff_test_minus_oob": 0.170557,
+          "ridge_cox_c": 0.614004,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.755835,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 3,
+          "model_seed": 3,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.485075,
+          "rsf_oob_topk_c": 0.51306,
+          "rsf_test_informed_topk_c": 0.608209,
+          "paired_diff_test_minus_oob": 0.095149,
+          "ridge_cox_c": 0.45709,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.533582,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 4,
+          "model_seed": 4,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.479853,
+          "rsf_oob_topk_c": 0.498168,
+          "rsf_test_informed_topk_c": 0.602564,
+          "paired_diff_test_minus_oob": 0.104396,
+          "ridge_cox_c": 0.532967,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.534799,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 5,
+          "model_seed": 5,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.48951,
+          "rsf_oob_topk_c": 0.431818,
+          "rsf_test_informed_topk_c": 0.667832,
+          "paired_diff_test_minus_oob": 0.236014,
+          "ridge_cox_c": 0.402098,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.585664,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 6,
+          "model_seed": 6,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.574913,
+          "rsf_oob_topk_c": 0.578397,
+          "rsf_test_informed_topk_c": 0.674216,
+          "paired_diff_test_minus_oob": 0.095819,
+          "ridge_cox_c": 0.482578,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.65331,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 7,
+          "model_seed": 7,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.563452,
+          "rsf_oob_topk_c": 0.698816,
+          "rsf_test_informed_topk_c": 0.659898,
+          "paired_diff_test_minus_oob": -0.038917,
+          "ridge_cox_c": 0.598985,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.63621,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 8,
+          "model_seed": 8,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.489399,
+          "rsf_oob_topk_c": 0.454064,
+          "rsf_test_informed_topk_c": 0.45583,
+          "paired_diff_test_minus_oob": 0.001767,
+          "ridge_cox_c": 0.462898,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.556537,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 9,
+          "model_seed": 9,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.471103,
+          "rsf_oob_topk_c": 0.591944,
+          "rsf_test_informed_topk_c": 0.723292,
+          "paired_diff_test_minus_oob": 0.131349,
+          "ridge_cox_c": 0.402802,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.686515,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 10,
+          "model_seed": 10,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.461938,
+          "rsf_oob_topk_c": 0.465398,
+          "rsf_test_informed_topk_c": 0.743945,
+          "paired_diff_test_minus_oob": 0.278547,
+          "ridge_cox_c": 0.484429,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.591696,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 11,
+          "model_seed": 11,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.524871,
+          "rsf_oob_topk_c": 0.596913,
+          "rsf_test_informed_topk_c": 0.727273,
+          "paired_diff_test_minus_oob": 0.13036,
+          "ridge_cox_c": 0.500858,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.667238,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 12,
+          "model_seed": 12,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.549533,
+          "rsf_oob_topk_c": 0.521495,
+          "rsf_test_informed_topk_c": 0.624299,
+          "paired_diff_test_minus_oob": 0.102804,
+          "ridge_cox_c": 0.652336,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.639252,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 13,
+          "model_seed": 13,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.480591,
+          "rsf_oob_topk_c": 0.678373,
+          "rsf_test_informed_topk_c": 0.656192,
+          "paired_diff_test_minus_oob": -0.022181,
+          "ridge_cox_c": 0.571165,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.700555,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 14,
+          "model_seed": 14,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.576271,
+          "rsf_oob_topk_c": 0.517891,
+          "rsf_test_informed_topk_c": 0.587571,
+          "paired_diff_test_minus_oob": 0.06968,
+          "ridge_cox_c": 0.489642,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.655367,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 15,
+          "model_seed": 15,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.601045,
+          "rsf_oob_topk_c": 0.573171,
+          "rsf_test_informed_topk_c": 0.763066,
+          "paired_diff_test_minus_oob": 0.189895,
+          "ridge_cox_c": 0.501742,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.47561,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 16,
+          "model_seed": 16,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.508065,
+          "rsf_oob_topk_c": 0.514113,
+          "rsf_test_informed_topk_c": 0.608871,
+          "paired_diff_test_minus_oob": 0.094758,
+          "ridge_cox_c": 0.455645,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.582661,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 17,
+          "model_seed": 17,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.52415,
+          "rsf_oob_topk_c": 0.516995,
+          "rsf_test_informed_topk_c": 0.567084,
+          "paired_diff_test_minus_oob": 0.050089,
+          "ridge_cox_c": 0.443649,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.665474,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 18,
+          "model_seed": 18,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.510309,
+          "rsf_oob_topk_c": 0.579038,
+          "rsf_test_informed_topk_c": 0.634021,
+          "paired_diff_test_minus_oob": 0.054983,
+          "ridge_cox_c": 0.597938,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.656357,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        },
+        {
+          "split_index": 19,
+          "model_seed": 19,
+          "train_n": 121,
+          "train_events": 23,
+          "test_n": 60,
+          "test_events": 11,
+          "rsf_all147_c": 0.554935,
+          "rsf_oob_topk_c": 0.651769,
+          "rsf_test_informed_topk_c": 0.783985,
+          "paired_diff_test_minus_oob": 0.132216,
+          "ridge_cox_c": 0.594041,
+          "ridge_penalizer_used": 10.0,
+          "ridge_l1_ratio_used": 0.0,
+          "ridge_fit_status": "primary_ok",
+          "ridge_fallback_used": false,
+          "ridge_convergence_failures": 0,
+          "ridge_warning_count": 0,
+          "l1_cox_c": 0.41527,
+          "l1_penalizer_used": 0.1,
+          "l1_l1_ratio_used": 1.0,
+          "l1_fit_status": "primary_ok",
+          "l1_fallback_used": false,
+          "l1_convergence_failures": 0,
+          "l1_warning_count": 0
+        }
+      ]
+    },
+    "gaussian_null_10_trials": {
+      "description": "10 pure-noise N(0,1) trials (n=181, p=147; original 121/60 partition with 24 train / 10 test deaths) comparing training-OOB top-28 vs test-informed top-28 within FastRSF.",
+      "expected_row_count": 10,
+      "expected_total_n_per_row": 181,
+      "expected_total_events_per_row": 34,
+      "expected_test_n_per_row": 60,
+      "expected_test_events_per_row": 10,
+      "summary_metric_bindings": {
+        "rsf_all147_c": {
+          "metric_key": "prog_noise_rsf147_c",
+          "precision": 4
+        },
+        "rsf_oob_topk_c": {
+          "metric_key": "prog_noise_oob28_c",
+          "precision": 6
+        },
+        "rsf_test_informed_topk_c": {
+          "metric_key": "prog_noise_leaky28_c",
+          "precision": 4
+        }
+      },
+      "win_count_bindings": {
+        "paired_diff_test_minus_oob": "prog_noise_test_beats_oob_n"
+      },
+      "trial_array_bindings": {
+        "rsf_oob_topk_c": "prog_noise_oob_trials",
+        "rsf_test_informed_topk_c": "prog_noise_test_trials"
+      },
+      "rows": [
+        {
+          "trial_index": 0,
+          "model_seed": 0,
+          "train_n": 121,
+          "train_events": 24,
+          "test_n": 60,
+          "test_events": 10,
+          "rsf_all147_c": 0.443064,
+          "rsf_oob_topk_c": 0.438923,
+          "rsf_test_informed_topk_c": 0.643892,
+          "paired_diff_test_minus_oob": 0.204969
+        },
+        {
+          "trial_index": 1,
+          "model_seed": 1,
+          "train_n": 121,
+          "train_events": 24,
+          "test_n": 60,
+          "test_events": 10,
+          "rsf_all147_c": 0.573499,
+          "rsf_oob_topk_c": 0.567288,
+          "rsf_test_informed_topk_c": 0.658385,
+          "paired_diff_test_minus_oob": 0.091097
+        },
+        {
+          "trial_index": 2,
+          "model_seed": 2,
+          "train_n": 121,
+          "train_events": 24,
+          "test_n": 60,
+          "test_events": 10,
+          "rsf_all147_c": 0.621118,
+          "rsf_oob_topk_c": 0.619048,
+          "rsf_test_informed_topk_c": 0.772257,
+          "paired_diff_test_minus_oob": 0.153209
+        },
+        {
+          "trial_index": 3,
+          "model_seed": 3,
+          "train_n": 121,
+          "train_events": 24,
+          "test_n": 60,
+          "test_events": 10,
+          "rsf_all147_c": 0.339545,
+          "rsf_oob_topk_c": 0.327122,
+          "rsf_test_informed_topk_c": 0.641822,
+          "paired_diff_test_minus_oob": 0.3147
+        },
+        {
+          "trial_index": 4,
+          "model_seed": 4,
+          "train_n": 121,
+          "train_events": 24,
+          "test_n": 60,
+          "test_events": 10,
+          "rsf_all147_c": 0.36646,
+          "rsf_oob_topk_c": 0.534161,
+          "rsf_test_informed_topk_c": 0.585921,
+          "paired_diff_test_minus_oob": 0.05176
+        },
+        {
+          "trial_index": 5,
+          "model_seed": 5,
+          "train_n": 121,
+          "train_events": 24,
+          "test_n": 60,
+          "test_events": 10,
+          "rsf_all147_c": 0.57764,
+          "rsf_oob_topk_c": 0.556936,
+          "rsf_test_informed_topk_c": 0.780538,
+          "paired_diff_test_minus_oob": 0.223602
+        },
+        {
+          "trial_index": 6,
+          "model_seed": 6,
+          "train_n": 121,
+          "train_events": 24,
+          "test_n": 60,
+          "test_events": 10,
+          "rsf_all147_c": 0.443064,
+          "rsf_oob_topk_c": 0.554865,
+          "rsf_test_informed_topk_c": 0.623188,
+          "paired_diff_test_minus_oob": 0.068323
+        },
+        {
+          "trial_index": 7,
+          "model_seed": 7,
+          "train_n": 121,
+          "train_events": 24,
+          "test_n": 60,
+          "test_events": 10,
+          "rsf_all147_c": 0.515528,
+          "rsf_oob_topk_c": 0.343685,
+          "rsf_test_informed_topk_c": 0.821946,
+          "paired_diff_test_minus_oob": 0.478261
+        },
+        {
+          "trial_index": 8,
+          "model_seed": 8,
+          "train_n": 121,
+          "train_events": 24,
+          "test_n": 60,
+          "test_events": 10,
+          "rsf_all147_c": 0.643892,
+          "rsf_oob_topk_c": 0.52381,
+          "rsf_test_informed_topk_c": 0.697723,
+          "paired_diff_test_minus_oob": 0.173913
+        },
+        {
+          "trial_index": 9,
+          "model_seed": 9,
+          "train_n": 121,
+          "train_events": 24,
+          "test_n": 60,
+          "test_events": 10,
+          "rsf_all147_c": 0.469979,
+          "rsf_oob_topk_c": 0.401656,
+          "rsf_test_informed_topk_c": 0.697723,
+          "paired_diff_test_minus_oob": 0.296066
+        }
+      ]
+    }
+  },
+  "feature_selection_frequencies": {
+    "author_published_28pm": [
+      "SDMA-ADMA_pos-140",
+      "Neopterin_pos-117",
+      "Thymine_pos-150",
+      "Glucuronic acid_neg-043",
+      "Isocitrate_neg-054",
+      "Uridine_neg-088",
+      "Hydroxyproline_pos-095",
+      "Succinate_neg-079",
+      "N-Acetylputrescine_pos-114",
+      "Carnitine-C14_pos-049",
+      "3-Indoleacrylic acid_pos-012",
+      "Carnitine-C8_pos-056",
+      "Carnitine-C12_pos-048",
+      "N-Acetyl-L-alanine_neg-062",
+      "2-Aminoadipic acid_pos-005",
+      "Creatinine_pos-063",
+      "Homocysteine_pos-093",
+      "AICAR_pos-034",
+      "N-Acetyl-aspartic acid_pos-111",
+      "Cytidine_pos-069",
+      "Riboflavin_pos-138",
+      "Uracil_pos-156",
+      "Dihydroorotic acid_neg-031",
+      "Ribose 5-phosphate_neg-074",
+      "N-Acetyl-D-glucosamine 6-phosphate_neg-061",
+      "Serotonin_pos-142",
+      "Carnitine_pos-047",
+      "Glycochenodeoxycholate_pos-082"
+    ],
+    "cohort3_20split_selection_table": [
+      {
+        "metabolite": "SDMA-ADMA_pos-140",
+        "in_author_28pm": true,
+        "oob_topk_count": 18,
+        "oob_topk_frequency": 0.9,
+        "test_informed_topk_count": 17,
+        "test_informed_topk_frequency": 0.85
+      },
+      {
+        "metabolite": "Neopterin_pos-117",
+        "in_author_28pm": true,
+        "oob_topk_count": 13,
+        "oob_topk_frequency": 0.65,
+        "test_informed_topk_count": 16,
+        "test_informed_topk_frequency": 0.8
+      },
+      {
+        "metabolite": "Thymine_pos-150",
+        "in_author_28pm": true,
+        "oob_topk_count": 11,
+        "oob_topk_frequency": 0.55,
+        "test_informed_topk_count": 13,
+        "test_informed_topk_frequency": 0.65
+      },
+      {
+        "metabolite": "Carnitine-C8_pos-056",
+        "in_author_28pm": true,
+        "oob_topk_count": 11,
+        "oob_topk_frequency": 0.55,
+        "test_informed_topk_count": 9,
+        "test_informed_topk_frequency": 0.45
+      },
+      {
+        "metabolite": "N-Acetyl-L-alanine_neg-062",
+        "in_author_28pm": true,
+        "oob_topk_count": 11,
+        "oob_topk_frequency": 0.55,
+        "test_informed_topk_count": 8,
+        "test_informed_topk_frequency": 0.4
+      },
+      {
+        "metabolite": "Cytidine_pos-069",
+        "in_author_28pm": true,
+        "oob_topk_count": 10,
+        "oob_topk_frequency": 0.5,
+        "test_informed_topk_count": 9,
+        "test_informed_topk_frequency": 0.45
+      },
+      {
+        "metabolite": "Proline_pos-132",
+        "in_author_28pm": false,
+        "oob_topk_count": 10,
+        "oob_topk_frequency": 0.5,
+        "test_informed_topk_count": 6,
+        "test_informed_topk_frequency": 0.3
+      },
+      {
+        "metabolite": "Hydroxyglutaric acid_neg-050",
+        "in_author_28pm": false,
+        "oob_topk_count": 9,
+        "oob_topk_frequency": 0.45,
+        "test_informed_topk_count": 10,
+        "test_informed_topk_frequency": 0.5
+      },
+      {
+        "metabolite": "2-Ketohexanoic acid_neg-005",
+        "in_author_28pm": false,
+        "oob_topk_count": 9,
+        "oob_topk_frequency": 0.45,
+        "test_informed_topk_count": 8,
+        "test_informed_topk_frequency": 0.4
+      },
+      {
+        "metabolite": "Hydroxyproline_pos-095",
+        "in_author_28pm": true,
+        "oob_topk_count": 9,
+        "oob_topk_frequency": 0.45,
+        "test_informed_topk_count": 7,
+        "test_informed_topk_frequency": 0.35
+      },
+      {
+        "metabolite": "Uridine_neg-088",
+        "in_author_28pm": true,
+        "oob_topk_count": 8,
+        "oob_topk_frequency": 0.4,
+        "test_informed_topk_count": 7,
+        "test_informed_topk_frequency": 0.35
+      },
+      {
+        "metabolite": "Arginine_pos-038",
+        "in_author_28pm": false,
+        "oob_topk_count": 8,
+        "oob_topk_frequency": 0.4,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Valine-Norvaline_pos-158",
+        "in_author_28pm": false,
+        "oob_topk_count": 8,
+        "oob_topk_frequency": 0.4,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "N-Acetyl-D-glucosamine 6-phosphate_neg-061",
+        "in_author_28pm": true,
+        "oob_topk_count": 7,
+        "oob_topk_frequency": 0.35,
+        "test_informed_topk_count": 11,
+        "test_informed_topk_frequency": 0.55
+      },
+      {
+        "metabolite": "N-Acetyl-aspartic acid_pos-111",
+        "in_author_28pm": true,
+        "oob_topk_count": 7,
+        "oob_topk_frequency": 0.35,
+        "test_informed_topk_count": 8,
+        "test_informed_topk_frequency": 0.4
+      },
+      {
+        "metabolite": "2-Aminoadipic acid_pos-005",
+        "in_author_28pm": true,
+        "oob_topk_count": 7,
+        "oob_topk_frequency": 0.35,
+        "test_informed_topk_count": 7,
+        "test_informed_topk_frequency": 0.35
+      },
+      {
+        "metabolite": "3-Indoleacrylic acid_pos-012",
+        "in_author_28pm": true,
+        "oob_topk_count": 7,
+        "oob_topk_frequency": 0.35,
+        "test_informed_topk_count": 6,
+        "test_informed_topk_frequency": 0.3
+      },
+      {
+        "metabolite": "2-Aminooctanoic acid_pos-006",
+        "in_author_28pm": false,
+        "oob_topk_count": 7,
+        "oob_topk_frequency": 0.35,
+        "test_informed_topk_count": 5,
+        "test_informed_topk_frequency": 0.25
+      },
+      {
+        "metabolite": "Carnitine-C12_pos-048",
+        "in_author_28pm": true,
+        "oob_topk_count": 7,
+        "oob_topk_frequency": 0.35,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Glucuronic acid_neg-043",
+        "in_author_28pm": true,
+        "oob_topk_count": 7,
+        "oob_topk_frequency": 0.35,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Tryptamin_pos-176",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 9,
+        "test_informed_topk_frequency": 0.45
+      },
+      {
+        "metabolite": "Cytosine_pos-070",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 8,
+        "test_informed_topk_frequency": 0.4
+      },
+      {
+        "metabolite": "Cystine_pos-068",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 7,
+        "test_informed_topk_frequency": 0.35
+      },
+      {
+        "metabolite": "1,2,3-Benzenetricarboxylic acid_neg-001",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 6,
+        "test_informed_topk_frequency": 0.3
+      },
+      {
+        "metabolite": "1-Methylnicotinamide_pos-003",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 6,
+        "test_informed_topk_frequency": 0.3
+      },
+      {
+        "metabolite": "Carnitine_pos-047",
+        "in_author_28pm": true,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 6,
+        "test_informed_topk_frequency": 0.3
+      },
+      {
+        "metabolite": "GSH_pos-085",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 6,
+        "test_informed_topk_frequency": 0.3
+      },
+      {
+        "metabolite": "1-Methyladenosine_pos-001",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Glutamine_pos-079",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Pyridoxal 5'-phosphate_neg-071",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "\u03b1-ketoisovaleric acid_neg-094",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Acetylcarnitine_pos-029",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "N,N-Dimethylglycine_pos-110",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "NR_pos-175",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Cholic acid_neg-023",
+        "in_author_28pm": false,
+        "oob_topk_count": 6,
+        "oob_topk_frequency": 0.3,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "AICAR_pos-034",
+        "in_author_28pm": true,
+        "oob_topk_count": 5,
+        "oob_topk_frequency": 0.25,
+        "test_informed_topk_count": 11,
+        "test_informed_topk_frequency": 0.55
+      },
+      {
+        "metabolite": "Phosphocreatine_neg-067",
+        "in_author_28pm": false,
+        "oob_topk_count": 5,
+        "oob_topk_frequency": 0.25,
+        "test_informed_topk_count": 10,
+        "test_informed_topk_frequency": 0.5
+      },
+      {
+        "metabolite": "Choline_pos-059",
+        "in_author_28pm": false,
+        "oob_topk_count": 5,
+        "oob_topk_frequency": 0.25,
+        "test_informed_topk_count": 6,
+        "test_informed_topk_frequency": 0.3
+      },
+      {
+        "metabolite": "Alanine-Sarcosine_pos-035",
+        "in_author_28pm": false,
+        "oob_topk_count": 5,
+        "oob_topk_frequency": 0.25,
+        "test_informed_topk_count": 5,
+        "test_informed_topk_frequency": 0.25
+      },
+      {
+        "metabolite": "Glycerophosphorylcholine_pos-080",
+        "in_author_28pm": false,
+        "oob_topk_count": 5,
+        "oob_topk_frequency": 0.25,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "UMP_neg-087",
+        "in_author_28pm": false,
+        "oob_topk_count": 5,
+        "oob_topk_frequency": 0.25,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Carnitine-C14_pos-049",
+        "in_author_28pm": true,
+        "oob_topk_count": 5,
+        "oob_topk_frequency": 0.25,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "G6P-F6P_neg-037",
+        "in_author_28pm": false,
+        "oob_topk_count": 5,
+        "oob_topk_frequency": 0.25,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Tryptophan_pos-154",
+        "in_author_28pm": false,
+        "oob_topk_count": 5,
+        "oob_topk_frequency": 0.25,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "\u03b1-Ketoglutaric acid_neg-093",
+        "in_author_28pm": false,
+        "oob_topk_count": 5,
+        "oob_topk_frequency": 0.25,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "3-Phenyllactic acid_neg-009",
+        "in_author_28pm": false,
+        "oob_topk_count": 5,
+        "oob_topk_frequency": 0.25,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Trimethyllysine_pos-152",
+        "in_author_28pm": false,
+        "oob_topk_count": 5,
+        "oob_topk_frequency": 0.25,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Glyceric acid_neg-046",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 6,
+        "test_informed_topk_frequency": 0.3
+      },
+      {
+        "metabolite": "Sorbitol_neg-078",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 5,
+        "test_informed_topk_frequency": 0.25
+      },
+      {
+        "metabolite": "Uracil_pos-156",
+        "in_author_28pm": true,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 5,
+        "test_informed_topk_frequency": 0.25
+      },
+      {
+        "metabolite": "Acetylcholine_pos-030",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Carnitine-C6_pos-055",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Creatinine_pos-063",
+        "in_author_28pm": true,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Guanidineacetic acid_pos-087",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "2-Hydroxyisocaproic acid_neg-003",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Acetoacetate_neg-015",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Creatine_pos-062",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Histidine_pos-091",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "S-Adenosyl-methionine_pos-139",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Xanthine_neg-089",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Xanthosine_pos-160",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "cGMP_pos-058",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "AMP_neg-019",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "\u03b1-D-Galactose 1-phosphate_neg-092",
+        "in_author_28pm": false,
+        "oob_topk_count": 4,
+        "oob_topk_frequency": 0.2,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "4-Hydroxyphenylpyruvic acid_neg-013",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 7,
+        "test_informed_topk_frequency": 0.35
+      },
+      {
+        "metabolite": "Indole-3-carboxylic acid_neg-052",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 5,
+        "test_informed_topk_frequency": 0.25
+      },
+      {
+        "metabolite": "Xanthurenic acid_neg-090",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 5,
+        "test_informed_topk_frequency": 0.25
+      },
+      {
+        "metabolite": "Glycocholic acid_pos-083",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Homoserine_pos-094",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "IMP_neg-051",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Kynurenic acid_pos-101",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Phosphocholine _pos-128",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Pyridoxine_pos-137",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "S-Methyl-5'-thioadenosine_pos-143",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "4-Hydroxy-3-methoxyphenylglycol_neg-011",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "7-Methylguanosine_pos-028",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Argininosuccinic acid_pos-039",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Dihydroorotic acid_neg-031",
+        "in_author_28pm": true,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Fumaric acid_neg-036",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "1-Methylhistidine_pos-002",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "ADP-ribose_neg-017",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Gluconic acid_neg-040",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Glucose-Fructose_neg-042",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Purine_pos-134",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Succinate_neg-079",
+        "in_author_28pm": true,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Urea_pos-157",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "3-Hydroxy-kynnrenine_pos-177",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "Citrate_neg-026",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "nicotinate_pos-119",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "Guanosine_pos-089",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 0,
+        "test_informed_topk_frequency": 0.0
+      },
+      {
+        "metabolite": "Lysine_pos-105",
+        "in_author_28pm": false,
+        "oob_topk_count": 3,
+        "oob_topk_frequency": 0.15,
+        "test_informed_topk_count": 0,
+        "test_informed_topk_frequency": 0.0
+      },
+      {
+        "metabolite": "Glycochenodeoxycholate_pos-082",
+        "in_author_28pm": true,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 6,
+        "test_informed_topk_frequency": 0.3
+      },
+      {
+        "metabolite": "Serotonin_pos-142",
+        "in_author_28pm": true,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 6,
+        "test_informed_topk_frequency": 0.3
+      },
+      {
+        "metabolite": "malate_neg-096",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 6,
+        "test_informed_topk_frequency": 0.3
+      },
+      {
+        "metabolite": "Ascorbic acid_neg-020",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 5,
+        "test_informed_topk_frequency": 0.25
+      },
+      {
+        "metabolite": "Citraconic acid_neg-025",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 5,
+        "test_informed_topk_frequency": 0.25
+      },
+      {
+        "metabolite": "Ribose 5-phosphate_neg-074",
+        "in_author_28pm": true,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 5,
+        "test_informed_topk_frequency": 0.25
+      },
+      {
+        "metabolite": "CMP_pos-061",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "GSSG_pos-086",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "3-Methyl-2-oxovaleric acid_neg-008",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Isocitrate_neg-054",
+        "in_author_28pm": true,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "NMN_pos-162",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Riboflavin_pos-138",
+        "in_author_28pm": true,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Taurine_neg-080",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Betaine_pos-042",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Isoleucine_pos-100",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Methionine_pos-107",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Pyroglutamic acid_neg-072",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Trimethylamine N-oxide_pos-151",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "4-Pyridoxic acid_pos-018",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "Carnitine-C3_pos-052",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "Citrulline_pos-060",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "Glycerate-2P_Glycerate-3P_neg-006",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "Kynurenine_pos-102",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "Lactic acid_neg-055",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "O-Acetyl-serine_pos-123",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "Phenylalanine_pos-127",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "cAMP_pos-046",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "Guanine_pos-088",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 0,
+        "test_informed_topk_frequency": 0.0
+      },
+      {
+        "metabolite": "N-Acetyl-Asp-Glu_neg-060",
+        "in_author_28pm": false,
+        "oob_topk_count": 2,
+        "oob_topk_frequency": 0.1,
+        "test_informed_topk_count": 0,
+        "test_informed_topk_frequency": 0.0
+      },
+      {
+        "metabolite": "Anthranilate_pos-163",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 5,
+        "test_informed_topk_frequency": 0.25
+      },
+      {
+        "metabolite": "N-Acetylputrescine_pos-114",
+        "in_author_28pm": true,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 4,
+        "test_informed_topk_frequency": 0.2
+      },
+      {
+        "metabolite": "Carnitine-C5_pos-054",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Orotic acid_neg-065",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "S-(5'-Adenosyl)-L-homocysteine_neg-075",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Tyrosine_pos-155",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Carnitine-C18_pos-051",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Carnitine-C4_pos-053",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Glucarate_neg-039",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Glutamate_neg-044",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Homocysteine_pos-093",
+        "in_author_28pm": true,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Hypoxanthine_pos-096",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Methionine sulfoxide_pos-108",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Spermidine_pos-144",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "GMP_pos-084",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "Nicotinamide_pos-118",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "dAMP_pos-071",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "5-Hydroxyindoleacetic acid_pos-021",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 0,
+        "test_informed_topk_frequency": 0.0
+      },
+      {
+        "metabolite": "Carnitine-C16_pos-050",
+        "in_author_28pm": false,
+        "oob_topk_count": 1,
+        "oob_topk_frequency": 0.05,
+        "test_informed_topk_count": 0,
+        "test_informed_topk_frequency": 0.0
+      },
+      {
+        "metabolite": "Pantothenic acid_pos-125",
+        "in_author_28pm": false,
+        "oob_topk_count": 0,
+        "oob_topk_frequency": 0.0,
+        "test_informed_topk_count": 5,
+        "test_informed_topk_frequency": 0.25
+      },
+      {
+        "metabolite": "5-Hydroxylysine_pos-023",
+        "in_author_28pm": false,
+        "oob_topk_count": 0,
+        "oob_topk_frequency": 0.0,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Leucine_pos-103",
+        "in_author_28pm": false,
+        "oob_topk_count": 0,
+        "oob_topk_frequency": 0.0,
+        "test_informed_topk_count": 3,
+        "test_informed_topk_frequency": 0.15
+      },
+      {
+        "metabolite": "Inosine_pos-099",
+        "in_author_28pm": false,
+        "oob_topk_count": 0,
+        "oob_topk_frequency": 0.0,
+        "test_informed_topk_count": 2,
+        "test_informed_topk_frequency": 0.1
+      },
+      {
+        "metabolite": "Asparagine_pos-040",
+        "in_author_28pm": false,
+        "oob_topk_count": 0,
+        "oob_topk_frequency": 0.0,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "Ornithine_pos-124",
+        "in_author_28pm": false,
+        "oob_topk_count": 0,
+        "oob_topk_frequency": 0.0,
+        "test_informed_topk_count": 1,
+        "test_informed_topk_frequency": 0.05
+      },
+      {
+        "metabolite": "NAD_pos-115",
+        "in_author_28pm": false,
+        "oob_topk_count": 0,
+        "oob_topk_frequency": 0.0,
+        "test_informed_topk_count": 0,
+        "test_informed_topk_frequency": 0.0
+      },
+      {
+        "metabolite": "sn-Glycerol 3-phosphate _neg-077",
+        "in_author_28pm": false,
+        "oob_topk_count": 0,
+        "oob_topk_frequency": 0.0,
+        "test_informed_topk_count": 0,
+        "test_informed_topk_frequency": 0.0
+      }
+    ]
+  },
+  "convergence_and_fallbacks": {
+    "ridge_requested_penalizer": 10.0,
+    "ridge_requested_l1_ratio": 0.0,
+    "ridge_penalties_used": [
+      10.0
+    ],
+    "ridge_valid_fits": 20,
+    "ridge_failed_fits": 0,
+    "ridge_fallbacks_triggered": 0,
+    "ridge_constant_prediction_fallbacks": 0,
+    "ridge_convergence_failures": 0,
+    "ridge_warning_count": 0,
+    "l1_requested_penalizer": 0.1,
+    "l1_requested_l1_ratio": 1.0,
+    "l1_penalties_used": [
+      0.1
+    ],
+    "l1_valid_fits": 20,
+    "l1_failed_fits": 0,
+    "l1_fallbacks_triggered": 0,
+    "l1_constant_prediction_fallbacks": 0,
+    "l1_convergence_failures": 0,
+    "l1_warning_count": 0
+  },
+  "additional_aggregates": {
+    "diagnostic_threshold_sensitivity": [
+      {
+        "threshold": 0.4,
+        "gc_n": 63,
+        "ngc_n": 32,
+        "tp": 57,
+        "fn": 6,
+        "fp": 9,
+        "tn": 23,
+        "sensitivity_gt": 0.9048,
+        "specificity_le": 0.7188
+      },
+      {
+        "threshold": 0.5,
+        "gc_n": 63,
+        "ngc_n": 32,
+        "tp": 56,
+        "fn": 7,
+        "fp": 8,
+        "tn": 24,
+        "sensitivity_gt": 0.8889,
+        "specificity_le": 0.75
+      },
+      {
+        "threshold": 0.6,
+        "gc_n": 63,
+        "ngc_n": 32,
+        "tp": 48,
+        "fn": 15,
+        "fp": 3,
+        "tn": 29,
+        "sensitivity_gt": 0.7619,
+        "specificity_le": 0.9062
+      }
+    ],
+    "prognostic_cutoff_sensitivity": [
+      {
+        "risk_cutoff": 1.8,
+        "high_risk_n": 34,
+        "low_risk_n": 26,
+        "tp": 9,
+        "fn": 1,
+        "fp": 25,
+        "tn": 25,
+        "logrank_p": 0.020609
+      },
+      {
+        "risk_cutoff": 2.1,
+        "high_risk_n": 24,
+        "low_risk_n": 36,
+        "tp": 9,
+        "fn": 1,
+        "fp": 15,
+        "tn": 35,
+        "logrank_p": 0.000202
+      },
+      {
+        "risk_cutoff": 2.4,
+        "high_risk_n": 15,
+        "low_risk_n": 45,
+        "tp": 6,
+        "fn": 4,
+        "fp": 9,
+        "tn": 41,
+        "logrank_p": 0.004152
+      }
+    ],
+    "rsf_leakage_chain_steps": {
+      "cell_0based_5_perm_fit_on_test": true,
+      "cell_0based_6_sort_test_importances": true,
+      "cell_0based_7_sweep_feature_counts_on_test": true,
+      "cell_0based_8_select_top_28": true,
+      "cell_0based_9_refit_on_selected": true,
+      "cell_0based_10_score_on_test": true
+    },
+    "saved_prognostic_logrank_p": 0.0002019732652419853
+  }
+}

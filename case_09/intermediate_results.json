@@ -1,0 +1,151 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_09",
+  "regeneration_command": "uv run --frozen python case_09/reproduce_audit.py",
+  "redistribution_policy": "Contains only safe aggregate cohort/event counts, deterministic model settings, and sensitivity summaries. No patient-level identifiers or raw expression/genomic matrices are redistributed here.",
+  "cohort_accounting": {
+    "primary_wes_all": {
+      "description": "Primary melanoma WES cohort (all 189 samples with TMB and OS).",
+      "eligible_n": 189,
+      "evaluated_n": 189,
+      "events": 120,
+      "non_events": 69
+    },
+    "primary_wes_non_cell_line": {
+      "description": "Primary melanoma WES cohort excluding 2 cell-line samples (n=187; headline TMBhigh+TCBhigh OS/response).",
+      "eligible_n": 187,
+      "evaluated_n": 187,
+      "events": 118,
+      "non_events": 69
+    },
+    "primary_wes_nonzero_tcr": {
+      "description": "Primary melanoma WES cohort excluding 17 zero-TCR-read samples (n=170).",
+      "eligible_n": 187,
+      "evaluated_n": 170,
+      "events": 105,
+      "non_events": 65
+    },
+    "tcga_stage34_non_cpb": {
+      "description": "TCGA Stage III/IV non-CPB melanoma cohort (Supplementary Table 3 sheets 6-7; 2 rows missing OS/event excluded).",
+      "eligible_n": 193,
+      "evaluated_n": 191,
+      "events": 91,
+      "non_events": 100
+    },
+    "primary_rna_cohort": {
+      "description": "Primary melanoma RNA-seq discovery cohort (n=154; ComBat-corrected log2 TPM).",
+      "eligible_n": 154,
+      "evaluated_n": 154,
+      "events": 92,
+      "non_events": 62
+    },
+    "secondary_rna_os": {
+      "description": "Independent secondary melanoma RNA-seq cohort (n=180; overall survival endpoint).",
+      "eligible_n": 180,
+      "evaluated_n": 180,
+      "events": 86,
+      "non_events": 94
+    },
+    "secondary_rna_response": {
+      "description": "Independent secondary melanoma RNA-seq cohort (n=180; binary CPB response endpoint).",
+      "eligible_n": 180,
+      "evaluated_n": 180,
+      "events": 87,
+      "non_events": 93
+    }
+  },
+  "model_settings_and_seeds": {
+    "estimator": "lifelines.CoxPHFitter & statsmodels.api.Logit",
+    "alpha": 0.0167,
+    "regularization": "CoxPHFitter penalizer fallback schedule [0.0, 0.01, 0.1]; unpenalized Logit",
+    "metric_scale": "OS HR (other vs TMBhigh+TCBhigh), Harrell C-index [0, 1], ROC AUROC [0, 1]",
+    "notes": "Fully deterministic offline computation with no stochastic resampling. Locked secondary predictions apply frozen primary-cohort Cox/Logit coefficients directly to the n=180 secondary RNA-seq cohort."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_DNA_DEPTH_COHORT_ADJ",
+      "label": "DNA TMBhigh+TCBhigh OS adjusted for aligned read depth and stratified by cohort",
+      "assumption_changed": "Add log10(aligned reads) covariate and cohort strata to Cox PH",
+      "baseline_value": 2.2806,
+      "perturbed_value": 2.2054,
+      "delta": -0.0752,
+      "n_evaluated": 187,
+      "p_value": 0.001121,
+      "direction_preserved": true,
+      "note": "DNA TMBhigh+TCBhigh survival association remains strong after sequencing-depth and cohort adjustment."
+    },
+    {
+      "check_id": "S2_DNA_EXCLUDE_ZERO_TCR",
+      "label": "DNA TMBhigh+TCBhigh OS excluding 17 zero-TCR-read samples",
+      "assumption_changed": "Exclude samples with 0 TCR reads instead of retaining pseudocounts",
+      "baseline_value": 2.2806,
+      "perturbed_value": 2.2597,
+      "delta": -0.0209,
+      "n_evaluated": 170,
+      "p_value": 0.000538,
+      "direction_preserved": true,
+      "note": "Removing 17 zero-TCR samples leaves the OS HR essentially unchanged (2.2806 -> 2.2597)."
+    },
+    {
+      "check_id": "S3_TCGA_NON_CPB_PROGNOSTIC",
+      "label": "TCGA Stage III/IV non-CPB melanoma OS for TMBhigh+TCBhigh",
+      "assumption_changed": "Evaluate TMBhigh+TCBhigh in non-CPB melanoma cohort (n=191)",
+      "baseline_value": 2.2806,
+      "perturbed_value": 1.7568,
+      "delta": -0.5238,
+      "n_evaluated": 191,
+      "p_value": 0.024903,
+      "direction_preserved": true,
+      "note": "TMBhigh+TCBhigh is also prognostic in non-CPB TCGA Stage III/IV melanoma (HR=1.7568, p=0.0249)."
+    },
+    {
+      "check_id": "S4_RNA_LOCKED_VS_REFIT_OS",
+      "label": "Secondary MAP4K1+TBX3 OS: frozen primary Cox weights vs in-sample refit",
+      "assumption_changed": "Freeze discovery-cohort Cox weights instead of refitting on n=180 secondary cohort",
+      "baseline_value": 0.6268,
+      "perturbed_value": 0.6228,
+      "delta": -0.004,
+      "n_evaluated": 180,
+      "p_value": 2.1e-05,
+      "direction_preserved": true,
+      "note": "Overall survival discrimination transfers cleanly under locked weights (C=0.6228, p=2.1e-5)."
+    },
+    {
+      "check_id": "S5_RNA_LOCKED_VS_REFIT_RESPONSE",
+      "label": "Secondary MAP4K1+TBX3 CPB response: frozen primary Logit weights vs in-sample refit",
+      "assumption_changed": "Freeze discovery-cohort Logit weights instead of refitting on n=180 secondary cohort",
+      "baseline_value": 0.6085,
+      "perturbed_value": 0.5766,
+      "delta": -0.0319,
+      "n_evaluated": 180,
+      "p_value": 0.07641,
+      "direction_preserved": false,
+      "note": "Locked response AUC drops from 0.6085 to 0.5766 (2-sided MW p=0.0764; derived 1-sided p=0.0382 > 0.0167 Bonferroni)."
+    },
+    {
+      "check_id": "S6_RNA_SINGLE_GENE_MAP4K1_ABLATION",
+      "label": "Single-gene MAP4K1 vs locked MAP4K1+TBX3 response AUROC (DeLong test)",
+      "assumption_changed": "Drop TBX3 and score secondary CPB response with MAP4K1 alone",
+      "baseline_value": 0.5766,
+      "perturbed_value": 0.6054,
+      "delta": 0.0288,
+      "n_evaluated": 180,
+      "p_value": 0.488705,
+      "direction_preserved": false,
+      "note": "Single-gene MAP4K1 achieves AUC 0.6054 vs locked pair 0.5766 (DeLong p=0.4887, NS); TBX3 alone is null (AUC 0.5088)."
+    },
+    {
+      "check_id": "S7_RNA_SECONDARY_AGER_ATTENUATION",
+      "label": "Secondary MAP4K1+AGER Cox refit: AGER coefficient attenuation",
+      "assumption_changed": "Inspect individual AGER covariate effect in secondary MAP4K1+AGER Cox refit",
+      "baseline_value": 0.34,
+      "perturbed_value": 0.0983,
+      "delta": -0.2417,
+      "n_evaluated": 180,
+      "p_value": 0.419972,
+      "direction_preserved": true,
+      "note": "Secondary AGER beta attenuates to +0.0983 (p=0.4200, non-significant)."
+    }
+  ],
+  "paired_trials": {}
+}

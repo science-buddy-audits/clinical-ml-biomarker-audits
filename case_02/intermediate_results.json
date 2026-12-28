@@ -1,0 +1,94 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_02",
+  "regeneration_command": "uv run --frozen python case_02/reproduce_audit.py",
+  "redistribution_policy": "Safe aggregate cohort counts, model specifications, and sensitivity summaries only; no raw clinical tables, patient IDs, or sample-level proteomics/methylation matrices are exported.",
+  "cohort_accounting": {
+    "tcga_staged_all": {
+      "description": "Staged TCGA-GBM table in Allgroups_noDupIDs.csv (N=121 total vs N=187 reported in manuscript).",
+      "eligible_n": 121,
+      "evaluated_n": 121,
+      "events": 84,
+      "non_events": 37,
+      "note": "Includes 84 deceased patients with positive days-to-death and 36 alive patients lacking follow-up times."
+    },
+    "tcga_deceased_proxy": {
+      "description": "Deceased-only TCGA-GBM survival proxy (dtd > 0, all 84 events).",
+      "eligible_n": 84,
+      "evaluated_n": 84,
+      "events": 84,
+      "non_events": 0,
+      "note": "Complete-case full methylation-subclass + diagnosis-year Cox model evaluates N=76 of these 84 patients."
+    },
+    "ffpe_proteomics_wgcna": {
+      "description": "FFPE tumor proteomics metadata (n=28) and WGCNA module-trait correlation analysis (n=27, 19 modules).",
+      "eligible_n": 28,
+      "evaluated_n": 27,
+      "note": "RTKI vs RTKII subtype overlap evaluated on n=22 RTK samples within n=28 proteomics cohort; WGCNA evaluates n=27."
+    },
+    "example_gbm_beta_profile": {
+      "description": "Repository single example GBM DNA methylation beta profile (betas.csv).",
+      "eligible_n": 1,
+      "evaluated_n": 1,
+      "note": "Single-profile NNLS deconvolution sensitivity check across Moss vs brain/GBM-aware reference matrices."
+    }
+  },
+  "model_settings_and_seeds": {
+    "estimator": "lifelines.CoxPHFitter (penalizer fallback 0.0 -> 0.01 -> 0.1), Fisher exact + BH-FDR, scipy.optimize.nnls",
+    "alpha": 0.05,
+    "regularization": "CoxPH penalizer=0.0 (unpenalized primary fit succeeded for all 7 models)",
+    "metric_scale": "Hazard Ratio (HR), Odds Ratio (OR), Pearson r, BH-FDR q, NNLS proportion [0, 1]",
+    "notes": "Deterministic analytical calculations (no stochastic resampling)."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_TCGA_BINARY_TO_CONTINUOUS",
+      "label": "TCGA deceased proxy: binary cutoff (0.41) vs continuous per-10% neural score",
+      "assumption_changed": "Replace dichotomized >=0.41 cutoff with continuous linear neural score (per +0.10) adjusting for age + sex",
+      "baseline_value": 1.8009,
+      "perturbed_value": 1.0004,
+      "delta": -0.8005,
+      "n_evaluated": 84,
+      "p_value": 0.998188,
+      "direction_preserved": false,
+      "note": "Age+sex-adjusted binary HR=1.8009 (p=0.0119) attenuates to null linear HR=1.0004 (p=0.9982)."
+    },
+    {
+      "check_id": "S2_TCGA_FULL_METH_SUBCLASS_ADJ",
+      "label": "TCGA deceased proxy: age+sex vs full methylation-subclass + diagnosis-year adjustment",
+      "assumption_changed": "Add DNA methylation cluster (Mesenchymal-like, LGm6-GBM) and diagnosis year covariates (complete-case N=76)",
+      "baseline_value": 1.8009,
+      "perturbed_value": 1.5334,
+      "delta": -0.2675,
+      "n_evaluated": 76,
+      "p_value": 0.090201,
+      "direction_preserved": true,
+      "note": "Point HR remains >1 (1.5334) but loses nominal statistical significance (p=0.0902)."
+    },
+    {
+      "check_id": "S3_WGCNA_MEBLUE_BH_FDR",
+      "label": "FFPE proteomics WGCNA MEblue unadjusted p vs 19-module BH-FDR q",
+      "assumption_changed": "Apply Benjamini-Hochberg FDR control across all 19 WGCNA modules",
+      "baseline_value": 0.029419,
+      "perturbed_value": 0.27948,
+      "delta": 0.250061,
+      "n_evaluated": 27,
+      "p_value": 0.029419,
+      "direction_preserved": false,
+      "note": "Nominal p=0.029419 becomes q=0.27948 after BH-FDR across 19 modules."
+    },
+    {
+      "check_id": "S4_NNLS_MOSS_VS_BRAIN_GBM_REF",
+      "label": "Single-profile NNLS neuron fraction: Moss pan-tissue vs brain/GBM-aware reference",
+      "assumption_changed": "Swap pan-tissue Moss reference atlas for brain- and GBM-aware signature_withGBM.csv",
+      "baseline_value": 0.2866,
+      "perturbed_value": 0.0584,
+      "delta": -0.2282,
+      "n_evaluated": 1,
+      "p_value": null,
+      "direction_preserved": false,
+      "note": "Estimated neuron fraction drops 4.9x (0.2866 -> 0.0584) on the staged example GBM beta profile."
+    }
+  ],
+  "paired_trials": {}
+}

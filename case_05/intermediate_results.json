@@ -1,0 +1,138 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_05",
+  "regeneration_command": "uv run --frozen python case_05/reproduce_audit.py",
+  "redistribution_policy": "Public safe aggregates only (cohort counts, model settings, and sensitivity deltas). No patient identifiers or controlled-access EGA immunotherapy records are redistributed.",
+  "cohort_accounting": {
+    "table1_msi_tested": {
+      "description": "Printed Table 1 MSI-tested Yonsei subset (N=177 of 567 patients across Groups 1-4).",
+      "eligible_n": 177,
+      "evaluated_n": 177,
+      "events": 21,
+      "non_events": 156
+    },
+    "yonsei_table2_cox": {
+      "description": "Yonsei multivariable Cox survival cohort with complete Age, Stage, LaurenType, PNI, and molecular group.",
+      "eligible_n": 559,
+      "evaluated_n": 559,
+      "events": 264,
+      "non_events": 295
+    },
+    "external_validation_pooled": {
+      "description": "External validation cohorts (ACRG 300, Sohn 266, TCGA 389) with positive OS time and non-missing risk score.",
+      "eligible_n": 955,
+      "evaluated_n": 955,
+      "events": 425,
+      "non_events": 530
+    },
+    "adjuvant_pooled_interaction": {
+      "description": "Yonsei adjuvant chemotherapy cohort with non-missing regimen and clinical covariates (Groups 1-4).",
+      "eligible_n": 458,
+      "evaluated_n": 458,
+      "events": 201,
+      "non_events": 257
+    },
+    "group3_adjuvant_full": {
+      "description": "Yonsei Group 3 adjuvant chemotherapy subset (all stages, complete clinical covariates).",
+      "eligible_n": 128,
+      "evaluated_n": 128,
+      "events": 66,
+      "non_events": 62
+    },
+    "group3_adjuvant_stage23": {
+      "description": "Yonsei Group 3 Stage II-III restricted adjuvant chemotherapy sensitivity cohort (17 5-FU+Pt treated patients).",
+      "eligible_n": 118,
+      "evaluated_n": 118,
+      "events": 62,
+      "non_events": 56
+    },
+    "ici_response_published_counts": {
+      "description": "Published Fig. 4 ICI response counts (n=90; raw EGA EGAD00001008091 controlled-access).",
+      "eligible_n": 90,
+      "evaluated_n": 90,
+      "events": 23,
+      "non_events": 67
+    }
+  },
+  "model_settings_and_seeds": {
+    "estimator": "CoxPHFitter (penalizer schedule [0.0, 0.01, 0.1]; 1e-4 for Stage II-III LOO) + linear SVC(C=1.0)",
+    "regularization": "Cox penalizer=0.0 primary (1e-4 in Group 3 Stage II-III LOO); Linear SVM C=1.0",
+    "metric_scale": "Hazard Ratio (per unit or per SD), Pearson chi-square p-value, Pearson r",
+    "notes": "All Cox PH, chi-square, Fisher exact, and linear SVM calculations are deterministic."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "ext_pooled_vs_cohort_stratified_cox",
+      "label": "External Validation: Cohort-Stratified vs Pooled Cox HR",
+      "assumption_changed": "Stratify baseline hazard by cohort (ACRG, Sohn, TCGA) to adjust for cohort-level baseline differences",
+      "baseline_value": 1.0613,
+      "perturbed_value": 1.0584,
+      "delta": -0.0029,
+      "n_evaluated": 955,
+      "p_value": 2.168e-07,
+      "direction_preserved": true,
+      "note": "Prognostic gradient persists under cohort stratification (HR=1.0584, p=2.17e-7)."
+    },
+    {
+      "check_id": "acrg_svm31_conditional_on_acta2",
+      "label": "ACRG: Remaining 31-Gene SVM Conditional on Single-Gene ACTA2",
+      "assumption_changed": "Adjust 31-gene non-ACTA2 linear SVM for single-gene ACTA2 expression in joint Cox model",
+      "baseline_value": 1.5171,
+      "perturbed_value": 1.007,
+      "delta": -0.5101,
+      "n_evaluated": 300,
+      "p_value": 0.9415,
+      "direction_preserved": false,
+      "note": "Conditional on ACTA2 (HR/SD=1.5171), the remaining 31-gene SVM adds negligible signal (HR=1.007, p=0.9415)."
+    },
+    {
+      "check_id": "tcga_repo_vs_moesm8_divergence",
+      "label": "Within-TCGA: Repo Risk Score vs MOESM8 Risk Score",
+      "assumption_changed": "Evaluate TCGA OS using repo risk scores vs supplementary MOESM8 risk scores",
+      "baseline_value": 1.0283,
+      "perturbed_value": 1.0453,
+      "delta": 0.017,
+      "n_evaluated": 389,
+      "p_value": 0.1139,
+      "direction_preserved": true,
+      "note": "Both within-TCGA Cox models are non-significant (repo p=0.1139, MOESM8 p=0.0837) and correlate at r=0.2317."
+    },
+    {
+      "check_id": "g3_fup_full_vs_stage23",
+      "label": "Group 3 5-FU+Pt: Full Adjusted vs Stage II-III Restricted Cox",
+      "assumption_changed": "Restrict Group 3 adjuvant 5-FU+Pt Cox model to Stage II-III patients",
+      "baseline_value": 0.2748,
+      "perturbed_value": 0.3536,
+      "delta": 0.0788,
+      "n_evaluated": 118,
+      "p_value": 0.0866,
+      "direction_preserved": true,
+      "note": "Restricting to Stage II-III attenuates significance from p=0.0433 to p=0.0866 (17/17 treated LOO deletions p>=0.05)."
+    },
+    {
+      "check_id": "g3_fup_full_vs_unadjusted",
+      "label": "Group 3 5-FU+Pt: Full Adjusted vs Unadjusted Cox",
+      "assumption_changed": "Remove clinical covariates (Age, Stage, LaurenType, PNI) from Group 3 5-FU+Pt vs None Cox model",
+      "baseline_value": 0.2748,
+      "perturbed_value": 0.4311,
+      "delta": 0.1563,
+      "n_evaluated": 128,
+      "p_value": 0.1421,
+      "direction_preserved": true,
+      "note": "Unadjusted Group 3 5-FU+Pt vs None is non-significant (p=0.1421)."
+    },
+    {
+      "check_id": "adjuvant_fup_vs_omnibus_lrt",
+      "label": "Adjuvant Interaction: 5-FU+Pt (df=3) vs Omnibus 4-Regimen (df=9) LRT",
+      "assumption_changed": "Test omnibus Group x 4-regimen interaction (df=9) instead of targeted Group x 5-FU+Pt (df=3)",
+      "baseline_value": 0.014,
+      "perturbed_value": 0.0684,
+      "delta": 0.0544,
+      "n_evaluated": 458,
+      "p_value": 0.0684,
+      "direction_preserved": false,
+      "note": "Targeted 5-FU+Pt interaction reproduces (p=0.0140), whereas omnibus 4-regimen interaction is borderline (p=0.0684)."
+    }
+  ],
+  "paired_trials": {}
+}

@@ -4,13 +4,19 @@
     "filename": "fig1_layer1_plain_english.png",
     "title": "Figure 1 \u00b7 Plain-English Summary: Locked Validation Response Drops Below Single-Gene MAP4K1",
     "caption": "Replacing Figure4.Rmd's in-sample refitting on n=180 with locked discovery weights drops MAP4K1+TBX3 response AUC from 0.609 to 0.577 (2-sided p=0.076; 1-sided Bonferroni p_adj=0.115), trailing single-gene MAP4K1 (0.605).",
-    "func": "plot_layer1_plain_english"
+    "func": "plot_layer1_plain_english",
+    "sha256": "0edf71d5aeb1cd7488d174bd6cd7dd7394569d0f399eb3409f283010aef9ea11",
+    "width": 2434,
+    "height": 994
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_dna_and_survival.png",
     "title": "Figure 2 \u00b7 DNA TMB+TCB Replication & Secondary Cohort OS vs. Response Lock-In",
     "caption": "Left: DNA TMBhigh+TCBhigh survival holds across primary (HR 2.28), depth/cohort-adjusted (HR 2.21), and TCGA stage III\u2013IV (HR 1.76). Right: Locked MAP4K1+TBX3 preserves OS (C=0.623) while response drops to 0.577.",
-    "func": "plot_layer2_dna_and_survival"
+    "func": "plot_layer2_dna_and_survival",
+    "sha256": "ddde1379ce3244dc3ff36528a9175ca7f5326a36cb9222ea715b89aaf5bdb4ee",
+    "width": 2854,
+    "height": 1174
   }
 ]

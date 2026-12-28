@@ -6,9 +6,9 @@
 - **Published:** Cell Reports Medicine (2022)
 - **DOI:** [10.1016/j.xcrm.2021.100500](https://doi.org/10.1016/j.xcrm.2021.100500)
 - **Full Text:** [PMC8861826](https://pmc.ncbi.nlm.nih.gov/articles/PMC8861826/)
-- **Audit Date:** 2026-12-27
+- **Audit Date:** 2026-12-28
 - **PDF Brief:** [case_09_audit_brief.pdf](./case_09_audit_brief.pdf)
-- **Reproducibility Artifacts:** [`reproduce_audit.py`](./reproduce_audit.py) · [`audit_metrics.json`](./audit_metrics.json) · [`make_figures.py`](./make_figures.py) · [`explore.ipynb`](./explore.ipynb)
+- **Reproducibility Artifacts:** [`reproduce_audit.py`](./reproduce_audit.py) · [`audit_metrics.json`](./audit_metrics.json) · [`evidence.json`](./evidence.json) · [`intermediate_results.json`](./intermediate_results.json) · [`claims_metadata.json`](./claims_metadata.json) · [`make_figures.py`](./make_figures.py) · [`analysis.ipynb`](./analysis.ipynb) · [`explore.ipynb`](./explore.ipynb)
 
 ## Quickstart
 
