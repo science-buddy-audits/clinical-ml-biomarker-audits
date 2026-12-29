@@ -1,6 +1,15 @@
 {
   "cluster_id": "clinical_ml_biomarkers_v1",
   "expected_abstention_cases": {},
+  "expected_scorecard_counts": {
+    "FRAGILE": 7,
+    "HOLDS": 2,
+    "INVALIDATED": 1,
+    "abstained_or_unverified": 0,
+    "abstention_total": 0,
+    "registered_total": 10,
+    "substantive_total": 10
+  },
   "expected_substantive_cases": {
     "case_01": {
       "expected_claim_bindings": {
@@ -1076,6 +1085,48 @@
     }
   },
   "is_filtered_pilot": false,
+  "registered_slate": {
+    "case_01": {
+      "disposition": "substantive",
+      "verdict": "FRAGILE"
+    },
+    "case_02": {
+      "disposition": "substantive",
+      "verdict": "FRAGILE"
+    },
+    "case_03": {
+      "disposition": "substantive",
+      "verdict": "HOLDS"
+    },
+    "case_04": {
+      "disposition": "substantive",
+      "verdict": "INVALIDATED"
+    },
+    "case_05": {
+      "disposition": "substantive",
+      "verdict": "FRAGILE"
+    },
+    "case_06": {
+      "disposition": "substantive",
+      "verdict": "FRAGILE"
+    },
+    "case_07": {
+      "disposition": "substantive",
+      "verdict": "FRAGILE"
+    },
+    "case_08": {
+      "disposition": "substantive",
+      "verdict": "HOLDS"
+    },
+    "case_09": {
+      "disposition": "substantive",
+      "verdict": "FRAGILE"
+    },
+    "case_10": {
+      "disposition": "substantive",
+      "verdict": "FRAGILE"
+    }
+  },
   "schema_version": "public_inventory_v1",
   "total_registered_slate": 10
 }

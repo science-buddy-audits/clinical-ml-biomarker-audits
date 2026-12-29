@@ -1,13 +1,12 @@
 # Original Pre-Execution Registration Record (`clinical_ml_biomarkers_v1`)
 
-This document preserves the **original registration slate and pre-flight screening criteria** as recorded in the private `science-buddy` source repository prior to dossier generation. Post-execution deviations, Rev. 2 scope/decision-rule clarifications, and Issue #32 amendments are recorded separately in [`REVISION_HISTORY.md`](./REVISION_HISTORY.md) and are **not** retroactively folded into this registration record.
+This document preserves the **original registration slate and pre-flight screening criteria** recorded prior to dossier generation (redacted on `2026-12-29` to remove private build-repository identifiers while preserving all scientific eligibility rules, selection rationale, dates, and limitations; see [`REVISION_HISTORY.md`](./REVISION_HISTORY.md)). Post-execution deviations, Rev. 2 scope/decision-rule clarifications, and traceable-publication amendments are recorded separately in [`REVISION_HISTORY.md`](./REVISION_HISTORY.md) and are **not** retroactively folded into this registration record.
 
-## 1. Registration Chronology & Commit Provenance
+## 1. Registration Chronology & Disclosure
 - **Cluster ID:** `clinical_ml_biomarkers_v1`
-- **Recorded Curation Cutoff (UTC):** `2026-12-27T09:00:00Z` (value recorded in `preregistration.cutoff_utc`)
-- **Original Registration Lock Commit (private `science-buddy` repo):** `02b7c3c` (committed `2026-12-27T09:58:44Z`, `"Lock clinical_ml_biomarkers_v1 preregistration, add prospective_sweep mode, and add Stage 0 pack builder"`)
-- **Later Pre-Dossier Snapshot Commit (private `science-buddy` repo):** `e52d5f1` (committed `2026-12-27T20:22:06Z`, retaining the unchanged `configs/clusters/clinical_ml_biomarkers_v1.json` slate prior to dossier generation)
-- **Chronology & Accessibility Disclosure:** The commits `02b7c3c` and `e52d5f1` reside in the private `science-buddy` development repository and are not publicly accessible as remote links. The recorded cutoff (`09:00:00Z`), lock commit (`09:58:44Z`), and later snapshot (`20:22:06Z`) are distinct events; commit timestamps alone do not independently prove the exact wall-clock start time of downstream audit execution.
+- **Recorded Curation Cutoff (UTC):** `2026-12-27T09:00:00Z`
+- **Internal Registration Lock (UTC, author-reported):** `2026-12-27T09:58:44Z` (pre-dossier snapshot retained unchanged at `2026-12-27T20:22:06Z`)
+- **Chronology & Verification Limitation:** The pre-execution registration was locked in an internal development repository prior to public release and is not independently timestamp-verified by a public third-party registry. Future clusters will use a publicly timestamped archival deposit prior to execution.
 
 ## 2. Search Frame & Ranking Order
 - **Database & Query String (Europe PMC):**
@@ -16,14 +15,14 @@ This document preserves the **original registration slate and pre-flight screeni
   ```
 - **Ranking Order:** `CITED desc` (citation-ranked at curation cutoff; because 2025 publications had fewer accumulated citations at the query cutoff, all 10 top-ranked eligible studies selected were published in 2021–2024).
 
-## 3. Original Pre-Flight Screening Rules (Verbatim from `02b7c3c`)
-1. Unretracted only, zero analytical errata, zero overlap with `poore_2020` or `negative_controls_v1`.
-2. Primary analysis matrices and clinical outcome labels verified present and CPU-loadable before Cloud Run execution.
-3. Zero Git LFS pointer files, zero `.h5`/`.h5ad`/`.dcm` files, and `run_runtime_env_preflight() == True` across all 10 cases.
+## 3. Original Pre-Flight Screening Rules (Redacted Copy)
+1. Unretracted only, zero analytical errata, zero overlap with `poore-2020-tcga-microbiome-audits` or `calibration-negative-controls`.
+2. Primary analysis matrices and clinical outcome labels verified present and CPU-loadable prior to audit execution.
+3. Zero Git LFS pointer files, zero `.h5`/`.h5ad`/`.dcm` files, and passing CPU environment pre-flight checks across all 10 cases.
 
-*(Note: Subsequent audit execution revealed that several registered studies lacked universal public access to all patient-level discovery/validation cohorts or clinical outcome labels referenced in the paper — e.g., `case_08` abstained due to Springer WAF / PMC JS-gated trial supplements, and other cases relied partially on saved predictions or controlled-access cohorts. Those post-execution findings and scope clarifications are documented separately in [`REVISION_HISTORY.md`](./REVISION_HISTORY.md) rather than altering the original rules above.)*
+*(Note: Subsequent audit execution revealed that several registered studies lacked universal public access to all patient-level discovery/validation cohorts or clinical outcome labels referenced in the paper — e.g., `case_08` initially abstained in Rev. 1 before being reopened in Rev. 2 via PMC Open Data, and other cases relied partially on saved predictions or controlled-access cohorts. Those post-execution findings and scope clarifications are documented separately in [`REVISION_HISTORY.md`](./REVISION_HISTORY.md) rather than altering the original rules above.)*
 
-## 4. Original Registered 10-Study Slate (Locked at `02b7c3c`)
+## 4. Original Registered 10-Study Slate (Locked `2026-12-27`)
 | Case | Citation | Journal | DOI | PMCID |
 | --- | --- | --- | --- | --- |
 | `case_01` | Kong et al., *Nature Communications* (2022) | Nature Communications | `10.1038/s41467-022-31535-6` | `PMC9240063` |
@@ -37,7 +36,7 @@ This document preserves the **original registration slate and pre-flight screeni
 | `case_09` | Freeman et al., *Cell Reports Medicine* (2022) | Cell Reports Medicine | `10.1016/j.xcrm.2021.100500` | `PMC8861826` |
 | `case_10` | Li et al., *Cell Reports Medicine* (2023) | Cell Reports Medicine | `10.1016/j.xcrm.2023.101121` | `PMC10394258` |
 
-## 5. Pre-Flight Exclusion Log (Recorded at `02b7c3c`)
+## 5. Pre-Flight Exclusion Log (Recorded `2026-12-27`)
 | PMCID | Exclusion Reason Code | Pre-Flight Finding |
 | --- | --- | --- |
 | `PMC7994645` | `dead_repo_404` | `CutillasLab/DRUML-publication-datasets` returned HTTP 404. |

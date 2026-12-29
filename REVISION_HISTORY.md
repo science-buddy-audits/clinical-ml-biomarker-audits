@@ -1,22 +1,17 @@
 # Revision History, Post-Registration Deviations & Amendment Log (`clinical_ml_biomarkers_v1`)
 
-Original pre-execution registration rules and the 10-study slate are preserved verbatim in [`PREREGISTRATION.md`](./PREREGISTRATION.md). This document separates **private local build history** (`science-buddy`) from **public repository releases** (`science-buddy-audits/clinical-ml-biomarker-audits`) and logs all post-execution deviations, Rev. 2 clarifications, and Issue #32 traceability amendments.
+Original pre-execution registration rules and the 10-study slate are preserved in [`PREREGISTRATION.md`](./PREREGISTRATION.md). This document tracks **public repository releases** (`science-buddy-audits/clinical-ml-biomarker-audits`) and logs all post-execution deviations, Rev. 2 clarifications, and traceable-publication amendments.
 
-## 1. Publication History vs. Private Source Build History
-
-### Public Repository Releases (`science-buddy-audits/clinical-ml-biomarker-audits`)
+## 1. Public Repository Releases (`science-buddy-audits/clinical-ml-biomarker-audits`)
+- **Pre-Execution Registration (2026-12-27, author-reported internal lock):** 10-study slate and pre-flight criteria locked internally prior to public release (recorded curation cutoff `2026-12-27T09:00:00Z`; see [`PREREGISTRATION.md`](./PREREGISTRATION.md)).
 - **Rev. 1 (`6fa781b`, 2026-12-27):** Initial public release of 9 substantive dossiers (`1 HOLDS`, `7 FRAGILE`, `1 INVALIDATED`) and 1 abstained candidate (`case_08`).
 - **Rev. 1.1 (`84d237c`, 2026-12-27):** Post-publish public hotfixes (`case_07` CPTAC bulk RNA-seq labeling + continuous-M OLS, `case_02`/`07`/`09` Python import API, `case_05` sorted `Combat_data_All` check, `case_06` `.dropna()` 1,932/2,535 count, `case_09` DeLong/AGER wording, chart label clearance, sorted `data_manifest.json`).
-- **Rev. 2 + Traceable Publication Rollout (`issue-32-traceable-publication`, 2026-12-28):** Full 10-study traceable publication rollout (`evidence.json`, `claims_metadata.json` v2.0, `intermediate_results.json`, executed `analysis.ipynb`, standalone `verify_publication.py`), post-registration reopening and substantive adjudication of `case_08` (`HOLDS` qualified via official PMC Open Data `MOESM5`–`MOESM7`), `case_01` Figure 2 fixed-C alignment, and `case_10` relative-ranking reframing.
+- **Rev. 2 + Traceable Publication Rollout (`ba158f8`, 2026-12-28):** Full 10-study traceable publication rollout (`evidence.json`, `claims_metadata.json` v2.0, `intermediate_results.json`, executed `analysis.ipynb`, standalone `verify_publication.py`), post-registration reopening and substantive adjudication of `case_08` (`HOLDS` qualified via official PMC Open Data `MOESM5`–`MOESM7`), `case_01` Figure 2 fixed-C alignment, and `case_10` relative-ranking reframing.
+- **Rev. 2.1 (2026-12-29 — Public Documentation Redaction & Clarification):** Removed private build-repository identifiers, internal build-stage labels, and internal verifier literals from `PREREGISTRATION.md`, `METHODOLOGY.md`, `REVISION_HISTORY.md`, and `verify_publication.py` while preserving all scientific eligibility rules, selection rationale, dates, deviations, and limitations; updated `METHODOLOGY.md` §4.1 to note that `case_08` was historically abstained in Rev. 1 and reopened in Rev. 2.
 
-### Private Source Build Milestones (`science-buddy` — Not Publicly Linked)
-- **`02b7c3c` (`2026-12-27T09:58:44Z`):** Locked original 10-study registration config (`cutoff_utc = 2026-12-27T09:00:00Z`).
-- **`e52d5f1` (`2026-12-27T20:22:06Z`):** Pre-dossier snapshot retaining the locked registration config.
-- **`80123dd` / `9d5c11d` / `8340baf` (`2026-12-27`):** Local dossier generation, P0/P1 hardening, and Rev. 2 post-adversarial-review updates.
-
-## 2. Post-Registration Deviations & Clarifications (Added in Rev. 2 / Issue #32)
+## 2. Post-Registration Deviations & Clarifications (Added in Rev. 2)
 These clarifications were added **after** initial execution and are **not** claimed to have been preregistered:
-1. **Deviation from Original Pre-Flight Rule 2 (Staged Artifacts vs. Universal Patient-Level Access):** The original registration (`02b7c3c`) stated that primary analysis matrices and clinical outcome labels were verified present and CPU-loadable across all 10 cases. Execution revealed that several studies depend partially on controlled-access or publisher-gated cohorts (`case_02` GSE240704/full TCGA censoring, `case_03` dbGaP/EGA BAMs, `case_05` EGA ICI cohort, `case_06` GBG GeparNuevo patient-level data, `case_08` Springer-gated CTCL trial supplements). Rather than extrapolating, `case_08` abstained (`UNDERSPECIFIED_CANNOT_DECIDE`) and every executed check across all dossiers was explicitly tagged by `analysis_type` and `execution_mode` (`saved_prediction_rescoring`, `original_model_refit`, `approximation`, `alternative_specification`, `published_summary_recalculation`, `simulation`, `manual_source_check`).
+1. **Deviation from Original Pre-Flight Rule 2 (Staged Artifacts vs. Universal Patient-Level Access):** The original registration (`2026-12-27`) stated that primary analysis matrices and clinical outcome labels were verified present and CPU-loadable across all 10 cases. Execution revealed that several studies depend partially on controlled-access or publisher-gated cohorts (`case_02` GSE240704/full TCGA censoring, `case_03` dbGaP/EGA BAMs, `case_05` EGA ICI cohort, `case_06` GBG GeparNuevo patient-level data, `case_08` initially publisher-gated CTCL trial supplements). Rather than extrapolating, `case_08` initially abstained in Rev. 1 (before reopening in Rev. 2 via PMC Open Data) and every executed check across all dossiers was explicitly tagged by `analysis_type` and `execution_mode` (`saved_prediction_rescoring`, `original_model_refit`, `approximation`, `alternative_specification`, `published_summary_recalculation`, `simulation`, `manual_source_check`).
 2. **Decision-Rules Clarification:** Paper-level `HOLDS` / `FRAGILE` / `INVALIDATED` labels across heterogeneous clinical domains are **not** derived from a single universal pre-specified numeric threshold; they reflect claim-specific evidence synthesis documented per claim in `claims_metadata.json` and `evidence.json`.
 3. **Issue #32 Milestone 1 Pilot Amendments (`case_04`):**
    - Separated canonical primary paper claims (`C1`, `C2`, `C3`) from subordinate audit checks (`C3A`, `C3B`, `C3C` with `parent_claim_id = C3`) with 1-to-1 parity across `claims_metadata.json` and `evidence.json`.
@@ -41,13 +36,12 @@ These clarifications were added **after** initial execution and are **not** clai
 
 ---
 
-## 3. Issue #32 Milestone 2 — Full 10-Study Traceable Cluster Rollout (2026-12-28)
+## 4. Full 10-Study Traceable Cluster Rollout (2026-12-28)
 
-Following independent adversarial clearance of Milestone 1 (`case_04` pilot, private `science-buddy` commit `ee38b5c`), Milestone 2 backfilled the remaining **8 substantive dossiers** (`case_01`, `case_02`, `case_03`, `case_05`, `case_06`, `case_07`, `case_09`, `case_10`) and the **`case_08` abstention record** to the same traceable publication standard:
+Following independent adversarial clearance of the `case_04` pilot, the full traceable publication standard was extended across all 10 studies:
 
-- Modularized `reproduce_audit.py` across all 9 substantive dossiers so each `analysis.ipynb` imports the same analysis functions and regenerates allowlist-validated `audit_metrics.json` and `intermediate_results.json` (`public_intermediates_v1` with cohort accounting, model settings/seeds, and typed `sensitivity_checks`).
-- Flattened `case_07/audit_metrics.json` (`prc2_de_up_pct_*`, `viab_min_20uM_pct_*`) so all 9 substantive `audit_metrics.json` files enforce flat reviewed `allowed_metric_keys` registries with zero nested dicts.
-- Authored reviewed `public_evidence_spec.json` (`public_evidence_v1`) with 1-to-1 claim-ID parity against `claims_metadata.json` v2.0, real SHA-256 input manifest bindings, curated challenges/negative controls, retained counterevidence, and root-relative `reproduction_command`s.
-- Added structured `case_08/abstention.json` (`public_abstention_v1`) alongside `case_08/README.md` under `ALLOWED_ABSTENTION_FILENAMES`, explicitly documenting staged artifacts, missing clinical outcome linkage, and reopening criteria.
-- Extended `traceable_publication_contract` in `configs/clusters/clinical_ml_biomarkers_v1.json` to cover all 9 substantive cases independently of observed files.
+- Modularized `reproduce_audit.py` across all substantive dossiers so each `analysis.ipynb` imports the same analysis functions and regenerates allowlist-validated `audit_metrics.json` and `intermediate_results.json` (`public_intermediates_v1` with cohort accounting, model settings/seeds, and typed `sensitivity_checks`).
+- Flattened `case_07/audit_metrics.json` (`prc2_de_up_pct_*`, `viab_min_20uM_pct_*`) so all substantive `audit_metrics.json` files enforce flat reviewed `allowed_metric_keys` registries with zero nested dicts.
+- Authored reviewed `evidence.json` (`public_evidence_v1`) with 1-to-1 claim-ID parity against `claims_metadata.json` v2.0, real SHA-256 input manifest bindings, curated challenges/negative controls, retained counterevidence, and root-relative `reproduction_command`s.
+- Reopened `case_08` from its Rev. 1 abstention to a full substantive traceable dossier (`HOLDS`, qualified) using PMC Open Data `MOESM5`–`MOESM7`.
 
