@@ -28,10 +28,10 @@ def _apply_style() -> None:
         "grid.color": "#e2e8f0",
         "grid.linestyle": "--",
         "grid.linewidth": 0.65,
-        "axes.titlesize": 10.5,
+        "axes.titlesize": 10.2,
         "axes.labelsize": 9.5,
-        "xtick.labelsize": 8.8,
-        "ytick.labelsize": 8.8,
+        "xtick.labelsize": 9.2,
+        "ytick.labelsize": 9.2,
     })
 
 
@@ -42,7 +42,7 @@ def load_metrics(path: Path | None = None) -> dict[str, Any]:
 
 def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     _apply_style()
-    fig, ax = plt.subplots(figsize=(8.0, 3.2), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(7.4, 3.6), constrained_layout=True)
     labels = [
         "Paper Naive MC CV Wins\n(Uncorrected independent t-tests)",
         "Nadeau–Bengio Corrected\n(Overlap-adjusted nominal p<0.05)",
@@ -59,20 +59,24 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
         f"{metrics['mc_nadeau_bengio_fdr_better_of_72']}/72",
     ]
     y = np.arange(len(labels))[::-1]
-    ax.barh(y, vals, color=["#64748b", "#d97706", "#b91c1c"], height=0.54)
+    bars0 = ax.barh(y, vals, color=["#64748b", "#d97706", "#b91c1c"], edgecolor="#1e293b", linewidth=0.6, height=0.54)
+    for bar, h in zip(bars0, ["...", "///", ""]):
+        if h:
+            bar.set_hatch(h)
     for yi, v, c in zip(y, vals, counts):
-        ax.text(v + 1.5, yi, f"{v:.1f}% ({c})", va="center", fontweight="bold", fontsize=9.0, color="#0f172a",
-                bbox=dict(facecolor="white", edgecolor="none", pad=1.2))
+        ax.text(v + 1.5, yi, f"{v:.1f}% ({c})", va="center", fontweight="bold", fontsize=9.2, color="#0f172a",
+                clip_on=False, bbox=dict(facecolor="white", edgecolor="none", pad=1.2))
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=8.5)
-    ax.set_xlim(0, 96)
+    ax.set_yticklabels(labels, fontsize=9.2)
+    ax.set_xlim(0, 100)
+    ax.set_xticks([0, 20, 40, 60, 80, 100])
     ax.set_xlabel("% of 72 Benchmark Comparisons Where NetBio Significantly Beats Controls")
     return fig
 
 
 def plot_layer2_kim_and_loocv_artifact(metrics: dict[str, Any]) -> plt.Figure:
     _apply_style()
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 4.0), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.5, 3.9), constrained_layout=True)
 
     k_labels = [
         "NetBio\n(Fixed C=0.1)",
@@ -86,9 +90,9 @@ def plot_layer2_kim_and_loocv_artifact(metrics: dict[str, Any]) -> plt.Figure:
         metrics["kim_size_matched_randk_mean_auc"],
         metrics["kim_all_reactome_c01_auc"],
     ]
+    k_colors = ["#0f766e", "#2563eb", "#64748b", "#475569"]
     y1 = np.arange(len(k_labels))[::-1]
-    ax1.barh(y1, k_vals, color=["#0f766e", "#2563eb", "#94a3b8", "#64748b"], height=0.54)
-    ax1.axvline(0.5, color="#334155", linestyle=":", linewidth=0.9)
+    ax1.axvline(0.5, color="#334155", linestyle=":", linewidth=0.9, label="Chance (0.50)")
     tuned_auc = metrics["kim_netbio_infold_auc"]
     ax1.axvline(
         tuned_auc,
@@ -98,15 +102,18 @@ def plot_layer2_kim_and_loocv_artifact(metrics: dict[str, Any]) -> plt.Figure:
         alpha=0.85,
         label=f"Outer-fold tuned NetBio ({tuned_auc:.3f})",
     )
-    for y, v in zip(y1, k_vals):
-        ax1.text(v + 0.015, y, f"{v:.3f}", va="center", fontsize=8.3, fontweight="bold",
+    ax1.hlines(y1, 0.50, k_vals, color="#cbd5e1", linewidth=2.0, zorder=2)
+    for y, v, col, mk in zip(y1, k_vals, k_colors, ["o", "s", "D", "^"]):
+        ax1.scatter([v], [y], color=col, marker=mk, s=72, edgecolor="#0f172a", linewidth=0.6, zorder=3)
+        ax1.text(v + 0.018, y, f"{v:.3f}", va="center", fontsize=9.2, fontweight="bold",
                  bbox=dict(facecolor="white", edgecolor="none", pad=1.0))
     ax1.set_yticks(y1)
-    ax1.set_yticklabels(k_labels, fontsize=8.1)
-    ax1.set_xlim(0.45, 0.96)
-    ax1.set_xlabel("Kim Gastric Cohort AUROC (N=45, Fixed C=0.1)")
-    ax1.set_title("A. Kim Fixed-C (0.1) Comparative Benchmarks", fontweight="bold", pad=8)
-    ax1.legend(frameon=True, facecolor="white", edgecolor="#cbd5e1", loc="lower right", fontsize=7.6)
+    ax1.set_yticklabels(k_labels, fontsize=9.2)
+    ax1.set_ylim(-1.15, 3.5)
+    ax1.set_xlim(0.46, 0.98)
+    ax1.set_xlabel("Kim Gastric AUROC (Restricted axis: 0.46–0.98)")
+    ax1.set_title("A. Kim Fixed-C (0.1) Benchmarks", fontweight="bold", pad=8)
+    ax1.legend(frameon=True, facecolor="white", edgecolor="#cbd5e1", loc="lower right", fontsize=9.0)
 
     a_labels = ["Kim PD-L1\n(Raw AUC)", "Kim PD-L1\n(1D LOOCV)", "Pure Noise\n(Min / 30 Trials)"]
     a_vals = [
@@ -115,21 +122,24 @@ def plot_layer2_kim_and_loocv_artifact(metrics: dict[str, Any]) -> plt.Figure:
         metrics["noise_sim_liu_min_loocv_auc"],
     ]
     x2 = np.arange(len(a_labels))
-    bars = ax2.bar(x2, a_vals, color=["#64748b", "#d97706", "#b91c1c"], width=0.52)
+    bars = ax2.bar(x2, a_vals, color=["#64748b", "#d97706", "#b91c1c"], edgecolor="#1e293b", linewidth=0.6, width=0.52)
+    for bar, h in zip(bars, ["", "///", "xxx"]):
+        if h:
+            bar.set_hatch(h)
     ax2.axhline(0.5, color="#334155", linestyle="--", linewidth=0.9, label="Chance (0.50)")
     for r, v in zip(bars, a_vals):
         if 0.43 <= v <= 0.50:
             ax2.text(r.get_x() + r.get_width() / 2, v - 0.025, f"{v:.3f}", ha="center", va="top",
-                     fontsize=8.3, fontweight="bold", color="white")
+                     fontsize=9.2, fontweight="bold", color="white")
         else:
             ax2.text(r.get_x() + r.get_width() / 2, v + 0.02, f"{v:.3f}", ha="center", va="bottom",
-                     fontsize=8.3, fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
+                     fontsize=9.2, fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(a_labels, fontsize=8.1)
-    ax2.set_ylim(0, 0.62)
+    ax2.set_xticklabels(a_labels, fontsize=9.0)
+    ax2.set_ylim(0, 0.64)
     ax2.set_ylabel("Classification AUROC")
-    ax2.set_title("B. 1D Balanced-LOOCV Sign-Flip Artifact", fontweight="bold", pad=8)
-    ax2.legend(frameon=False, loc="upper right", fontsize=8.0)
+    ax2.set_title("B. 1D Balanced-LOOCV Artifact", fontweight="bold", pad=8)
+    ax2.legend(frameon=False, loc="upper right", fontsize=9.0)
     return fig
 
 
@@ -137,15 +147,15 @@ FIGURES = [
     {
         "layer": 1,
         "filename": "fig1_layer1_plain_english.png",
-        "title": "Figure 1 · Plain-English Summary: Overlap-Corrected CV Cuts NetBio Wins From 76% to 14%",
-        "caption": "Correcting the overlapping 80/20 Monte Carlo CV t-tests via Nadeau–Bengio cuts NetBio wins from 55/72 (76.4%) to 21/72 (29.2%) nominally and 10/72 (13.9%) after BH-FDR.",
+        "title": "Figure 1 · Plain-English Summary: Overlap & Multiple-Testing Corrections Cut Wins 55 → 21 → 10 of 72",
+        "caption": "Across 72 saved 4-cohort comparisons (100 repeated 80/20 splits, assuming matching iterations represent corresponding splits), switching from naive independent tests to paired overlap-adjusted tests cuts NetBio wins from 55/72 (76.4%) to 21/72 (29.2%), and multiple-testing adjustment leaves 10/72 (13.9%).",
         "func": "plot_layer1_plain_english",
     },
     {
         "layer": 2,
         "filename": "fig2_layer2_kim_and_loocv_artifact.png",
-        "title": "Figure 2 · Kim Fixed-C (0.1) Comparisons vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Proof",
-        "caption": "Left (fixed C=0.1): Kim PD1-NetBio (0.818) beats All-Reactome (0.720, boot p=0.040) and size-matched random pathways (0.721, empirical p=0.012 across 80 draws with add-one correction) but does not significantly beat T_exhaust_Pos (0.793, boot p=0.778); dashed line shows separately evaluated outer-fold-scaled tuned NetBio (0.806). Right: Balanced 1D LOOCV collapses uninformative PD-L1 (0.470 → 0.061) and pure noise (minimum 0.003 observed across 30 trials).",
+        "title": "Figure 2 · Kim Fixed-C (0.1) Comparisons vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Artifact",
+        "caption": "Left (fixed C=0.1, N=45): Kim PD1-NetBio (0.818) beats All-Reactome (0.720, boot p=0.040) and 80 size-matched random pathway draws (mean 0.721, empirical p=0.012 with add-one correction) but shows no clear superiority or equivalence versus T_exhaust_Pos (0.793, boot p=0.778); dashed line shows separately evaluated outer-fold-scaled tuned NetBio (0.806). Right: Balanced 1D LOOCV collapses uninformative PD-L1 (0.470 → 0.061) and demonstrates that pure Gaussian noise can reach 0.003 (minimum across 30 separate synthetic trials).",
         "func": "plot_layer2_kim_and_loocv_artifact",
     },
 ]

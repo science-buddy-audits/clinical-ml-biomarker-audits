@@ -482,49 +482,52 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
             "estimator": "lifelines.CoxPHFitter & statsmodels.api.Logit",
             "alpha": 0.0167,
             "regularization": "CoxPHFitter penalizer fallback schedule [0.0, 0.01, 0.1]; unpenalized Logit",
-            "metric_scale": "OS HR (other vs TMBhigh+TCBhigh), Harrell C-index [0, 1], ROC AUROC [0, 1]",
+            "metric_scale": "OS HR (other vs TMBhigh+TCBhigh; survival only), CPB response OR (TMBhigh+TCBhigh vs other), Harrell C-index [0, 1], ROC AUROC [0, 1]",
             "notes": (
                 "Fully deterministic offline computation with no stochastic resampling. "
-                "Locked secondary predictions apply frozen primary-cohort Cox/Logit coefficients "
-                "directly to the n=180 secondary RNA-seq cohort."
+                "Survival analyses account for follow-up time and censoring, without a randomized "
+                "untreated control arm. Locked secondary predictions apply frozen primary-cohort "
+                "Cox/Logit coefficients directly to the n=180 secondary RNA-seq cohort. Locked "
+                "OS C=0.6228 accompanies a Cox score-covariate Wald test (p=2.1e-5) and refit "
+                "C=0.6268 accompanies a refit likelihood-ratio test (p=6.2e-5), not tests of C itself."
             ),
         },
         "sensitivity_checks": [
             {
                 "check_id": "S1_DNA_DEPTH_COHORT_ADJ",
-                "label": "DNA TMBhigh+TCBhigh OS adjusted for aligned read depth and stratified by cohort",
-                "assumption_changed": "Add log10(aligned reads) covariate and cohort strata to Cox PH",
+                "label": "DNA TMBhigh+TCBhigh OS (other vs double-high) adjusted for aligned read depth and stratified by cohort",
+                "assumption_changed": "Add log10(aligned reads) covariate and cohort strata to Cox PH (survival only)",
                 "baseline_value": metrics["dna_tmb_tcb_n187_hr"],
                 "perturbed_value": metrics["dna_tmb_tcb_depth_cohort_hr"],
                 "delta": round(metrics["dna_tmb_tcb_depth_cohort_hr"] - metrics["dna_tmb_tcb_n187_hr"], 4),
                 "n_evaluated": int(r_dbl["n"]),
                 "p_value": metrics["dna_tmb_tcb_depth_cohort_p"],
                 "direction_preserved": True,
-                "note": "DNA TMBhigh+TCBhigh survival association remains strong after sequencing-depth and cohort adjustment.",
+                "note": "Survival-only HR (other vs double-high) remains strong after sequencing-depth and cohort adjustment (HR=2.2054, p=0.001121).",
             },
             {
                 "check_id": "S2_DNA_EXCLUDE_ZERO_TCR",
-                "label": "DNA TMBhigh+TCBhigh OS excluding 17 zero-TCR-read samples",
-                "assumption_changed": "Exclude samples with 0 TCR reads instead of retaining pseudocounts",
+                "label": "DNA TMBhigh+TCBhigh OS (other vs double-high) excluding 17 zero-TCR-read samples",
+                "assumption_changed": "Exclude samples with 0 TCR reads instead of retaining pseudocounts (survival only, N=170)",
                 "baseline_value": metrics["dna_tmb_tcb_n187_hr"],
                 "perturbed_value": metrics["dna_nonzero_tcr_hr"],
                 "delta": round(metrics["dna_nonzero_tcr_hr"] - metrics["dna_tmb_tcb_n187_hr"], 4),
                 "n_evaluated": int(r_nz["n"]),
                 "p_value": round(float(r_nz["lr_p"]), 6),
                 "direction_preserved": True,
-                "note": "Removing 17 zero-TCR samples leaves the OS HR essentially unchanged (2.2806 -> 2.2597).",
+                "note": "Survival-only HR (other vs double-high) is essentially unchanged on N=170 nonzero-TCR samples (2.2806 -> 2.2597).",
             },
             {
                 "check_id": "S3_TCGA_NON_CPB_PROGNOSTIC",
-                "label": "TCGA Stage III/IV non-CPB melanoma OS for TMBhigh+TCBhigh",
-                "assumption_changed": "Evaluate TMBhigh+TCBhigh in non-CPB melanoma cohort (n=191)",
+                "label": "TCGA Stage III/IV non-CPB melanoma OS (other vs double-high) for TMBhigh+TCBhigh",
+                "assumption_changed": "Evaluate TMBhigh+TCBhigh survival in non-CPB melanoma cohort (N=191 of 193 eligible; survival only)",
                 "baseline_value": metrics["dna_tmb_tcb_n187_hr"],
                 "perturbed_value": metrics["tcga_stg34_tmb_tcb_hr"],
                 "delta": round(metrics["tcga_stg34_tmb_tcb_hr"] - metrics["dna_tmb_tcb_n187_hr"], 4),
                 "n_evaluated": int(r_tcga["n"]),
                 "p_value": metrics["tcga_stg34_tmb_tcb_lr_p"],
                 "direction_preserved": True,
-                "note": "TMBhigh+TCBhigh is also prognostic in non-CPB TCGA Stage III/IV melanoma (HR=1.7568, p=0.0249).",
+                "note": "Survival-only HR (other vs double-high) in non-CPB TCGA Stage III/IV melanoma (N=191 of 193; HR=1.7568, log-rank p=0.024903) shows a prognostic baseline without a randomized treatment-benefit contrast.",
             },
             {
                 "check_id": "S4_RNA_LOCKED_VS_REFIT_OS",
@@ -536,7 +539,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "n_evaluated": int(rna_res["secondary_n"]),
                 "p_value": metrics["rna_sec_mt_locked_os_p"],
                 "direction_preserved": True,
-                "note": "Overall survival discrimination transfers cleanly under locked weights (C=0.6228, p=2.1e-5).",
+                "note": "Overall survival concordance transfers under locked weights (C=0.6228, Cox score-covariate Wald p=2.1e-5 vs refit C=0.6268, refit likelihood-ratio p=6.2e-5; p-values test Cox model terms rather than C itself).",
             },
             {
                 "check_id": "S5_RNA_LOCKED_VS_REFIT_RESPONSE",
@@ -548,19 +551,19 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "n_evaluated": int(rna_res["secondary_n"]),
                 "p_value": metrics["rna_sec_mt_locked_resp_p"],
                 "direction_preserved": False,
-                "note": "Locked response AUC drops from 0.6085 to 0.5766 (2-sided MW p=0.0764; derived 1-sided p=0.0382 > 0.0167 Bonferroni).",
+                "note": "Locked response AUROC is 0.5766 (two-sided MW vs chance p=0.076410; derived one-sided Bonferroni p_adj=0.1146) vs in-sample refit AUROC 0.6085 (in-sample MW p=0.012058). These separate MW tests against 0.50 do not test the AUROC drop itself.",
             },
             {
                 "check_id": "S6_RNA_SINGLE_GENE_MAP4K1_ABLATION",
                 "label": "Single-gene MAP4K1 vs locked MAP4K1+TBX3 response AUROC (DeLong test)",
-                "assumption_changed": "Drop TBX3 and score secondary CPB response with MAP4K1 alone",
+                "assumption_changed": "Drop TBX3 and score secondary CPB response with MAP4K1 alone (and -TBX3 alone)",
                 "baseline_value": metrics["rna_sec_mt_locked_auc"],
                 "perturbed_value": metrics["rna_sec_map4k1_only_resp_auc"],
                 "delta": round(metrics["rna_sec_map4k1_only_resp_auc"] - metrics["rna_sec_mt_locked_auc"], 4),
                 "n_evaluated": int(rna_res["secondary_n"]),
                 "p_value": metrics["rna_sec_delong_mt_vs_map4k1_p"],
                 "direction_preserved": False,
-                "note": "Single-gene MAP4K1 achieves AUC 0.6054 vs locked pair 0.5766 (DeLong p=0.4887, NS); TBX3 alone is null (AUC 0.5088).",
+                "note": "Single-gene MAP4K1 achieves AUROC 0.6054 vs locked pair 0.5766 (paired DeLong p=0.488705, non-significant; does not establish equivalence). Negative TBX3 (-TBX3) alone achieves AUROC 0.5088 (two-sided MW p=0.838947).",
             },
             {
                 "check_id": "S7_RNA_SECONDARY_AGER_ATTENUATION",

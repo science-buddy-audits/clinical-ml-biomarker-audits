@@ -8,7 +8,7 @@
       "description": "GeparNuevo HTG 2,549-gene summary workbook (durvalumab DDFS non-missing p-values)",
       "eligible_n": 2549,
       "evaluated_n": 2543,
-      "note": "Patient-level GeparNuevo records (n=148) are unstaged due to GBG legal restrictions; 2,543/2,549 genes have valid durvalumab DDFS p-values and 2,535/2,549 have valid durvalumab HR estimates."
+      "note": "Patient-level GeparNuevo records (n=148) are unstaged due to GBG legal restrictions; 2,543/2,549 genes have valid durvalumab DDFS p-values, 2,535/2,549 have valid durvalumab HR estimates, and 2,537/2,549 have valid placebo HR estimates."
     },
     "geparnuevo_ddfs_interaction": {
       "description": "GeparNuevo summary-data Wald arm-by-gene DDFS interaction approximation",
@@ -76,7 +76,7 @@
       "n_evaluated": 275,
       "p_value": 0.02284,
       "direction_preserved": false,
-      "note": "76.2% (1,932/2,535) of durvalumab genes have HR<1 (panel median 0.71 vs placebo 1.13); proliferation median HR (0.80) is weaker than the panel median."
+      "note": "76.2% (1,932/2,535) of valid durvalumab genes have HR<1 (panel median 0.71 vs 1.13 across 2,537 valid placebo genes); proliferation median HR (0.80) is weaker than the durvalumab panel median."
     },
     {
       "check_id": "SC3_GEOMX_STROMAL_PROXY_RESID",
@@ -104,15 +104,15 @@
     },
     {
       "check_id": "SC5_POOLED_IO_STROMAL_INTERACTION",
-      "label": "Pooled MEDI4736 + BrighTNess Study-by-Stromal Interaction: Multivariable vs Univariate",
-      "assumption_changed": "Evaluate pooled IO*Stromal interaction without multivariable Immune/Proliferation terms",
+      "label": "Pooled MEDI4736 + BrighTNess Cohort-by-Stromal Interaction: Multivariable vs Univariate",
+      "assumption_changed": "Evaluate pooled cohort-by-stromal interaction without multivariable Immune/Proliferation terms",
       "baseline_value": 0.3767,
       "perturbed_value": 0.7448,
       "delta": 0.3681,
       "n_evaluated": 537,
       "p_value": 0.342,
       "direction_preserved": true,
-      "note": "Univariate study-by-stromal interaction is non-significant (OR=0.7448, p=0.342), whereas multivariable interaction (p=0.0074) is sensitive to cross-cohort Prolif-Stromal collinearity shift (r=-0.045 MEDI vs -0.581 BrighTNess)."
+      "note": "Univariate cohort-by-stromal interaction is non-significant (OR=0.7448, p=0.342), whereas multivariable interaction (OR=0.3767, p=0.0074) reflects non-randomized cross-cohort differences including a Prolif-Stromal correlation shift (r=-0.045 MEDI vs -0.581 BrighTNess)."
     }
   ],
   "paired_trials": {}

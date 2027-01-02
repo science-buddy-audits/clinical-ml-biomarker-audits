@@ -3,20 +3,20 @@
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
     "title": "Figure 1 \u00b7 Plain-English Summary: Panel-Wide Durvalumab HR Shift Drives Apparent Proliferation Effect",
-    "caption": "76.2% of all GeparNuevo genes (1,932/2,535) have DDFS HR < 1 in the durvalumab arm (panel median 0.71 vs 1.13 placebo); proliferation genes (median 0.80) actually sit above the panel median.",
+    "caption": "76.2% of valid durvalumab genes (1,932/2,535) have DDFS HR < 1.0 (panel median 0.71 vs. 1.13 across 2,537 valid placebo genes); proliferation genes (median 0.80) sit above the durvalumab panel median.",
     "func": "plot_layer1_plain_english",
-    "sha256": "99173ed567f80ee8a871121390f779f638c21a758ae3dcfb7b5a61a970f06fb2",
-    "width": 2434,
-    "height": 994
+    "sha256": "f34b417b720894dc548f971d741f91a1f5e4b49a0594a6d60840a7bf138360c5",
+    "width": 2254,
+    "height": 1114
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_fdr_and_cohorts.png",
     "title": "Figure 2 \u00b7 DDFS Multiplicity Collapse & Patient-Level External Cohort Verification",
-    "caption": "Left: 0/2,543 genes pass BH-FDR q<0.25 for durvalumab DDFS (min q=0.475) and 0/2,523 pass arm-by-gene interaction (min q=0.297). Right: Non-IO SCAN-B confirms immune OS (HR=0.698, p=3.8e-4) while proliferation/stromal are null and pooled univariate stromal pCR is NS (p=0.342).",
+    "caption": "Left: Durvalumab DDFS yields 181 nominal hits and 0/2,543 BH-FDR discoveries (q < 0.25, min q = 0.4745); approximate arm-by-gene interactions yield 180 nominal hits and 0/2,523 discoveries (min q = 0.2972). Right: Non-IO SCAN-B (91 events/326 patients) confirms immune OS (HR = 0.698, p = 3.8e-4) while proliferation and stromal scores are null; pooled univariate cohort-by-stromal interaction OR = 0.745 (p = 0.342) reflects cross-cohort differences rather than a common stromal OR or randomized treatment modification (multivariable interaction OR = 0.377, p = 0.0074).",
     "func": "plot_layer2_fdr_and_cohorts",
-    "sha256": "3b9b51612d8f30458162c1e15f4648051f1c6c945b19cfa738ce0a54b0abd1e3",
-    "width": 2854,
-    "height": 1174
+    "sha256": "9660916a14aea712789549501e50b71a3ff296f7aad2890f42cdb78b90eb258b",
+    "width": 2334,
+    "height": 1204
   }
 ]

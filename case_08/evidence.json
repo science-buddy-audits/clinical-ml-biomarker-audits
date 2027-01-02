@@ -13,8 +13,8 @@
     "final_verdict": "HOLDS",
     "badge_label": "HOLDS",
     "mixed_evidence": false,
-    "combination_rule": "Reopened post-registration after retrieving official PMC Open Data Supplementary Data 3-5 (MOESM5-MOESM7). Both primary spatial biomarker claims (Vectra mIHC PD-1+ CD4+ SpatialScore prediction and CODEX CD4+ discovery with CD8+ negative-control specificity) reproduce robustly under patient-level non-parametric, LMM, median/log-mean, spot-averaged, LOPO, and subsampling checks, yielding a qualified overall verdict of HOLDS (noting N=14 serial-section TMA scope and in-sample cutoff optimism).",
-    "rationale": "Reconciling MOESM5 (64 RNA-seq spots, 14 patients: 7 R / 7 NR) against MOESM6 (116,451 CODEX cells, 66 spots, 0 label conflicts) and MOESM7 (2,957 Vectra PD-1+ CD4+ cells, 67 spots, 0 label conflicts) reproduces the paper's Vectra per-cell (0.3496 vs 0.7643) and per-patient (0.3145 vs 1.5227) means exactly, with patient-level AUROC=0.9388 (95% CI [0.7500, 1.0000], MWU p=0.004079, LMM p=0.005137), median/log-mean AUROC=0.9592 (p=0.002331), 14/14 LOPO p<0.05, and CODEX all-CD4+ AUROC=0.9167 (p=0.015152) vs null CD8+ control (AUROC=0.2857, p=0.234266). Key qualifications: N=14 serial-section TMA (not independent external patient validation), strict LOO-CV cutoff accuracy drops from 13/14 (92.9%) to 11/14 (78.6%), and CODEX PD-1+ CD4+ alone has only 10 patients (4 R vs 6 NR)."
+    "combination_rule": "Reopened post-registration after retrieving official PMC Open Data Supplementary Data 3-5 (MOESM5-MOESM7). Both primary spatial biomarker claims (Vectra mIHC PD-1+ CD4+ SpatialScore response association and CODEX CD4+ replication on the same cohort) reproduce under patient-level non-parametric, LMM, median/log-mean, spot-averaged, LOPO deletion, and subsampling checks, yielding a qualified overall verdict of HOLDS (noting N=14 serial-section TMA scope, non-demonstration of treatment benefit, unestablished CD4+ specificity without direct contrast testing, and different threshold rules giving 13/14 vs. 11/14).",
+    "rationale": "Reconciling MOESM5 (64 RNA-seq spots, 14 patients: 7 R / 7 NR) against MOESM6 (116,451 CODEX cells, 66 spots, 0 label conflicts) and MOESM7 (2,957 Vectra PD-1+ CD4+ cells, 67 spots, 0 label conflicts) reproduces the paper's Vectra per-cell (0.3496 vs 0.7643) and per-patient (0.3145 vs 1.5227) means exactly, with patient-level AUROC=0.9388 (95% CI [0.7500, 1.0000], MWU p=0.004079, LMM p=0.005137), median/log-mean AUROC=0.9592 (p=0.002331), 14/14 LOPO deletion checks p<0.05, and CODEX all-CD4+ AUROC=0.9167 (p=0.015152) alongside non-significant CD8+ comparison (AUROC=0.2857, p=0.234266; PD-1+ CD8+ AUROC=0.4000, p=0.662338; no direct contrast test). Key qualifications: N=14 serial-section TMA (not independent external patient validation), response association among treated patients does not establish treatment benefit, different threshold rules yield 13/14 (observed Patient 12 mean 0.790768) vs 11/14 (LOO training-midpoint balanced-accuracy selection), and CODEX PD-1+ CD4+ alone has 10 patients (4 R vs 6 NR)."
   },
   "inputs": [
     {
@@ -246,7 +246,7 @@
         "paired_split_summary": null,
         "notes": "Patient-level resampling preserves patient independence across all 2,000 bootstrap draws (seed=42); 14/14 LOPO iterations remain p<0.05 (max p=0.008159)."
       },
-      "limitations": "N=14 patients from serial sections of the same CITN-10 TMA (no independent external patient cohort); in-sample cutoff 0.7908 drops from 13/14 (92.9%) to 11/14 (78.6%) under strict LOO-CV.",
+      "limitations": "N=14 treated patients from serial sections of the same CITN-10 TMA (no independent external cohort; response association among treated patients does not establish treatment benefit); observed Patient 12 mean (0.790768) classifies 13/14 (92.9%) vs. 11/14 (78.6%) under LOO training-midpoint balanced-accuracy selection (different threshold rules).",
       "verdict": "HOLDS",
       "verdict_rationale": "Exact Vectra per-cell and per-patient SpatialScore means reproduce identically, and patient-level discrimination holds across mean, median, log-mean, spot-averaged, RNA-seq-matched, LOPO, and cell-subsampling checks.",
       "brief_anchors": [
@@ -261,7 +261,7 @@
       "claim_id": "C2_CODEX_DISCOVERY_AND_CD8_SPECIFICITY",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "CODEX all-CD4+ pre-treatment SpatialScore stratifies response across 12 patients (AUROC 0.9167, MWU p=0.015152, LMM p=0.000249), while negative-control CD8+ SpatialScore is non-predictive (AUROC 0.2857, p=0.234266); sparse CODEX PD-1+ CD4+ (144 cells, 10 patients) stays significant in LMM (p=0.003290) but is underpowered in patient MWU (p=0.114286).",
+      "headline_statement": "CODEX all-CD4+ pre-treatment SpatialScore stratifies response across 12 patients (AUROC 0.9167, MWU p=0.015152, LMM p=0.000249), while comparison CD8+ SpatialScore is not statistically significant (AUROC 0.2857, p=0.234266; PD-1+ CD8+ AUROC 0.4000, p=0.662338; no direct contrast test establishes CD4+ specificity or absence of predictive information); sparse CODEX PD-1+ CD4+ (144 cells, 10 patients) gives LMM p=0.003290 and patient MWU p=0.114286.",
       "paper_claim": "CODEX CD4+ and PD-1+ CD4+ T cell SpatialScore is lower in responders pre-treatment, whereas CD8+ and PD-1+ CD8+ SpatialScore is not predictive of therapeutic response.",
       "paper_or_code_location": "Results (Fig. 4b-c; Supplementary Fig. 4a-f) and Supplementary Data 4 (MOESM6)",
       "input_version": {
@@ -289,7 +289,7 @@
         "direction_check": {
           "operator": ">=",
           "threshold": 0.8,
-          "rationale": "CODEX CD4+ pre-treatment SpatialScore reproduces patient-level stratification while CD8+ control remains null."
+          "rationale": "CODEX CD4+ pre-treatment SpatialScore reproduces patient-level stratification on sections from the same cohort while CD8+ comparison is not statistically significant."
         }
       },
       "denominator": {
@@ -310,11 +310,11 @@
         "p_value_metric_key": "codex_all_cd4_patient_mwu_p",
         "p_test": "Two-sided patient-level Mann-Whitney U (p=0.015152); per-cell random-intercept LMM p=0.000249.",
         "paired_split_summary": null,
-        "notes": "Negative-control CODEX CD8+ (AUROC=0.2857, MWU p=0.234266) and PD-1+ CD8+ (AUROC=0.4000, MWU p=0.662338) confirm CD4+ specificity."
+        "notes": "Comparison CODEX CD8+ (AUROC=0.2857, MWU p=0.234266) and PD-1+ CD8+ (AUROC=0.4000, MWU p=0.662338) are not statistically significant; without a direct contrast test, these do not establish CD4+ specificity or prove absence of predictive information."
       },
-      "limitations": "Pre-treatment CODEX PD-1+ CD4+ cells are sparse (144 cells across 4 responders and 6 non-responders), so per-patient MWU is underpowered (p=0.114286) even though per-cell LMM is significant (p=0.003290).",
+      "limitations": "Pre-treatment CODEX PD-1+ CD4+ cells are sparse (144 cells across 4 responders and 6 non-responders), giving patient MWU p=0.114286 alongside per-cell LMM p=0.003290; non-significant CD8+ controls do not establish CD4+ specificity without a direct contrast test.",
       "verdict": "HOLDS",
-      "verdict_rationale": "CODEX all-CD4+ SpatialScore holds at both the per-cell LMM and strict patient levels while CD8+ negative controls are null, confirming CD4+ effector specificity.",
+      "verdict_rationale": "CODEX all-CD4+ SpatialScore holds at both the per-cell LMM and patient levels on sections from the same cohort, while CD8+ comparison tests are not statistically significant (without establishing specificity via a direct contrast test).",
       "brief_anchors": [
         "0.9167",
         "0.0152",
@@ -341,17 +341,17 @@
     },
     {
       "challenge_id": "CH2_VECTRA_LOOCV_CUTOFF_OPTIMISM",
-      "title": "Strict LOO-CV Youden Cutoff vs In-Sample 0.7908 Cutoff",
+      "title": "LOO Training-Midpoint Balanced-Accuracy Cutoff vs Observed Patient-12 Mean (0.790768)",
       "kind": "sensitivity_challenge",
-      "selection_rationale": "The published 0.7908 cutoff equals Patient 12's exact mean (0.790768) chosen in-sample on N=14; tests out-of-sample threshold generalization.",
+      "selection_rationale": "The published 0.7908 cutoff equals Patient 12's exact observed mean (0.790768) across N=14; compares against training-midpoint balanced-accuracy selection inside each LOO split.",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "evaluate_vectra_spatialscore",
       "metric_key": "vectra_loocv_cutoff_acc",
       "observed_value": 0.785714,
-      "expected_benchmark": "Close to in-sample 92.9% (13/14) if cutoff generalizes without optimism",
+      "expected_benchmark": "Compare held-out LOO midpoint classification against observed Patient-12 mean classification (13/14)",
       "supports_authors": false,
-      "material_effect_on_interpretation": "Refitting the optimal Youden midpoint cutoff on 13 training patients drops accuracy on the held-out 14th patient from 13/14 (92.9%) to 11/14 (78.6%), quantifying modest threshold optimism at N=14.",
+      "material_effect_on_interpretation": "Selecting training-midpoint thresholds by balanced accuracy on 13 training patients classifies 11/14 (78.6%) held-out patients vs 13/14 (92.9%) using Patient 12's observed mean (0.790768); because the threshold rules differ, this two-case difference cannot isolate optimism from identical fitting procedures.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_08'); import reproduce_audit as ra; print(round(ra.evaluate_vectra_spatialscore()['vectra_loocv_cutoff_acc'], 6))\""
     },
     {
@@ -366,7 +366,7 @@
       "observed_value": 0.285714,
       "expected_benchmark": "Non-significant (p > 0.05) if spatial prediction is CD4+-specific",
       "supports_authors": true,
-      "material_effect_on_interpretation": "CODEX CD8+ (AUROC=0.2857, p=0.2343) and PD-1+ CD8+ (AUROC=0.4000, p=0.6623) are non-predictive, independently confirming CD4+ specificity.",
+      "material_effect_on_interpretation": "CODEX CD8+ (AUROC=0.2857, p=0.2343) and PD-1+ CD8+ (AUROC=0.4000, p=0.6623) are not statistically significant; without a direct contrast test, this does not establish CD4+ specificity or prove absence of predictive information.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_08'); import reproduce_audit as ra; print(round(ra.evaluate_codex_spatialscore()['codex_cd8_patient_auroc'], 6))\""
     }
   ],

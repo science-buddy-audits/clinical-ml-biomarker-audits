@@ -165,8 +165,10 @@ def audit_geparnuevo_summary_and_fdr(
     med_hr_d = float(df["HR_durva_est"].median())
     med_hr_p = float(df["HR_plac_est"].median())
     hr_d_valid = df["HR_durva_est"].dropna()
+    hr_p_valid = df["HR_plac_est"].dropna()
     n_hr_d_lt1 = int((hr_d_valid < 1).sum())
     n_hr_d_valid = int(len(hr_d_valid))
+    n_hr_p_valid = int(len(hr_p_valid))
     frac_hr_d_lt1 = float(n_hr_d_lt1 / n_hr_d_valid)
     d_log_diff = df["HR_plac_log"] - df["HR_durva_log"]
     med_pro_hr_d = float(df.loc[g_pro, "HR_durva_est"].median())
@@ -210,6 +212,7 @@ def audit_geparnuevo_summary_and_fdr(
         "g9_ddfs_int_min_q": round(min_q_int, 4),
         "g9_durva_hr_lt1_n": n_hr_d_lt1,
         "g9_durva_hr_valid_n": n_hr_d_valid,
+        "g9_plac_hr_valid_n": n_hr_p_valid,
         "g9_durva_hr_lt1_frac": round(frac_hr_d_lt1, 4),
         "g9_med_hr_durva": round(med_hr_d, 3),
         "g9_med_hr_plac": round(med_hr_p, 3),
@@ -434,6 +437,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
         "g9_ddfs_int_min_q": g9["g9_ddfs_int_min_q"],
         "g9_durva_hr_lt1_n": g9["g9_durva_hr_lt1_n"],
         "g9_durva_hr_valid_n": g9["g9_durva_hr_valid_n"],
+        "g9_plac_hr_valid_n": g9["g9_plac_hr_valid_n"],
         "g9_durva_hr_lt1_frac": g9["g9_durva_hr_lt1_frac"],
         "g9_med_hr_durva": g9["g9_med_hr_durva"],
         "g9_med_hr_plac": g9["g9_med_hr_plac"],
@@ -498,7 +502,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "description": "GeparNuevo HTG 2,549-gene summary workbook (durvalumab DDFS non-missing p-values)",
                 "eligible_n": g9["g9_total_genes"],
                 "evaluated_n": g9["g9_ddfs_durva_valid_n"],
-                "note": "Patient-level GeparNuevo records (n=148) are unstaged due to GBG legal restrictions; 2,543/2,549 genes have valid durvalumab DDFS p-values and 2,535/2,549 have valid durvalumab HR estimates.",
+                "note": "Patient-level GeparNuevo records (n=148) are unstaged due to GBG legal restrictions; 2,543/2,549 genes have valid durvalumab DDFS p-values, 2,535/2,549 have valid durvalumab HR estimates, and 2,537/2,549 have valid placebo HR estimates.",
             },
             "geparnuevo_ddfs_interaction": {
                 "description": "GeparNuevo summary-data Wald arm-by-gene DDFS interaction approximation",
@@ -566,7 +570,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "n_evaluated": g9["g9_prolif_genes_n"],
                 "p_value": g9["g9_prolif_comp_p"],
                 "direction_preserved": False,
-                "note": "76.2% (1,932/2,535) of durvalumab genes have HR<1 (panel median 0.71 vs placebo 1.13); proliferation median HR (0.80) is weaker than the panel median.",
+                "note": "76.2% (1,932/2,535) of valid durvalumab genes have HR<1 (panel median 0.71 vs 1.13 across 2,537 valid placebo genes); proliferation median HR (0.80) is weaker than the durvalumab panel median.",
             },
             {
                 "check_id": "SC3_GEOMX_STROMAL_PROXY_RESID",
@@ -594,15 +598,15 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
             },
             {
                 "check_id": "SC5_POOLED_IO_STROMAL_INTERACTION",
-                "label": "Pooled MEDI4736 + BrighTNess Study-by-Stromal Interaction: Multivariable vs Univariate",
-                "assumption_changed": "Evaluate pooled IO*Stromal interaction without multivariable Immune/Proliferation terms",
+                "label": "Pooled MEDI4736 + BrighTNess Cohort-by-Stromal Interaction: Multivariable vs Univariate",
+                "assumption_changed": "Evaluate pooled cohort-by-stromal interaction without multivariable Immune/Proliferation terms",
                 "baseline_value": ext["pool_mv_io_str_or"],
                 "perturbed_value": ext["pool_univ_io_str_or"],
                 "delta": round(ext["pool_univ_io_str_or"] - ext["pool_mv_io_str_or"], 4),
                 "n_evaluated": ext["pool_n"],
                 "p_value": ext["pool_univ_io_str_p"],
                 "direction_preserved": True,
-                "note": "Univariate study-by-stromal interaction is non-significant (OR=0.7448, p=0.342), whereas multivariable interaction (p=0.0074) is sensitive to cross-cohort Prolif-Stromal collinearity shift (r=-0.045 MEDI vs -0.581 BrighTNess).",
+                "note": "Univariate cohort-by-stromal interaction is non-significant (OR=0.7448, p=0.342), whereas multivariable interaction (OR=0.3767, p=0.0074) reflects non-randomized cross-cohort differences including a Prolif-Stromal correlation shift (r=-0.045 MEDI vs -0.581 BrighTNess).",
             },
         ],
         "paired_trials": {},

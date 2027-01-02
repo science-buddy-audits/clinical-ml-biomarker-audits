@@ -2,21 +2,21 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: Locked Validation Response Drops Below Single-Gene MAP4K1",
-    "caption": "Replacing Figure4.Rmd's in-sample refitting on n=180 with locked discovery weights drops MAP4K1+TBX3 response AUC from 0.609 to 0.577 (2-sided p=0.076; 1-sided Bonferroni p_adj=0.115), trailing single-gene MAP4K1 (0.605).",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Locked Validation Response Score vs. Refit and Single Genes",
+    "caption": "Reusing the discovery formula unchanged on n=180 patients yields MAP4K1+TBX3 response AUROC 0.577 (2-sided MW vs. chance p=0.076; derived 1-sided Bonferroni p_adj=0.115) versus 0.609 for in-sample refitting (MW p=0.012; separate MW tests against 0.50 do not test the drop). MAP4K1 alone scores 0.605 (DeLong vs. locked p=0.489, does not establish equivalence); negative TBX3 (-TBX3) alone scores 0.509 (MW p=0.839).",
     "func": "plot_layer1_plain_english",
-    "sha256": "0edf71d5aeb1cd7488d174bd6cd7dd7394569d0f399eb3409f283010aef9ea11",
-    "width": 2434,
-    "height": 994
+    "sha256": "50522e5dd94ed91208e496fe885f31bed23ebf86cf4c66adb2900963f6515cd5",
+    "width": 2326,
+    "height": 1114
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_dna_and_survival.png",
-    "title": "Figure 2 \u00b7 DNA TMB+TCB Replication & Secondary Cohort OS vs. Response Lock-In",
-    "caption": "Left: DNA TMBhigh+TCBhigh survival holds across primary (HR 2.28), depth/cohort-adjusted (HR 2.21), and TCGA stage III\u2013IV (HR 1.76). Right: Locked MAP4K1+TBX3 preserves OS (C=0.623) while response drops to 0.577.",
+    "title": "Figure 2 \u00b7 DNA TMB+TCB Survival Replication & Secondary Cohort OS vs. Response Lock-In",
+    "caption": "Left (survival only, other vs. double-high): DNA TMBhigh+TCBhigh OS HR holds across primary (2.28, n=187), nonzero-TCR (2.26, n=170), depth/cohort-adjusted (2.21), and non-CPB TCGA stage III\u2013IV (1.76, n=191 of 193). Right: Locked MAP4K1+TBX3 preserves OS concordance (C=0.623, Cox score-covariate Wald p=2.1e-5 vs. refit C=0.627, LRT p=6.2e-5; tests of Cox terms, not C) while response AUROC is 0.577 locked vs. 0.609 refit.",
     "func": "plot_layer2_dna_and_survival",
-    "sha256": "ddde1379ce3244dc3ff36528a9175ca7f5326a36cb9222ea715b89aaf5bdb4ee",
-    "width": 2854,
-    "height": 1174
+    "sha256": "4dbf6669fc703affbd67360ab9db6f07c11478ceb7b1f208382a87306fad66c6",
+    "width": 2293,
+    "height": 1204
   }
 ]

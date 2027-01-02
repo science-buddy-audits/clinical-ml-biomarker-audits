@@ -5948,7 +5948,7 @@
       "uncertainty": {
         "estimand": "Paired Wilcoxon signed-rank test of uncorrected vs GC-corrected RMSE across 377 TFs",
         "estimate_type": "nonparametric_paired_rank_test",
-        "interval_type": "exact_two_sided_wilcoxon_pvalue",
+        "interval_type": "two_sided_wilcoxon_pvalue",
         "ci_lower": null,
         "ci_upper": null,
         "p_value": 1.044314980441293e-58,
@@ -6188,6 +6188,7 @@
     "c4_delfi_s6_auc",
     "c4_delfi_to_lucas_auc",
     "c4_delfi_uncorr_cv_auc",
+    "c4_lucas_s8_auc",
     "c4_lucas_val_auc",
     "c5_erloss_auc_imp",
     "c5_erloss_auc_known",

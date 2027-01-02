@@ -2,21 +2,21 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: Prognostic Gradient Holds, Yet ACTA2 Alone Drives ACRG",
-    "caption": "Stratified validation (N=955) and Yonsei Group 4 reproduce cleanly, but in ACRG single-gene ACTA2 drives survival (HR 1.517) while the remaining 31 genes collapse to HR=1.007 (p=0.942).",
+    "title": "Figure 1 \u00b7 Survival Associations Separated by Scale: Group Contrasts, Per-SD ACRG Markers, and Per-Unit Validation",
+    "caption": "Each panel uses its own hazard-ratio scale with dashed null HR = 1.0: (A) Yonsei molecular group contrasts (N = 559, 264 deaths); (B) ACRG per-SD markers (n = 300), where ACTA2 alone is HR 1.517 while the remaining 31 genes conditional on ACTA2 show HR 1.007 (p = 0.942); (C) External risk score per unit (stratified N = 955, 425 deaths vs. TCGA alone, p = 0.114).",
     "func": "plot_layer1_plain_english",
-    "sha256": "332c44989cbb51ef36146de74ea553a554f6cefef57ee1553f44b93359830161",
-    "width": 2434,
-    "height": 994
+    "sha256": "51a4f9d78996a74d1ddeee3e9a7b6511b05c80f95dc5248b4ced7c21ae99838e",
+    "width": 2366,
+    "height": 1144
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_msi_and_chemo.png",
-    "title": "Figure 2 \u00b7 MSI Misreporting, Group 3 Chemo Fragility & Barcode-Matched TCGA Divergence",
-    "caption": "Left: Exact Table 1 MSI p=0.0014 contradicts printed P=0.36, while Group 3 5-FU+Pt fails unadjusted (p=0.142) and Stage II\u2013III (p=0.087; 17/17 LOO NS). Right: Barcode-matched MOESM8 vs repo TCGA risk scores correlate at only r=0.232.",
+    "title": "Figure 2 \u00b7 MSI Misreporting, Group 3 Chemo Sensitivity & Barcode-Matched TCGA Divergence",
+    "caption": "Left: Exact Table 1 MSI p = 0.0014 contradicts printed P = 0.36, while Group 3 5-FU+Pt loses significance unadjusted (p = 0.142) and in Stage II\u2013III (p = 0.087; 17/17 LOO p \u2265 0.05). Right: Barcode-matched MOESM8 vs. repo TCGA risk scores correlate at only r = 0.232.",
     "func": "plot_layer2_msi_and_chemo",
-    "sha256": "b45176d5810407bfab4a01dbe1f8518b5c44602e3d7003ecd4c9d1d6f9213bf6",
-    "width": 2854,
-    "height": 1174
+    "sha256": "eaec8f9a72fc1eee7549da76b1cbe3874e385ac362c1a1d7ef11697dcec5af61",
+    "width": 2328,
+    "height": 1204
   }
 ]

@@ -7,10 +7,10 @@
     "tcga_staged_all": {
       "description": "Staged TCGA-GBM table in Allgroups_noDupIDs.csv (N=121 total vs N=187 reported in manuscript).",
       "eligible_n": 121,
-      "evaluated_n": 121,
+      "evaluated_n": 120,
       "events": 84,
-      "non_events": 37,
-      "note": "Includes 84 deceased patients with positive days-to-death and 36 alive patients lacking follow-up times."
+      "non_events": 36,
+      "note": "Includes 84 observed deaths with positive days-to-death, 36 living patients lacking usable follow-up, and 1 row with missing vital status and duration (not classified as a confirmed non-event)."
     },
     "tcga_deceased_proxy": {
       "description": "Deceased-only TCGA-GBM survival proxy (dtd > 0, all 84 events).",

@@ -2,21 +2,21 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: Overlap-Corrected CV Cuts NetBio Wins From 76% to 14%",
-    "caption": "Correcting the overlapping 80/20 Monte Carlo CV t-tests via Nadeau\u2013Bengio cuts NetBio wins from 55/72 (76.4%) to 21/72 (29.2%) nominally and 10/72 (13.9%) after BH-FDR.",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Overlap & Multiple-Testing Corrections Cut Wins 55 \u2192 21 \u2192 10 of 72",
+    "caption": "Across 72 saved 4-cohort comparisons (100 repeated 80/20 splits, assuming matching iterations represent corresponding splits), switching from naive independent tests to paired overlap-adjusted tests cuts NetBio wins from 55/72 (76.4%) to 21/72 (29.2%), and multiple-testing adjustment leaves 10/72 (13.9%).",
     "func": "plot_layer1_plain_english",
-    "sha256": "835e6abe28d0e1174f470036d8c36ddafe5eb0f8a617d600ea38861a1ef2c037",
-    "width": 2434,
-    "height": 994
+    "sha256": "b39edcdbcfa18e3e0745f6a731d07ebb3f5f94027de773c2fcae667f39c33d7c",
+    "width": 2254,
+    "height": 1114
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_kim_and_loocv_artifact.png",
-    "title": "Figure 2 \u00b7 Kim Fixed-C (0.1) Comparisons vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Proof",
-    "caption": "Left (fixed C=0.1): Kim PD1-NetBio (0.818) beats All-Reactome (0.720, boot p=0.040) and size-matched random pathways (0.721, empirical p=0.012 across 80 draws with add-one correction) but does not significantly beat T_exhaust_Pos (0.793, boot p=0.778); dashed line shows separately evaluated outer-fold-scaled tuned NetBio (0.806). Right: Balanced 1D LOOCV collapses uninformative PD-L1 (0.470 \u2192 0.061) and pure noise (minimum 0.003 observed across 30 trials).",
+    "title": "Figure 2 \u00b7 Kim Fixed-C (0.1) Comparisons vs. T_exhaust_Pos & 1D Balanced-LOOCV Sign-Flip Artifact",
+    "caption": "Left (fixed C=0.1, N=45): Kim PD1-NetBio (0.818) beats All-Reactome (0.720, boot p=0.040) and 80 size-matched random pathway draws (mean 0.721, empirical p=0.012 with add-one correction) but shows no clear superiority or equivalence versus T_exhaust_Pos (0.793, boot p=0.778); dashed line shows separately evaluated outer-fold-scaled tuned NetBio (0.806). Right: Balanced 1D LOOCV collapses uninformative PD-L1 (0.470 \u2192 0.061) and demonstrates that pure Gaussian noise can reach 0.003 (minimum across 30 separate synthetic trials).",
     "func": "plot_layer2_kim_and_loocv_artifact",
-    "sha256": "6fe676bd3e6edc87fff3404d617cc2fd12d49dfc62af3590d3a77af9c215c243",
-    "width": 2914,
-    "height": 1234
+    "sha256": "9ab5bf67e80dffcbf098cecd7c953ab1922a38c9ad8cb265801e4c5bf1bcc141",
+    "width": 2284,
+    "height": 1204
   }
 ]

@@ -37,7 +37,7 @@
     "alpha": 0.05,
     "regularization": "CoxPHFitter penalizer fallback [0.0, 0.01, 0.1]; Benjamini-Hochberg FDR < 0.05",
     "metric_scale": "Significant edge counts, favorability Diff (%), Spearman r [-1, 1]",
-    "notes": "Deterministic offline execution; RNG seed=42 samples 500 non-Bindea expressed genes from TCGA_SKCM06 to select the 30 minimal-|z| survival-null control genes."
+    "notes": "Deterministic offline execution; RNG seed=42 samples 500 non-Bindea expressed genes from TCGA_SKCM06 to select 30 genes for low observed marginal survival association (minimal |z| among 500 sampled non-Bindea candidates in the same cohort; neither control set is proven biologically inert)."
   },
   "sensitivity_checks": [
     {
@@ -66,8 +66,8 @@
     },
     {
       "check_id": "S3_HOUSEKEEPING_NULL_CONTROL",
-      "label": "30 real housekeeping genes added jointly with Null_RealGenes_30 (56 edges)",
-      "assumption_changed": "Inject 30 non-Bindea housekeeping genes jointly with Null_RealGenes_30 into Bindea2013",
+      "label": "30 housekeeping controls added jointly with Null_RealGenes_30 (56 edges)",
+      "assumption_changed": "Inject 30 non-Bindea housekeeping controls jointly with Null_RealGenes_30 into Bindea2013",
       "baseline_value": 0.0,
       "perturbed_value": -3.5714,
       "delta": -3.5714,
@@ -75,12 +75,12 @@
       "n_evaluated": 357,
       "p_value": null,
       "direction_preserved": false,
-      "note": "In the joint 2-control fit (56 edges), inert housekeeping genes receive Out=0, In=2 (Diff=-3.5714%); injected alone (S8), they receive Out=0, In=3 (Diff=-5.3571%)."
+      "note": "In the joint 2-control fit (56 edges), housekeeping controls (not proven biologically inert) receive Out=0, In=2 (Diff=-3.5714%); injected alone (S8), they receive Out=0, In=3 (Diff=-5.3571%)."
     },
     {
       "check_id": "S4_SURVIVAL_NULL30_CONTROL",
-      "label": "30 minimal-|z| survival-null genes added jointly with Housekeeping_Real (56 edges)",
-      "assumption_changed": "Inject 30 survival-null genes (seed=42) jointly with Housekeeping_Real into Bindea2013",
+      "label": "30 genes selected for low observed marginal survival association added jointly with Housekeeping_Real (56 edges)",
+      "assumption_changed": "Inject 30 genes selected for low observed marginal survival association (minimal |z| among 500 sampled non-Bindea candidates in the same cohort, seed=42) jointly with Housekeeping_Real into Bindea2013",
       "baseline_value": 0.0,
       "perturbed_value": -3.5714,
       "delta": -3.5714,
@@ -88,7 +88,7 @@
       "n_evaluated": 357,
       "p_value": null,
       "direction_preserved": false,
-      "note": "In the joint 2-control fit (56 edges), survival-null genes receive Out=0, In=2 (Diff=-3.5714%); injected alone (S9, 55 edges), they receive Out=0, In=2 (Diff=-3.6364%)."
+      "note": "In the joint 2-control fit (56 edges), 30 genes selected for low observed marginal survival association (minimal |z| among 500 sampled non-Bindea candidates in the same cohort; not proven biologically inert) receive Out=0, In=2 (Diff=-3.5714%); injected alone (S9, 55 edges), they receive Out=0, In=2 (Diff=-3.6364%)."
     },
     {
       "check_id": "S5_GMNORM_FALSE_SINGLE_SAMPLE",
@@ -134,7 +134,7 @@
     },
     {
       "check_id": "S8_HOUSEKEEPING_SOLO_CONTROL",
-      "label": "30 real housekeeping genes injected alone into Bindea2013 (56 edges)",
+      "label": "30 housekeeping controls injected alone into Bindea2013 (56 edges)",
       "assumption_changed": "Inject Housekeeping_Real alone (omitting Null_RealGenes_30) into Bindea2013",
       "baseline_value": 0.0,
       "perturbed_value": -5.3571,
@@ -143,11 +143,11 @@
       "n_evaluated": 357,
       "p_value": null,
       "direction_preserved": false,
-      "note": "Injected alone on TCGA_SKCM06 (N=357), Housekeeping_Real receives Out=0, In=3 across 56 significant edges (Diff=-5.3571%)."
+      "note": "Injected alone on TCGA_SKCM06 (N=357), Housekeeping_Real (housekeeping controls, not proven biologically inert) receives Out=0, In=3 across 56 significant edges (Diff=-5.3571%)."
     },
     {
       "check_id": "S9_SURVIVAL_NULL30_SOLO_CONTROL",
-      "label": "30 survival-null genes injected alone into Bindea2013 (55 edges)",
+      "label": "30 genes selected for low observed marginal survival association injected alone into Bindea2013 (55 edges)",
       "assumption_changed": "Inject Null_RealGenes_30 alone (omitting Housekeeping_Real) into Bindea2013",
       "baseline_value": 0.0,
       "perturbed_value": -3.6364,
@@ -156,7 +156,7 @@
       "n_evaluated": 357,
       "p_value": null,
       "direction_preserved": false,
-      "note": "Injected alone on TCGA_SKCM06 (N=357), Null_RealGenes_30 receives Out=0, In=2 across 55 significant edges (Diff=-3.6364%)."
+      "note": "Injected alone on TCGA_SKCM06 (N=357), Null_RealGenes_30 (30 genes selected for low observed marginal survival association, minimal |z| among 500 sampled non-Bindea candidates in the same cohort; not proven biologically inert) receives Out=0, In=2 across 55 significant edges (Diff=-3.6364%)."
     }
   ],
   "paired_trials": {}

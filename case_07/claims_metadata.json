@@ -16,10 +16,10 @@
       "estimator": "Fisher exact, Pearson r, differential expression",
       "reference_group": "Non-M TNBC subtypes; DMSO vehicle",
       "executed_metric_key": "prc2_hlab_mean_log2fc",
-      "uncertainty": "TIME M cold 90.7% (p=4e-10); HLA-B +3.57 log2FC (9/9 significant)",
-      "limitation": "Wet-lab assays, 4T1 mice, and controlled METABRIC/MET500/GDC HM450/ATAC are unstaged.",
+      "uncertainty": "TIME M cold 49/54 (90.7%) vs 55/129 (183 total, p=4e-10); B2M deletions 14/46 vs 4/121 (167 total, p=3.6e-6); HLA-B +3.5703 log2FC (9/9 nominal contrasts significant); selected DE up (adj. p<0.05, |logFC|>1.5): BT549 1,434/1,528, CAL120 1,070/1,188, CAL51 1,420/1,468",
+      "limitation": "Wet-lab assays, 4T1 mice, and controlled METABRIC/MET500/GDC HM450/ATAC are unstaged; gene expression alone cannot demonstrate restored immunity.",
       "verdict": "HOLDS",
-      "rationale": "Core immune-cold biology and cell-intrinsic PRC2-inhibitor HLA-B induction reproduce cleanly."
+      "rationale": "Core immune-cold biology, B2M deletions, and cell-intrinsic PRC2-inhibitor HLA-B induction reproduce cleanly."
     },
     {
       "claim_id": "C2_DEPMAP_PDTX_CPTAC_AND_BUGS",
@@ -28,17 +28,17 @@
       "paper_location": "Results / Fig. 2\u20135 & repository scripts",
       "exact_claim": "DepMap/PDTX screens identify subtype vulnerabilities and bulk CPTAC shows M-subtype MHC-I repression.",
       "analysis_type": "alternative_specification",
-      "dataset": "DepMap CRISPR (N=14 lines), RNAi, PDTX, CPTAC bulk RNA-seq (N=27, 9 M-subtype), Cox/ChIP/heatmap files",
+      "dataset": "DepMap CRISPR (14 lines), RNAi (32 lines), PDTX (9 models), CPTAC bulk RNA-seq (27 tumors, 9 M-subtype), TCGA PFI (178 patients, 31 events), ChIP/heatmap files",
       "eligible_n": 27,
       "events": 9,
-      "endpoint": "BH-FDR vulnerability hits, leukocyte-adjusted OLS beta, Cox HR",
-      "estimator": "50-permutation null + BH-FDR, leukocyte-adjusted OLS (binary & continuous M), Cox PH",
-      "reference_group": "Permutation null; leukocyte-adjusted bulk RNA-seq; one-vs-rest vs aggregate-reference Cox",
+      "endpoint": "BH-FDR vulnerability hits, leukocyte-proxy-adjusted OLS beta, Cox HR",
+      "estimator": "Within-subtype BH union + 50-shuffle CRISPR null, leukocyte-proxy-adjusted OLS (binary & continuous M), Cox PH",
+      "reference_group": "50-shuffle null (CRISPR only); 9-gene leukocyte-proxy-adjusted bulk RNA-seq; 178-row 1-vs-rest vs 356-row aggregate-reference Cox",
       "executed_metric_key": "cptac_cont_m_adj_min_p",
-      "uncertainty": "CRISPR 2,245 < 3,236 null (0 q<0.10); RNAi 3 q<0.10 (0 q<0.05); CPTAC binary HLA-A p=0.510 & cont-M p>=0.153; duplicated Cox BL2 p=0.1102 vs 1-vs-rest p=0.0522",
-      "limitation": "CPTAC staged matrix is bulk RNA-seq (not proteome); duplicated Cox reflects aggregate-reference artifact rather than demonstrated significance inflation.",
+      "uncertainty": "CRISPR 2,245 < 3,235.7 null (0 q<0.10); RNAi 3,346 raw -> 3 q<0.10 (0 q<0.05); PDTX 0 q<0.05; CPTAC binary HLA-A -0.6597 -> -0.2181 (p=0.5096), TAP1 -1.2381 -> -0.6707 (p=0.0765), cont-M p>=0.1533; duplicated 356-row Cox BL2 HR 1.866 (p=0.1102) vs 178-row 1-vs-rest HR 2.296 (p=0.0522)",
+      "limitation": "CPTAC staged matrix is bulk RNA-seq (not proteome) and attenuation/lost significance does not prove confounding; zero 5% screen hits do not establish noise dominance; duplicated vs 1-vs-rest Cox changes both contrast and duplication.",
       "verdict": "FRAGILE",
-      "rationale": "DepMap/PDTX fail FDR<0.05, CPTAC bulk RNA-seq MHC-I collapses after leukocyte adjustment, and repository artifacts contain Cox duplication, CAL51 BED ID inconsistency, and HLA-B==HLA-C duplication."
+      "rationale": "DepMap/PDTX yield 0 BH-FDR<0.05 hits, CPTAC bulk RNA-seq MHC-I associations attenuate and lose significance after leukocyte-proxy adjustment, and repository artifacts contain Cox duplication, CAL51 BED ID swap, and HLA-B==HLA-C duplication."
     }
   ]
 }

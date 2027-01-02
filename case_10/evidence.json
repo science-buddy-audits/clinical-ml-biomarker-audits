@@ -13,8 +13,8 @@
     "final_verdict": "FRAGILE",
     "badge_label": "FRAGILE",
     "mixed_evidence": true,
-    "combination_rule": "Primary TCGA_SKCM06 Bindea2013 Cox pipeline reproduces identically (2,773/2,773 pairs, 54/54 edges; C1 HOLDS), while biological-role and normalization-free interpretations are sensitive: housekeeping and low-marginal-association controls receive unfavorable relative rankings (Out=0, In=2), only 5/46 pairwise X+Y targets independently show adverse survival, Table S5 shows biologically counterintuitive MDSC/Treg vs CD56dim NK rankings, and alternative-specification GMNorm=FALSE recovers 17/54 edges (C2 FRAGILE), yielding an overall study verdict of FRAGILE.",
-    "rationale": "Exact-Wald Cox PH on staged TCGA_SKCM06 (N=357, 144 deaths) reproduces 2,773/2,773 significant marker pairs and 54/54 cell-cell edges with 50/50 top-pair TSS stability and r=-0.7723 total-immune-adjusted correlation. However, housekeeping and same-cohort low-marginal-association (30 minimal-|z| of 500) control gene sets receive unfavorable relative rankings (Out=0, In=2, Diff=-3.5714% each in a joint 2-control fit; solo fits -5.3571% and -3.6364%), illustrating the limits of interpreting relative network direction as independent evidence of adverse biological activity; published Table S5 (141 edges) shows counterintuitive MDSC #3 (+12.06%) and Treg #5 (+6.38%) vs CD56dim NK #28 (-11.35%) rankings; only 5/46 pairwise X+Y targets independently predict adverse survival; and alternative-specification GMNorm=FALSE shifts eligible pairs (110,215 to 51,420) and recovers 17/54 (31.5%) reference edges."
+    "combination_rule": "Independent Breslow implementation on staged TCGA_SKCM06 Bindea2013 matches the exact significant sets (2,773/2,773 pairs, 54/54 links; C1 HOLDS), while biological-role and rescaling-free interpretations are sensitive: housekeeping and same-cohort low-association controls receive unfavorable relative scores (Out=0, In=2, -3.5714% jointly), only 5/46 immune-immune links show nominally significant positive target coefficients in two-score models (8 links target Tumor), published Table S5 (141 links; 142 refitted) shows counterintuitive MDSC/Treg vs CD56dim NK rankings, and alternative-specification GMNorm=FALSE retains 17/54 reference links among 23 selected (C2 FRAGILE), yielding an overall study verdict of FRAGILE.",
+    "rationale": "An independent Breslow Cox PH Wald implementation on staged TCGA_SKCM06 (N=357, 144 deaths, 110,215 eligible pairs) achieves exact significant-set overlap with saved package outputs (2,773/2,773 significant marker pairs and 54/54 directed links; individual coefficients and p-values were not equality-tested across every pair), with 50/50 top saved pairs retaining p<0.001 under TSS stratification and r=-0.7723 total-immune-adjusted correlation across all 22 categories (21 immune + Tumor). However, housekeeping and same-cohort low-marginal-association (30 minimal-|z| of 500) control gene sets receive unfavorable relative rankings (Out=0, In=2, Diff=-3.5714% each in a joint 2-control fit; solo fits -5.3571% and -3.6364%), illustrating the limits of interpreting relative network direction as evidence of adverse biological activity; published Table S5 (141 links; 142 refitted) shows counterintuitive MDSC #3 (+12.06%) and Treg #5 (+6.38%) vs CD56dim NK #28 (-11.35%) rankings; excluding 8 Tumor-targeted links, only 5/46 immune-immune links show nominally significant positive target coefficients in two-score models (conditional association after selection); and alternative-specification GMNorm=FALSE shrinks eligible pairs (110,215 to 51,420) and retains 17/54 (31.5%) reference links among 23 selected."
   },
   "inputs": [
     {
@@ -919,21 +919,21 @@
       "item": "External validation expression matrices (5 GEO melanoma cohorts, 2 Zenodo ICI cohorts, and 22 pan-cancer TCGA cohorts)",
       "status": "not_staged_in_public_package",
       "impact_on_audit": "Audit execution covers staged discovery cohort TCGA_SKCM06 (N=357, 144 deaths), all package marker sets, and published Table S5 (6_mmc6.xlsx); external GEO/ICI/pan-cancer cohorts are not re-executed.",
-      "manual_review_or_reopening_path": "Stage raw expression and survival matrices for the 5 GEO, 2 Zenodo ICI, and 22 TCGA cohorts to extend the null-control and GMNorm=FALSE tests beyond TCGA_SKCM06."
+      "manual_review_or_reopening_path": "Stage raw expression and survival matrices for the 5 GEO, 2 Zenodo ICI, and 22 TCGA cohorts to extend the control-gene and GMNorm=FALSE tests beyond TCGA_SKCM06."
     }
   ],
   "numerical_tolerances": {
     "locked_env_abs_tol": 1e-06,
     "cross_platform_abs_tol": 0.0001,
     "brief_display_rounding_tol": 0.001,
-    "notes": "Deterministic scalar match within 1e-6 on locked Python 3.11 arm64 environment (seed=42 for survival-null candidate sampling); 1e-4 across CPU/BLAS platforms; 1e-3 for 3-decimal prose and KPI display."
+    "notes": "Deterministic scalar match within 1e-6 on locked Python 3.11 arm64 environment (seed=42 for low-association candidate sampling); 1e-4 across CPU/BLAS platforms; 1e-3 for 3-decimal prose and KPI display."
   },
   "headline_claims": [
     {
       "claim_id": "C1_BINDEA_EXACT_REPRO",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Primary TCGA_SKCM06 Bindea2013 TimiGP pipeline reproduces identically (110,215 pairs, 2,773/2,773 significant marker pairs, 54/54 cell-cell edges) with 50/50 top-pair TSS stability and r=-0.7723 total-immune-adjusted correlation.",
+      "headline_statement": "Independent Breslow implementation on TCGA_SKCM06 Bindea2013 achieves exact significant-set overlap (110,215 eligible pairs, 2,773/2,773 significant marker pairs, 54/54 directed links) with 50/50 top-pair TSS stability and r=-0.7723 total-immune-adjusted correlation across 22 categories (21 immune + Tumor).",
       "paper_claim": "On TCGA_SKCM06 (N=357), TimiGP with Bindea2013 identifies 2,773 significant marker pairs and 54/462 significant cell-cell interactions.",
       "paper_or_code_location": "Results (Fig. 3), TimiGP/data/SKCM06info.rda, SKCM06rna.rda, CellType_Bindea2013_cancer.rda, Bindea2013c_COX_MP_SKCM06.rda, and Bindea2013c_enrich.rda",
       "input_version": {
@@ -962,16 +962,16 @@
         "metric_key": "bindea_ref_edge_overlap",
         "value": 54,
         "direction": "count_or_proportion",
-        "unit_or_scale": "Matched significant cell-cell edges (out of 54 published)",
+        "unit_or_scale": "Matched significant directed links (out of 54 saved)",
         "paper_reported_value": 54,
         "direction_check": {
           "operator": "==",
           "threshold": 54,
-          "rationale": "Exact reproduction must recover all 54/54 published Bindea2013 cell-cell edges."
+          "rationale": "Exact significant-set overlap must recover all 54/54 saved Bindea2013 directed links."
         }
       },
       "denominator": {
-        "cohort": "TCGA_SKCM06 metastatic melanoma discovery cohort (N=357, 144 deaths)",
+        "cohort": "TCGA_SKCM06 metastatic melanoma discovery cohort (N=357, 144 deaths; 21 immune categories + Tumor = 22)",
         "cohort_accounting_key": "tcga_skcm06_discovery",
         "eligible_n": 357,
         "evaluated_n": 357,
@@ -979,19 +979,19 @@
         "exclusions_or_missing": "Patients with missing survival time/event or time <= 0 are excluded per TimiGP preprocessing, leaving N=357 (144 deaths)."
       },
       "uncertainty": {
-        "estimand": "Exact count of published Bindea2013 cell-cell edges reproduced by vectorized exact-Wald Cox PH + hypergeometric enrichment",
+        "estimand": "Exact significant-set overlap of saved Bindea2013 directed links from an independent Breslow Cox PH + hypergeometric enrichment implementation",
         "estimate_type": "deterministic_exact_reproduction",
         "interval_type": "none_applicable",
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "p_test": "Not applicable to exact edge count; separate Spearman correlations yield r=-0.8353 (p=1.32e-6) univariate and r=-0.7723 (p=2.54e-5) total-immune-adjusted.",
+        "p_test": "Not applicable to exact set-overlap count; separate 22-category Spearman correlations yield r=-0.8353 (p=1.32e-6) univariate and r=-0.7723 (p=2.54e-5) total-immune-adjusted.",
         "paired_split_summary": null,
-        "notes": "2,773/2,773 significant marker pairs and 54/54 significant edges match published .rda reference objects; 50/50 top pairs remain p<0.001 under TSS stratification."
+        "notes": "2,773/2,773 significant marker pairs and 54/54 significant links match saved .rda reference sets (without equality-testing every individual coefficient or p-value); 50/50 top saved pairs remain p<0.001 under TSS stratification (pooling small sites)."
       },
-      "limitations": "5 external GEO, 2 Zenodo ICI, and 22 pan-cancer TCGA cohorts are unstaged; TSS stratification is tested on the top-50 marker pairs.",
+      "limitations": "5 external GEO, 2 Zenodo ICI, and 22 pan-cancer TCGA cohorts are unstaged; set-overlap comparison does not equality-test every individual coefficient or p-value; TSS stratification is tested on the top 50 saved marker pairs.",
       "verdict": "HOLDS",
-      "verdict_rationale": "The primary TCGA_SKCM06 Bindea2013 Cox + enrichment pipeline reproduces identically (2,773/2,773 marker pairs, 54/54 edges).",
+      "verdict_rationale": "An independent Breslow implementation of the primary TCGA_SKCM06 Bindea2013 Cox + enrichment pipeline achieves exact significant-set overlap (2,773/2,773 marker pairs, 54/54 links).",
       "brief_anchors": [
         "110,215",
         "2,773",
@@ -1004,7 +1004,7 @@
       "claim_id": "C2_NULL_CONTROLS_AND_TABLES5",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Housekeeping and same-cohort low-marginal-association (30 minimal-|z| of 500) control gene sets receive unfavorable relative rankings (Out=0, In=2, Diff=-3.5714% each in a joint 2-control fit of 56 edges; separate solo fits yield -5.3571% [56 edges] and -3.6364% [55 edges]), illustrating the limits of interpreting relative network direction as independent evidence of adverse biological activity; Table S5 (141 edges) shows counterintuitive MDSC #3 (+12.06%) and Treg #5 (+6.38%) vs CD56dim NK #28 (-11.35%) rankings, and alternative-specification GMNorm=FALSE recovers 17/54 edges.",
+      "headline_statement": "Housekeeping and same-cohort low-marginal-association (30 minimal-|z| of 500) control gene sets receive unfavorable relative rankings (Out=0, In=2, Diff=-3.5714% each in a joint 2-control fit of 56 links; separate solo fits yield -5.3571% [56 links] and -3.6364% [55 links]), illustrating the limits of interpreting relative network direction as evidence of adverse biological activity; Table S5 (141 published links vs. 142 refitted) shows counterintuitive MDSC #3 (+12.06%) and Treg #5 (+6.38%) vs CD56dim NK #28 (-11.35%) rankings, and alternative-specification GMNorm=FALSE retains 17/54 reference links among 23 selected.",
       "paper_claim": "TimiGP disentangles immune co-infiltration to infer favorable vs. unfavorable cell roles without requiring complicated normalization.",
       "paper_or_code_location": "Results (Fig. 3-4) & published Table S5 (supplements/PMC10394258/6_mmc6.xlsx.bioc.json)",
       "input_version": {
@@ -1033,7 +1033,7 @@
         "metric_key": "table_s5_mdsc_diff",
         "value": 12.0567376,
         "direction": "two_sided_difference",
-        "unit_or_scale": "Relative favorability Diff (%) in published Table S5 (141 edges)",
+        "unit_or_scale": "Relative favorability Diff (%) in published Table S5 (141 links)",
         "paper_reported_value": 12.0567376,
         "direction_check": {
           "operator": ">",
@@ -1042,27 +1042,27 @@
         }
       },
       "denominator": {
-        "cohort": "Published Table S5 Charoentong2017 network (141 significant edges across 28 cell types); TCGA_SKCM06 survival cohort (N=357, 144 deaths) tracked separately for null-control perturbations",
+        "cohort": "Published Table S5 Charoentong2017 network (141 published links across 28 cell types; 142 refitted); TCGA_SKCM06 survival cohort (N=357, 144 deaths) tracked separately for control-gene perturbations",
         "cohort_accounting_key": "charoentong_table_s5_edges",
         "eligible_n": 141,
         "evaluated_n": 141,
         "events": null,
-        "exclusions_or_missing": "Table S5 score uses the 141 published edges in 6_mmc6.xlsx.bioc.json. Separately on TCGA_SKCM06 (N=357, 144 deaths), inserting 30 housekeeping and 30 survival-null genes (seed=42) jointly yields Diff=-3.5714% each (56 edges), while inserting each control alone yields Diff=-5.3571% (Out=0, In=3, 56 edges) for housekeeping and Diff=-3.6364% (Out=0, In=2, 55 edges) for survival-null genes."
+        "exclusions_or_missing": "Table S5 score uses the 141 published links in 6_mmc6.xlsx.bioc.json. Separately on TCGA_SKCM06 (N=357, 144 deaths), inserting 30 housekeeping and 30 same-cohort low-association genes (seed=42) jointly yields Diff=-3.5714% each (56 links), while inserting each control alone yields Diff=-5.3571% (Out=0, In=3, 56 links) for housekeeping and Diff=-3.6364% (Out=0, In=2, 55 links) for low-association genes."
       },
       "uncertainty": {
-        "estimand": "Published Table S5 MDSC favorability Diff (%) over 141 edges, alongside separately traced joint and solo null-control Diffs and GMNorm=FALSE recovery on TCGA_SKCM06 (N=357)",
+        "estimand": "Published Table S5 MDSC favorability Diff (%) over 141 links, alongside separately traced joint and solo control-set Diffs and GMNorm=FALSE sensitivity on TCGA_SKCM06 (N=357)",
         "estimate_type": "deterministic_network_perturbation_and_table_parse",
         "interval_type": "none_applicable",
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "p_test": "Not applicable to deterministic favorability diff; marker-count vs in-degree Spearman r=0.5852 (p=0.004226); GMNorm TRUE vs FALSE Diff Spearman r=0.5527 (p=0.007635).",
+        "p_test": "Not applicable to deterministic favorability diff; 22-category marker-count vs in-degree Spearman r=+0.5852 (p=0.004226); GMNorm TRUE vs FALSE Diff Spearman r=0.5527 (p=0.007635).",
         "paired_split_summary": null,
-        "notes": "Joint 2-control fit yields Out=0, In=2 (Diff=-3.5714%) for both controls; separate solo fits preserve the unfavorable direction with Diff=-5.3571% (Housekeeping_Real, 56 edges) and Diff=-3.6364% (Null_RealGenes_30, 55 edges). Breslow Charoentong (142 edges) closely matches Table S5 (MDSC #3 +12.68%, Treg #5 +6.34%, CD56dim NK #28 -11.27%)."
+        "notes": "Joint 2-control fit yields Out=0, In=2 (Diff=-3.5714%) for both controls; separate solo fits preserve the unfavorable direction with Diff=-5.3571% (Housekeeping_Real, 56 links) and Diff=-3.6364% (Null_RealGenes_30, 55 links). Breslow Charoentong refit (142 links) closely aligns with Table S5 (MDSC #3 +12.68%, Treg #5 +6.34%, CD56dim NK #28 -11.27%)."
       },
-      "limitations": "The 30 low-marginal-association genes were selected using observed minimal |z| univariate Cox scores from a 500-gene sampled pool within TCGA_SKCM06 (seed=42) rather than independently established biological nulls; TimiGP defines favorability in relative terms, and GMNorm=TRUE is the paper's prescribed specification.",
+      "limitations": "Neither housekeeping genes nor the 30 low-marginal-association genes (selected for minimal |z| univariate Cox scores from a 500-gene sampled pool within TCGA_SKCM06, seed=42) are proven biologically inert; TimiGP defines favorability in relative terms, and GMNorm=TRUE is the paper's prescribed specification.",
       "verdict": "FRAGILE",
-      "verdict_rationale": "Housekeeping and same-cohort low-marginal-association control sets receive unfavorable relative rankings in both the joint 2-control fit (Out=0, In=2, Diff=-3.5714% each) and separate solo fits (-5.3571% and -3.6364%), only 5/46 pairwise X+Y targets independently show adverse survival, published Table S5 (141 edges) shows counterintuitive MDSC #3 and Treg #5 vs CD56dim NK #28 rankings, and alternative-specification GMNorm=FALSE recovers 17/54 (31.5%) reference edges.",
+      "verdict_rationale": "Housekeeping and same-cohort low-marginal-association control sets receive unfavorable relative rankings in both the joint 2-control fit (Out=0, In=2, Diff=-3.5714% each) and separate solo fits (-5.3571% and -3.6364%), only 5/46 immune-immune links (excluding 8 Tumor-targeted links) show nominally significant positive target coefficients in two-score models, published Table S5 (141 links; 142 refitted) shows counterintuitive MDSC #3 and Treg #5 vs CD56dim NK #28 rankings, and alternative-specification GMNorm=FALSE retains 17/54 (31.5%) reference links among 23 selected.",
       "brief_anchors": [
         "141",
         "12.06",
@@ -1083,71 +1083,71 @@
       "analysis_function": "evaluate_null_controls_and_charoentong",
       "metric_key": "hk_real_diff",
       "observed_value": -3.5714,
-      "expected_benchmark": "Near 0.0% (Out=0, In=0) if unfavorable relative ranking implied independent adverse biological activity",
+      "expected_benchmark": "Near 0.0% (Out=0, In=0) if unfavorable relative ranking implied adverse biological activity",
       "supports_authors": false,
-      "material_effect_on_interpretation": "30 housekeeping candidates receive unfavorable relative rankings (Out=0, In=2, Diff=-3.5714% joint; -5.3571% solo), illustrating the limits of interpreting network direction as independent evidence of adverse biological activity.",
+      "material_effect_on_interpretation": "30 housekeeping candidates receive unfavorable relative rankings (Out=0, In=2, Diff=-3.5714% joint; -5.3571% solo), illustrating the limits of interpreting network direction as evidence of adverse biological activity.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(round(ra.evaluate_null_controls_and_charoentong()['hk_real_diff'], 4))\""
     },
     {
       "challenge_id": "CH2_SURVIVAL_NULL30_CONTROL",
       "title": "Low-Marginal-Association Control (30 Minimal-|z| Genes of 500 Sampled in TCGA_SKCM06)",
       "kind": "negative_control",
-      "selection_rationale": "Selects 30 non-Bindea expressed genes with the smallest absolute univariate Cox z-scores from a 500-gene sampled candidate pool within TCGA_SKCM06 (seed=42) to test relative ranking behavior of outcome-selected near-null genes.",
+      "selection_rationale": "Selects 30 non-Bindea expressed genes with the smallest absolute univariate Cox z-scores from a 500-gene sampled candidate pool within TCGA_SKCM06 (seed=42) to test relative ranking behavior of same-cohort low-association genes.",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "evaluate_null_controls_and_charoentong",
       "metric_key": "null30_diff",
       "observed_value": -3.5714,
-      "expected_benchmark": "Near 0.0% (Out=0, In=0) if unfavorable relative ranking implied independent adverse biological activity",
+      "expected_benchmark": "Near 0.0% (Out=0, In=0) if unfavorable relative ranking implied adverse biological activity",
       "supports_authors": false,
       "material_effect_on_interpretation": "Receives unfavorable relative rankings (Out=0, In=2, Diff=-3.5714% joint; -3.6364% solo), illustrating that low-marginal-association sets rank unfavorably relative to protective immune markers.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(round(ra.evaluate_null_controls_and_charoentong()['null30_diff'], 4))\""
     },
     {
       "challenge_id": "CH3_GMNORM_FALSE_SINGLE_SAMPLE",
-      "title": "Alternative-Specification Normalization Sensitivity (GMNorm=FALSE)",
+      "title": "Alternative-Specification Median-Centering Sensitivity (GMNorm=FALSE)",
       "kind": "sensitivity_challenge",
-      "selection_rationale": "The paper prescribes gene-wise median normalization (GMNorm=TRUE) while framing gene-pair ratios as avoiding complicated normalization in individual samples; tests how disabling GMNorm affects eligible pairs and edge recovery.",
+      "selection_rationale": "The paper prescribes gene-wise median centering (GMNorm=TRUE) while framing gene-pair ratios as avoiding complicated normalization in individual samples; tests how disabling GMNorm affects eligible pairs and link retention.",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "evaluate_null_controls_and_charoentong",
       "metric_key": "gmnorm_false_ref54_overlap",
       "observed_value": 17,
-      "expected_benchmark": "Close to 54/54 reference edges if cohort-level median normalization were unnecessary",
+      "expected_benchmark": "Close to 54/54 reference links if cohort-level median centering were unnecessary",
       "supports_authors": false,
-      "material_effect_on_interpretation": "As an alternative-specification sensitivity, disabling cohort median centering changes the eligible pair universe (110,215 to 51,420) and recovers 17/54 (31.5%) reference edges, qualifying normalization-free framing without implying the prescribed GMNorm=TRUE pipeline is incorrect.",
+      "material_effect_on_interpretation": "As an alternative-specification sensitivity, disabling cohort median centering changes the eligible pair universe (110,215 to 51,420) and retains 17/54 (31.5%) reference links among 23 selected, qualifying rescaling-free framing without implying the prescribed GMNorm=TRUE pipeline is incorrect.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(ra.evaluate_null_controls_and_charoentong()['gmnorm_false_ref54_overlap'])\""
     },
     {
       "challenge_id": "CH4_PAIRWISE_XY_JOINT_COX",
-      "title": "Pairwise Two-Cell Multivariable Cox (X+Y) Check on Immune-Immune Edges",
+      "title": "Two-Score Multivariable Cox (X+Y) Check on Immune-Immune Links",
       "kind": "sensitivity_challenge",
-      "selection_rationale": "Tests whether the target cell Y in each of the 46 significant immune-immune edges independently confers adverse survival risk (HR_Y > 1, p < 0.05) when modeled jointly with X.",
+      "selection_rationale": "After excluding the 8 links targeting Tumor, tests how often the target category Y in the remaining 46 immune-immune links has a nominally significant positive coefficient (HR_Y > 1, p < 0.05) when modeled jointly with X.",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "evaluate_bindea_primary_reproduction",
       "metric_key": "joint_cox_imm_prop",
       "observed_value": 0.1087,
-      "expected_benchmark": "High proportion if directed X->Y edges reflect opposing anti-tumor vs pro-tumor effects",
+      "expected_benchmark": "High proportion if directed X->Y links consistently reflected opposing anti-tumor vs pro-tumor effects",
       "supports_authors": false,
-      "material_effect_on_interpretation": "Only 5/46 (10.87%) immune-immune edges show a conditionally adverse Y coefficient (HR_Y > 1, p < 0.05).",
+      "material_effect_on_interpretation": "Only 5/46 (10.87%) immune-immune links show a nominally significant positive target coefficient (HR_Y > 1, p < 0.05) in two-score models, a conditional association after selection.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(round(ra.evaluate_bindea_primary_reproduction()['joint_cox_imm_prop'], 4))\""
     }
   ],
   "counterevidence_retained": [
     {
       "counterevidence_id": "CE1_EXACT_54_EDGE_REPRODUCTION",
-      "summary": "Independent exact-Wald Cox PH + hypergeometric enrichment reproduces 2,773/2,773 significant marker pairs and 54/54 cell-cell edges in TCGA_SKCM06, with 50/50 top pairs remaining p<0.001 under TSS stratification.",
+      "summary": "Independent Breslow Cox PH + hypergeometric enrichment matches 2,773/2,773 significant marker pairs and 54/54 directed links in TCGA_SKCM06, with 50/50 top saved pairs remaining p<0.001 under TSS stratification.",
       "analysis_type": "original_model_reexecution",
       "execution_mode": "original_model_refit",
       "analysis_function": "evaluate_bindea_primary_reproduction",
       "metric_key": "bindea_ref_edge_overlap",
       "observed_value": 54,
-      "how_it_supports_authors_or_temp_criticism": "Confirms complete computational reproducibility of the primary TCGA_SKCM06 pipeline and robustness of top marker pairs to Tissue Source Site batch effects."
+      "how_it_supports_authors_or_temp_criticism": "Confirms exact significant-set overlap for the primary TCGA_SKCM06 pipeline and stability of the top 50 saved pairs under Tissue Source Site stratification."
     },
     {
       "counterevidence_id": "CE2_TOTAL_IMMUNE_ADJ_SPEARMAN_SIGNAL",
-      "summary": "Across the 22 Bindea2013 cell types, TimiGP favorability Diff retains a strong negative Spearman correlation with total-immune-adjusted Cox hazard z-scores (r=-0.7723, p=2.54e-5).",
+      "summary": "Across all 22 Bindea2013 categories (21 immune + Tumor), TimiGP favorability Diff retains a strong negative Spearman correlation with total-immune-adjusted Cox hazard z-scores (r=-0.7723, p=2.54e-5).",
       "analysis_type": "original_model_reexecution",
       "execution_mode": "original_model_refit",
       "analysis_function": "evaluate_bindea_primary_reproduction",

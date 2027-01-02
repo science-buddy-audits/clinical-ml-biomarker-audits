@@ -9,17 +9,17 @@
       "paper_location": "Results / Fig. 3 (TCGA_SKCM06 Bindea2013)",
       "exact_claim": "TimiGP identifies 2,773 significant marker pairs and 54 cell-cell edges in TCGA_SKCM06.",
       "analysis_type": "original_model_reexecution",
-      "dataset": "TCGA_SKCM06 (N=357, 144 deaths; 110,215 Bindea2013 pairs)",
+      "dataset": "TCGA_SKCM06 (N=357, 144 deaths; 110,215 Bindea2013 pairs; 21 immune categories + Tumor = 22)",
       "eligible_n": 357,
       "events": 144,
-      "endpoint": "Significant marker pairs, cell-cell edges, top-50 TSS stability, total-immune correlation",
-      "estimator": "Exact Wald Cox PH + hypergeometric enrichment + Spearman correlation",
-      "reference_group": "Published 2,773 pairs & 54 edges",
+      "endpoint": "Significant marker pairs, directed cell links, top-50 TSS stability, 22-category total-immune correlation",
+      "estimator": "Independent Breslow Cox PH Wald + hypergeometric enrichment + Spearman correlation",
+      "reference_group": "Saved package sets (2,773 pairs & 54 links)",
       "executed_metric_key": "bindea_ref_edge_overlap",
-      "uncertainty": "2,773/2,773 pairs, 54/54 edges; top-50 TSS stability 50/50 (p<0.001); total-immune-adj correlation r=-0.7723 (p=2.54e-5)",
-      "limitation": "5 external GEO, 2 Zenodo ICI, and 22 pan-cancer TCGA cohorts are unstaged; TSS stability tested on top-50 pairs.",
+      "uncertainty": "Exact significant-set overlap: 2,773/2,773 pairs and 54/54 links; top-50 TSS stability 50/50 (p<0.001); 22-category total-immune-adj correlation r=-0.7723 (p=2.54e-5)",
+      "limitation": "5 external GEO, 2 Zenodo ICI, and 22 pan-cancer TCGA cohorts are unstaged; set-overlap comparison does not equality-test every individual coefficient or p-value; TSS stratification tested on top 50 saved pairs.",
       "verdict": "HOLDS",
-      "rationale": "Primary TCGA_SKCM06 Cox pipeline reproduces identically."
+      "rationale": "Independent Breslow implementation matches the exact significant sets (2,773/2,773 pairs, 54/54 links) in TCGA_SKCM06."
     },
     {
       "claim_id": "C2_NULL_CONTROLS_AND_TABLES5",
@@ -28,17 +28,17 @@
       "paper_location": "Results / Fig. 3\u20134 & Table S5 (6_mmc6.xlsx)",
       "exact_claim": "TimiGP disentangles immune co-infiltration to infer favorable vs. unfavorable cell roles without requiring complicated normalization.",
       "analysis_type": "alternative_specification",
-      "dataset": "Published Table S5 (141 edges); TCGA_SKCM06 (N=357, 144 deaths) joint & solo housekeeping / low-marginal-|z| controls",
+      "dataset": "Published Table S5 (141 links; 142 refitted); TCGA_SKCM06 (N=357, 144 deaths) joint & solo housekeeping / low-marginal-|z| controls",
       "eligible_n": 141,
       "events": null,
-      "endpoint": "Relative favorability diff score, Charoentong cell ranks, pairwise X+Y Cox, and GMNorm=FALSE sensitivity",
-      "estimator": "Augmented TimiGP perturbation (joint & solo) + executable Table S5 parser + pairwise X+Y Cox",
+      "endpoint": "Relative favorability diff score, Charoentong cell ranks, two-score X+Y Cox (46 immune links), and GMNorm=FALSE sensitivity",
+      "estimator": "Augmented TimiGP perturbation (joint & solo) + executable Table S5 parser + two-score X+Y Cox",
       "reference_group": "Housekeeping & same-cohort low-marginal-|z| (30 of 500) controls; Charoentong 28 cell types",
       "executed_metric_key": "table_s5_mdsc_diff",
-      "uncertainty": "Table S5 (141 edges): MDSC #3 (+12.0567%), Treg #5 (+6.3830%), CD56dim NK #28 (-11.3475%); joint 2-control fit Out=0, In=2 (-3.5714% each, 56 edges); solo fits: HK Out=0, In=3 (-5.3571%, 56 edges) & low-|z| Out=0, In=2 (-3.6364%, 55 edges); pairwise X+Y adverse Y sig 5/46 (10.87%)",
-      "limitation": "The 30 low-marginal-|z| genes are outcome-selected within TCGA_SKCM06 (smallest |z| from 500 sampled candidates, seed=42) rather than independently established biological nulls; TimiGP defines favorability in relative terms.",
+      "uncertainty": "Table S5 (141 links): MDSC #3 (+12.0567%), Treg #5 (+6.3830%), CD56dim NK #28 (-11.3475%) vs Breslow refit (142 links: +12.6761%, +6.3380%, -11.2676%); joint 2-control fit Out=0, In=2 (-3.5714% each, 56 links); solo fits: HK Out=0, In=3 (-5.3571%, 56 links) & low-|z| Out=0, In=2 (-3.6364%, 55 links); two-score X+Y nominal positive Y in 5/46 (10.87%) immune links (8 links target Tumor); GMNorm=FALSE retains 17/54 reference links among 23 selected",
+      "limitation": "Neither housekeeping genes nor the 30 low-marginal-|z| genes selected from 500 candidates in TCGA_SKCM06 (seed=42) are proven biologically inert; TimiGP defines favorability in relative terms.",
       "verdict": "FRAGILE",
-      "rationale": "Housekeeping and low-marginal-association control sets receive unfavorable relative rankings (Out=0, In=2), only 5/46 pairwise X+Y targets independently show adverse survival, Table S5 shows biologically counterintuitive MDSC/Treg vs CD56dim NK rankings, and alternative-specification GMNorm=FALSE shrinks eligible pairs (110,215 -> 51,420) recovering 17/54 reference edges."
+      "rationale": "Housekeeping and same-cohort low-association control sets receive unfavorable relative rankings (Out=0, In=2, -3.5714% jointly), only 5/46 immune-immune links show nominally significant positive target coefficients in two-score models, published Table S5 (141 links; 142 refitted) shows counterintuitive MDSC/Treg vs CD56dim NK rankings, and alternative-specification GMNorm=FALSE shrinks eligible pairs (110,215 -> 51,420) retaining 17/54 reference links among 23 selected."
     }
   ]
 }

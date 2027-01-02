@@ -2,21 +2,21 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: Relative Rankings on Housekeeping, Low-|z| Controls & Charoentong",
-    "caption": "In TCGA_SKCM06 (N=357), housekeeping and same-cohort low-marginal-association (30 minimal-|z| of 500) control sets receive unfavorable relative rankings in a joint 2-control fit (\u22123.57% each, Out=0, In=2; solo fits: \u22125.36% and \u22123.64%); Breslow (142 edges) and published Table S5 (141 edges) both show counterintuitive MDSC #3 and Treg #5 vs CD56dim NK #28 relative ranks.",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Relative Rankings for Control Gene Sets and Immune Cells",
+    "caption": "In the staged TCGA melanoma cohort (N = 357, 144 deaths), housekeeping and same-cohort low-association (30 of 500 sampled) control gene sets receive unfavorable relative scores in a joint 2-control fit (\u22123.57% each, 0 outgoing, 2 incoming links; solo fits: \u22125.36% and \u22123.64%). Both our refitted 28-cell immune network (142 links, plotted) and the published network (141 links) rank immunosuppressive MDSC (#3) and Treg (#5) above cytotoxic CD56dim NK cells (#28).",
     "func": "plot_layer1_plain_english",
-    "sha256": "22693218f8fe170bb5bb8db630bb6f1e98bd89651bd28ed428133b4e2d73b5c5",
-    "width": 2434,
-    "height": 994
+    "sha256": "3c37de7cfba8e65a87d4f0ea621c0f23d8575c7d73d040ae954b24aad6914ebb",
+    "width": 2254,
+    "height": 1114
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_robustness_and_norm.png",
-    "title": "Figure 2 \u00b7 Exact Cox Repro vs. Normalization Sensitivity & Marker-Size Confounding",
-    "caption": "Left: Primary Bindea2013 edges (54/54) and top-50 TSS stratification (100%) hold, while GMNorm=FALSE (51,420 eligible pairs) recovers 31.5% (17/54) and pairwise X+Y Cox retains adverse significant Y in 10.9% (5/46). Right: Total-immune-adjusted survival correlation (|r|=0.772) vs marker-set size confounding (r=0.585).",
+    "title": "Figure 2 \u00b7 Breslow Set-Overlap Check vs. Median-Centering Sensitivity & Marker-Size Confounding",
+    "caption": "Left: Independent Breslow set overlap matches 54/54 Bindea2013 links and 50/50 top-50 TSS-stratified pairs, while GMNorm=FALSE (51,420 eligible pairs) retains 17/54 (31.5%) reference links among 23 selected, and two-score X+Y Cox models show nominally significant positive target coefficients in 5/46 (10.9%) immune\u2013immune links. Right: Across all 22 categories (21 immune + Tumor), total-immune-adjusted survival correlation (|r| = 0.772) vs. marker-set size correlation (r = +0.585).",
     "func": "plot_layer2_robustness_and_norm",
-    "sha256": "eb7b2cfe6758352ef8171e1249c9587a50c8b110c08c79482cb2281ca769af80",
-    "width": 2854,
-    "height": 1174
+    "sha256": "26098e8e27d859945a5ed0949d67724c08c26847d985bc7d37c0bc489dc0d443",
+    "width": 2284,
+    "height": 1204
   }
 ]

@@ -3,20 +3,20 @@
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
     "title": "Figure 1 \u00b7 Plain-English Summary: Griffin Subtyping & Detection Hold Under Stress Tests",
-    "caption": "Core Griffin claims replicate across leak-free MBC ER subtyping (0.901), balanced external validation without Bujak (0.917), DELFI GC-corrected detection (0.941), and LUCAS validation (0.856).",
+    "caption": "Core Griffin ranking scores (0\u20131 scale; 0.50 = chance) replicate across in-fold scaled MBC discovery CV (0.901, n=139), balanced external validation without Bujak (0.917, n=22), DELFI GC-corrected 5\u00d75 CV (0.941, n=423), and LUCAS validation refit (0.856, n=431 with 46 cases; saved S8 predictions = 0.8558).",
     "func": "plot_layer1_plain_english",
-    "sha256": "13db0d7df6bb68d8af6b84d1e29288d241677006ff8caeab8d6f49a509db6553",
-    "width": 2434,
-    "height": 994
+    "sha256": "bc8fbeb9329cafa3f7184f40c254f869ab3538b43f0f3e6c95d24f01a3a0cc73",
+    "width": 2254,
+    "height": 1114
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_stress_tests.png",
-    "title": "Figure 2 \u00b7 In-Fold Leakage Stability, GC Correction Gain & Cross-Cohort Batch Shift",
-    "caption": "Left: Fixing global scaling and inner-CV bootstrap duplication changes MBC discovery AUC by <0.001 (0.9013). Right: GC correction boosts DELFI detection by +0.100 (0.841 \u2192 0.941), while DELFI\u2192LUCAS cross-cohort transfer drops to 0.693.",
+    "title": "Figure 2 \u00b7 Scaling & Bootstrap Sensitivity, GC Correction Gain & Cross-Cohort Shift",
+    "caption": "Left: Moving feature scaling inside folds shifts MBC discovery CV by \u22120.0003 (0.9016 \u2192 0.9013), and replacing duplicate-row inner CV with GroupKFold(5) across 40 patient bootstraps shifts mean OOB AUROC by \u22120.0015 (0.8849 \u2192 0.8834). Right: GC correction boosts DELFI 5\u00d75 CV by +0.100 (0.841 \u2192 0.941, n=423), LUCAS\u2192Validation refit reaches 0.856 (n=431, 46 cases), and DELFI\u2192LUCAS transfer scores 0.693 (n=287).",
     "func": "plot_layer2_stress_tests",
-    "sha256": "053d54180595b03bddb9fdc3bea5dd79bd79ff7280b38bd86a3ac419e47771a2",
-    "width": 2854,
-    "height": 1174
+    "sha256": "4cc2df195a46cf5162d2ea270463b62b2fb19671e4148b7d3398b09b9353e1cc",
+    "width": 2284,
+    "height": 1204
   }
 ]

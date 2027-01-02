@@ -22,6 +22,12 @@ from sklearn.metrics import roc_auc_score
 import statsmodels.formula.api as smf
 
 CASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = Path(
+    os.environ.get(
+        "DATA_DIR",
+        str(Path(__file__).resolve().parent.parent / "data" / "case_08"),
+    )
+)
 
 
 def _resolve_data_dir(data_dir: Path | None = None) -> Path:
@@ -32,7 +38,7 @@ def _resolve_data_dir(data_dir: Path | None = None) -> Path:
         return Path(env)
     for cand in (
         CASE_DIR.parent / "data" / "case_08",
-        CASE_DIR.parent.parent / "benchmarks" / "cmb_v1_pack" / "cases" / "case_08" / "data",
+        DATA_DIR,
     ):
         if (cand / "pmc_open_data").is_dir():
             return cand
@@ -505,8 +511,8 @@ def run_audit(data_dir: Path | None = None, *, seed: int = 42) -> dict[str, Any]
             },
             {
                 "check_id": "S5_VECTRA_LOOCV_CUTOFF",
-                "label": "Strict LOO-CV Youden cutoff vs in-sample 0.7908 cutoff accuracy",
-                "assumption_changed": "Refit optimal Youden threshold on 13 training patients and classify held-out 14th",
+                "label": "LOO training-midpoint balanced-accuracy cutoff vs observed Patient-12 mean (0.790768) accuracy",
+                "assumption_changed": "Select training-midpoint balanced-accuracy threshold on 13 training patients and classify held-out 14th (different rule from observed Patient-12 mean)",
                 "baseline_value": metrics["vectra_insample_cutoff_acc"],
                 "perturbed_value": metrics["vectra_loocv_cutoff_acc"],
                 "delta": _r6(metrics["vectra_loocv_cutoff_acc"] - metrics["vectra_insample_cutoff_acc"]),
@@ -515,7 +521,7 @@ def run_audit(data_dir: Path | None = None, *, seed: int = 42) -> dict[str, Any]
                 "n_evaluated": 14,
                 "p_value": None,
                 "direction_preserved": True,
-                "note": "Out-of-sample LOO-CV accuracy is 11/14 (78.6%) vs 13/14 (92.9%) at the in-sample cutoff 0.7908.",
+                "note": "Held-out LOO midpoint balanced-accuracy classification is 11/14 (78.6%) vs 13/14 (92.9%) using observed Patient 12 mean 0.790768; different threshold rules cannot isolate optimism from identical fitting procedures.",
             },
             {
                 "check_id": "S6_CODEX_PD1CD4_PATIENT_POWER",
@@ -545,7 +551,7 @@ def run_audit(data_dir: Path | None = None, *, seed: int = 42) -> dict[str, Any]
                 "n_evaluated": 13,
                 "p_value": metrics["codex_cd8_patient_mwu_p"],
                 "direction_preserved": False,
-                "note": "CD8+ SpatialScore is non-predictive (AUROC=0.2857, MWU p=0.234266), confirming CD4+ specificity.",
+                "note": "CD8+ SpatialScore is not statistically significant (AUROC=0.2857, MWU p=0.234266; PD-1+ CD8+ AUROC=0.4000, p=0.662338); without a direct contrast test, this does not establish CD4+ specificity or prove absence of predictive information.",
             },
         ],
     }

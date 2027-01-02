@@ -20,6 +20,7 @@
   "c4_delfi_s6_auc": 0.9463,
   "c4_delfi_to_lucas_auc": 0.6931,
   "c4_delfi_uncorr_cv_auc": 0.8409,
+  "c4_lucas_s8_auc": 0.855844,
   "c4_lucas_val_auc": 0.8558,
   "c5_erloss_auc_imp": 0.7447,
   "c5_erloss_auc_known": 0.7209,

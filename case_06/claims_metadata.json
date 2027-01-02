@@ -14,12 +14,12 @@
       "events": null,
       "endpoint": "Nominal & BH-FDR significant gene counts; panel-wide HR<1 fraction",
       "estimator": "BH-FDR recalculation, summary-data Wald interaction approximation, competitive Mann-Whitney",
-      "reference_group": "Panel-wide durvalumab median HR (0.71) vs placebo (1.13)",
+      "reference_group": "Panel-wide durvalumab median HR (0.71, 2,535 valid) vs placebo (1.13, 2,537 valid)",
       "executed_metric_key": "g9_ddfs_durva_q25_n",
-      "uncertainty": "0/2,543 DDFS q<0.25 (min 0.4745); 0/2,523 approx interaction q<0.25 (min 0.2972); 1,932/2,535 (76.2%) durva HR<1",
-      "limitation": "GBG legal rules keep patient-level GeparNuevo (n=148) unstaged; interaction tests are summary-data approximations; competitive tests do not model gene-gene correlation.",
+      "uncertainty": "0/2,543 DDFS q<0.25 (min 0.4745); 0/2,523 approx interaction q<0.25 (min 0.2972); 1,932/2,535 (76.2%) durva HR<1; 2,537 valid placebo HR",
+      "limitation": "GBG legal rules keep patient-level GeparNuevo (n=148) unstaged; interaction tests are summary-data approximations; competitive tests do not model gene-gene correlation; published GSEA is not rerun.",
       "verdict": "FRAGILE",
-      "rationale": "Exploratory pathway/GSEA counts hold, whereas individual-gene DDFS and summary interaction approximations do not survive BH-FDR."
+      "rationale": "Recalculated nominal gene counts hold (published GSEA is distinct and not rerun), whereas individual-gene DDFS (0/2,543) and summary interaction approximations (0/2,523) do not survive BH-FDR."
     },
     {
       "claim_id": "C2_GEOMX_PROXY_AND_EXT_COHORTS",
@@ -28,17 +28,17 @@
       "paper_location": "Results / Fig. 5\u20137 (GeoMx, MEDI4736, BrighTNess, SCAN-B)",
       "exact_claim": "Window-phase stromal shifts and stromal signatures predict IO resistance externally.",
       "analysis_type": "alternative_specification",
-      "dataset": "GeoMx summary proxy, MEDI4736 (N=55, 25 pCR), BrighTNess (N=482), SCAN-B (N=326)",
+      "dataset": "GeoMx summary proxy, MEDI4736 (N=55, 25 pCR; 11/15, 2/15, 14/18 quadrants), BrighTNess (N=482), SCAN-B (N=326, 91 OS events)",
       "eligible_n": 55,
       "events": 25,
       "endpoint": "Gene-level proxy residual, pCR OR, OS HR",
       "estimator": "Gene-level OLS residualization, logistic regression, Cox PH",
       "reference_group": "Panel background; non-IO cohorts",
       "executed_metric_key": "medi_str_mv_or",
-      "uncertainty": "GeoMx proxy R2=0.315 (adj Stromal p=0.4068); MEDI4736 univ Stromal OR=0.6175 (p=0.1033), MV OR=0.4721 (p=0.0295); pooled study-by-score univ p=0.342",
-      "limitation": "GeoMx residualization is a gene-level compartment-expression proxy (not patient-level cellularity) and does not model inter-gene correlation.",
+      "uncertainty": "GeoMx proxy R2=0.315 (adj Stromal p=0.4068); MEDI4736 univ Stromal OR=0.6175 (p=0.1033), MV OR=0.4721 (p=0.0295); pooled non-randomized cohort-by-stromal interaction univ OR=0.7448 (p=0.342), MV OR=0.3767 (p=0.0074)",
+      "limitation": "GeoMx residualization is a gene-level compartment-expression proxy (not patient-level cellularity) and does not model inter-gene correlation; pooled cohort-by-stromal interaction is non-randomized.",
       "verdict": "FRAGILE",
-      "rationale": "Adjusted MEDI4736 stromal OR and SCAN-B immune OS hold, while univariate stromal/study-by-score and gene-level GeoMx proxy checks are sensitive."
+      "rationale": "Adjusted MEDI4736 stromal OR and SCAN-B immune OS hold, while univariate stromal, non-randomized cohort-by-stromal interaction, and gene-level GeoMx proxy checks are sensitive."
     }
   ]
 }

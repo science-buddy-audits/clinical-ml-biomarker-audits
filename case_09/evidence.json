@@ -14,7 +14,7 @@
     "badge_label": "FRAGILE",
     "mixed_evidence": true,
     "combination_rule": "Multi-pillar study with WES DNA (TMBhigh+TCBhigh) and RNA-seq gene-pair (MAP4K1+TBX3) models: DNA survival/response (C1) and locked-weight RNA overall survival hold, while secondary RNA response validation (C2) relies on in-sample refitting in Figure4.Rmd and fails the Bonferroni threshold under locked discovery weights, yielding an overall verdict of FRAGILE.",
-    "rationale": "On the primary WES cohort (n=187), DNA TMBhigh+TCBhigh cleanly reproduces OS (HR=2.2806, p=0.000364) and CPB response (OR=2.1852, p=0.028354) and survives depth/cohort adjustment (HR=2.2054, p=0.001121), and locked MAP4K1+TBX3 weights predict secondary OS (C=0.6228, p=2.1e-5). However, Figure4.Rmd refits glm weights in-sample on the n=180 secondary cohort (AUC=0.6085, p=0.012058); freezing primary discovery weights drops response AUC to 0.5766 (2-sided MW p=0.07641; derived 1-sided Bonferroni p_adj=0.1146), numerically below single-gene MAP4K1 (AUC=0.6054, DeLong p=0.488705)."
+    "rationale": "On the primary WES cohort (n=187), DNA TMBhigh+TCBhigh cleanly reproduces OS (HR=2.2806, other vs double-high, log-rank p=0.000364) and CPB response (OR=2.1852, double-high vs other, Fisher p=0.028354) and survives survival-only depth/cohort adjustment (HR=2.2054, p=0.001121), nonzero-TCR restriction (HR=2.2597, n=170), and non-CPB TCGA evaluation (HR=1.7568, n=191 of 193, p=0.024903); locked MAP4K1+TBX3 weights also preserve secondary OS concordance (C=0.6228, Cox score-covariate Wald p=2.1e-5 vs refit C=0.6268, refit LRT p=6.2e-5; p-values test Cox terms rather than C). However, Figure4.Rmd refits glm weights in-sample on the n=180 secondary cohort (AUROC=0.6085, in-sample MW p=0.012058); freezing primary discovery weights yields response AUROC=0.5766 (2-sided MW vs chance p=0.076410; derived 1-sided Bonferroni p_adj=0.1146; separate MW tests do not test the drop), numerically below single-gene MAP4K1 (AUROC=0.6054, DeLong p=0.488705, which does not establish equivalence) while negative TBX3 (-TBX3) alone yields AUROC=0.5088 (MW p=0.838947)."
   },
   "inputs": [
     {
@@ -563,7 +563,7 @@
       "claim_id": "C1_DNA_TMB_TCB_AND_LOCKED_OS",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Primary WES DNA TMBhigh+TCBhigh cleanly reproduces OS (HR=2.2806, p=0.000364) and CPB response (OR=2.1852, p=0.0284), survives depth/cohort adjustment (HR=2.2054), and locked MAP4K1+TBX3 weights predict secondary OS (C=0.6228, p=2.1e-5).",
+      "headline_statement": "Primary WES DNA TMBhigh+TCBhigh cleanly reproduces OS (HR=2.2806, other vs double-high, log-rank p=0.000364) and CPB response (OR=2.1852, double-high vs other, Fisher p=0.028354), survives survival-only depth/cohort adjustment (HR=2.2054), and locked MAP4K1+TBX3 weights preserve secondary OS (C=0.6228, Cox score-covariate Wald p=2.1e-5).",
       "paper_claim": "WES-derived TMBhigh and TCBDNAhigh subgroup predicts longer OS (HR=2.28, p=3.6e-4) and higher CPB response (OR=2.18, p=0.028) in melanoma (n=187), and MAP4K1+TBX3 predicts overall survival in the secondary cohort (n=180).",
       "paper_or_code_location": "Results (Fig. 2L-N & Fig. 4), CPB_melanoma_code-master/figure12_inputs/dna_clin.rds, and Supplementary_Table_3.xlsx",
       "input_version": {
@@ -612,9 +612,9 @@
         "p_value_metric_key": "dna_tmb_tcb_n187_lr_p",
         "p_test": "Two-sided log-rank test (TMBhigh+TCBhigh vs other)",
         "paired_split_summary": null,
-        "notes": "Response OR=2.1852 (Fisher p=0.028354); depth+cohort stratified Cox HR=2.2054 (p=0.001121); non-zero TCR subset (n=170) HR=2.2597; TCGA Stage III/IV non-CPB (n=191) HR=1.7568 (p=0.024903); locked secondary RNA MAP4K1+TBX3 OS C=0.6228 (p=2.1e-5)."
+        "notes": "Response OR=2.1852 (double-high vs other, Fisher p=0.028354); survival-only estimates (other vs double-high): depth+cohort stratified Cox HR=2.2054 (p=0.001121), non-zero TCR subset (n=170) HR=2.2597, TCGA Stage III/IV non-CPB (n=191 of 193) HR=1.7568 (log-rank p=0.024903); locked secondary RNA MAP4K1+TBX3 OS C=0.6228 (Cox score-covariate Wald p=2.1e-5; refit C=0.6268, refit LRT p=6.2e-5; p-values test Cox terms, not C)."
       },
-      "limitations": "Secondary RNA cohort pools heterogeneous melanoma studies; TMBhigh+TCBhigh also shows prognostic signal in non-CPB TCGA Stage III/IV melanoma (HR=1.7568, p=0.0249).",
+      "limitations": "Observational cohorts with follow-up censoring and no randomized untreated control arm (no randomized treatment-benefit contrast); TMBhigh+TCBhigh also shows prognostic OS signal in non-CPB TCGA Stage III/IV melanoma (HR=1.7568, n=191 of 193, p=0.024903).",
       "verdict": "HOLDS",
       "verdict_rationale": "Primary WES DNA TMBhigh+TCBhigh OS and response associations and locked-weight secondary RNA overall survival replicate cleanly and survive depth/cohort and zero-TCR sensitivity checks.",
       "brief_anchors": [
@@ -630,7 +630,7 @@
       "claim_id": "C2_SECONDARY_RNA_RESPONSE_LOCK",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Figure4.Rmd refits glm weights in-sample on the n=180 secondary cohort (AUC=0.6085, p=0.0121); applying locked discovery weights drops response AUC to 0.5766 (2-sided MW p=0.0764; derived 1-sided Bonferroni p_adj=0.1146), below single-gene MAP4K1 (0.6054).",
+      "headline_statement": "Figure4.Rmd refits glm weights in-sample on the n=180 secondary cohort (AUROC=0.6085, in-sample MW p=0.012058); applying locked discovery weights yields response AUROC=0.5766 (2-sided MW vs chance p=0.076410; derived 1-sided Bonferroni p_adj=0.1146), numerically below single-gene MAP4K1 (0.6054, DeLong p=0.488705).",
       "paper_claim": "RNA gene-pair model MAP4K1+TBX3 validates CPB response in the independent secondary melanoma cohort (n=180, Bonferroni p < 0.0167).",
       "paper_or_code_location": "Results (Fig. 4) & CPB_melanoma_code-master/Figure4.Rmd (defs L1208/1319, calls L1418/1424)",
       "input_version": {
@@ -687,9 +687,9 @@
         "p_value_metric_key": "rna_sec_mt_locked_resp_p",
         "p_test": "Two-sided Mann-Whitney U test (responders vs non-responders on locked primary-weight predictions)",
         "paired_split_summary": null,
-        "notes": "Derived 1-sided p = 0.07641 / 2 = 0.0382 (3-model Bonferroni p_adj = 0.1146 > 0.05). Single-gene MAP4K1 achieves AUC=0.6054 (DeLong vs locked pair p=0.488705, NS); TBX3 alone is null (AUC=0.5088, p=0.838947); secondary AGER refit beta=+0.0983 (p=0.419972)."
+        "notes": "Separate MW tests against chance (0.50) for refit (p=0.012058) and locked (p=0.076410) do not test the AUROC drop. Derived 1-sided p = 0.076410 / 2 = 0.0382 (3-model Bonferroni p_adj = 0.1146 > 0.05). Single-gene MAP4K1 achieves AUROC=0.6054 (paired DeLong vs locked pair p=0.488705, NS; does not establish equivalence); negative TBX3 (-TBX3) alone yields AUROC=0.5088 (two-sided MW p=0.838947); secondary AGER refit beta=+0.0983 (p=0.419972)."
       },
-      "limitations": "One-sided p=0.0382 is derived as p_two_sided/2 rather than re-running R verification::roc.area; DeLong p=0.4887 does not establish statistically significant inferiority vs single-gene MAP4K1.",
+      "limitations": "One-sided p=0.0382 is derived as p_two_sided/2 rather than re-running R verification::roc.area; separate MW tests against chance do not test the refit-to-locked drop; DeLong p=0.488705 does not establish equivalence or statistically significant inferiority vs single-gene MAP4K1.",
       "verdict": "FRAGILE",
       "verdict_rationale": "Published Figure4.Rmd refits weights in-sample on the validation cohort; applying frozen discovery weights drops CPB response AUROC from 0.6085 to 0.5766 and fails the paper's 0.0167 Bonferroni threshold.",
       "brief_anchors": [
@@ -745,7 +745,7 @@
       "observed_value": 0.5088,
       "expected_benchmark": "Both genes contribute meaningfully above chance (0.50) and the locked pair outperforms single-gene MAP4K1 (0.6054)",
       "supports_authors": false,
-      "material_effect_on_interpretation": "TBX3 alone is null for response (AUC=0.5088, p=0.838947), and single-gene MAP4K1 (AUC=0.6054) numerically exceeds the locked two-gene pair (0.5766, DeLong p=0.488705).",
+      "material_effect_on_interpretation": "Negative TBX3 (-TBX3) alone shows no detectable separation above chance (AUROC=0.5088, MW p=0.838947), and single-gene MAP4K1 (AUROC=0.6054) numerically exceeds the locked two-gene pair (0.5766; DeLong p=0.488705 does not establish equivalence or superiority).",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_09'); import reproduce_audit as ra; print(round(ra.evaluate_secondary_rna_validation()['rna_sec_tbx3_only_resp_auc'], 4))\""
     }
   ],
@@ -762,7 +762,7 @@
     },
     {
       "counterevidence_id": "CE2_RNA_LOCKED_OS_HOLDS",
-      "summary": "Applying frozen primary-cohort Cox weights for MAP4K1+TBX3 to the n=180 secondary cohort cleanly reproduces overall survival discrimination (C=0.6228, p=2.1e-5 vs refit C=0.6268).",
+      "summary": "Applying frozen primary-cohort Cox weights for MAP4K1+TBX3 to the n=180 secondary cohort cleanly reproduces overall survival concordance (C=0.6228, Cox score-covariate Wald p=2.1e-5 vs refit C=0.6268, refit LRT p=6.2e-5; p-values test Cox terms rather than C itself).",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "evaluate_secondary_rna_validation",

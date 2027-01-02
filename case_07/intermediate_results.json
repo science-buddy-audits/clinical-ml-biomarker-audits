@@ -29,16 +29,16 @@
       "note": "Events denote M-subtype tumors; leukocyte adjustment uses mean expression of 9 canonical leukocyte markers."
     },
     "depmap_crispr_screen": {
-      "description": "DepMap CRISPR TNBC cell-line dependency screen (4-subtype union BH-FDR and 50-permutation null)",
+      "description": "DepMap CRISPR TNBC cell-line dependency screen (within-subtype BH-FDR union across 4 subtypes; 50-shuffle null run on CRISPR only)",
       "eligible_n": 14,
       "evaluated_n": 14,
-      "note": "17634 genes evaluated across 14 TNBC cell lines."
+      "note": "17634 genes evaluated across 14 TNBC cell lines; only CRISPR underwent the 50-shuffle comparison."
     },
     "depmap_rnai_screen": {
-      "description": "DepMap RNAi TNBC cell-line dependency screen (4-subtype union BH-FDR)",
+      "description": "DepMap RNAi TNBC cell-line dependency screen (within-subtype BH-FDR union across 4 subtypes)",
       "eligible_n": 32,
       "evaluated_n": 32,
-      "note": "17212 genes evaluated across 32 TNBC cell lines."
+      "note": "17212 genes evaluated across 32 TNBC cell lines (no 50-shuffle run)."
     },
     "pdtx_drug_screen": {
       "description": "PDTX TNBC drug-response AUC screen (logit-AUC linear regression across 4 subtypes)",
@@ -73,31 +73,31 @@
       "n_evaluated": 14,
       "p_value": null,
       "direction_preserved": false,
-      "note": "Observed nominal hits (2245) fall below the 50-permutation random null mean (3235.7) and yield 0 hits at BH-FDR < 0.10."
+      "note": "Observed nominal hits (2245) fall below the 50-shuffle mean (3235.7; CRISPR only) and yield 0 hits at within-subtype BH-FDR < 0.10 (union across subtypes); zero 5% discoveries do not establish noise dominance."
     },
     {
       "check_id": "SC2_CPTAC_HLAA_LEUKOCYTE_ADJ",
-      "label": "CPTAC Bulk RNA-seq HLA-A Binary-M Slope: Unadjusted vs Leukocyte-Adjusted",
-      "assumption_changed": "Add 9-gene leukocyte infiltration score to CPTAC bulk RNA-seq OLS regression",
+      "label": "CPTAC Bulk RNA-seq HLA-A Binary-M Slope: Unadjusted vs Leukocyte-Proxy-Adjusted",
+      "assumption_changed": "Add 9-gene leukocyte-infiltration proxy to CPTAC bulk RNA-seq OLS regression (n=27)",
       "baseline_value": -0.6597,
       "perturbed_value": -0.2181,
       "delta": 0.4416,
       "n_evaluated": 27,
       "p_value": 0.5096,
       "direction_preserved": true,
-      "note": "Adjusting for leukocyte infiltration attenuates HLA-A binary-M slope from -0.6597 to -0.2181 (p=0.5096) and TAP1 to p=0.0765; continuous-M regressions collapse HLA-A/B2M/TAP2/NLRC5 to p>=0.1533."
+      "note": "Adjusting for the 9-gene leukocyte proxy attenuates HLA-A binary-M slope from -0.6597 to -0.2181 (p=0.5096) and TAP1 from -1.2381 to -0.6707 (p=0.0765); continuous-M regressions attenuate HLA-A/B2M/TAP2/NLRC5 to p>=0.1533 (attenuation and lost significance do not prove confounding or eliminate tumor-intrinsic effects)."
     },
     {
       "check_id": "SC3_COX_DEDUPLICATED_1VSREST",
       "label": "TCGA BL2 PFI Cox HR: Duplicated 356-Row Aggregate-Ref vs Deduplicated 178-Row 1-vs-Rest",
-      "assumption_changed": "Remove cohort row duplication and fit proper 1-vs-rest BL2 Cox PH model adjusted for Age and Stage",
+      "assumption_changed": "Remove cohort row duplication and switch from aggregate 'TNBC all' reference to 1-vs-rest BL2 Cox PH model adjusted for Age and Stage",
       "baseline_value": 1.866,
       "perturbed_value": 2.296,
       "delta": 0.43,
       "n_evaluated": 178,
       "p_value": 0.0522,
       "direction_preserved": true,
-      "note": "Duplicated 356-row model gives BL2 HR=1.866 (p=0.1102) vs deduplicated 178-row 1-vs-rest HR=2.296 (p=0.0522)."
+      "note": "Duplicated 356-row aggregate-ref model gives BL2 HR=1.866 (p=0.1102) vs deduplicated 178-row 1-vs-rest HR=2.296 (p=0.0522); this comparison changes both the contrast and row duplication."
     },
     {
       "check_id": "SC4_DEPMAP_RNAI_AND_PDTX_FDR",

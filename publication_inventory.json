@@ -5,8 +5,12 @@
     "FRAGILE": 7,
     "HOLDS": 2,
     "INVALIDATED": 1,
+    "UNDERSPECIFIED_CANNOT_DECIDE": 0,
+    "UNVERIFIED": 0,
     "abstained_or_unverified": 0,
     "abstention_total": 0,
+    "completed_dossier_total": 10,
+    "pending_dossier_total": 0,
     "registered_total": 10,
     "substantive_total": 10
   },
@@ -34,8 +38,8 @@
         }
       },
       "expected_figure_hashes": {
-        "fig1_layer1_plain_english.png": "835e6abe28d0e1174f470036d8c36ddafe5eb0f8a617d600ea38861a1ef2c037",
-        "fig2_layer2_kim_and_loocv_artifact.png": "6fe676bd3e6edc87fff3404d617cc2fd12d49dfc62af3590d3a77af9c215c243"
+        "fig1_layer1_plain_english.png": "b39edcdbcfa18e3e0745f6a731d07ebb3f5f94027de773c2fcae667f39c33d7c",
+        "fig2_layer2_kim_and_loocv_artifact.png": "9ab5bf67e80dffcbf098cecd7c953ab1922a38c9ad8cb265801e4c5bf1bcc141"
       },
       "expected_figures": [
         "fig1_layer1_plain_english.png",
@@ -125,8 +129,8 @@
         }
       },
       "expected_figure_hashes": {
-        "fig1_layer1_plain_english.png": "de48d824ad5b11940815c2101ea00e30079d420f5d96de5a4103af098a60a60b",
-        "fig2_layer2_confounding_and_deconv.png": "65e51c5340136b043ee6a43312c8ff8ed7a0105119772997d985fa288f45c0ed"
+        "fig1_layer1_plain_english.png": "67f101da14695f998e92c9df822f782eb8a8952bd8d213c7fa77b3a4051c8e03",
+        "fig2_layer2_confounding_and_deconv.png": "5787496e344f79c3569e9733f0eb201d49204e4779aacdf345c5fd3a9a842acf"
       },
       "expected_figures": [
         "fig1_layer1_plain_english.png",
@@ -194,7 +198,7 @@
         "C1_GC_CORRECTION": {
           "analysis_function": "evaluate_gc_bias_correction",
           "analysis_type": "original_model_reexecution",
-          "interval_type": "exact_two_sided_wilcoxon_pvalue",
+          "interval_type": "two_sided_wilcoxon_pvalue",
           "metric_key": "c1_rmse_imp_frac",
           "p_value_metric_key": "c1_rmse_p"
         },
@@ -212,8 +216,8 @@
         }
       },
       "expected_figure_hashes": {
-        "fig1_layer1_plain_english.png": "13db0d7df6bb68d8af6b84d1e29288d241677006ff8caeab8d6f49a509db6553",
-        "fig2_layer2_stress_tests.png": "053d54180595b03bddb9fdc3bea5dd79bd79ff7280b38bd86a3ac419e47771a2"
+        "fig1_layer1_plain_english.png": "bc8fbeb9329cafa3f7184f40c254f869ab3538b43f0f3e6c95d24f01a3a0cc73",
+        "fig2_layer2_stress_tests.png": "4cc2df195a46cf5162d2ea270463b62b2fb19671e4148b7d3398b09b9353e1cc"
       },
       "expected_figures": [
         "fig1_layer1_plain_english.png",
@@ -353,9 +357,9 @@
         }
       },
       "expected_figure_hashes": {
-        "fig1_layer1_plain_english.png": "d4acc295d5fe6e9f5b79860cd4dd8d7aa8430802a60c7451eb2147cefbcc132c",
-        "fig2_layer2_dual_pillar_comparison.png": "745b497ec8cdbe446d7d60b250863ea00036e3ec4e97a4b873faab16edf9bf7f",
-        "fig3_layer3_paired_trials.png": "9bf223496560d4309e590e0f424853178b9824e5d60406697d0299e89cdd7cce"
+        "fig1_layer1_plain_english.png": "55094dc6eaf3ecee54a522ba65a5f3caed54799ae2634f1854eb98c794209e6c",
+        "fig2_layer2_dual_pillar_comparison.png": "6050bafdd19fee1fd93d66c109e3f43648c5e9cd7d3cbf6733aa79dc5937f006",
+        "fig3_layer3_paired_trials.png": "b12ed22a7192d95e79d33f2710bff48cd8af9beec34a9a254af580b2e632785d"
       },
       "expected_figures": [
         "fig1_layer1_plain_english.png",
@@ -451,8 +455,8 @@
         }
       },
       "expected_figure_hashes": {
-        "fig1_layer1_plain_english.png": "332c44989cbb51ef36146de74ea553a554f6cefef57ee1553f44b93359830161",
-        "fig2_layer2_msi_and_chemo.png": "b45176d5810407bfab4a01dbe1f8518b5c44602e3d7003ecd4c9d1d6f9213bf6"
+        "fig1_layer1_plain_english.png": "51a4f9d78996a74d1ddeee3e9a7b6511b05c80f95dc5248b4ced7c21ae99838e",
+        "fig2_layer2_msi_and_chemo.png": "eaec8f9a72fc1eee7549da76b1cbe3874e385ac362c1a1d7ef11697dcec5af61"
       },
       "expected_figures": [
         "fig1_layer1_plain_english.png",
@@ -550,8 +554,8 @@
         }
       },
       "expected_figure_hashes": {
-        "fig1_layer1_plain_english.png": "99173ed567f80ee8a871121390f779f638c21a758ae3dcfb7b5a61a970f06fb2",
-        "fig2_layer2_fdr_and_cohorts.png": "3b9b51612d8f30458162c1e15f4648051f1c6c945b19cfa738ce0a54b0abd1e3"
+        "fig1_layer1_plain_english.png": "f34b417b720894dc548f971d741f91a1f5e4b49a0594a6d60840a7bf138360c5",
+        "fig2_layer2_fdr_and_cohorts.png": "9660916a14aea712789549501e50b71a3ff296f7aad2890f42cdb78b90eb258b"
       },
       "expected_figures": [
         "fig1_layer1_plain_english.png",
@@ -642,8 +646,8 @@
         }
       },
       "expected_figure_hashes": {
-        "fig1_layer1_plain_english.png": "57cced50d4463182806f30e4522abcc32d0b030c52411fd23969b042177664d5",
-        "fig2_layer2_cptac_and_prc2.png": "a29ee6a9cc30c78c497590476b1976ac93b9535c6efcd5ef5ba7e47d8682cc46"
+        "fig1_layer1_plain_english.png": "276ab70de50296bef3ef4f634b502a56145a67950c5460bbd77c3af08ad51381",
+        "fig2_layer2_cptac_and_prc2.png": "12f23865ae1cd206d69a280e67442d0539787ccce7effd858518b91de50a8a7d"
       },
       "expected_figures": [
         "fig1_layer1_plain_english.png",
@@ -726,9 +730,9 @@
         }
       },
       "expected_figure_hashes": {
-        "fig1_layer1_plain_english.png": "9152c2ee4a9e81deb0beb9bf9063cd3225ac3d3132ab9dde1e7502f6ce3541af",
-        "fig2_layer2_sensitivity_and_cutoff.png": "ea99b38eefd9c3c5c287685e718fb82aa7389d900834d062aa948442cbd41cee",
-        "fig3_layer3_robustness_rates.png": "b4077d9296994ce103aa832bdabdd69108e86ae13d0f44c764f8c79950f4de8d"
+        "fig1_layer1_plain_english.png": "3127a5ebf94ee0e9cc44dc787cfc54b24b74c214dfba360cd2d81dd7f2b073bb",
+        "fig2_layer2_sensitivity_and_cutoff.png": "1f634c94570507985dda3c6df779f0b3b77e1158376f6330b73edfb0e5701a38",
+        "fig3_layer3_robustness_rates.png": "aae3e98ed71dd7e1ff1a15d562dafb259e919c5a022530e036f13eaba31aad63"
       },
       "expected_figures": [
         "fig1_layer1_plain_english.png",
@@ -857,8 +861,8 @@
         }
       },
       "expected_figure_hashes": {
-        "fig1_layer1_plain_english.png": "0edf71d5aeb1cd7488d174bd6cd7dd7394569d0f399eb3409f283010aef9ea11",
-        "fig2_layer2_dna_and_survival.png": "ddde1379ce3244dc3ff36528a9175ca7f5326a36cb9222ea715b89aaf5bdb4ee"
+        "fig1_layer1_plain_english.png": "50522e5dd94ed91208e496fe885f31bed23ebf86cf4c66adb2900963f6515cd5",
+        "fig2_layer2_dna_and_survival.png": "4dbf6669fc703affbd67360ab9db6f07c11478ceb7b1f208382a87306fad66c6"
       },
       "expected_figures": [
         "fig1_layer1_plain_english.png",
@@ -964,8 +968,8 @@
         }
       },
       "expected_figure_hashes": {
-        "fig1_layer1_plain_english.png": "22693218f8fe170bb5bb8db630bb6f1e98bd89651bd28ed428133b4e2d73b5c5",
-        "fig2_layer2_robustness_and_norm.png": "eb7b2cfe6758352ef8171e1249c9587a50c8b110c08c79482cb2281ca769af80"
+        "fig1_layer1_plain_english.png": "3c37de7cfba8e65a87d4f0ea621c0f23d8575c7d73d040ae954b24aad6914ebb",
+        "fig2_layer2_robustness_and_norm.png": "26098e8e27d859945a5ed0949d67724c08c26847d985bc7d37c0bc489dc0d443"
       },
       "expected_figures": [
         "fig1_layer1_plain_english.png",

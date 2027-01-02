@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import concurrent.futures
 import hashlib
 import json
 import math
@@ -34,9 +35,31 @@ import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import zlib
 from pathlib import Path
 from typing import Any
+
+
+_INODE_SHA_CACHE: dict[tuple[int, int, int, int], str] = {}
+_INODE_SHA_LOCK = threading.Lock()
+
+
+def _sha256_file_dedup(fp: Path) -> str:
+    st = fp.stat()
+    key = (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
+    with _INODE_SHA_LOCK:
+        cached = _INODE_SHA_CACHE.get(key)
+    if cached is not None:
+        return cached
+    h = hashlib.sha256()
+    with fp.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    digest = h.hexdigest()
+    with _INODE_SHA_LOCK:
+        _INODE_SHA_CACHE[key] = digest
+    return digest
 
 
 def _is_reference_env() -> bool:
@@ -68,6 +91,7 @@ MAX_ALLOWED_CROSS_TOL = 1e-3
 
 ALLOWED_ROOT_FILENAMES = {
     "README.md", "METHODOLOGY.md", "PREREGISTRATION.md", "REVISION_HISTORY.md",
+    "CONSISTENCY.md", "consistency_audit.json",
     "LICENSE", ".gitignore", ".python-version", "pyproject.toml", "uv.lock",
     "download_data.py", "data_manifest.json", "publication_inventory.json",
     "verify_publication.py",
@@ -168,7 +192,10 @@ RAW_DATA_EXTENSIONS = {
 HOST_PATH_RE = re.compile(
     r"(?:/private/tmp/|(?<![A-Za-z0-9_])/tmp/|/var/folders/|(?<![A-Za-z0-9_])/Users/[A-Za-z0-9._-]+|(?<![A-Za-z0-9_])/home/[A-Za-z0-9._-]+)"
 )
-INTERNAL_PATH_RE = re.compile(r"(?:\bfile:///|\bC:\\\\Users\\\\)")
+INTERNAL_PATH_RE = re.compile(
+    r'(?:\bfile:///|\bC:\\\\Users\\\\|\bdeliverables/|\bbenchmarks/|\bdata_raw/|/\s*["\'](?:benchmarks|data_raw|deliverables)["\']|\bm3_poore_(?:batch2_)?pack\b|\bpoore_tcga_pack\b)'
+)
+TCGA_BARCODE_RE = re.compile(r"\bTCGA-[A-Z0-9]{2}-[A-Z0-9]{4}(?:-[0-9]{2}[A-Z])?\b")
 PRIVATE_HARNESS_RE = re.compile(
     r"(?:\bGOOGLE_APPLICATION_CREDENTIALS\b|gs://[A-Za-z0-9_.-]+)"
 )
@@ -193,6 +220,8 @@ def _scan_json_recursive(obj: Any, path: str) -> list[str]:
         errs.append(f"[non_finite_float] {path}={obj!r}")
     elif isinstance(obj, str) and (HOST_PATH_RE.search(obj) or INTERNAL_PATH_RE.search(obj)):
         errs.append(f"[path_leak] {path}")
+    elif isinstance(obj, str) and TCGA_BARCODE_RE.search(obj):
+        errs.append(f"[tcga_barcode_leak] {path}")
     return errs
 
 
@@ -352,6 +381,8 @@ def _check_repo_hygiene(repo_root: Path, inventory: dict[str, Any]) -> list[str]
                 errors.append(f"[internal_path_leak] {rel}: contains private workspace path")
             if PRIVATE_HARNESS_RE.search(text):
                 errors.append(f"[private_harness_leak] {rel}: contains private harness reference")
+            if TCGA_BARCODE_RE.search(text):
+                errors.append(f"[tcga_barcode_leak] {rel}: contains patient/sample-level TCGA barcode")
         if suffix == ".ipynb":
             nb = json.loads(text)
             bad_meta = sorted(set((nb.get("metadata") or {}).keys()) - {"kernelspec", "language_info"})
@@ -908,12 +939,23 @@ def _check_traceable_case(
             if v_f == int(v_f):
                 v_cands.add(str(int(v_f)))
                 v_cands.add(f"{int(v_f):,}")
-            for d_p in (1, 2, 3, 4, 6):
+            if 0.0 <= abs(v_f) <= 1.0 and abs(v_f * 100.0 - round(v_f * 100.0)) < 1e-6:
+                v_cands.add(f"{int(round(abs(v_f) * 100.0))}%")
+            for d_p in (1, 2, 3, 4, 5, 6):
                 v_cands.add(f"{v_f:.{d_p}f}")
                 v_cands.add(f"{abs(v_f):.{d_p}f}")
                 v_cands.add(f"{v_f * 100.0:.{d_p}f}")
                 v_cands.add(f"{abs(v_f) * 100.0:.{d_p}f}")
-            if not any(vc in str(claim.get("headline_statement") or "") for vc in v_cands):
+            _cleaned_hs = re.sub(
+                r"\b(?:Extended\s+Data\s+Fig\.?|Supp(?:lementary)?\.?\s+(?:Fig\.?|Table)|Figure|Fig\.?|Table|Eq\.?)\s*[0-9]+[A-Za-z0-9.\-]*"
+                r"|\b[CSL][0-9]+\b",
+                " ",
+                str(claim.get("headline_statement") or ""),
+            )
+            if not any(
+                re.search(rf"(?<![0-9.,]){re.escape(vc)}" if vc.endswith("%") else rf"(?<![0-9.,]){re.escape(vc)}(?![0-9]|,[0-9]|\.[0-9])", _cleaned_hs)
+                for vc in v_cands
+            ):
                 errors.append(f"{case_id}:{cid}: headline_statement does not match bound metric value ({m['value']})")
         if not (0 < int(den["evaluated_n"]) <= int(den["eligible_n"])):
             errors.append(f"{case_id}:{cid}: invalid denominator {den}")
@@ -946,7 +988,7 @@ def _check_traceable_case(
         chid = str(ch.get("challenge_id") or "unknown")
         cmd = str(ch.get("reproduction_command") or "").strip()
         if cmd:
-            if cmd != f"uv run --frozen python {case_id}/reproduce_audit.py":
+            if cmd != f"uv run --frozen python {slug}/reproduce_audit.py":
                 cm_rx = re.fullmatch(
                     r'uv run --frozen python -c "import sys; sys\.path\.insert\(0, \'([a-zA-Z0-9_-]+)\'\); import reproduce_audit as ra; ([^"`$]+)"',
                     cmd,
@@ -955,24 +997,44 @@ def _check_traceable_case(
                     errors.append(f"{case_id}:{chid}: reproduction_command does not match canonical safe form")
                 else:
                     c_cid, c_body = cm_rx.group(1), cm_rx.group(2)
-                    if c_cid != case_id:
-                        errors.append(f"{case_id}:{chid}: reproduction_command targets wrong case {c_cid!r}")
-                    fm = re.search(r"\bra\.([A-Za-z_][A-Za-z0-9_]*)\s*\(", c_body)
-                    if not fm:
-                        errors.append(f"{case_id}:{chid}: reproduction_command does not invoke reproduce_audit callable")
-                    else:
-                        called = fm.group(1)
-                        exp_fn = str(ch.get("analysis_function") or "")
-                        if called not in _rf_names:
-                            errors.append(f"{case_id}:{chid}: reproduction_command calls nonexistent ra.{called}()")
-                        elif exp_fn and called != exp_fn:
-                            errors.append(f"{case_id}:{chid}: reproduction_command calls ra.{called}() != {exp_fn!r}")
-                        km = re.search(r"\[\s*'([A-Za-z0-9_]+)'\s*\]", c_body)
-                        if km:
-                            ik = km.group(1)
-                            mk = str(ch.get("metric_key") or "")
-                            if ik not in ({mk} | _rf_lits.get(called, set())):
-                                errors.append(f"{case_id}:{chid}: reproduction_command indexes unexpected key {ik!r}")
+                    if c_cid != slug:
+                        errors.append(f"{case_id}:{chid}: reproduction_command targets wrong case {c_cid!r} (expected {slug!r})")
+                    try:
+                        _btree = ast.parse(c_body, mode="exec")
+                    except SyntaxError as _exc:
+                        errors.append(f"{case_id}:{chid}: reproduction_command syntax error: {_exc}")
+                        _btree = None
+                    if _btree is not None:
+                        if len(_btree.body) != 1:
+                            errors.append(f"{case_id}:{chid}: reproduction_command body must have 1 statement, got {len(_btree.body)}")
+                        else:
+                            _ra_calls, _sub_keys = [], []
+                            for _nd in ast.walk(_btree.body[0]):
+                                if isinstance(_nd, (ast.Import, ast.ImportFrom)):
+                                    errors.append(f"{case_id}:{chid}: reproduction_command body cannot import")
+                                elif isinstance(_nd, ast.Call) and isinstance(_nd.func, ast.Attribute):
+                                    if isinstance(_nd.func.value, ast.Name) and _nd.func.value.id == "ra":
+                                        _ra_calls.append(_nd.func.attr)
+                                    else:
+                                        errors.append(f"{case_id}:{chid}: reproduction_command calls disallowed .{_nd.func.attr}()")
+                                elif isinstance(_nd, ast.Subscript):
+                                    if isinstance(_nd.slice, ast.Constant) and isinstance(_nd.slice.value, str):
+                                        _sub_keys.append(_nd.slice.value)
+                                    else:
+                                        errors.append(f"{case_id}:{chid}: reproduction_command subscript must be string literal")
+                            if len(_ra_calls) != 1:
+                                errors.append(f"{case_id}:{chid}: reproduction_command must invoke exactly 1 ra.<func>() call")
+                            else:
+                                called = _ra_calls[0]
+                                exp_fn = str(ch.get("analysis_function") or "")
+                                if called not in _rf_names:
+                                    errors.append(f"{case_id}:{chid}: reproduction_command calls nonexistent ra.{called}()")
+                                elif exp_fn and called != exp_fn:
+                                    errors.append(f"{case_id}:{chid}: reproduction_command calls ra.{called}() != {exp_fn!r}")
+                                mk = str(ch.get("metric_key") or "")
+                                for ik in _sub_keys:
+                                    if ik not in ({mk} | _rf_lits.get(called, set())):
+                                        errors.append(f"{case_id}:{chid}: reproduction_command indexes unexpected key {ik!r}")
 
     cm_path = case_dir / "claims_metadata.json"
     if cm_path.is_file():
@@ -1296,7 +1358,7 @@ def _check_traceable_case(
             if not fp.is_file():
                 errors.append(f"{case_id}: missing raw data file {entry['relative_path']}")
                 return errors
-            actual_sha = hashlib.sha256(fp.read_bytes()).hexdigest()
+            actual_sha = _sha256_file_dedup(fp)
             if entry.get("sha256") and actual_sha != entry["sha256"]:
                 errors.append(f"{case_id}: SHA-256 mismatch on {entry['relative_path']}")
                 return errors
@@ -1309,7 +1371,17 @@ def _check_traceable_case(
             # Remove copied outputs so regeneration must produce fresh non-empty files
             (iso_case / "audit_metrics.json").unlink()
             (iso_case / "intermediate_results.json").unlink()
-            env = dict(os.environ, DATA_DIR=str(data_dir), MPLBACKEND="Agg", MPLCONFIGDIR=str(iso_root / "mpl"))
+            env = dict(
+                os.environ,
+                DATA_DIR=str(data_dir),
+                MPLBACKEND="Agg",
+                MPLCONFIGDIR=str(iso_root / "mpl"),
+                OPENBLAS_NUM_THREADS="1",
+                VECLIB_MAXIMUM_THREADS="1",
+                OMP_NUM_THREADS="1",
+                MKL_NUM_THREADS="1",
+                NUMEXPR_NUM_THREADS="1",
+            )
 
             r1 = subprocess.run([sys.executable, "-B", str(iso_case / "reproduce_audit.py")], cwd=str(iso_case), env=env, capture_output=True, text=True)
             if r1.returncode != 0:
@@ -1328,7 +1400,8 @@ def _check_traceable_case(
             tol_label = f"locked_tol={locked_tol:g}" if use_locked else f"cross_tol={cross_tol:g}"
             print(
                 f"[{case_id}] --with-data tolerance mode: {tol_label} "
-                f"({platform.system()} {platform.machine()}, Python {sys.version_info.major}.{sys.version_info.minor})"
+                f"({platform.system()} {platform.machine()}, Python {sys.version_info.major}.{sys.version_info.minor})",
+                flush=True,
             )
             errors.extend(_compare_values(metrics, fresh_metrics, path=f"{case_id}.regen.audit_metrics", tol=active_tol))
             errors.extend(_compare_values(inter, fresh_inter, path=f"{case_id}.regen.intermediate_results", tol=active_tol))
@@ -1417,6 +1490,13 @@ def main() -> None:
     parser.add_argument("--case", action="append", default=None, help="Restrict case checks to specific case_id(s)")
     parser.add_argument("--with-data", action="store_true", help="Verify raw SHA-256s and re-run scripts/notebooks/figures in isolation")
     parser.add_argument("--strict-tol", action="store_true", help="Force locked_env_abs_tol (1e-6) during --with-data verification regardless of platform")
+    parser.add_argument(
+        "--jobs",
+        "-j",
+        type=int,
+        default=None,
+        help="Parallel workers for --with-data isolated case replay (default: min(4, cpu_count) when --with-data is set, else 1)",
+    )
     args = parser.parse_args()
 
     inv_path = REPO_ROOT / "publication_inventory.json"
@@ -1432,16 +1512,27 @@ def main() -> None:
     # Validate registered_slate, expected_scorecard_counts, and root README.md consistency
     _slate = inventory.get("registered_slate")
     _sc_counts = inventory.get("expected_scorecard_counts")
-    if _slate is not None:
-        _is_pilot = bool(inventory.get("is_filtered_pilot"))
-        _tot_reg = inventory.get("total_registered_slate")
-        _exp_subst = inventory.get("expected_substantive_cases") or {}
+    _is_pilot = bool(inventory.get("is_filtered_pilot"))
+    _tot_reg = inventory.get("total_registered_slate")
+    _exp_subst = inventory.get("expected_substantive_cases") or {}
+    _exp_abst = inventory.get("expected_abstention_cases") or {}
+    _rm_p = REPO_ROOT / "README.md"
+    _rm = _rm_p.read_text(encoding="utf-8") if _rm_p.is_file() else ""
+    _needs_slate = (
+        (_slate is not None) != (_sc_counts is not None)
+        or ((not _is_pilot) and isinstance(_tot_reg, int) and _tot_reg != len(_exp_subst) + len(_exp_abst))
+        or ("## Calibration Scorecard" in _rm)
+        or ("## Abstentions & Staging Log" in _rm)
+    )
+    if _needs_slate and (_slate is None or _sc_counts is None):
+        errors.append("publication_inventory.json: registered_slate and expected_scorecard_counts are both required")
+    elif _slate is not None:
         if not isinstance(_slate, dict) or not _slate:
             errors.append("publication_inventory.json: registered_slate must be a non-empty dict")
         else:
             if not _is_pilot and isinstance(_tot_reg, int) and len(_slate) != _tot_reg:
                 errors.append(f"publication_inventory.json: registered_slate has {len(_slate)} entries != {_tot_reg}")
-            _s_ids, _a_ids = set(), set()
+            _s_ids, _p_ids, _a_ids = set(), set(), set()
             for _cid, _ent in sorted(_slate.items()):
                 if not isinstance(_ent, dict):
                     errors.append(f"registered_slate.{_cid}: expected dict")
@@ -1452,6 +1543,16 @@ def main() -> None:
                     _s_ids.add(_cid)
                     if _verd not in {"HOLDS", "FRAGILE", "INVALIDATED"}:
                         errors.append(f"registered_slate.{_cid}: invalid substantive verdict {_verd!r}")
+                    _slug = str((_exp_subst.get(_cid) or {}).get("export_slug") or _cid)
+                    _ev_p = REPO_ROOT / _slug / "evidence.json"
+                    if _ev_p.is_file():
+                        _ev_v = str((json.loads(_ev_p.read_text(encoding="utf-8")).get("verdict") or {}).get("final_verdict") or "").upper()
+                        if _ev_v != _verd:
+                            errors.append(f"registered_slate.{_cid}: verdict {_verd!r} != {_slug}/evidence.json verdict {_ev_v!r}")
+                elif _disp == "pending_dossier":
+                    _p_ids.add(_cid)
+                    if _verd not in {"HOLDS", "FRAGILE", "INVALIDATED"}:
+                        errors.append(f"registered_slate.{_cid}: invalid pending_dossier verdict {_verd!r}")
                 elif _disp == "abstention":
                     _a_ids.add(_cid)
                     if _verd not in {"UNDERSPECIFIED_CANNOT_DECIDE", "UNVERIFIED", "ABSTAINED"}:
@@ -1462,24 +1563,60 @@ def main() -> None:
                     errors.append(f"registered_slate.{_cid}: invalid disposition {_disp!r}")
             if _s_ids != set(_exp_subst.keys()):
                 errors.append(f"registered_slate substantive IDs {sorted(_s_ids)} != expected_substantive_cases")
+            _all_s = _s_ids | _p_ids
             if isinstance(_sc_counts, dict):
                 _calc = {
-                    "substantive_total": len(_s_ids),
+                    "substantive_total": len(_all_s),
                     "abstention_total": len(_a_ids),
-                    "HOLDS": sum(1 for c in _s_ids if str(_slate[c].get("verdict")).upper() == "HOLDS"),
-                    "FRAGILE": sum(1 for c in _s_ids if str(_slate[c].get("verdict")).upper() == "FRAGILE"),
-                    "INVALIDATED": sum(1 for c in _s_ids if str(_slate[c].get("verdict")).upper() == "INVALIDATED"),
+                    "HOLDS": sum(1 for c in _all_s if str(_slate[c].get("verdict")).upper() == "HOLDS"),
+                    "FRAGILE": sum(1 for c in _all_s if str(_slate[c].get("verdict")).upper() == "FRAGILE"),
+                    "INVALIDATED": sum(1 for c in _all_s if str(_slate[c].get("verdict")).upper() == "INVALIDATED"),
                     "abstained_or_unverified": len(_a_ids),
                 }
+                if "completed_dossier_total" in _sc_counts:
+                    _calc["completed_dossier_total"] = len(_s_ids)
+                if "pending_dossier_total" in _sc_counts:
+                    _calc["pending_dossier_total"] = len(_p_ids)
                 for _k, _v in _calc.items():
                     if _sc_counts.get(_k) != _v:
                         errors.append(f"expected_scorecard_counts.{_k} ({_sc_counts.get(_k)}) != {_v}")
-                _rm_p = REPO_ROOT / "README.md"
-                if _rm_p.is_file():
-                    _rm = _rm_p.read_text(encoding="utf-8")
-                    for _lbl in ("HOLDS", "FRAGILE", "INVALIDATED"):
-                        if f"**{_sc_counts[_lbl]} `{_lbl}`**" not in _rm:
-                            errors.append(f"README.md: missing expected scorecard count '**{_sc_counts[_lbl]} `{_lbl}`**'")
+                if _rm:
+                    if "## Calibration Scorecard" in _rm or "Outcome breakdown" in _rm:
+                        for _lbl in ("HOLDS", "FRAGILE", "INVALIDATED"):
+                            if f"**{_sc_counts[_lbl]} `{_lbl}`**" not in _rm:
+                                errors.append(f"README.md: missing expected scorecard count '**{_sc_counts[_lbl]} `{_lbl}`**'")
+                    if "Outcome breakdown" in _rm and f"**{_sc_counts['abstained_or_unverified']} Abstained" not in _rm:
+                        errors.append(f"README.md: missing expected abstained count '**{_sc_counts['abstained_or_unverified']} Abstained'")
+                    if "## Calibration Scorecard" in _rm:
+                        _rt = _sc_counts.get("registered_total", _tot_reg)
+                        _st = _sc_counts["substantive_total"]
+                        _at = _sc_counts["abstention_total"]
+                        _it = _sc_counts["INVALIDATED"]
+                        for _tok in (
+                            f"**Registered studies:** **{_rt}**",
+                            f"**Substantive coverage:** **{_st} / {_rt}**",
+                            f"**{_at}** abstained / unverified",
+                            f"**Observed invalidations:** **`{_it} / {max(_st, 1)}`**",
+                            f"(**`{_it} / {_rt}`**",
+                        ):
+                            if _tok not in _rm:
+                                errors.append(f"README.md: Calibration Scorecard missing expected token {_tok!r}")
+                    for _cid in sorted(_s_ids):
+                        _ev = str(_slate[_cid]["verdict"]).upper()
+                        _sr = re.search(
+                            rf"^\|\s*`{re.escape(_cid)}`\s*\|(?:[^|\n]*\|){{1,3}}\s*\*\*([A-Z_ \u2014-]+)\*\*\s*\|",
+                            _rm,
+                            flags=re.M,
+                        )
+                        if not _sr:
+                            errors.append(f"README.md: missing substantive dossier table row for {_cid}")
+                        else:
+                            _gv = _sr.group(1).strip()
+                            _av = {_ev}
+                            if str(inventory.get("cluster_id") or "") == "clinical_ml_biomarkers_v1" and _cid == "case_04" and _ev == "INVALIDATED":
+                                _av.add("MIXED EVIDENCE \u2014 PROGNOSTIC VALIDATION INVALIDATED")
+                            if _gv not in _av:
+                                errors.append(f"README.md: substantive row for {_cid} shows {_gv!r} != {_ev!r}")
                     for _cid in sorted(_a_ids):
                         _ev = str(_slate[_cid]["verdict"]).upper()
                         _row_m = re.search(rf"^\|\s*`{re.escape(_cid)}`\s*\|[^|\n]+\|\s*\*\*([A-Z_ -]+)\*\*\s*\|", _rm, flags=re.M)
@@ -1495,8 +1632,19 @@ def main() -> None:
     abstentions = inventory.get("expected_abstention_cases") or {}
     known_cases = set(substantive.keys()) | set(abstentions.keys())
 
+    slug_to_cid = {str(v.get("export_slug") or k): k for k, v in substantive.items()}
     if args.case:
-        selected = [c.strip() for c in args.case if c.strip()]
+        raw_selected = [c.strip() for c in args.case if c.strip()]
+        selected = []
+        for tok in raw_selected:
+            if tok in known_cases:
+                selected.append(tok)
+            elif tok in slug_to_cid:
+                selected.append(slug_to_cid[tok])
+            elif tok.endswith("_seed") and tok[: -len("_seed")] in known_cases:
+                selected.append(tok[: -len("_seed")])
+            else:
+                selected.append(tok)
         unknown = [c for c in selected if c not in known_cases]
         if unknown:
             print(f"Publication verification FAILED: unknown --case value(s): {', '.join(unknown)}", file=sys.stderr)
@@ -1550,6 +1698,7 @@ def main() -> None:
 
     expected_traceable = 0
     checked_traceable = 0
+    traceable_targets: list[tuple[str, dict[str, Any]]] = []
     for cid, meta in sorted(target_subst.items()):
         slug = meta["export_slug"]
         cdir = REPO_ROOT / slug
@@ -1559,7 +1708,44 @@ def main() -> None:
         if meta.get("traceable") or has_traceable_files:
             expected_traceable += 1
             checked_traceable += 1
-            errors.extend(_check_traceable_case(cid, meta, manifest, with_data=args.with_data, strict_tol=args.strict_tol))
+            traceable_targets.append((cid, meta))
+
+    if traceable_targets:
+        if args.jobs is not None:
+            effective_jobs = max(1, int(args.jobs))
+        elif args.with_data:
+            effective_jobs = max(1, min(4, os.cpu_count() or 1))
+        else:
+            effective_jobs = 1
+
+        if effective_jobs > 1 and len(traceable_targets) > 1:
+            case_errors_by_id: dict[str, list[str]] = {}
+            with concurrent.futures.ThreadPoolExecutor(
+                max_workers=min(effective_jobs, len(traceable_targets))
+            ) as pool:
+                fut_to_cid = {
+                    pool.submit(
+                        _check_traceable_case,
+                        cid,
+                        meta,
+                        manifest,
+                        with_data=args.with_data,
+                        strict_tol=args.strict_tol,
+                    ): cid
+                    for cid, meta in traceable_targets
+                }
+                for fut in concurrent.futures.as_completed(fut_to_cid):
+                    cid = fut_to_cid[fut]
+                    case_errors_by_id[cid] = fut.result()
+            for cid, _ in traceable_targets:
+                errors.extend(case_errors_by_id.get(cid, []))
+        else:
+            for cid, meta in traceable_targets:
+                errors.extend(
+                    _check_traceable_case(
+                        cid, meta, manifest, with_data=args.with_data, strict_tol=args.strict_tol
+                    )
+                )
 
     if target_subst and checked_traceable == 0:
         errors.append("No traceable substantive cases verified (check publication_inventory.json).")

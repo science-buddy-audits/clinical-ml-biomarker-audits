@@ -2,21 +2,21 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: TCGA Survival Depends on Binary Dichotomization",
-    "caption": "In the staged TCGA-GBM deceased-only proxy (N=84), binary age/sex-adjusted HR=1.80 (p=0.012) attenuates under full methylation adjustment (p=0.090) and vanishes entirely as a continuous score (HR=1.000, p=0.998).",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Staged TCGA Survival Estimates by Model and Sample Size",
+    "caption": "In the staged TCGA-GBM deceased-only proxy (84 observed deaths of 121 rows; 36 living lack follow-up and 1 lacks vital status/duration), binary age/sex-adjusted HR=1.8009 (N=84, p=0.0119) attenuates under full methylation+year adjustment as the sample drops to N=76 (HR=1.5334, p=0.0902), and the continuous linear score yields HR=1.0004 per +0.10 unit (N=84, approx. 95% CI 0.70\u20131.43, p=0.9982; no clear linear evidence, without ruling out an association).",
     "func": "plot_layer1_plain_english",
-    "sha256": "de48d824ad5b11940815c2101ea00e30079d420f5d96de5a4103af098a60a60b",
-    "width": 2434,
-    "height": 994
+    "sha256": "67f101da14695f998e92c9df822f782eb8a8952bd8d213c7fa77b3a4051c8e03",
+    "width": 2393,
+    "height": 1114
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_confounding_and_deconv.png",
-    "title": "Figure 2 \u00b7 4.9\u00d7 NNLS Reference Sensitivity & Mutation/Proteomics Multiplicity",
-    "caption": "Left: Single-sample GBM neuron deconvolution drops 4.9\u00d7 (28.7% \u2192 5.8%) under a GBM-aware reference. Right: 0/11 TCGA mutations pass FDR and WGCNA MEblue fails FDR (q=0.279) amid RTKI/II confounding (OR=42.0).",
+    "title": "Figure 2 \u00b7 Single-Profile NNLS Reference Sensitivity & Mutation/Proteomics Multiplicity",
+    "caption": "Left: On 1 example GBM profile, neuron deconvolution drops 4.9\u00d7 (28.66% \u2192 5.84%) under a GBM-aware reference (single-profile sensitivity check). Right: 0/11 adjusted TCGA mutation tests detect differences, and across 19 WGCNA modules (n=27 saved tables; 28 metadata rows, 22 RTKI/II overlap OR=42.0), MEblue fails BH-FDR (q=0.27948) while MEbrown passes (q=0.04574).",
     "func": "plot_layer2_confounding_and_deconv",
-    "sha256": "65e51c5340136b043ee6a43312c8ff8ed7a0105119772997d985fa288f45c0ed",
-    "width": 2854,
-    "height": 1174
+    "sha256": "5787496e344f79c3569e9733f0eb201d49204e4779aacdf345c5fd3a9a842acf",
+    "width": 2285,
+    "height": 1204
   }
 ]

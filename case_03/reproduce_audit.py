@@ -389,6 +389,10 @@ def evaluate_delfi_lucas_detection(data: dict[str, Any]) -> dict[str, Any]:
     y6 = (s6["sample_type"].astype(str).str.strip().str.lower() != "healthy").astype(int)
     delfi_s6_auc = float(roc_auc_score(y6, s6["median_probability_cancer_1-2x_WGS"]))
 
+    s8 = data["s8"]
+    y8 = _to_bin(s8["cancer_present"]).astype(int)
+    lucas_s8_auc = float(roc_auc_score(y8, s8["probability_cancer_1-2x_WGS"]))
+
     d_gc, d_un = data["d_gc"], data["d_un"]
     l_tr, l_va = data["l_tr"], data["l_va"]
     f_cd = [
@@ -417,6 +421,7 @@ def evaluate_delfi_lucas_detection(data: dict[str, Any]) -> dict[str, Any]:
         "c4_delfi_s6_auc": round(delfi_s6_auc, 4),
         "c4_delfi_gc_cv_auc": round(delfi_gc_cv, 4),
         "c4_delfi_uncorr_cv_auc": round(delfi_un_cv, 4),
+        "c4_lucas_s8_auc": round(lucas_s8_auc, 6),
         "c4_lucas_val_auc": round(lucas_xfer_auc, 4),
         "c4_delfi_to_lucas_auc": round(delfi_to_lucas_auc, 4),
     }
@@ -453,6 +458,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
         "c4_delfi_s6_auc": c4["c4_delfi_s6_auc"],
         "c4_delfi_to_lucas_auc": c4["c4_delfi_to_lucas_auc"],
         "c4_delfi_uncorr_cv_auc": c4["c4_delfi_uncorr_cv_auc"],
+        "c4_lucas_s8_auc": c4["c4_lucas_s8_auc"],
         "c4_lucas_val_auc": c4["c4_lucas_val_auc"],
         "c5_erloss_auc_imp": c3["c5_erloss_auc_imp"],
         "c5_erloss_auc_known": c3["c5_erloss_auc_known"],

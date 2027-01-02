@@ -13,8 +13,8 @@
     "final_verdict": "FRAGILE",
     "badge_label": "FRAGILE",
     "mixed_evidence": true,
-    "combination_rule": "Exploratory pathway/GSEA counts, MEDI4736 quadrant pCR rates, adjusted MEDI4736 stromal OR (0.4721, p=0.0295), and SCAN-B immune OS (HR=0.6979, p=0.000379) reproduce cleanly, whereas individual-gene durvalumab DDFS (0/2,543 q<0.25), summary arm-by-gene interaction (0/2,523 q<0.25), proliferation HR vs panel median (0.80 vs 0.71), and GeoMx compartment-proxy residualized stromal shift (p=0.4068) are fragile; therefore the study-level verdict is FRAGILE.",
-    "rationale": "Core immune-pathway associations and external MEDI4736 quadrant pCR separation reproduce (and the authors' Limitations section transparently flags exploratory p-values), while individual-gene DDFS and interaction claims fail BH-FDR multiplicity control, 76.2% of durvalumab genes have HR<1, and stromal resistance claims are sensitive to GeoMx proxy residualization and univariate vs multivariable specification."
+    "combination_rule": "Recalculated GeparNuevo nominal gene counts, MEDI4736 quadrant pCR rates (11/15 vs 2/15; 14/18), adjusted MEDI4736 stromal OR (0.4721, p=0.0295), and SCAN-B immune OS (91 events in 326 patients, HR=0.6979, p=0.000379) reproduce cleanly (published GSEA pathway enrichment is distinct and not rerun), whereas individual-gene durvalumab DDFS (0/2,543 q<0.25), summary arm-by-gene interaction (0/2,523 q<0.25), proliferation HR vs panel median (0.80 vs 0.71 across 2,535 valid durvalumab genes vs 1.13 across 2,537 valid placebo genes), and GeoMx compartment-proxy residualized stromal shift (p=0.4068) are fragile; therefore the study-level verdict is FRAGILE.",
+    "rationale": "Core immune-pathway associations and external MEDI4736 quadrant pCR separation reproduce (and the authors' Limitations section transparently flags exploratory p-values), while individual-gene DDFS (0/2,543) and interaction (0/2,523) claims fail BH-FDR multiplicity control, 76.2% (1,932/2,535) of valid durvalumab genes have HR<1 (vs 2,537 valid placebo genes, median 1.13), and stromal resistance claims are sensitive to GeoMx proxy residualization and univariate vs multivariable cohort-by-stromal interaction specification."
   },
   "inputs": [
     {
@@ -469,7 +469,7 @@
         "eligible_n": 2549,
         "evaluated_n": 2543,
         "events": null,
-        "exclusions_or_missing": "6 genes lack valid durvalumab DDFS p-values; 14 genes lack valid durvalumab HR estimates (2,535 valid); 26 genes lack valid arm-by-gene interaction SEs (2,523 valid)."
+        "exclusions_or_missing": "6 genes lack valid durvalumab DDFS p-values; 14 genes lack valid durvalumab HR estimates (2,535 valid); 12 genes lack valid placebo HR estimates (2,537 valid); 26 genes lack valid arm-by-gene interaction SEs (2,523 valid)."
       },
       "uncertainty": {
         "estimand": "Count of GeparNuevo genes passing BH-FDR q<0.25 for durvalumab DDFS",
@@ -480,11 +480,11 @@
         "p_value": null,
         "p_test": "Benjamini-Hochberg FDR across 2,543 durvalumab DDFS p-values (min q=0.4745); summary Wald interaction across 2,523 genes (min q=0.2972)",
         "paired_split_summary": null,
-        "notes": "Authors' Limitations section transparently notes exploratory unadjusted gene-level p-values alongside pathway-level GSEA multiplicity control."
+        "notes": "Authors' Limitations section transparently notes exploratory unadjusted gene-level p-values alongside published pathway-level GSEA multiplicity control (not rerun in this deterministic script)."
       },
-      "limitations": "GBG legal restrictions keep patient-level GeparNuevo (n=148) unstaged; interaction tests are summary-data Wald approximations; competitive Mann-Whitney tests do not model inter-gene correlation.",
+      "limitations": "GBG legal restrictions keep patient-level GeparNuevo (n=148) unstaged; interaction tests are summary-data Wald approximations; competitive Mann-Whitney tests do not model inter-gene correlation; published GSEA is not rerun.",
       "verdict": "FRAGILE",
-      "verdict_rationale": "Exploratory pathway/GSEA counts hold, whereas individual-gene DDFS and summary arm-by-gene interaction approximations do not survive BH-FDR, and proliferation HRs (median 0.80) sit above the panel-wide durvalumab median (0.71).",
+      "verdict_rationale": "Recalculated nominal counts hold (published GSEA is distinct and not rerun), whereas individual-gene DDFS (0/2,543) and summary arm-by-gene interaction approximations (0/2,523) do not survive BH-FDR, and proliferation HRs (median 0.80) sit above the panel-wide durvalumab median (0.71 across 2,535 valid genes vs 1.13 across 2,537 valid placebo genes).",
       "brief_anchors": [
         "0 / 2,543",
         "0.4745",
@@ -497,7 +497,7 @@
       "claim_id": "C2_GEOMX_PROXY_AND_EXT_COHORTS",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Adjusted MEDI4736 stromal pCR OR holds (0.4721, p=0.0295) alongside SCAN-B immune OS (HR=0.6979), but univariate stromal pCR (p=0.1033), pooled univariate IO*Stromal (p=0.342), and GeoMx proxy-adjusted stromal change (p=0.4068) are non-significant.",
+      "headline_statement": "Adjusted MEDI4736 stromal pCR OR holds (0.4721, p=0.0295) alongside SCAN-B immune OS (91 events/326, HR=0.6979), but univariate stromal pCR (p=0.1033), pooled univariate cohort-by-stromal interaction (OR=0.7448, p=0.342), and GeoMx proxy-adjusted stromal change (p=0.4068) are non-significant.",
       "paper_claim": "Window-phase stromal shifts and stromal signatures predict immunotherapy resistance externally.",
       "paper_or_code_location": "Results / Fig. 5\u20137 and G9-HTG/input/valid_datasets_HTG.RData",
       "input_version": {
@@ -552,7 +552,7 @@
         "p_value_metric_key": "medi_str_mv_p",
         "p_test": "Two-sided Wald test from multivariable logistic regression in MEDI4736 (univariate stromal OR=0.6175, p=0.1033)",
         "paired_split_summary": null,
-        "notes": "MEDI4736 stromal inverse-AUC is 0.6147 (95% bootstrap CI [0.457, 0.783], seed=42, 1,000 draws); pooled univariate IO*Stromal interaction p=0.342."
+        "notes": "MEDI4736 stromal inverse-AUC is 0.6147 (95% bootstrap CI [0.457, 0.783], seed=42, 1,000 draws); pooled non-randomized univariate cohort-by-stromal interaction OR=0.7448, p=0.342 (multivariable interaction OR=0.3767, p=0.0074)."
       },
       "limitations": "GeoMx residualization is a gene-level compartment-expression proxy (not patient-level cellularity) and does not model inter-gene correlation; pooled MEDI4736 vs BrighTNess comparisons are non-randomized cross-trial analyses.",
       "verdict": "FRAGILE",
@@ -614,24 +614,24 @@
     },
     {
       "challenge_id": "CH4_POOLED_UNIV_IO_STROMAL_INTERACTION",
-      "title": "Pooled MEDI4736 + BrighTNess Univariate Study-by-Stromal Interaction",
+      "title": "Pooled MEDI4736 + BrighTNess Univariate Cohort-by-Stromal Interaction",
       "kind": "sensitivity_challenge",
-      "selection_rationale": "Tests whether IO-specificity of stromal resistance holds univariately across pooled MEDI4736 (IO) and BrighTNess (non-IO) cohorts without collinearity-sensitive multivariable terms.",
+      "selection_rationale": "Tests whether the non-randomized cohort-by-stromal interaction across pooled MEDI4736 (IO) and BrighTNess (non-IO) holds univariately without collinearity-sensitive multivariable terms (distinct from randomized treatment modification).",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "audit_geomx_and_external_cohorts",
       "metric_key": "pool_univ_io_str_p",
       "observed_value": 0.342,
-      "expected_benchmark": "p < 0.05 if stromal pCR resistance is univariately IO-specific across cohorts",
+      "expected_benchmark": "p < 0.05 if stromal pCR association differs univariately between cohorts",
       "supports_authors": false,
-      "material_effect_on_interpretation": "Univariate IO*Stromal interaction is non-significant (OR=0.7448, p=0.342), while multivariable interaction (p=0.0074) reflects cross-cohort Prolif-Stromal correlation shift (r=-0.045 vs -0.581).",
+      "material_effect_on_interpretation": "Univariate cohort-by-stromal interaction is non-significant (OR=0.7448, p=0.342), while multivariable interaction (OR=0.3767, p=0.0074) reflects non-randomized cross-cohort differences including a Prolif-Stromal correlation shift (r=-0.045 vs -0.581).",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_06'); import reproduce_audit as ra; print(ra.audit_geomx_and_external_cohorts()['pool_univ_io_str_p'])\""
     }
   ],
   "counterevidence_retained": [
     {
       "counterevidence_id": "CE1_MEDI_STROMAL_MV_OR",
-      "summary": "In external MEDI4736 (N=55), multivariable logistic regression adjusting for Immune and Proliferation signatures confirms a significant negative stromal pCR association (OR=0.4721, p=0.0295) alongside strong quadrant separation (ImmHi/StrLo 73.3% vs ImmLo/StrHi 13.3%).",
+      "summary": "In external MEDI4736 (N=55), multivariable logistic regression adjusting for Immune and Proliferation signatures confirms a significant negative stromal pCR association (OR=0.4721, p=0.0295) alongside strong quadrant separation (ImmHi/StrLo 11/15 [73.3%] vs ImmLo/StrHi 2/15 [13.3%]; ImmHi/ProHi 14/18 [77.8%]).",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "audit_geomx_and_external_cohorts",
@@ -675,6 +675,7 @@
     "g9_med_hr_plac",
     "g9_pcr_durva_n",
     "g9_pcr_plac_n",
+    "g9_plac_hr_valid_n",
     "g9_prolif_centered_diff",
     "g9_prolif_comp_p",
     "g9_prolif_diff_comp_p",

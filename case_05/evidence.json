@@ -583,7 +583,7 @@
       "verdict": "FRAGILE",
       "verdict_rationale": "Full adjusted model and targeted interaction reproduce, but predictive benefit is fragile under unadjusted (p=0.1421), omnibus interaction (p=0.0684), and Stage II-III (p=0.0866) specifications.",
       "brief_anchors": [
-        "0.275",
+        "0.2748",
         "0.0433",
         "0.0140",
         "0.0684",

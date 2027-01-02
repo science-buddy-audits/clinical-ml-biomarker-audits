@@ -13,8 +13,8 @@
     "final_verdict": "FRAGILE",
     "badge_label": "FRAGILE",
     "mixed_evidence": true,
-    "combination_rule": "Core mesenchymal (M) immune-cold biology (90.7%, p=4.0e-10; xCell r=-0.638), GISTIC2 B2M deletions (30.4%, p=3.6e-6), and cell-intrinsic PRC2-inhibitor HLA-B induction (+3.57 log2FC, 9/9 significant) hold cleanly, whereas DepMap CRISPR/RNAi and PDTX screens fail BH-FDR<0.05 (with CRISPR below the 50-permutation null), bulk CPTAC MHC-I RNA-seq collapses after leukocyte adjustment, and three repository code/artifact defects affect survival, ChIP BED, and heatmap files; therefore the study-level verdict is FRAGILE.",
-    "rationale": "Robust cell-intrinsic PRC2/MHC-I derepression and TCGA M-subtype immune-cold phenotypes reproduce, but genome-wide vulnerability screening claims collapse under multiple-testing control and permutation nulls, bulk CPTAC MHC-I repression is confounded by leukocyte infiltration, and three repository code/data defects are verified."
+    "combination_rule": "Core mesenchymal (M) immune-cold biology (49/54 = 90.7% vs 55/129 across 183 tumors, p=4.0e-10; xCell r=-0.638), GISTIC2 B2M deletions (14/46 = 30.4% vs 4/121 across 167 tumors, p=3.6e-6), and cell-intrinsic PRC2-inhibitor HLA-B induction (+3.5703 log2FC, 9/9 nominal contrasts significant) hold cleanly (though gene expression alone does not demonstrate restored immunity), whereas DepMap CRISPR (14 lines; 2,245 raw < 3,235.7 50-shuffle null; 0 FDR<0.10), RNAi (32 lines; 3 FDR<0.10, 0 FDR<0.05), and PDTX (9 models; 0 FDR<0.05) fail within-subtype BH-FDR<0.05, bulk CPTAC MHC-I RNA-seq associations (n=27) attenuate and lose significance after 9-gene leukocyte-proxy adjustment (HLA-A p=0.5096; TAP1 p=0.0765; cont-M p>=0.1533), and three repository code/artifact defects affect survival, ChIP BED, and heatmap files; therefore the study-level verdict is FRAGILE.",
+    "rationale": "Robust cell-intrinsic PRC2/HLA-B transcriptional induction and TCGA M-subtype immune-cold phenotypes reproduce, but genome-wide vulnerability screens yield 0 BH-FDR<0.05 hits (with CRISPR below its 50-shuffle null mean), bulk CPTAC MHC-I associations attenuate and lose significance after leukocyte-proxy adjustment, and three repository code/data defects are verified."
   },
   "inputs": [
     {
@@ -1031,7 +1031,7 @@
       "claim_id": "C1_MESENCHYMAL_AND_PRC2",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Mesenchymal TNBC is strongly immune-cold (90.7% TIME ID+MR, p=4.0e-10; xCell r=-0.6381) and PRC2 inhibition robustly derepresses HLA-B in pure TNBC cell lines (mean log2FC +3.5703, 9/9 contrasts significant).",
+      "headline_statement": "Mesenchymal TNBC is strongly immune-cold (49/54 = 90.7% vs 55/129 TIME ID+MR across 183 tumors, p=4.0e-10; xCell r=-0.6381; B2M deletions 14/46 vs 4/121 across 167 tumors) and PRC2 inhibition induces HLA-B in pure TNBC cell lines (mean log2FC +3.5703, 9/9 nominal contrasts significant; gene expression alone does not demonstrate restored immunity).",
       "paper_claim": "Mesenchymal TNBC is immune-cold and PRC2 inhibition derepresses HLA-B in TNBC cell lines.",
       "paper_or_code_location": "Results / Fig. 1, 6 and TNBC_analysis/data/cell_lines/DE_anno_*.csv",
       "input_version": {
@@ -1091,7 +1091,7 @@
         "p_value": null,
         "p_test": "All 9/9 drug-by-line contrasts reach two-sided t-test p<0.05 with positive log2FC; TCGA TIME Fisher exact p=4.0e-10; GISTIC2 B2M Fisher exact p=3.6e-6",
         "paired_split_summary": null,
-        "notes": "DE upregulated fraction is 93.85% (BT549), 90.07% (CAL120), 96.73% (CAL51); 20 uM viability min is 53.9% (CPI), 55.5% (MAK), 65.3% (TAZ)."
+        "notes": "Separately, among DE genes selected at adj. p<0.05 and |logFC|>1.5, upregulated fractions are 1,434/1,528 (93.85%, BT549), 1,070/1,188 (90.07%, CAL120), and 1,420/1,468 (96.73%, CAL51); 20 uM viability min is 53.9% (CPI), 55.5% (MAK), 65.3% (TAZ). Gene expression alone does not demonstrate restored immunity."
       },
       "limitations": "Wet-lab assays, 4T1 mouse experiments (Fig. 6g\u2013l), and controlled-access METABRIC/MET500/GDC HM450 & ATAC datasets are unstaged.",
       "verdict": "HOLDS",
@@ -1107,7 +1107,7 @@
       "claim_id": "C2_DEPMAP_PDTX_CPTAC_AND_BUGS",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "DepMap CRISPR (2,245 raw < 3,236 50-perm null; 0 FDR<0.10), RNAi (0 FDR<0.05), and PDTX (0 FDR<0.05) fail multiplicity, bulk CPTAC MHC-I collapses after leukocyte adjustment (binary HLA-A p=0.510; cont-M p>=0.153), and three repository code/data defects are verified.",
+      "headline_statement": "DepMap CRISPR (14 lines; 2,245 raw < 3,235.7 50-shuffle null; 0 FDR<0.10), RNAi (32 lines; 3 FDR<0.10, 0 FDR<0.05), and PDTX (9 models; 0 FDR<0.05) yield 0 BH-FDR<0.05 hits, bulk CPTAC MHC-I (n=27) attenuates and loses significance after 9-gene leukocyte-proxy adjustment (HLA-A -0.6597 -> -0.2181, p=0.5096; TAP1 -1.2381 -> -0.6707, p=0.0765; cont-M p>=0.1533), and three repository code/data defects are verified.",
       "paper_claim": "DepMap/PDTX screens identify subtype vulnerabilities and bulk CPTAC shows M-subtype MHC-I repression.",
       "paper_or_code_location": "Results / Fig. 2\u20135 and TNBC_analysis/data/{CPTAC,depmap,PDTX,ChIP_seq,cell_lines}",
       "input_version": {
@@ -1160,7 +1160,7 @@
         "eligible_n": 27,
         "evaluated_n": 27,
         "events": 9,
-        "exclusions_or_missing": "None in CPTAC bulk RNA-seq (N=27); accompanying screens evaluate DepMap CRISPR (14 lines), DepMap RNAi (32 lines), PDTX (9 models), and TCGA PFI survival (178 unique patients)."
+        "exclusions_or_missing": "None in CPTAC bulk RNA-seq (N=27); accompanying screens evaluate DepMap CRISPR (14 lines; only screen shuffled 50 times), DepMap RNAi (32 lines), PDTX (9 models), and TCGA PFI survival (178 unique patients, 31 events)."
       },
       "uncertainty": {
         "estimand": "Minimum two-sided OLS p-value for continuous-M centroid across HLA-A, B2M, TAP2, and NLRC5 after 9-gene leukocyte adjustment",
@@ -1172,11 +1172,11 @@
         "p_value_metric_key": "cptac_cont_m_adj_min_p",
         "p_test": "Two-sided OLS t-test adjusting for 9-gene leukocyte infiltration score (unadjusted max p=0.0075 -> adjusted min p=0.1533; binary HLA-A p=0.5096)",
         "paired_split_summary": null,
-        "notes": "DepMap CRISPR 50-permutation null mean is 3,235.7 hits vs 2,245 observed (seed=42); duplicated 356-row Cox gives BL2 HR=1.866 vs deduplicated 178-row 1-vs-rest HR=2.296 (p=0.0522)."
+        "notes": "Within-subtype BH adjustment followed by union across 4 subtypes. Only DepMap CRISPR underwent the 50-shuffle comparison (mean 3,235.7 hits vs 2,245 observed, seed=42); zero 5% discoveries do not establish noise dominance. Duplicated 356-row aggregate-ref Cox gives BL2 HR=1.866 vs deduplicated 178-row 1-vs-rest HR=2.296 (p=0.0522), changing both contrast and duplication."
       },
-      "limitations": "CPTAC staged matrix is bulk RNA-seq (not proteome); duplicated Cox reflects an aggregate-reference coding artifact rather than demonstrated significance inflation.",
+      "limitations": "CPTAC staged matrix is bulk RNA-seq (not proteome) and attenuation/lost significance in n=27 tumors does not prove confounding or eliminate tumor-intrinsic effects; duplicated vs 1-vs-rest Cox changes both contrast and row duplication.",
       "verdict": "FRAGILE",
-      "verdict_rationale": "DepMap/PDTX screens fail FDR<0.05, bulk CPTAC MHC-I RNA-seq collapses after leukocyte adjustment, and three repository code/data defects are verified.",
+      "verdict_rationale": "DepMap/PDTX screens yield 0 BH-FDR<0.05 hits, bulk CPTAC MHC-I associations attenuate and lose significance after 9-gene leukocyte-proxy adjustment, and three repository code/data defects are verified.",
       "brief_anchors": [
         "2,245",
         "3,236",
@@ -1214,7 +1214,7 @@
       "observed_value": 0.5096,
       "expected_benchmark": "p < 0.05 after leukocyte adjustment if bulk CPTAC HLA-A repression is independent of immune cell abundance",
       "supports_authors": false,
-      "material_effect_on_interpretation": "Collapses binary-M HLA-A beta from -0.6597 to -0.2181 (p=0.5096) and continuous-M HLA-A/B2M/TAP2/NLRC5 from p<=0.0075 to p>=0.1533.",
+      "material_effect_on_interpretation": "Attenuates binary-M HLA-A beta from -0.6597 to -0.2181 (p=0.5096), TAP1 from -1.2381 to -0.6707 (p=0.0765), and continuous-M HLA-A/B2M/TAP2/NLRC5 from p<=0.0075 to p>=0.1533 (attenuation and uncertainty, not proof of confounding).",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_07'); import reproduce_audit as ra; print(ra.audit_screens_cptac_and_repo_defects()['cptac_hlaa_adj_p'])\""
     },
     {
@@ -1229,7 +1229,7 @@
       "observed_value": 2.296,
       "expected_benchmark": "Proper 1-vs-rest BL2 HR (2.296, p=0.0522) vs duplicated-cohort aggregate-reference HR (1.866, p=0.1102)",
       "supports_authors": false,
-      "material_effect_on_interpretation": "Verifies the 356-row cohort duplication artifact in the survival script while clarifying it attenuates rather than inflates BL2 significance.",
+      "material_effect_on_interpretation": "Verifies the 356-row cohort duplication artifact in the survival script while noting that switching to 178-row 1-vs-rest changes both the contrast and row duplication.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_07'); import reproduce_audit as ra; print(ra.audit_screens_cptac_and_repo_defects()['cox_prop_bl2_hr'])\""
     },
     {

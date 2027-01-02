@@ -345,7 +345,7 @@ def evaluate_null_controls_and_charoentong(
     data_dir: Path | None = None,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """Run real housekeeping/survival-null controls, Charoentong2017 & Table S5 parser, and GMNorm=FALSE check."""
+    """Run housekeeping and low-marginal-association controls, Charoentong2017 & Table S5 parser, and GMNorm=FALSE check."""
     d = skcm_data if skcm_data is not None else load_skcm06_data(data_dir)
     b_res = bindea_res if bindea_res is not None else evaluate_bindea_primary_reproduction(d)
     srna, cids, T_arr, E_arr, N_s = d["srna"], d["cids"], d["T_arr"], d["E_arr"], d["N_s"]
@@ -564,7 +564,8 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
             "metric_scale": "Significant edge counts, favorability Diff (%), Spearman r [-1, 1]",
             "notes": (
                 "Deterministic offline execution; RNG seed=42 samples 500 non-Bindea expressed genes "
-                "from TCGA_SKCM06 to select the 30 minimal-|z| survival-null control genes."
+                "from TCGA_SKCM06 to select 30 genes for low observed marginal survival association "
+                "(minimal |z| among 500 sampled non-Bindea candidates in the same cohort; neither control set is proven biologically inert)."
             ),
         },
         "sensitivity_checks": [
@@ -594,8 +595,8 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
             },
             {
                 "check_id": "S3_HOUSEKEEPING_NULL_CONTROL",
-                "label": "30 real housekeeping genes added jointly with Null_RealGenes_30 (56 edges)",
-                "assumption_changed": "Inject 30 non-Bindea housekeeping genes jointly with Null_RealGenes_30 into Bindea2013",
+                "label": "30 housekeeping controls added jointly with Null_RealGenes_30 (56 edges)",
+                "assumption_changed": "Inject 30 non-Bindea housekeeping controls jointly with Null_RealGenes_30 into Bindea2013",
                 "baseline_value": 0.0,
                 "perturbed_value": metrics["hk_real_diff"],
                 "delta": metrics["hk_real_diff"],
@@ -603,12 +604,12 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "n_evaluated": int(b_res["n_samples"]),
                 "p_value": None,
                 "direction_preserved": False,
-                "note": "In the joint 2-control fit (56 edges), inert housekeeping genes receive Out=0, In=2 (Diff=-3.5714%); injected alone (S8), they receive Out=0, In=3 (Diff=-5.3571%).",
+                "note": "In the joint 2-control fit (56 edges), housekeeping controls (not proven biologically inert) receive Out=0, In=2 (Diff=-3.5714%); injected alone (S8), they receive Out=0, In=3 (Diff=-5.3571%).",
             },
             {
                 "check_id": "S4_SURVIVAL_NULL30_CONTROL",
-                "label": "30 minimal-|z| survival-null genes added jointly with Housekeeping_Real (56 edges)",
-                "assumption_changed": "Inject 30 survival-null genes (seed=42) jointly with Housekeeping_Real into Bindea2013",
+                "label": "30 genes selected for low observed marginal survival association added jointly with Housekeeping_Real (56 edges)",
+                "assumption_changed": "Inject 30 genes selected for low observed marginal survival association (minimal |z| among 500 sampled non-Bindea candidates in the same cohort, seed=42) jointly with Housekeeping_Real into Bindea2013",
                 "baseline_value": 0.0,
                 "perturbed_value": metrics["null30_diff"],
                 "delta": metrics["null30_diff"],
@@ -616,7 +617,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "n_evaluated": int(b_res["n_samples"]),
                 "p_value": None,
                 "direction_preserved": False,
-                "note": "In the joint 2-control fit (56 edges), survival-null genes receive Out=0, In=2 (Diff=-3.5714%); injected alone (S9, 55 edges), they receive Out=0, In=2 (Diff=-3.6364%).",
+                "note": "In the joint 2-control fit (56 edges), 30 genes selected for low observed marginal survival association (minimal |z| among 500 sampled non-Bindea candidates in the same cohort; not proven biologically inert) receive Out=0, In=2 (Diff=-3.5714%); injected alone (S9, 55 edges), they receive Out=0, In=2 (Diff=-3.6364%).",
             },
             {
                 "check_id": "S5_GMNORM_FALSE_SINGLE_SAMPLE",
@@ -662,7 +663,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
             },
             {
                 "check_id": "S8_HOUSEKEEPING_SOLO_CONTROL",
-                "label": "30 real housekeeping genes injected alone into Bindea2013 (56 edges)",
+                "label": "30 housekeeping controls injected alone into Bindea2013 (56 edges)",
                 "assumption_changed": "Inject Housekeeping_Real alone (omitting Null_RealGenes_30) into Bindea2013",
                 "baseline_value": 0.0,
                 "perturbed_value": metrics["hk_solo_diff"],
@@ -671,11 +672,11 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "n_evaluated": int(b_res["n_samples"]),
                 "p_value": None,
                 "direction_preserved": False,
-                "note": "Injected alone on TCGA_SKCM06 (N=357), Housekeeping_Real receives Out=0, In=3 across 56 significant edges (Diff=-5.3571%).",
+                "note": "Injected alone on TCGA_SKCM06 (N=357), Housekeeping_Real (housekeeping controls, not proven biologically inert) receives Out=0, In=3 across 56 significant edges (Diff=-5.3571%).",
             },
             {
                 "check_id": "S9_SURVIVAL_NULL30_SOLO_CONTROL",
-                "label": "30 survival-null genes injected alone into Bindea2013 (55 edges)",
+                "label": "30 genes selected for low observed marginal survival association injected alone into Bindea2013 (55 edges)",
                 "assumption_changed": "Inject Null_RealGenes_30 alone (omitting Housekeeping_Real) into Bindea2013",
                 "baseline_value": 0.0,
                 "perturbed_value": metrics["null30_solo_diff"],
@@ -684,7 +685,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "n_evaluated": int(b_res["n_samples"]),
                 "p_value": None,
                 "direction_preserved": False,
-                "note": "Injected alone on TCGA_SKCM06 (N=357), Null_RealGenes_30 receives Out=0, In=2 across 55 significant edges (Diff=-3.6364%).",
+                "note": "Injected alone on TCGA_SKCM06 (N=357), Null_RealGenes_30 (30 genes selected for low observed marginal survival association, minimal |z| among 500 sampled non-Bindea candidates in the same cohort; not proven biologically inert) receives Out=0, In=2 across 55 significant edges (Diff=-3.6364%).",
             },
         ],
         "paired_trials": {},

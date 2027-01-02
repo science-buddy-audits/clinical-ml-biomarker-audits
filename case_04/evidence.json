@@ -596,7 +596,7 @@
       "verdict": "HOLDS_WITH_CAVEATS",
       "verdict_rationale": "External Cohort 2 discrimination reproduces both on saved predictions (0.920139) and when refitting the 10 named metabolites from scratch without Batch 1 (0.912202\u20130.924603), subject to documented discovery-set provenance caveats.",
       "brief_anchors": [
-        "AUROC = 0.920",
+        "0.920139",
         "0.9201",
         "0.9122",
         "0.9246",
@@ -797,9 +797,8 @@
       "verdict": "INVALIDATED",
       "verdict_rationale": "Direct evidence of fitting permutation importance, sweeping feature counts, and selecting top-28 features on held-out (Xtest, ytest) invalidates the held-out validation claim independently of the numeric C-index value.",
       "brief_anchors": [
-        "perm.fit(Xtest, ytest)",
-        "zero-based cells 5\u201310",
-        "0.660458"
+        "permutation importance on held-out",
+        "zero-based cells 5\u201310"
       ]
     },
     {

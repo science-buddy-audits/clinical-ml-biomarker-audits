@@ -372,10 +372,10 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
             "tcga_staged_all": {
                 "description": "Staged TCGA-GBM table in Allgroups_noDupIDs.csv (N=121 total vs N=187 reported in manuscript).",
                 "eligible_n": tcga_res["tcga_staged_n"],
-                "evaluated_n": tcga_res["tcga_staged_n"],
+                "evaluated_n": tcga_res["tcga_deceased_events"] + tcga_res["tcga_alive_no_followup_n"],
                 "events": tcga_res["tcga_deceased_events"],
-                "non_events": tcga_res["tcga_staged_n"] - tcga_res["tcga_deceased_events"],
-                "note": "Includes 84 deceased patients with positive days-to-death and 36 alive patients lacking follow-up times.",
+                "non_events": tcga_res["tcga_alive_no_followup_n"],
+                "note": "Includes 84 observed deaths with positive days-to-death, 36 living patients lacking usable follow-up, and 1 row with missing vital status and duration (not classified as a confirmed non-event).",
             },
             "tcga_deceased_proxy": {
                 "description": "Deceased-only TCGA-GBM survival proxy (dtd > 0, all 84 events).",

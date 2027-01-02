@@ -2,21 +2,21 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: DepMap CRISPR Hits Fall Below Permutation Null (0 Pass FDR)",
-    "caption": "Observed DepMap CRISPR subtype hits at unadjusted p<0.05 (2,245) are fewer than the 50-permutation random null (3,236), and 0 hits survive BH-FDR < 0.05 across CRISPR, RNAi, and PDTX screens.",
+    "title": "Figure 1 \u00b7 Subtype Vulnerability Screens: 0 Hits Pass BH-FDR < 0.05 (CRISPR Below 50-Shuffle Mean)",
+    "caption": "Across 14 DepMap CRISPR lines, 2,245 nominal p<0.05 hits (within-subtype tests, union across 4 subtypes) fall below the 50-shuffle mean (3,235.7; only CRISPR was shuffled) with 0 hits at BH-FDR < 0.10. Across 32 RNAi lines (3,346 nominal; 3 at 10% FDR) and 9 PDTX models, combined BH-FDR < 0.05 hits equal 0 (explicitly summing CRISPR, RNAi, and PDTX). Zero 5% discoveries show lack of FDR-controlled support rather than proving noise dominance.",
     "func": "plot_layer1_plain_english",
-    "sha256": "57cced50d4463182806f30e4522abcc32d0b030c52411fd23969b042177664d5",
-    "width": 2435,
-    "height": 994
+    "sha256": "276ab70de50296bef3ef4f634b502a56145a67950c5460bbd77c3af08ad51381",
+    "width": 2254,
+    "height": 1114
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_cptac_and_prc2.png",
-    "title": "Figure 2 \u00b7 CPTAC Leukocyte Confounding vs. Robust Cell-Line PRC2 Induction",
-    "caption": "Left: Adjusting bulk CPTAC RNA-seq for leukocyte infiltration collapses HLA-A (p=0.510) and TAP1 (p=0.077). Right: Cell-intrinsic PRC2-inhibitor transcriptional derepression holds cleanly across all 3 TNBC lines (90%\u201397% upregulated; HLA-B +3.57 log2FC).",
+    "title": "Figure 2 \u00b7 CPTAC Leukocyte-Proxy Attenuation vs. Cell-Line PRC2i Gene Upregulation",
+    "caption": "Left: In 27 bulk CPTAC tumors, adding a 9-gene leukocyte proxy attenuates binary-M HLA-A (\u22120.6597 to \u22120.2181, p=0.5096) and TAP1 (\u22121.2381 to \u22120.6707, p=0.0765); attenuation and lost significance do not prove confounding. Right: Among cell-line DE genes selected at adj. p<0.05 and |logFC|>1.5, upregulated shares are BT549 1,434/1,528 (93.9%), CAL120 1,070/1,188 (90.1%), and CAL51 1,420/1,468 (96.7%); separately, 9/9 nominal HLA-B drug-by-line contrasts increase (mean log2FC +3.5703), though expression alone does not prove restored immunity.",
     "func": "plot_layer2_cptac_and_prc2",
-    "sha256": "a29ee6a9cc30c78c497590476b1976ac93b9535c6efcd5ef5ba7e47d8682cc46",
-    "width": 2854,
-    "height": 1174
+    "sha256": "12f23865ae1cd206d69a280e67442d0539787ccce7effd858518b91de50a8a7d",
+    "width": 2283,
+    "height": 1204
   }
 ]
